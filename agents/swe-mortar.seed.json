@@ -200,9 +200,9 @@
     "scenarios",
     "self"
    ],
-   "action": "use",
+   "action": "close",
    "action_keywords": [
-    "use"
+    "close"
    ],
    "signposts": [
     "tier-2 bank 30 scenarios, brier 0.0 (self-consistent)",
@@ -1035,22 +1035,43 @@
     "operator",
     "miner"
    ],
-   "action": "record",
+   "action": "mine",
    "action_keywords": [
-    "record",
-    "records"
+    "mine",
+    "mined",
+    "mining",
+    "miners"
    ],
    "signposts": [
     "150 typed preposition records mined",
     "seven operator classes from 23,565 clauses across 17 walls",
     "69% endpoint-anchored complementary to verb mining (0 pair overlap - the two",
     "miners see different structure)",
-    "name collisions flagged for governance",
+    "name collisions flagged for governance"
+   ]
+  },
+  {
+   "object": "operator miner",
+   "object_keywords": [
+    "operator",
+    "miner",
+    "prepositions"
+   ],
+   "action": "record",
+   "action_keywords": [
+    "record",
+    "records"
+   ],
+   "signposts": [
     "mortar operator miner — relationship records from the walls own prepositions",
     "\"prepositions are the edge labels\" and \"programming languages canonicalized prepositions as operators (of->., to->->, in->in)\"",
     "edge_miner.py mines the causal verbs",
     "this miner mines the other glue — the seven typed operators the relationship record schema names",
-    "in / from / to / with / for / between / of"
+    "in / from / to / with / for / between / of",
+    "every signpost clause of every wall is scanned for \"x <prep> y\" (and \"between x and y\")",
+    "dedupe (subject, operator, object) and fill the cap fairly",
+    "per-seed quota ceil(cap / seeds), anchored records before phrase records, and each seed's queue interleaved across operators so no wall and no operator monopolises the budget",
+    "leftover slots go to a second, unquotaed sweep"
    ]
   },
   {
@@ -1193,7 +1214,10 @@
    "object": "records",
    "object_keywords": [
     "records",
-    "relationship"
+    "never",
+    "facts",
+    "checks",
+    "hold"
    ],
    "action": "record",
    "action_keywords": [
@@ -1201,33 +1225,16 @@
     "records"
    ],
    "signposts": [
-    "mortar records — the relationship record layer",
-    "world_model.md step 3 (relationship operators and records)",
-    "relationships, and state transitions are record updates (cat was in box -> cat on mat)",
-    "nine typed prepositions are the operator vocabulary, each with a small deterministic check(record, world_facts) evaluator returning true, false, or unknown",
-    "unknown is a first-class answer (honest silence)",
-    "a record may be established and still unconfirmed"
-   ]
-  },
-  {
-   "object": "records",
-   "object_keywords": [
-    "records",
-    "never",
-    "facts",
-    "checks",
-    "hold"
-   ],
-   "action": "write",
-   "action_keywords": [
-    "write"
-   ],
-   "signposts": [
     "relationships as addressable facts",
     "the record store",
     "9 typed preposition operators with computable checks (unknown first-class",
     "never guessed) records hold claims, facts hold observations, checks never",
-    "write transitions supersede never delete"
+    "write transitions supersede never delete",
+    "mortar records — the relationship record layer",
+    "world_model.md step 3 (relationship operators and records)",
+    "relationships, and state transitions are record updates (cat was in box -> cat on mat)",
+    "nine typed prepositions are the operator vocabulary, each with a small deterministic check(record, world_facts) evaluator returning true, false, or unknown",
+    "unknown is a first-class answer (honest silence)"
    ]
   },
   {
@@ -1359,6 +1366,93 @@
    ]
   },
   {
+   "object": "swe harness",
+   "object_keywords": [
+    "swe",
+    "harness",
+    "ensure",
+    "wall",
+    "mortar",
+    "git_ledger",
+    "lane"
+   ],
+   "action": "build",
+   "action_keywords": [
+    "build"
+   ],
+   "signposts": [
+    "build the swe-mortar wall once (idempotent, deterministic) preference",
+    "the parallel git_ledger lane's artifact (agents/swe-mortar.seed.json, from git_ledger.py's data)",
+    "inline mining from git history only as the fallback when that lane is absent"
+   ]
+  },
+  {
+   "object": "swe harness",
+   "object_keywords": [
+    "swe",
+    "harness",
+    "navigation",
+    "hit",
+    "walls"
+   ],
+   "action": "measure",
+   "action_keywords": [
+    "measure",
+    "measured"
+   ],
+   "signposts": [
+    "tier a mortar navigation measured on 12 real tasks",
+    "file-hit 12/12 (100%) with navigation vs 0/12 without",
+    "the walls locate",
+    "the right files from issue text alone",
+    "function-hit 33% (module walls"
+   ]
+  },
+  {
+   "object": "swe harness",
+   "object_keywords": [
+    "swe",
+    "harness",
+    "mortar",
+    "repo"
+   ],
+   "action": "patch",
+   "action_keywords": [
+    "patch",
+    "patches"
+   ],
+   "signposts": [
+    "mortar mini-swe harness — swe tasks from mortar's own git history, a/b scored",
+    "data/swe_tasks.jsonl — 12 commits that touched 1-3 .py files, issues rewritten as past-tense bug-reports/feature-requests (no fix-location spoilers)",
+    "every task is answerable from the repo state at its parent commit",
+    "the harness shows that old code as the task's \"repo snapshot\" via read-only git show parent:path",
+    "patches are scored as text only — never applied, zero repo mutation",
+    "arms (the a/b that measures mortar's contribution)",
+    "patch names a gold file function_hit",
+    "its search_lines land inside a gold function's region in the parent file (ast ranges)",
+    "for new-module tasks (no parent file) a gold function name must appear in the patch text itself"
+   ]
+  },
+  {
+   "object": "swe harness",
+   "object_keywords": [
+    "swe",
+    "harness",
+    "solve",
+    "task"
+   ],
+   "action": "return",
+   "action_keywords": [
+    "return",
+    "returns"
+   ],
+   "signposts": [
+    "both arms share this solver",
+    "only the likely-locations annotation differs",
+    "returns the raw patch dict (never applied anywhere)"
+   ]
+  },
+  {
    "object": "swebench prep",
    "object_keywords": [
     "swebench",
@@ -1425,6 +1519,26 @@
    "object": "teacher",
    "object_keywords": [
     "teacher",
+    "qwen4",
+    "patches"
+   ],
+   "action": "patch",
+   "action_keywords": [
+    "patch",
+    "patches"
+   ],
+   "signposts": [
+    "the learning wire",
+    "mortar asks qwen4 and remembers",
+    "refusal -> teaching prompt -> qwen4 -> provenance-tagged patches ->",
+    "admission gate -> join",
+    "first lesson drone battery packs (5 patches"
+   ]
+  },
+  {
+   "object": "teacher",
+   "object_keywords": [
+    "teacher",
     "taught",
     "qwen4",
     "patches",
@@ -1442,25 +1556,6 @@
     "provenance field mandatory on taught patches \"taught_by\" \"qwen4\"",
     "taught facts never masquerade as verified (simulated/taught stays marked)",
     "admission procedure (documented exactly as performed)"
-   ]
-  },
-  {
-   "object": "teacher",
-   "object_keywords": [
-    "teacher",
-    "qwen4",
-    "patches"
-   ],
-   "action": "wire",
-   "action_keywords": [
-    "wire"
-   ],
-   "signposts": [
-    "the learning wire",
-    "mortar asks qwen4 and remembers",
-    "refusal -> teaching prompt -> qwen4 -> provenance-tagged patches ->",
-    "admission gate -> join",
-    "first lesson drone battery packs (5 patches"
    ]
   },
   {
