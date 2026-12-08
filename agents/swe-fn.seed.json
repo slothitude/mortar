@@ -1,0 +1,5898 @@
+{
+ "domain": "swe-fn",
+ "mined_by": "function_miner",
+ "mined_at_sha": "82b23c95230a6f6ee55b7a68e8bc7c30b8e8cdfb",
+ "patches": [
+  {
+   "object": "appetite._path_nodes",
+   "object_keywords": [
+    "_path_nodes",
+    "path",
+    "nodes",
+    "appetite",
+    "appetite.py"
+   ],
+   "action": "start",
+   "action_keywords": [
+    "start"
+   ],
+   "signposts": [
+    "relationships.nodes_of() for an explain result's path",
+    "takes path; returns a value",
+    "calls hasattr"
+   ]
+  },
+  {
+   "object": "appetite._path_label",
+   "object_keywords": [
+    "_path_label",
+    "path",
+    "label",
+    "appetite",
+    "appetite.py",
+    "nodes"
+   ],
+   "action": "compose",
+   "action_keywords": [
+    "compose",
+    "composed"
+   ],
+   "signposts": [
+    "the composed chain of the chosen path — the path y of the evidence",
+    "takes path, nodes; returns a value",
+    "calls join, hasattr, zip"
+   ]
+  },
+  {
+   "object": "appetite._node_state",
+   "object_keywords": [
+    "_node_state",
+    "node",
+    "state",
+    "appetite",
+    "appetite.py",
+    "fleet",
+    "pairs"
+   ],
+   "action": "resolve",
+   "action_keywords": [
+    "resolve"
+   ],
+   "signposts": [
+    "resolve one node's wall patch",
+    "takes node, fleet, pairs; returns (reply)",
+    "calls ask_bm25, startswith"
+   ]
+  },
+  {
+   "object": "appetite.Appetite",
+   "object_keywords": [
+    "Appetite",
+    "appetite",
+    "appetite.py",
+    "fleet",
+    "threshold",
+    "window"
+   ],
+   "action": "trigger",
+   "action_keywords": [
+    "trigger"
+   ],
+   "signposts": [
+    "feeds record (refusals, ledger signals, thin traversals, miner offers)",
+    "class; constructor takes fleet, threshold, window",
+    "calls set, tuple, append, _path_nodes, _path_label; defines methods __init__, feed_refusal, feed_signal, feed_traversal, feed_miner"
+   ]
+  },
+  {
+   "object": "audit.AuditEntry",
+   "object_keywords": [
+    "AuditEntry",
+    "audit",
+    "entry",
+    "audit.py",
+    "etype",
+    "domain",
+    "obj",
+    "act",
+    "note",
+    "data",
+    "based_on"
+   ],
+   "action": "signal",
+   "action_keywords": [
+    "signal",
+    "signal-style"
+   ],
+   "signposts": [
+    "signal-style log entry plus an etype",
+    "class; constructor takes etype, domain, obj, act, note, data (+1 more)",
+    "calls list, all, items, getattr; defines methods __init__, matches, __repr__"
+   ]
+  },
+  {
+   "object": "audit.CognitiveLedger",
+   "object_keywords": [
+    "CognitiveLedger",
+    "cognitive",
+    "ledger",
+    "audit",
+    "audit.py",
+    "fleet"
+   ],
+   "action": "run",
+   "action_keywords": [
+    "run"
+   ],
+   "signposts": [
+    "wraps one run of the ask pipeline without touching mortar.py",
+    "class; constructor takes fleet",
+    "calls Ledger, AuditEntry, append, index, findall; defines methods __init__, _emit, pos, happens_before, of_type"
+   ]
+  },
+  {
+   "object": "bench.parse_domain",
+   "object_keywords": [
+    "parse_domain",
+    "parse",
+    "domain",
+    "bench",
+    "bench.py",
+    "reply"
+   ],
+   "action": "parse",
+   "action_keywords": [
+    "parse"
+   ],
+   "signposts": [
+    "takes reply; returns a value",
+    "calls match, group"
+   ]
+  },
+  {
+   "object": "bench.parse_react_domain",
+   "object_keywords": [
+    "parse_react_domain",
+    "parse",
+    "react",
+    "domain",
+    "bench",
+    "bench.py",
+    "out"
+   ],
+   "action": "parse",
+   "action_keywords": [
+    "parse"
+   ],
+   "signposts": [
+    "routing domain from a react.step() reply",
+    "takes out; returns a NoneType",
+    "calls search, group"
+   ]
+  },
+  {
+   "object": "bench.load_fleet",
+   "object_keywords": [
+    "load_fleet",
+    "load",
+    "fleet",
+    "bench",
+    "bench.py"
+   ],
+   "action": "load",
+   "action_keywords": [
+    "load"
+   ],
+   "signposts": [
+    "build the fleet with its constructor",
+    "takes no arguments; returns (fleet)",
+    "calls StringIO, redirect_stdout, Fleet, getvalue"
+   ]
+  },
+  {
+   "object": "bench_collision.ask_bm25_no_anchor",
+   "object_keywords": [
+    "ask_bm25_no_anchor",
+    "ask",
+    "bm25",
+    "anchor",
+    "bench_collision",
+    "bench_collision.py",
+    "fleet",
+    "text"
+   ],
+   "action": "replay",
+   "action_keywords": [
+    "replay"
+   ],
+   "signposts": [
+    "bm25 ranks + coverage gate, without the v5 object anchor",
+    "takes fleet, text; returns NO_WALL",
+    "calls bm25_search, max, wall, append, stitch"
+   ]
+  },
+  {
+   "object": "bench_collision.classify",
+   "object_keywords": [
+    "classify",
+    "bench_collision",
+    "bench_collision.py",
+    "reply"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes reply; returns (dom)",
+    "calls strip, split"
+   ]
+  },
+  {
+   "object": "bus.Signal",
+   "object_keywords": [
+    "Signal",
+    "signal",
+    "bus",
+    "bus.py",
+    "domain",
+    "obj",
+    "act",
+    "payload"
+   ],
+   "action": "signal",
+   "action_keywords": [
+    "signal"
+   ],
+   "signposts": [
+    "class; constructor takes domain, obj, act, payload",
+    "calls time, all, strftime, localtime, items; defines methods __init__, matches, __repr__"
+   ]
+  },
+  {
+   "object": "bus.GateChain",
+   "object_keywords": [
+    "GateChain",
+    "gate",
+    "chain",
+    "bus",
+    "bus.py",
+    "name",
+    "steps"
+   ],
+   "action": "run",
+   "action_keywords": [
+    "run",
+    "runs"
+   ],
+   "signposts": [
+    "step i runs, then emits done-signal i",
+    "class; constructor takes bus, name, steps",
+    "calls __init__, enumerate, ask, print, emit; defines methods run"
+   ]
+  },
+  {
+   "object": "c_miner.remote_run",
+   "object_keywords": [
+    "remote_run",
+    "remote",
+    "run",
+    "c_miner",
+    "c_miner.py",
+    "cmd",
+    "timeout"
+   ],
+   "action": "run",
+   "action_keywords": [
+    "run"
+   ],
+   "signposts": [
+    "takes cmd, timeout; returns stdout",
+    "raises RuntimeError; calls run"
+   ]
+  },
+  {
+   "object": "c_miner.remote_list_pages",
+   "object_keywords": [
+    "remote_list_pages",
+    "remote",
+    "list",
+    "pages",
+    "c_miner",
+    "c_miner.py"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes no arguments; returns a value",
+    "calls remote_run, strip, splitlines, endswith, len"
+   ]
+  },
+  {
+   "object": "c_miner.remote_fetch_batch",
+   "object_keywords": [
+    "remote_fetch_batch",
+    "remote",
+    "fetch",
+    "batch",
+    "c_miner",
+    "c_miner.py",
+    "names"
+   ],
+   "action": "fetch",
+   "action_keywords": [
+    "fetch"
+   ],
+   "signposts": [
+    "render 50 pages through man-db, delimiter-framed",
+    "takes names; returns a value",
+    "calls remote_run, join"
+   ]
+  },
+  {
+   "object": "c_miner.select_pages",
+   "object_keywords": [
+    "select_pages",
+    "select",
+    "pages",
+    "c_miner",
+    "c_miner.py",
+    "all_names"
+   ],
+   "action": "select",
+   "action_keywords": [
+    "select"
+   ],
+   "signposts": [
+    "takes all_names; returns a value",
+    "calls any, startswith, append, set, add"
+   ]
+  },
+  {
+   "object": "c_miner.unwrap",
+   "object_keywords": [
+    "unwrap",
+    "c_miner",
+    "c_miner.py",
+    "lines"
+   ],
+   "action": "join",
+   "action_keywords": [
+    "join"
+   ],
+   "signposts": [
+    "de-hyphenate groff line breaks, join wrapped lines into paragraphs",
+    "takes lines; returns a value",
+    "calls rstrip, append, sub, search, join"
+   ]
+  },
+  {
+   "object": "c_miner.is_junk",
+   "object_keywords": [
+    "is_junk",
+    "junk",
+    "c_miner",
+    "c_miner.py",
+    "clause"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes clause; returns a bool",
+    "calls lower, search, startswith, findall, strip"
+   ]
+  },
+  {
+   "object": "c_miner.clauses_from",
+   "object_keywords": [
+    "clauses_from",
+    "clauses",
+    "from",
+    "c_miner",
+    "c_miner.py",
+    "paras"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes paras; returns out",
+    "calls set, split, lower, strip, sub"
+   ]
+  },
+  {
+   "object": "c_miner.parse_page",
+   "object_keywords": [
+    "parse_page",
+    "parse",
+    "page",
+    "c_miner",
+    "c_miner.py",
+    "text"
+   ],
+   "action": "parse",
+   "action_keywords": [
+    "parse"
+   ],
+   "signposts": [
+    "rendered man page -> {section: paragraphs} + description sub-func map",
+    "takes text; returns (sections, subs, order)",
+    "calls splitlines, match, append, rstrip, lower"
+   ]
+  },
+  {
+   "object": "c_miner.verb_stem",
+   "object_keywords": [
+    "verb_stem",
+    "verb",
+    "stem",
+    "c_miner",
+    "c_miner.py",
+    "tok"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes tok; returns a NoneType",
+    "calls endswith, len, append"
+   ]
+  },
+  {
+   "object": "c_miner._tokens",
+   "object_keywords": [
+    "_tokens",
+    "tokens",
+    "c_miner",
+    "c_miner.py",
+    "clause"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes clause; returns a value",
+    "calls split"
+   ]
+  },
+  {
+   "object": "c_miner.action_keywords_for",
+   "object_keywords": [
+    "action_keywords_for",
+    "action",
+    "keywords",
+    "for",
+    "c_miner",
+    "c_miner.py",
+    "clauses"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "[verb, observed inflections..., generated inflections...] capped at 5",
+    "takes action, clauses; returns a value",
+    "calls Counter, rstrip, most_common, endswith, strip"
+   ]
+  },
+  {
+   "object": "c_miner.pick_actions",
+   "object_keywords": [
+    "pick_actions",
+    "pick",
+    "actions",
+    "c_miner",
+    "c_miner.py",
+    "name",
+    "members",
+    "desc_clauses",
+    "sub_names"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "name-derived verb first, then prose",
+    "takes name, members, desc_clauses, sub_names; returns a value",
+    "calls Counter, most_common, _tokens, lower, verb_stem"
+   ]
+  },
+  {
+   "object": "c_miner.build_object_keywords",
+   "object_keywords": [
+    "build_object_keywords",
+    "build",
+    "object",
+    "keywords",
+    "c_miner",
+    "c_miner.py",
+    "name",
+    "members",
+    "desc_line"
+   ],
+   "action": "build",
+   "action_keywords": [
+    "build"
+   ],
+   "signposts": [
+    "the family name, its member names, then up to two descriptor words from the name summary line — never blocklisted generics",
+    "takes name, members, desc_line; returns a value",
+    "calls _tokens, lower, append, len, isdigit"
+   ]
+  },
+  {
+   "object": "c_miner.mine_page",
+   "object_keywords": [
+    "mine_page",
+    "mine",
+    "page",
+    "c_miner",
+    "c_miner.py",
+    "name",
+    "text",
+    "buckets",
+    "stats"
+   ],
+   "action": "mine",
+   "action_keywords": [
+    "mine"
+   ],
+   "signposts": [
+    "takes name, text, buckets, stats; returns none",
+    "calls any, add, parse_page, unwrap, join"
+   ]
+  },
+  {
+   "object": "c_miner.mine_bucket",
+   "object_keywords": [
+    "mine_bucket",
+    "mine",
+    "bucket",
+    "c_miner",
+    "c_miner.py",
+    "buckets",
+    "obj",
+    "kws",
+    "act",
+    "lead",
+    "clauses",
+    "subs"
+   ],
+   "action": "mine",
+   "action_keywords": [
+    "mine"
+   ],
+   "signposts": [
+    "assign clauses to this action's bucket",
+    "takes buckets, obj, kws, act, lead, clauses (+2 more); returns none",
+    "calls setdefault, append, set, add, len"
+   ]
+  },
+  {
+   "object": "c_miner.mine",
+   "object_keywords": [
+    "mine",
+    "c_miner",
+    "c_miner.py",
+    "pages",
+    "fetch"
+   ],
+   "action": "mine",
+   "action_keywords": [
+    "mine"
+   ],
+   "signposts": [
+    "takes pages, fetch; returns (buckets, stats)",
+    "calls Counter, set, perf_counter, range, len"
+   ]
+  },
+  {
+   "object": "c_miner.build_seed",
+   "object_keywords": [
+    "build_seed",
+    "build",
+    "seed",
+    "c_miner",
+    "c_miner.py",
+    "buckets"
+   ],
+   "action": "build",
+   "action_keywords": [
+    "build"
+   ],
+   "signposts": [
+    "takes buckets; returns a value",
+    "calls sorted, items, append, len, action_keywords_for"
+   ]
+  },
+  {
+   "object": "c_miner.validate",
+   "object_keywords": [
+    "validate",
+    "c_miner",
+    "c_miner.py",
+    "seed_path"
+   ],
+   "action": "validate",
+   "action_keywords": [
+    "validate"
+   ],
+   "signposts": [
+    "takes seed_path; returns results",
+    "calls perf_counter, build_agent_wall, print, MortarAgent, wall"
+   ]
+  },
+  {
+   "object": "calibration.build_bank",
+   "object_keywords": [
+    "build_bank",
+    "build",
+    "bank",
+    "calibration",
+    "calibration.py"
+   ],
+   "action": "build",
+   "action_keywords": [
+    "build"
+   ],
+   "signposts": [
+    "takes no arguments; returns none",
+    "calls makedirs, dirname, open, write, dumps"
+   ]
+  },
+  {
+   "object": "calibration._loads",
+   "object_keywords": [
+    "_loads",
+    "loads",
+    "calibration",
+    "calibration.py"
+   ],
+   "action": "load",
+   "action_keywords": [
+    "load"
+   ],
+   "signposts": [
+    "takes f; returns a value",
+    "calls sum, items, startswith, endswith, isinstance"
+   ]
+  },
+  {
+   "object": "calibration.evaluate",
+   "object_keywords": [
+    "evaluate",
+    "calibration",
+    "calibration.py",
+    "scenario"
+   ],
+   "action": "resolve",
+   "action_keywords": [
+    "resolve"
+   ],
+   "signposts": [
+    "resolve the causal chain against facts -> predicted p in {0,1}",
+    "takes scenario; returns a int",
+    "calls get, check"
+   ]
+  },
+  {
+   "object": "client.MortarError",
+   "object_keywords": [
+    "MortarError",
+    "mortar",
+    "error",
+    "client",
+    "client.py"
+   ],
+   "action": "answer",
+   "action_keywords": [
+    "answer",
+    "answered"
+   ],
+   "signposts": [
+    "mortar is unreachable, or answered with an http/json error",
+    "class; constructor takes no arguments"
+   ]
+  },
+  {
+   "object": "client._open",
+   "object_keywords": [
+    "_open",
+    "open",
+    "client",
+    "client.py",
+    "host",
+    "port",
+    "timeout"
+   ],
+   "action": "open",
+   "action_keywords": [
+    "open"
+   ],
+   "signposts": [
+    "connect fast (connect_timeout) so a dead lane reports in ~3s, then hand the socket a full read budget for the actual ask",
+    "takes host, port, timeout; returns conn",
+    "raises MortarError; calls settimeout, HTTPConnection, create_connection, type"
+   ]
+  },
+  {
+   "object": "client._request",
+   "object_keywords": [
+    "_request",
+    "request",
+    "client",
+    "client.py",
+    "conn",
+    "method",
+    "path",
+    "body",
+    "headers"
+   ],
+   "action": "decode",
+   "action_keywords": [
+    "decode"
+   ],
+   "signposts": [
+    "raises mortarerror on anything odd",
+    "takes conn, method, path, body, headers; returns out",
+    "raises MortarError; calls request, getresponse, read, loads, decode"
+   ]
+  },
+  {
+   "object": "client.ask",
+   "object_keywords": [
+    "ask",
+    "client",
+    "client.py",
+    "text",
+    "lane",
+    "stitch",
+    "host",
+    "port",
+    "timeout"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "ask the fleet one question",
+    "takes text, lane, stitch, host, port, timeout; returns out",
+    "raises MortarError; calls encode, _open, _request, close, isinstance"
+   ]
+  },
+  {
+   "object": "client.agents",
+   "object_keywords": [
+    "agents",
+    "client",
+    "client.py",
+    "host",
+    "port",
+    "timeout"
+   ],
+   "action": "patch",
+   "action_keywords": [
+    "patch",
+    "patches"
+   ],
+   "signposts": [
+    "list the fleet [{\"domain\" str, \"patches\" int}, ...]",
+    "takes host, port, timeout; returns out",
+    "raises MortarError; calls _open, _request, close, isinstance"
+   ]
+  },
+  {
+   "object": "compose.content_words",
+   "object_keywords": [
+    "content_words",
+    "content",
+    "words",
+    "compose",
+    "compose.py",
+    "text"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "engine-consistent content words (ask_bm25's own definition)",
+    "takes text; returns a value",
+    "calls findall, lower, len"
+   ]
+  },
+  {
+   "object": "compose.word_forms",
+   "object_keywords": [
+    "word_forms",
+    "word",
+    "forms",
+    "compose",
+    "compose.py"
+   ],
+   "action": "match",
+   "action_keywords": [
+    "match"
+   ],
+   "signposts": [
+    "the engine's match forms: exact, de-pluralised, 4-char stem",
+    "takes w; returns a value",
+    "calls rstrip"
+   ]
+  },
+  {
+   "object": "compose.object_region",
+   "object_keywords": [
+    "object_region",
+    "object",
+    "region",
+    "compose",
+    "compose.py",
+    "agent",
+    "obj",
+    "act"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "the engine's v5 object region",
+    "takes agent, obj, act; returns region",
+    "calls update, lower, split, get"
+   ]
+  },
+  {
+   "object": "compose.region_anchors",
+   "object_keywords": [
+    "region_anchors",
+    "region",
+    "anchors",
+    "compose",
+    "compose.py",
+    "word"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes region, word; returns a value",
+    "calls bool, word_forms"
+   ]
+  },
+  {
+   "object": "compose.wall_anchors",
+   "object_keywords": [
+    "wall_anchors",
+    "wall",
+    "anchors",
+    "compose",
+    "compose.py",
+    "agent",
+    "word"
+   ],
+   "action": "patch",
+   "action_keywords": [
+    "patch"
+   ],
+   "signposts": [
+    "does any patch region on this wall anchor the word (noun derivation)",
+    "takes agent, word; returns a bool",
+    "calls region_anchors, object_region"
+   ]
+  },
+  {
+   "object": "compose.candidate_hits",
+   "object_keywords": [
+    "candidate_hits",
+    "candidate",
+    "hits",
+    "compose",
+    "compose.py",
+    "agent",
+    "obj",
+    "act",
+    "words"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "content words that hit one candidate's doc (engine's forms, engine's own ft doc — the same text bm25_search scored)",
+    "takes agent, obj, act, words; returns a value",
+    "calls fetchone, set, split, execute, lower"
+   ]
+  },
+  {
+   "object": "compose.compose",
+   "object_keywords": [
+    "compose",
+    "compose.py",
+    "question",
+    "fleet"
+   ],
+   "action": "compose",
+   "action_keywords": [
+    "compose"
+   ],
+   "signposts": [
+    "assemble multi-wall evidence for one question returns",
+    "takes question, fleet; returns a value",
+    "calls content_words, join, sorted, Fleet, bm25_search"
+   ]
+  },
+  {
+   "object": "coverage.fts_query",
+   "object_keywords": [
+    "fts_query",
+    "fts",
+    "query",
+    "coverage",
+    "coverage.py",
+    "text"
+   ],
+   "action": "search",
+   "action_keywords": [
+    "search"
+   ],
+   "signposts": [
+    "same term construction as mortar.bm25_search (or-joined quoted words)",
+    "takes text; returns a value",
+    "calls join, split, isalnum, replace, len"
+   ]
+  },
+  {
+   "object": "coverage.content_words",
+   "object_keywords": [
+    "content_words",
+    "content",
+    "words",
+    "coverage",
+    "coverage.py",
+    "text"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes text; returns a value",
+    "calls findall, lower, len"
+   ]
+  },
+  {
+   "object": "coverage.score",
+   "object_keywords": [
+    "score",
+    "coverage",
+    "coverage.py",
+    "con",
+    "text"
+   ],
+   "action": "score",
+   "action_keywords": [
+    "score"
+   ],
+   "signposts": [
+    "(coverage, rank, hit_obj, hit_act) for one probe",
+    "takes con, text; returns (cov, rank, obj)",
+    "calls fts_query, fetchone, content_words, set, execute"
+   ]
+  },
+  {
+   "object": "coverage.dist_line",
+   "object_keywords": [
+    "dist_line",
+    "dist",
+    "line",
+    "coverage",
+    "coverage.py",
+    "vals"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes vals; returns a value",
+    "calls sorted, len, median"
+   ]
+  },
+  {
+   "object": "coverage.hist",
+   "object_keywords": [
+    "hist",
+    "coverage",
+    "coverage.py",
+    "vals"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes vals; returns a value",
+    "calls sorted, join, set, append, sum"
+   ]
+  },
+  {
+   "object": "edge_miner._tokens",
+   "object_keywords": [
+    "_tokens",
+    "tokens",
+    "edge_miner",
+    "edge_miner.py",
+    "text"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes text; returns a value",
+    "calls findall, lower"
+   ]
+  },
+  {
+   "object": "edge_miner._stem",
+   "object_keywords": [
+    "_stem",
+    "stem",
+    "edge_miner",
+    "edge_miner.py"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "one inflection suffix, gemination from ing/ed doubling, then a silent e",
+    "takes w; returns w",
+    "calls endswith, len"
+   ]
+  },
+  {
+   "object": "edge_miner._canon",
+   "object_keywords": [
+    "_canon",
+    "canon",
+    "edge_miner",
+    "edge_miner.py"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "batteri -> battery, capabiliti -> capability (plural i/y)",
+    "takes w; returns a value",
+    "calls endswith, len"
+   ]
+  },
+  {
+   "object": "edge_miner._loose",
+   "object_keywords": [
+    "_loose",
+    "loose",
+    "edge_miner",
+    "edge_miner.py"
+   ],
+   "action": "match",
+   "action_keywords": [
+    "match"
+   ],
+   "signposts": [
+    "same stem, or shared 6-char head (batteri/battery)",
+    "takes t, k; returns a value",
+    "calls _canon, _stem, len"
+   ]
+  },
+  {
+   "object": "edge_miner._verb_forms",
+   "object_keywords": [
+    "_verb_forms",
+    "verb",
+    "forms",
+    "edge_miner",
+    "edge_miner.py",
+    "stem"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes stem; returns f",
+    "calls endswith, len"
+   ]
+  },
+  {
+   "object": "edge_miner.first_verb",
+   "object_keywords": [
+    "first_verb",
+    "first",
+    "verb",
+    "edge_miner",
+    "edge_miner.py",
+    "toks"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "first tier-1 verb if the clause has one, else the first tier-2 verb",
+    "takes toks; returns a value",
+    "calls enumerate, get"
+   ]
+  },
+  {
+   "object": "edge_miner.Vocab",
+   "object_keywords": [
+    "Vocab",
+    "vocab",
+    "edge_miner",
+    "edge_miner.py"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "keyword index over wall nodes",
+    "class; constructor takes no arguments",
+    "calls defaultdict, add, append, enumerate, join; defines methods __init__, finalize, detect"
+   ]
+  },
+  {
+   "object": "edge_miner.load_vocab_and_patches",
+   "object_keywords": [
+    "load_vocab_and_patches",
+    "load",
+    "vocab",
+    "and",
+    "patches",
+    "edge_miner",
+    "edge_miner.py"
+   ],
+   "action": "load",
+   "action_keywords": [
+    "load"
+   ],
+   "signposts": [
+    "takes no arguments; returns (vocab, patches)",
+    "calls Vocab, finalize, replace, get, open"
+   ]
+  },
+  {
+   "object": "edge_miner._clause_edges",
+   "object_keywords": [
+    "_clause_edges",
+    "clause",
+    "edges",
+    "edge_miner",
+    "edge_miner.py",
+    "vocab",
+    "node",
+    "seed_name"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "all edges one signpost proposes, each with a strength (how firmly both endpoints are pinned by the clause)",
+    "takes vocab, node, seed_name, sp; returns out",
+    "calls _tokens, first_verb, detect, sorted, append"
+   ]
+  },
+  {
+   "object": "edge_miner.mine_verb_edges",
+   "object_keywords": [
+    "mine_verb_edges",
+    "mine",
+    "verb",
+    "edges",
+    "edge_miner",
+    "edge_miner.py",
+    "vocab",
+    "patches"
+   ],
+   "action": "mine",
+   "action_keywords": [
+    "mine"
+   ],
+   "signposts": [
+    "collect every proposal, rank per seed (strongest first), then take them round-robin across seeds so no wall monopolises the budget",
+    "takes vocab, patches; returns edges",
+    "calls defaultdict, items, set, range, enumerate"
+   ]
+  },
+  {
+   "object": "edge_miner.mine",
+   "object_keywords": [
+    "mine",
+    "edge_miner",
+    "edge_miner.py",
+    "vocab",
+    "patches"
+   ],
+   "action": "mine",
+   "action_keywords": [
+    "mine",
+    "mine_verb_edges"
+   ],
+   "signposts": [
+    "causal verb edges first (budget cap_verb), then same-seed relates edges fill the rest of the cap, on pairs the verb pass did not take",
+    "takes vocab, patches; returns a value",
+    "calls defaultdict, sort, mine_verb_edges, frozenset, pair_of"
+   ]
+  },
+  {
+   "object": "edge_miner.validate",
+   "object_keywords": [
+    "validate",
+    "edge_miner",
+    "edge_miner.py",
+    "mined"
+   ],
+   "action": "validate",
+   "action_keywords": [
+    "validate"
+   ],
+   "signposts": [
+    "takes mined; returns a value",
+    "calls set, sum, defaultdict, enumerate, zip"
+   ]
+  },
+  {
+   "object": "gate_prototype.forms",
+   "object_keywords": [
+    "forms",
+    "gate_prototype",
+    "gate_prototype.py"
+   ],
+   "action": "search",
+   "action_keywords": [
+    "search"
+   ],
+   "signposts": [
+    "the engine's own stem convention (bm25_search coverage)",
+    "takes w; returns a value",
+    "calls rstrip"
+   ]
+  },
+  {
+   "object": "gate_prototype.stem_hit",
+   "object_keywords": [
+    "stem_hit",
+    "stem",
+    "hit",
+    "gate_prototype",
+    "gate_prototype.py",
+    "word_set",
+    "target"
+   ],
+   "action": "set",
+   "action_keywords": [
+    "set"
+   ],
+   "signposts": [
+    "true if any form of target appears in word_set (same convention)",
+    "takes word_set, target; returns a value",
+    "calls bool, forms"
+   ]
+  },
+  {
+   "object": "gate_prototype.build_regions",
+   "object_keywords": [
+    "build_regions",
+    "build",
+    "regions",
+    "gate_prototype",
+    "gate_prototype.py",
+    "fleet"
+   ],
+   "action": "build",
+   "action_keywords": [
+    "build"
+   ],
+   "signposts": [
+    "takes fleet; returns regions",
+    "calls set, split, get, frozenset, update"
+   ]
+  },
+  {
+   "object": "gate_prototype.gather",
+   "object_keywords": [
+    "gather",
+    "gate_prototype",
+    "gate_prototype.py",
+    "fleet",
+    "text"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes fleet, text; returns (content, acontent, cands)",
+    "calls join, fetchall, split, isalnum, findall"
+   ]
+  },
+  {
+   "object": "gate_prototype.base_gate",
+   "object_keywords": [
+    "base_gate",
+    "base",
+    "gate",
+    "gate_prototype",
+    "gate_prototype.py"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes c; returns a value"
+   ]
+  },
+  {
+   "object": "gate_prototype.v1_gate",
+   "object_keywords": [
+    "v1_gate",
+    "gate",
+    "gate_prototype",
+    "gate_prototype.py"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes c; returns a value"
+   ]
+  },
+  {
+   "object": "gate_prototype.action_fit",
+   "object_keywords": [
+    "action_fit",
+    "action",
+    "fit",
+    "gate_prototype",
+    "gate_prototype.py",
+    "content"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "the action word(s) (stemmed) must appear in the query text",
+    "takes content, c; returns a bool",
+    "calls split, stem_hit, lower, set"
+   ]
+  },
+  {
+   "object": "gate_prototype.object_anchor",
+   "object_keywords": [
+    "object_anchor",
+    "object",
+    "anchor",
+    "gate_prototype",
+    "gate_prototype.py",
+    "acontent"
+   ],
+   "action": "match",
+   "action_keywords": [
+    "match"
+   ],
+   "signposts": [
+    "some query content word stem-matches the patch's object region",
+    "takes acontent, c; returns a value",
+    "calls any, stem_hit"
+   ]
+  },
+  {
+   "object": "gate_prototype.per_agent_best",
+   "object_keywords": [
+    "per_agent_best",
+    "per",
+    "agent",
+    "best",
+    "gate_prototype",
+    "gate_prototype.py",
+    "cands"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "rerank inside each agent by (coverage, -rank)",
+    "takes cands; returns a value",
+    "calls append"
+   ]
+  },
+  {
+   "object": "gate_prototype.choose",
+   "object_keywords": [
+    "choose",
+    "gate_prototype",
+    "gate_prototype.py",
+    "cands",
+    "gate",
+    "rerank"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes cands, gate, rerank; returns a value",
+    "calls max, per_agent_best, gate"
+   ]
+  },
+  {
+   "object": "gate_prototype.run_variant",
+   "object_keywords": [
+    "run_variant",
+    "run",
+    "variant",
+    "gate_prototype",
+    "gate_prototype.py",
+    "fleet",
+    "gathers",
+    "name"
+   ],
+   "action": "run",
+   "action_keywords": [
+    "run"
+   ],
+   "signposts": [
+    "takes fleet, gathers, name; returns results",
+    "calls items, dict, choose, base_gate, action_fit"
+   ]
+  },
+  {
+   "object": "gate_prototype.score",
+   "object_keywords": [
+    "score",
+    "gate_prototype",
+    "gate_prototype.py",
+    "results"
+   ],
+   "action": "score",
+   "action_keywords": [
+    "score"
+   ],
+   "signposts": [
+    "takes results; returns (rp, hp, op)",
+    "calls append, get"
+   ]
+  },
+  {
+   "object": "git_ledger.walk_commits",
+   "object_keywords": [
+    "walk_commits",
+    "walk",
+    "commits",
+    "git_ledger",
+    "git_ledger.py"
+   ],
+   "action": "walk",
+   "action_keywords": [
+    "walk"
+   ],
+   "signposts": [
+    "sha, subject, timestamp, full body",
+    "takes no arguments; returns commits",
+    "calls git, split, lstrip, append, strip"
+   ]
+  },
+  {
+   "object": "git_ledger.commit_numstat",
+   "object_keywords": [
+    "commit_numstat",
+    "commit",
+    "numstat",
+    "git_ledger",
+    "git_ledger.py",
+    "sha"
+   ],
+   "action": "patch",
+   "action_keywords": [
+    "patch"
+   ],
+   "signposts": [
+    "files changed + per-file +/- lines (numstat, no patch body)",
+    "takes sha; returns files",
+    "calls git, splitlines, match, groups, append"
+   ]
+  },
+  {
+   "object": "git_ledger.commit_hunks",
+   "object_keywords": [
+    "commit_hunks",
+    "commit",
+    "hunks",
+    "git_ledger",
+    "git_ledger.py",
+    "sha"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "changed line ranges (+ side) per file for one commit, from one unified=0 show pass",
+    "takes sha; returns (hunks, truncated)",
+    "calls git, splitlines, startswith, match, setdefault"
+   ]
+  },
+  {
+   "object": "git_ledger.merge_count",
+   "object_keywords": [
+    "merge_count",
+    "merge",
+    "count",
+    "git_ledger",
+    "git_ledger.py"
+   ],
+   "action": "merge",
+   "action_keywords": [
+    "merge"
+   ],
+   "signposts": [
+    "takes no arguments; returns a value",
+    "calls len, splitlines, git"
+   ]
+  },
+  {
+   "object": "git_ledger.classify",
+   "object_keywords": [
+    "classify",
+    "git_ledger",
+    "git_ledger.py",
+    "subject",
+    "body",
+    "files"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes subject, body, files; returns a str",
+    "calls any, search, endswith"
+   ]
+  },
+  {
+   "object": "git_ledger._clean",
+   "object_keywords": [
+    "_clean",
+    "clean",
+    "git_ledger",
+    "git_ledger.py",
+    "text"
+   ],
+   "action": "clean",
+   "action_keywords": [
+    "clean"
+   ],
+   "signposts": [
+    "takes text; returns a value",
+    "calls lower, strip, sub"
+   ]
+  },
+  {
+   "object": "git_ledger._finish",
+   "object_keywords": [
+    "_finish",
+    "finish",
+    "git_ledger",
+    "git_ledger.py",
+    "parts"
+   ],
+   "action": "clean",
+   "action_keywords": [
+    "clean"
+   ],
+   "signposts": [
+    "clean, forward-fold sub-3-word fragments, junk-filter, dedupe",
+    "takes parts; returns kept",
+    "calls split, len, append, join, match"
+   ]
+  },
+  {
+   "object": "git_ledger.subject_clauses",
+   "object_keywords": [
+    "subject_clauses",
+    "subject",
+    "clauses",
+    "git_ledger",
+    "git_ledger.py"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "the leading tag (\"wave:\", \"m9 canon:\") is a label, not prose",
+    "takes subject; returns a value",
+    "calls sub, _finish, strip, _clean, split"
+   ]
+  },
+  {
+   "object": "git_ledger.body_clauses",
+   "object_keywords": [
+    "body_clauses",
+    "body",
+    "clauses",
+    "git_ledger",
+    "git_ledger.py",
+    "subject"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "a line that names a file (\"serve.py",
+    "takes body, subject; returns (named, other)",
+    "calls splitlines, flush, strip, match, append"
+   ]
+  },
+  {
+   "object": "git_ledger.commit_action",
+   "object_keywords": [
+    "commit_action",
+    "commit",
+    "action",
+    "git_ledger",
+    "git_ledger.py",
+    "clauses",
+    "names"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "the dominant verb of a module's commit clauses",
+    "takes clauses, names; returns a value",
+    "calls Counter, pick_action, split, max, verb_stem"
+   ]
+  },
+  {
+   "object": "git_ledger.slot_patch",
+   "object_keywords": [
+    "slot_patch",
+    "slot",
+    "patch",
+    "git_ledger",
+    "git_ledger.py",
+    "obj",
+    "act",
+    "clauses",
+    "names",
+    "source"
+   ],
+   "action": "patch",
+   "action_keywords": [
+    "patch"
+   ],
+   "signposts": [
+    "takes obj, act, clauses, names, source; returns a value",
+    "calls split, object_aliases, action_keywords_for, append, humanize"
+   ]
+  },
+  {
+   "object": "git_ledger.mine",
+   "object_keywords": [
+    "mine",
+    "git_ledger",
+    "git_ledger.py",
+    "commits"
+   ],
+   "action": "mine",
+   "action_keywords": [
+    "mine"
+   ],
+   "signposts": [
+    "two patch families -> (seed dict, stats)",
+    "takes commits; returns (stats)",
+    "calls sorted, subject_clauses, body_clauses, commit_action, slot_patch"
+   ]
+  },
+  {
+   "object": "git_ledger.write_ledger",
+   "object_keywords": [
+    "write_ledger",
+    "write",
+    "ledger",
+    "git_ledger",
+    "git_ledger.py",
+    "commits"
+   ],
+   "action": "write",
+   "action_keywords": [
+    "write"
+   ],
+   "signposts": [
+    "takes commits; returns (i, quirks)",
+    "calls makedirs, dirname, open, enumerate, sum"
+   ]
+  },
+  {
+   "object": "git_ledger.validate",
+   "object_keywords": [
+    "validate",
+    "git_ledger",
+    "git_ledger.py",
+    "seed_path"
+   ],
+   "action": "validate",
+   "action_keywords": [
+    "validate"
+   ],
+   "signposts": [
+    "takes seed_path; returns results",
+    "calls perf_counter, build_agent_wall, print, open_wall, MortarAgent"
+   ]
+  },
+  {
+   "object": "godot_miner.humanize",
+   "object_keywords": [
+    "humanize",
+    "godot_miner",
+    "godot_miner.py",
+    "name"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "git-commit -> \"git commit\"; myfirstcontribution -> \"my first contribution\"",
+    "takes name; returns a value",
+    "calls sub, strip, join, replace, lower"
+   ]
+  },
+  {
+   "object": "godot_miner.heading_ok",
+   "object_keywords": [
+    "heading_ok",
+    "heading",
+    "godot_miner",
+    "godot_miner.py"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "section titles that may become objects",
+    "takes h; returns a value",
+    "calls any, findall, search, len, sum"
+   ]
+  },
+  {
+   "object": "godot_miner.strip_markup",
+   "object_keywords": [
+    "strip_markup",
+    "strip",
+    "markup",
+    "godot_miner",
+    "godot_miner.py",
+    "line"
+   ],
+   "action": "strip",
+   "action_keywords": [
+    "strip"
+   ],
+   "signposts": [
+    "one asciidoc line -> plain prose text",
+    "takes line; returns a value",
+    "calls sub, strip"
+   ]
+  },
+  {
+   "object": "godot_miner.is_junk",
+   "object_keywords": [
+    "is_junk",
+    "junk",
+    "godot_miner",
+    "godot_miner.py",
+    "clause"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "lowercased clause in, junk verdict out (link lanes, furniture, code, identifier soup, e-mail residue, git man-page footers)",
+    "takes clause; returns a bool",
+    "calls strip, match, findall, startswith, search"
+   ]
+  },
+  {
+   "object": "godot_miner.block_clauses",
+   "object_keywords": [
+    "block_clauses",
+    "block",
+    "clauses",
+    "godot_miner",
+    "godot_miner.py",
+    "lines"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "prose lines (already fenced-out) -> informative clauses",
+    "takes lines; returns out",
+    "calls strip_markup, append, set, split, match"
+   ]
+  },
+  {
+   "object": "godot_miner.verb_stem",
+   "object_keywords": [
+    "verb_stem",
+    "verb",
+    "stem",
+    "godot_miner",
+    "godot_miner.py",
+    "tok"
+   ],
+   "action": "record",
+   "action_keywords": [
+    "record",
+    "records"
+   ],
+   "signposts": [
+    "records -> record, rebased -> rebase, bisecting -> bisect",
+    "takes tok; returns a NoneType",
+    "calls endswith, len"
+   ]
+  },
+  {
+   "object": "godot_miner._tokens",
+   "object_keywords": [
+    "_tokens",
+    "tokens",
+    "godot_miner",
+    "godot_miner.py",
+    "clause"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes clause; returns a value",
+    "calls split"
+   ]
+  },
+  {
+   "object": "godot_miner.pick_action",
+   "object_keywords": [
+    "pick_action",
+    "pick",
+    "action",
+    "godot_miner",
+    "godot_miner.py",
+    "clauses",
+    "source_names"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "clause-initial verbs win, then any verb in the leading clause, then corpus-wide count, then the topic's own words",
+    "takes clauses, source_names; returns a str",
+    "calls Counter, _tokens, split, verb_stem, max"
+   ]
+  },
+  {
+   "object": "godot_miner.action_keywords_for",
+   "object_keywords": [
+    "action_keywords_for",
+    "action",
+    "keywords",
+    "for",
+    "godot_miner",
+    "godot_miner.py",
+    "clauses"
+   ],
+   "action": "seed",
+   "action_keywords": [
+    "seed"
+   ],
+   "signposts": [
+    "the verb, inflections the prose actually uses, then generated inflections to fill the floor",
+    "takes action, clauses; returns a value",
+    "calls Counter, rstrip, most_common, endswith, append"
+   ]
+  },
+  {
+   "object": "godot_miner.object_aliases",
+   "object_keywords": [
+    "object_aliases",
+    "object",
+    "aliases",
+    "godot_miner",
+    "godot_miner.py",
+    "clauses"
+   ],
+   "action": "mine",
+   "action_keywords": [
+    "mine",
+    "mined"
+   ],
+   "signposts": [
+    "words the prose itself repeats — mined object aliases",
+    "takes clauses; returns a value",
+    "calls Counter, most_common, _tokens, len"
+   ]
+  },
+  {
+   "object": "godot_miner.build_object_keywords",
+   "object_keywords": [
+    "build_object_keywords",
+    "build",
+    "object",
+    "keywords",
+    "godot_miner",
+    "godot_miner.py",
+    "obj",
+    "extra_names",
+    "clauses"
+   ],
+   "action": "build",
+   "action_keywords": [
+    "build"
+   ],
+   "signposts": [
+    "object words, then alias words from the topic's own names, then mined aliases from the prose",
+    "takes obj, extra_names, clauses; returns a value",
+    "calls split, object_aliases, len, most_common, append"
+   ]
+  },
+  {
+   "object": "godot_miner.walk_corpus",
+   "object_keywords": [
+    "walk_corpus",
+    "walk",
+    "corpus",
+    "godot_miner",
+    "godot_miner.py"
+   ],
+   "action": "walk",
+   "action_keywords": [
+    "walk"
+   ],
+   "signposts": [
+    "takes no arguments; returns files",
+    "calls walk, sorted, len, endswith, append"
+   ]
+  },
+  {
+   "object": "godot_miner.object_for_file",
+   "object_keywords": [
+    "object_for_file",
+    "object",
+    "for",
+    "file",
+    "godot_miner",
+    "godot_miner.py",
+    "path"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "howto/x.adoc -> \"howto x\"",
+    "takes path; returns obj",
+    "calls replace, humanize, basename, split, strip"
+   ]
+  },
+  {
+   "object": "godot_miner.parse_sections",
+   "object_keywords": [
+    "parse_sections",
+    "parse",
+    "sections",
+    "godot_miner",
+    "godot_miner.py",
+    "text"
+   ],
+   "action": "parse",
+   "action_keywords": [
+    "parse"
+   ],
+   "signposts": [
+    "asciidoc text -> [(level, heading, body_lines)], code fences dropped",
+    "takes text; returns sections",
+    "calls splitlines, len, append, strip, match"
+   ]
+  },
+  {
+   "object": "godot_miner.name_clause",
+   "object_keywords": [
+    "name_clause",
+    "name",
+    "clause",
+    "godot_miner",
+    "godot_miner.py",
+    "sections"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "the name section's summary — the doc's own one-line definition",
+    "takes sections; returns a value",
+    "calls startswith, join, upper, strip_markup, split"
+   ]
+  },
+  {
+   "object": "godot_miner.mine",
+   "object_keywords": [
+    "mine",
+    "godot_miner",
+    "godot_miner.py"
+   ],
+   "action": "mine",
+   "action_keywords": [
+    "mine"
+   ],
+   "signposts": [
+    "takes no arguments; returns (stats)",
+    "calls walk_corpus, sorted, object_for_file, startswith, parse_sections"
+   ]
+  },
+  {
+   "object": "godot_miner.validate",
+   "object_keywords": [
+    "validate",
+    "godot_miner",
+    "godot_miner.py",
+    "seed_path"
+   ],
+   "action": "validate",
+   "action_keywords": [
+    "validate"
+   ],
+   "signposts": [
+    "takes seed_path; returns none",
+    "calls perf_counter, build_agent_wall, print, MortarAgent, wall"
+   ]
+  },
+  {
+   "object": "governance.load_fleet_and_git",
+   "object_keywords": [
+    "load_fleet_and_git",
+    "load",
+    "fleet",
+    "and",
+    "git",
+    "governance",
+    "governance.py"
+   ],
+   "action": "load",
+   "action_keywords": [
+    "load"
+   ],
+   "signposts": [
+    "load the 12-agent fleet normally, then the git wall separately",
+    "takes no arguments; returns (fleet, git_agent, n)",
+    "calls StringIO, copyfile, build_agent_wall, MortarAgent, redirect_stdout"
+   ]
+  },
+  {
+   "object": "governance.reconstruct",
+   "object_keywords": [
+    "reconstruct",
+    "governance",
+    "governance.py",
+    "carried_object",
+    "text"
+   ],
+   "action": "reconstruct",
+   "action_keywords": [
+    "reconstruct"
+   ],
+   "signposts": [
+    "<carried_object> <action words> with chain fillers stripped and tokens de-duplicated (duplicate query terms inflate bm25's term set and skew the coverage denominator — measured)",
+    "takes carried_object, text; returns a value",
+    "calls strip, split, findall, join, sub"
+   ]
+  },
+  {
+   "object": "governance.carry_probe",
+   "object_keywords": [
+    "carry_probe",
+    "carry",
+    "probe",
+    "governance",
+    "governance.py",
+    "agent",
+    "query"
+   ],
+   "action": "carry",
+   "action_keywords": [
+    "carry"
+   ],
+   "signposts": [
+    "bm25 top-1 + v5 object anchor + coverage gate",
+    "takes agent, query; returns a value",
+    "calls bm25_search, findall, update, any, wall"
+   ]
+  },
+  {
+   "object": "governance.is_bare_action",
+   "object_keywords": [
+    "is_bare_action",
+    "bare",
+    "action",
+    "governance",
+    "governance.py",
+    "text"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "true when the line carries no content of its own beyond fillers — a bare/chained action that only the carried object can anchor",
+    "takes text; returns a value",
+    "calls strip, split, sub, lower"
+   ]
+  },
+  {
+   "object": "governance.CarryGovernor",
+   "object_keywords": [
+    "CarryGovernor",
+    "carry",
+    "governor",
+    "governance",
+    "governance.py",
+    "fleet",
+    "git_agent"
+   ],
+   "action": "carry",
+   "action_keywords": [
+    "carry",
+    "carry-anchor",
+    "carry_probe",
+    "carry_ask"
+   ],
+   "signposts": [
+    "carry-anchor routing over the 12-agent fleet plus the quarantined wall",
+    "class; constructor takes fleet, git_agent",
+    "calls _carrying_agent, mentioned_object, reconstruct, carry_probe, is_bare_action; defines methods __init__, carry_ask"
+   ]
+  },
+  {
+   "object": "governance.parse_domain",
+   "object_keywords": [
+    "parse_domain",
+    "parse",
+    "domain",
+    "governance",
+    "governance.py",
+    "reply"
+   ],
+   "action": "parse",
+   "action_keywords": [
+    "parse"
+   ],
+   "signposts": [
+    "takes reply; returns a value",
+    "calls match, sub, group"
+   ]
+  },
+  {
+   "object": "governance.run_baseline",
+   "object_keywords": [
+    "run_baseline",
+    "run",
+    "baseline",
+    "governance",
+    "governance.py",
+    "fleet",
+    "checks"
+   ],
+   "action": "run",
+   "action_keywords": [
+    "run"
+   ],
+   "signposts": [
+    "lane 1 — production fleet, no git",
+    "takes fleet, checks; returns out",
+    "calls React, enumerate, parse_domain, get, ask_bm25"
+   ]
+  },
+  {
+   "object": "governance.run_naive_git",
+   "object_keywords": [
+    "run_naive_git",
+    "run",
+    "naive",
+    "git",
+    "governance",
+    "governance.py",
+    "git_fleet",
+    "checks"
+   ],
+   "action": "run",
+   "action_keywords": [
+    "run"
+   ],
+   "signposts": [
+    "git appended as a bystander wall",
+    "takes git_fleet, checks; returns out",
+    "calls React, enumerate, parse_domain, ask_bm25, step"
+   ]
+  },
+  {
+   "object": "governance.run_carry_anchor",
+   "object_keywords": [
+    "run_carry_anchor",
+    "run",
+    "carry",
+    "anchor",
+    "governance",
+    "governance.py",
+    "gov",
+    "checks"
+   ],
+   "action": "run",
+   "action_keywords": [
+    "run"
+   ],
+   "signposts": [
+    "lane 3 — carry-anchor governance with the git wall re-admitted",
+    "takes gov, checks; returns out",
+    "calls enumerate, parse_domain, carry_ask"
+   ]
+  },
+  {
+   "object": "governance.bench_regression",
+   "object_keywords": [
+    "bench_regression",
+    "bench",
+    "regression",
+    "governance",
+    "governance.py",
+    "fleet",
+    "gov"
+   ],
+   "action": "carry",
+   "action_keywords": [
+    "carry",
+    "carry-anchor",
+    "carry_ask"
+   ],
+   "signposts": [
+    "all 68 bench gold cases through the baseline lane vs the carry-anchor plain lane (no carry)",
+    "takes fleet, gov; returns (changed)",
+    "calls ask_bm25, carry_ask, len"
+   ]
+  },
+  {
+   "object": "intervention.gen_world_intervention",
+   "object_keywords": [
+    "gen_world_intervention",
+    "gen",
+    "world",
+    "intervention",
+    "intervention.py",
+    "rng",
+    "do_event"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "interventional twin of neurion.gen_world",
+    "takes rng, n, do_event; returns (stream, TRUTH)",
+    "calls range, append, random, extend, choice"
+   ]
+  },
+  {
+   "object": "intervention.intervene",
+   "object_keywords": [
+    "intervene",
+    "intervention",
+    "intervention.py",
+    "stream_generator",
+    "do_event",
+    "target",
+    "n_do",
+    "do_generator",
+    "seed"
+   ],
+   "action": "run",
+   "action_keywords": [
+    "run"
+   ],
+   "signposts": [
+    "run the do-operator on a world and return one intervention entry",
+    "takes stream_generator, do_event, target, n_do, do_generator, seed; returns a value",
+    "raises ValueError; calls stream_generator, Neurion, stats, do_generator, getattr"
+   ]
+  },
+  {
+   "object": "intervention.InterventionalNeurion",
+   "object_keywords": [
+    "InterventionalNeurion",
+    "interventional",
+    "neurion",
+    "intervention",
+    "intervention.py"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "neurion whose plastic sheath prefers intervention over observation",
+    "class; constructor takes no arguments",
+    "raises ValueError; calls __init__, append, get, _target, max; defines methods record_intervention"
+   ]
+  },
+  {
+   "object": "intervention._counts",
+   "object_keywords": [
+    "_counts",
+    "counts",
+    "intervention",
+    "intervention.py",
+    "neu"
+   ],
+   "action": "strip",
+   "action_keywords": [
+    "strip",
+    "stripped"
+   ],
+   "signposts": [
+    "ledger content, zero-defaultdict artifacts stripped (the parent's stats() inserts zeros on reads",
+    "takes neu; returns a tuple",
+    "calls items"
+   ]
+  },
+  {
+   "object": "java_miner.verb_stem",
+   "object_keywords": [
+    "verb_stem",
+    "verb",
+    "stem",
+    "java_miner",
+    "java_miner.py",
+    "tok"
+   ],
+   "action": "open",
+   "action_keywords": [
+    "open",
+    "opens"
+   ],
+   "signposts": [
+    "opens -> open, compared -> compare, signalling -> signal",
+    "takes tok; returns a NoneType",
+    "calls endswith, len"
+   ]
+  },
+  {
+   "object": "java_miner.pick_action",
+   "object_keywords": [
+    "pick_action",
+    "pick",
+    "action",
+    "java_miner",
+    "java_miner.py",
+    "clauses",
+    "source_names"
+   ],
+   "action": "open",
+   "action_keywords": [
+    "open"
+   ],
+   "signposts": [
+    "the doc's dominant verb jdk convention",
+    "takes clauses, source_names; returns a str",
+    "calls Counter, verb_stem, split, strip, max"
+   ]
+  },
+  {
+   "object": "java_miner.action_keywords_for",
+   "object_keywords": [
+    "action_keywords_for",
+    "action",
+    "keywords",
+    "for",
+    "java_miner",
+    "java_miner.py",
+    "clauses"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use",
+    "uses"
+   ],
+   "signposts": [
+    "the verb plus the inflections the javadoc actually uses",
+    "takes action, clauses; returns kws",
+    "calls Counter, most_common, any, strip, len"
+   ]
+  },
+  {
+   "object": "java_miner.find_src_zip",
+   "object_keywords": [
+    "find_src_zip",
+    "find",
+    "src",
+    "zip",
+    "java_miner",
+    "java_miner.py"
+   ],
+   "action": "find",
+   "action_keywords": [
+    "find"
+   ],
+   "signposts": [
+    "bounded probe of the known jdk homes plus a where java sibling probe",
+    "takes no arguments; returns a value",
+    "calls sorted, splitlines, isdir, listdir, join"
+   ]
+  },
+  {
+   "object": "java_miner._link_text",
+   "object_keywords": [
+    "_link_text",
+    "link",
+    "text",
+    "java_miner",
+    "java_miner.py"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "{@link pkg.class#member label} -> the human-readable label (or the member/class name when the link has no label)",
+    "takes m; returns a value",
+    "calls strip, sub, group, split"
+   ]
+  },
+  {
+   "object": "java_miner.inline_tags",
+   "object_keywords": [
+    "inline_tags",
+    "inline",
+    "tags",
+    "java_miner",
+    "java_miner.py"
+   ],
+   "action": "resolve",
+   "action_keywords": [
+    "resolve"
+   ],
+   "signposts": [
+    "resolve {@code x} / {@link ...} / {@literal x} to their prose text, dropping the @-braces themselves (brace-safe for one nesting level)",
+    "takes s; returns s",
+    "calls range, sub"
+   ]
+  },
+  {
+   "object": "java_miner.strip_html",
+   "object_keywords": [
+    "strip_html",
+    "strip",
+    "html",
+    "java_miner",
+    "java_miner.py"
+   ],
+   "action": "strip",
+   "action_keywords": [
+    "strip"
+   ],
+   "signposts": [
+    "block tags to whitespace, <p>/<li> to paragraph/bullet breaks",
+    "takes s; returns s",
+    "calls sub, items, replace"
+   ]
+  },
+  {
+   "object": "java_miner.section_prose",
+   "object_keywords": [
+    "section_prose",
+    "section",
+    "prose",
+    "java_miner",
+    "java_miner.py",
+    "body"
+   ],
+   "action": "clean",
+   "action_keywords": [
+    "clean",
+    "cleaned"
+   ],
+   "signposts": [
+    "one javadoc section -> cleaned prose text",
+    "takes body; returns a value",
+    "calls strip_html, sub, strip, inline_tags, join"
+   ]
+  },
+  {
+   "object": "java_miner.block_prose",
+   "object_keywords": [
+    "block_prose",
+    "block",
+    "prose",
+    "java_miner",
+    "java_miner.py",
+    "raw"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "a javadoc block -> prose text",
+    "takes raw; returns a value",
+    "calls join, sub, match, append, splitlines"
+   ]
+  },
+  {
+   "object": "java_miner.top_type",
+   "object_keywords": [
+    "top_type",
+    "top",
+    "type",
+    "java_miner",
+    "java_miner.py",
+    "src"
+   ],
+   "action": "strip",
+   "action_keywords": [
+    "strip",
+    "stripped"
+   ],
+   "signposts": [
+    "the file's top-level type name, found with all comments stripped so javadoc prose mentioning interface cannot fool the matcher",
+    "takes src; returns a value",
+    "calls sub, search, group"
+   ]
+  },
+  {
+   "object": "java_miner.object_keywords_for",
+   "object_keywords": [
+    "object_keywords_for",
+    "object",
+    "keywords",
+    "for",
+    "java_miner",
+    "java_miner.py",
+    "name",
+    "clauses"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "name parts first, then key words from the javadoc first sentence — never below min_kw_len, never stopword junk (keyword law)",
+    "takes name, clauses; returns a value",
+    "calls split, findall, humanize, append, verb_stem"
+   ]
+  },
+  {
+   "object": "java_miner.corpus_files",
+   "object_keywords": [
+    "corpus_files",
+    "corpus",
+    "files",
+    "java_miner",
+    "java_miner.py",
+    "limit"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "priority lanes first (in lane order), then the cap",
+    "takes zf, limit; returns (taken)",
+    "calls set, sorted, len, namelist, endswith"
+   ]
+  },
+  {
+   "object": "java_miner.mine",
+   "object_keywords": [
+    "mine",
+    "java_miner",
+    "java_miner.py",
+    "limit"
+   ],
+   "action": "mine",
+   "action_keywords": [
+    "mine"
+   ],
+   "signposts": [
+    "takes zf, limit; returns (seed, stats)",
+    "calls corpus_files, perf_counter, len, sorted, set"
+   ]
+  },
+  {
+   "object": "java_miner.validate",
+   "object_keywords": [
+    "validate",
+    "java_miner",
+    "java_miner.py",
+    "seed_path"
+   ],
+   "action": "validate",
+   "action_keywords": [
+    "validate"
+   ],
+   "signposts": [
+    "takes seed_path; returns none",
+    "calls perf_counter, build_agent_wall, print, open_wall, getattr"
+   ]
+  },
+  {
+   "object": "ledger._pat",
+   "object_keywords": [
+    "_pat",
+    "pat",
+    "ledger",
+    "ledger.py",
+    "pattern"
+   ],
+   "action": "accept",
+   "action_keywords": [
+    "accept"
+   ],
+   "signposts": [
+    "accept a signal, a pattern dict, or none (wildcard)",
+    "takes pattern; returns a value",
+    "calls isinstance"
+   ]
+  },
+  {
+   "object": "ledger.Ledger",
+   "object_keywords": [
+    "Ledger",
+    "ledger",
+    "ledger.py",
+    "bus_or_log"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "class; constructor takes bus_or_log",
+    "raises ValueError; calls isinstance, _pat, enumerate, history, get; defines methods __init__, _pos, happens_before, last, chain_of"
+   ]
+  },
+  {
+   "object": "mc.get_neurion",
+   "object_keywords": [
+    "get_neurion",
+    "get",
+    "neurion",
+    "mc",
+    "mc.py"
+   ],
+   "action": "get",
+   "action_keywords": [
+    "get"
+   ],
+   "signposts": [
+    "takes no arguments; returns _NEURION",
+    "calls Neurion"
+   ]
+  },
+  {
+   "object": "mc.Projection",
+   "object_keywords": [
+    "Projection",
+    "projection",
+    "mc",
+    "mc.py",
+    "question",
+    "graph",
+    "seed"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "class; constructor takes question, graph, n, seed",
+    "calls Random, explain, get, get_neurion, strength; defines methods __init__, _p_of, run, report"
+   ]
+  },
+  {
+   "object": "mc._strip",
+   "object_keywords": [
+    "_strip",
+    "strip",
+    "mc",
+    "mc.py",
+    "reply"
+   ],
+   "action": "strip",
+   "action_keywords": [
+    "strip"
+   ],
+   "signposts": [
+    "takes reply; returns a value",
+    "calls sub"
+   ]
+  },
+  {
+   "object": "mc_bench.SingleEdgeProjection",
+   "object_keywords": [
+    "SingleEdgeProjection",
+    "single",
+    "edge",
+    "projection",
+    "mc_bench",
+    "mc_bench.py",
+    "question",
+    "graph",
+    "target_key",
+    "forced_p",
+    "seed"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "mc.projection with one edge's probability substituted",
+    "class; constructor takes question, graph, target_key, forced_p, n, seed",
+    "calls __init__, _p_of, super"
+   ]
+  },
+  {
+   "object": "mc_bench.ForcedProjection",
+   "object_keywords": [
+    "ForcedProjection",
+    "forced",
+    "projection",
+    "mc_bench",
+    "mc_bench.py",
+    "question",
+    "graph",
+    "forced_p",
+    "seed"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "mc.projection with every condition probability forced to a constant",
+    "class; constructor takes question, graph, forced_p, n, seed",
+    "calls __init__, super; defines methods _p_of"
+   ]
+  },
+  {
+   "object": "mc_bench.snapshot",
+   "object_keywords": [
+    "snapshot",
+    "mc_bench",
+    "mc_bench.py",
+    "result"
+   ],
+   "action": "seed",
+   "action_keywords": [
+    "seed",
+    "seed-stable"
+   ],
+   "signposts": [
+    "seed-stable view of a run() result",
+    "takes result; returns a value",
+    "calls get, dict, list, repr"
+   ]
+  },
+  {
+   "object": "mc_bench.replay_with_rolls",
+   "object_keywords": [
+    "replay_with_rolls",
+    "replay",
+    "with",
+    "rolls",
+    "mc_bench",
+    "mc_bench.py",
+    "proj"
+   ],
+   "action": "replay",
+   "action_keywords": [
+    "replay"
+   ],
+   "signposts": [
+    "verbatim replay of projection.run's trial loop, recording every roll",
+    "takes proj; returns trials",
+    "calls get, range, enumerate, append, _p_of"
+   ]
+  },
+  {
+   "object": "mc_bench.fired_trial_audit",
+   "object_keywords": [
+    "fired_trial_audit",
+    "fired",
+    "trial",
+    "audit",
+    "mc_bench",
+    "mc_bench.py",
+    "proj",
+    "replay",
+    "need"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "audit need fired trials against the real graph and the sampled rolls",
+    "takes proj, replay, need; returns (audited, edge_checks, rolls_held)",
+    "calls set, sorted, by_edge, range, any"
+   ]
+  },
+  {
+   "object": "mc_bench.test_determinism",
+   "object_keywords": [
+    "test_determinism",
+    "test",
+    "determinism",
+    "mc_bench",
+    "mc_bench.py"
+   ],
+   "action": "test",
+   "action_keywords": [
+    "test"
+   ],
+   "signposts": [
+    "takes no arguments; returns (ok, lines)",
+    "calls snapshot, append, run, Projection, WorldGraph"
+   ]
+  },
+  {
+   "object": "mc_bench.test_monotonicity",
+   "object_keywords": [
+    "test_monotonicity",
+    "test",
+    "monotonicity",
+    "mc_bench",
+    "mc_bench.py"
+   ],
+   "action": "test",
+   "action_keywords": [
+    "test"
+   ],
+   "signposts": [
+    "takes no arguments; returns (ok, lines)",
+    "calls Projection, append, WorldGraph, run, repr"
+   ]
+  },
+  {
+   "object": "mc_bench.test_path_soundness",
+   "object_keywords": [
+    "test_path_soundness",
+    "test",
+    "path",
+    "soundness",
+    "mc_bench",
+    "mc_bench.py"
+   ],
+   "action": "test",
+   "action_keywords": [
+    "test"
+   ],
+   "signposts": [
+    "takes no arguments; returns (ok, lines)",
+    "calls Projection, replay_with_rolls, sum, append, fired_trial_audit"
+   ]
+  },
+  {
+   "object": "mc_bench.test_degenerate",
+   "object_keywords": [
+    "test_degenerate",
+    "test",
+    "degenerate",
+    "mc_bench",
+    "mc_bench.py"
+   ],
+   "action": "test",
+   "action_keywords": [
+    "test"
+   ],
+   "signposts": [
+    "takes no arguments; returns (ok, lines)",
+    "calls run, append, ForcedProjection, len, sum"
+   ]
+  },
+  {
+   "object": "mc_bench.test_silence",
+   "object_keywords": [
+    "test_silence",
+    "test",
+    "silence",
+    "mc_bench",
+    "mc_bench.py"
+   ],
+   "action": "test",
+   "action_keywords": [
+    "test"
+   ],
+   "signposts": [
+    "takes no arguments; returns (ok, lines)",
+    "calls Projection, getstate, run, append, WorldGraph"
+   ]
+  },
+  {
+   "object": "miner.humanize",
+   "object_keywords": [
+    "humanize",
+    "miner",
+    "miner.py",
+    "name"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "jsondecoder -> \"json decoder\"; json/decoder -> \"json decoder\"",
+    "takes name; returns a value",
+    "calls strip, sub, join, replace, lower"
+   ]
+  },
+  {
+   "object": "miner.strip_markup",
+   "object_keywords": [
+    "strip_markup",
+    "strip",
+    "markup",
+    "miner",
+    "miner.py"
+   ],
+   "action": "strip",
+   "action_keywords": [
+    "strip"
+   ],
+   "signposts": [
+    "drop rst literal/bold markers and latex-style x / x quotes, keep things like __init__ intact",
+    "takes s; returns a value",
+    "calls replace, sub"
+   ]
+  },
+  {
+   "object": "miner.is_junk",
+   "object_keywords": [
+    "is_junk",
+    "junk",
+    "miner",
+    "miner.py",
+    "clause"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "lowercased clause in, junk verdict out (license heads, rst furniture",
+    "takes clause; returns a bool",
+    "calls strip, findall, match, startswith, search"
+   ]
+  },
+  {
+   "object": "miner.doc_clauses",
+   "object_keywords": [
+    "doc_clauses",
+    "doc",
+    "clauses",
+    "miner",
+    "miner.py"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "lowercased, sentence/clause split, trailing punctuation stripped, deduped, junk filtered",
+    "takes doc; returns out",
+    "calls sub, splitlines, strip, startswith, append"
+   ]
+  },
+  {
+   "object": "miner.verb_stem",
+   "object_keywords": [
+    "verb_stem",
+    "verb",
+    "stem",
+    "miner",
+    "miner.py",
+    "tok"
+   ],
+   "action": "perform",
+   "action_keywords": [
+    "perform",
+    "performs"
+   ],
+   "signposts": [
+    "performs -> perform, encoded -> encode, writing -> write",
+    "takes tok; returns a NoneType",
+    "calls endswith, len"
+   ]
+  },
+  {
+   "object": "miner.pick_action",
+   "object_keywords": [
+    "pick_action",
+    "pick",
+    "action",
+    "miner",
+    "miner.py",
+    "clauses",
+    "source_names"
+   ],
+   "action": "open",
+   "action_keywords": [
+    "open"
+   ],
+   "signposts": [
+    "the docstring's action verb stdlib convention",
+    "takes clauses, source_names; returns a str",
+    "calls Counter, verb_stem, split, strip, max"
+   ]
+  },
+  {
+   "object": "miner.action_keywords_for",
+   "object_keywords": [
+    "action_keywords_for",
+    "action",
+    "keywords",
+    "for",
+    "miner",
+    "miner.py",
+    "clauses"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use",
+    "uses"
+   ],
+   "signposts": [
+    "the verb plus the inflections the docstring actually uses",
+    "takes action, clauses; returns kws",
+    "calls Counter, most_common, any, strip, len"
+   ]
+  },
+  {
+   "object": "miner.object_aliases",
+   "object_keywords": [
+    "object_aliases",
+    "object",
+    "aliases",
+    "miner",
+    "miner.py",
+    "clauses"
+   ],
+   "action": "mine",
+   "action_keywords": [
+    "mine",
+    "mined"
+   ],
+   "signposts": [
+    "words the docstring itself repeats — mined object aliases",
+    "takes clauses; returns a value",
+    "calls Counter, most_common, findall, len"
+   ]
+  },
+  {
+   "object": "miner.walk_corpus",
+   "object_keywords": [
+    "walk_corpus",
+    "walk",
+    "corpus",
+    "miner",
+    "miner.py"
+   ],
+   "action": "walk",
+   "action_keywords": [
+    "walk"
+   ],
+   "signposts": [
+    "takes no arguments; returns files",
+    "calls walk, sorted, relpath, len, split"
+   ]
+  },
+  {
+   "object": "miner.module_of",
+   "object_keywords": [
+    "module_of",
+    "module",
+    "miner",
+    "miner.py",
+    "path"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes path; returns a value",
+    "calls replace, split, join, relpath"
+   ]
+  },
+  {
+   "object": "miner.extract_nodes",
+   "object_keywords": [
+    "extract_nodes",
+    "extract",
+    "nodes",
+    "miner",
+    "miner.py",
+    "tree",
+    "modname"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "(kind, source name, docstring) for the module, its top-level classes and their methods, and its top-level functions",
+    "takes tree, modname; returns nodes",
+    "calls isinstance, get_docstring, append"
+   ]
+  },
+  {
+   "object": "miner.object_for",
+   "object_keywords": [
+    "object_for",
+    "object",
+    "for",
+    "miner",
+    "miner.py",
+    "kind",
+    "class_name",
+    "modname"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "module and its functions key on the module",
+    "takes kind, class_name, modname; returns a value",
+    "calls humanize, lstrip, strip"
+   ]
+  },
+  {
+   "object": "miner.mine",
+   "object_keywords": [
+    "mine",
+    "miner",
+    "miner.py",
+    "limit"
+   ],
+   "action": "mine",
+   "action_keywords": [
+    "mine"
+   ],
+   "signposts": [
+    "takes limit; returns (stats)",
+    "calls walk_corpus, len, sorted, module_of, extract_nodes"
+   ]
+  },
+  {
+   "object": "miner.validate",
+   "object_keywords": [
+    "validate",
+    "miner",
+    "miner.py",
+    "seed_path"
+   ],
+   "action": "validate",
+   "action_keywords": [
+    "validate"
+   ],
+   "signposts": [
+    "takes seed_path; returns none",
+    "calls perf_counter, build_agent_wall, print, open_wall, getattr"
+   ]
+  },
+  {
+   "object": "mortar.build_agent_wall",
+   "object_keywords": [
+    "build_agent_wall",
+    "build",
+    "agent",
+    "wall",
+    "mortar",
+    "mortar.py",
+    "seed_path"
+   ],
+   "action": "build",
+   "action_keywords": [
+    "build"
+   ],
+   "signposts": [
+    "takes seed_path; returns (wall_path)",
+    "calls exists, connect, execute, executemany, commit"
+   ]
+  },
+  {
+   "object": "mortar.open_wall",
+   "object_keywords": [
+    "open_wall",
+    "open",
+    "wall",
+    "mortar",
+    "mortar.py",
+    "wall_path"
+   ],
+   "action": "open",
+   "action_keywords": [
+    "open"
+   ],
+   "signposts": [
+    "takes wall_path; returns con",
+    "calls connect, execute"
+   ]
+  },
+  {
+   "object": "mortar.bm25_search",
+   "object_keywords": [
+    "bm25_search",
+    "bm25",
+    "search",
+    "mortar",
+    "mortar.py",
+    "con",
+    "text"
+   ],
+   "action": "search",
+   "action_keywords": [
+    "search"
+   ],
+   "signposts": [
+    "bm25 ranks, term coverage gates",
+    "takes con, text; returns (obj, act, rank)",
+    "calls join, fetchone, set, split, isalnum"
+   ]
+  },
+  {
+   "object": "mortar.MortarAgent",
+   "object_keywords": [
+    "MortarAgent",
+    "mortar",
+    "agent",
+    "mortar.py",
+    "seed_path"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "class; constructor takes seed_path",
+    "calls local, set, getattr, items, lower; defines methods __init__, wall, best_object, best_action, decide"
+   ]
+  },
+  {
+   "object": "mortar.stitch",
+   "object_keywords": [
+    "stitch",
+    "mortar",
+    "mortar.py",
+    "con",
+    "obj",
+    "act"
+   ],
+   "action": "stitch",
+   "action_keywords": [
+    "stitch"
+   ],
+   "signposts": [
+    "takes con, obj, act; returns a value",
+    "calls fetchall, upper, len, execute, join"
+   ]
+  },
+  {
+   "object": "mortar.Fleet",
+   "object_keywords": [
+    "Fleet",
+    "fleet",
+    "mortar",
+    "mortar.py"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "class; constructor takes no arguments",
+    "calls sorted, glob, lower, sort, len; defines methods __init__, rebuild, ask, size, ask_bm25"
+   ]
+  },
+  {
+   "object": "mortar_scale.gen_patches",
+   "object_keywords": [
+    "gen_patches",
+    "gen",
+    "patches",
+    "mortar_scale",
+    "mortar_scale.py"
+   ],
+   "action": "patch",
+   "action_keywords": [
+    "patch",
+    "patches"
+   ],
+   "signposts": [
+    "takes n; returns patches",
+    "calls Random, sorted, set, range, len"
+   ]
+  },
+  {
+   "object": "neurion.Neurion",
+   "object_keywords": [
+    "Neurion",
+    "neurion",
+    "neurion.py"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "one causal-strength unit per ordered pair (src -> dst)",
+    "class; constructor takes no arguments",
+    "calls defaultdict, stats, max, _target, round; defines methods __init__, observe, learn, strength"
+   ]
+  },
+  {
+   "object": "neurion.gen_world",
+   "object_keywords": [
+    "gen_world",
+    "gen",
+    "world",
+    "neurion",
+    "neurion.py",
+    "rng"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes rng, n; returns (stream, truth)",
+    "calls range, random, append, extend, choice"
+   ]
+  },
+  {
+   "object": "neurion_feed._content_tokens",
+   "object_keywords": [
+    "_content_tokens",
+    "content",
+    "tokens",
+    "neurion_feed",
+    "neurion_feed.py",
+    "text"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "audit.cognitiveledger's extraction law, order preserved",
+    "takes text; returns a value",
+    "calls findall, lower, len"
+   ]
+  },
+  {
+   "object": "neurion_feed.NeurionFeed",
+   "object_keywords": [
+    "NeurionFeed",
+    "neurion",
+    "feed",
+    "neurion_feed",
+    "neurion_feed.py",
+    "state_path"
+   ],
+   "action": "feed",
+   "action_keywords": [
+    "feed"
+   ],
+   "signposts": [
+    "a neurion fed by real asks, with its state persisted across restarts",
+    "class; constructor takes state_path",
+    "calls Neurion, _load, makedirs, replace, _content_tokens; defines methods __init__, save, ingest_ask, ingest_log_line, strengths"
+   ]
+  },
+  {
+   "object": "operator_miner.toks",
+   "object_keywords": [
+    "toks",
+    "operator_miner",
+    "operator_miner.py",
+    "text"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes text; returns a value",
+    "calls sub, findall, lower"
+   ]
+  },
+  {
+   "object": "operator_miner.verbish",
+   "object_keywords": [
+    "verbish",
+    "operator_miner",
+    "operator_miner.py"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes t; returns a value"
+   ]
+  },
+  {
+   "object": "operator_miner.Vocab",
+   "object_keywords": [
+    "Vocab",
+    "vocab",
+    "operator_miner",
+    "operator_miner.py"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "class; constructor takes no arguments",
+    "calls defaultdict, items, sorted, tuple, get; defines methods __init__, load, is_object, _rank, anchor"
+   ]
+  },
+  {
+   "object": "operator_miner.clean_span",
+   "object_keywords": [
+    "clean_span",
+    "clean",
+    "span",
+    "operator_miner",
+    "operator_miner.py"
+   ],
+   "action": "clean",
+   "action_keywords": [
+    "clean"
+   ],
+   "signposts": [
+    "trim determiners and trailing function words/participles off a raw token span — \"the striped edge lined up\" -> \"striped edge\"",
+    "takes ts; returns ts",
+    "calls list, verbish, endswith, len"
+   ]
+  },
+  {
+   "object": "operator_miner.y_span",
+   "object_keywords": [
+    "y_span",
+    "span",
+    "operator_miner",
+    "operator_miner.py"
+   ],
+   "action": "span",
+   "action_keywords": [
+    "span"
+   ],
+   "signposts": [
+    "the noun phrase after preposition i",
+    "takes ts, i; returns a value",
+    "calls next, clean_span, len, range, verbish"
+   ]
+  },
+  {
+   "object": "operator_miner.subject_of",
+   "object_keywords": [
+    "subject_of",
+    "subject",
+    "operator_miner",
+    "operator_miner.py",
+    "preps",
+    "obj",
+    "obj_stems",
+    "vocab",
+    "domain"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "who the clause is about, left of preposition i priority",
+    "takes ts, i, preps, k, obj, obj_stems (+2 more); returns a NoneType",
+    "calls any, clean_span, anchor, len, verbish"
+   ]
+  },
+  {
+   "object": "operator_miner.mine",
+   "object_keywords": [
+    "mine",
+    "operator_miner",
+    "operator_miner.py",
+    "vocab"
+   ],
+   "action": "mine",
+   "action_keywords": [
+    "mine"
+   ],
+   "signposts": [
+    "yield candidate records in file order",
+    "takes vocab; returns (cands, n_clauses)",
+    "calls replace, get, open, load, lower"
+   ]
+  },
+  {
+   "object": "operator_miner._interleave",
+   "object_keywords": [
+    "_interleave",
+    "interleave",
+    "operator_miner",
+    "operator_miner.py",
+    "by_op"
+   ],
+   "action": "interleave",
+   "action_keywords": [
+    "interleave"
+   ],
+   "signposts": [
+    "round-robin across operator buckets so one seed's queue spreads its operators instead of dumping only its commonest one first",
+    "takes by_op; returns out",
+    "calls sum, list, len, sorted, append"
+   ]
+  },
+  {
+   "object": "operator_miner.select",
+   "object_keywords": [
+    "select",
+    "operator_miner",
+    "operator_miner.py",
+    "cands",
+    "cap"
+   ],
+   "action": "select",
+   "action_keywords": [
+    "select"
+   ],
+   "signposts": [
+    "dedupe (subject, operator, object) and fill the cap fairly",
+    "takes cands, cap; returns a value",
+    "calls defaultdict, items, sweep, len, append"
+   ]
+  },
+  {
+   "object": "operator_miner.validate",
+   "object_keywords": [
+    "validate",
+    "operator_miner",
+    "operator_miner.py",
+    "records",
+    "vocab"
+   ],
+   "action": "validate",
+   "action_keywords": [
+    "validate"
+   ],
+   "signposts": [
+    "both endpoints on real fleet objects, plus how many records echo a hand-authored relationships.edges pair",
+    "takes records, vocab; returns a value",
+    "calls set, Counter, add, sum, frozenset"
+   ]
+  },
+  {
+   "object": "react.mentioned_object",
+   "object_keywords": [
+    "mentioned_object",
+    "mentioned",
+    "object",
+    "react",
+    "react.py",
+    "fleet",
+    "text"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "the wall object the line names, if any — or none for a bare action",
+    "takes fleet, text; returns obj",
+    "calls lower, items, len, max, search"
+   ]
+  },
+  {
+   "object": "react.reconstruct",
+   "object_keywords": [
+    "reconstruct",
+    "react",
+    "react.py",
+    "carried_object",
+    "text"
+   ],
+   "action": "reconstruct",
+   "action_keywords": [
+    "reconstruct"
+   ],
+   "signposts": [
+    "rebuild a carry turn as <carried_object> <action words>",
+    "takes carried_object, text; returns a value",
+    "calls strip, split, findall, join, sub"
+   ]
+  },
+  {
+   "object": "react.denoise",
+   "object_keywords": [
+    "denoise",
+    "react",
+    "react.py",
+    "text"
+   ],
+   "action": "strip",
+   "action_keywords": [
+    "strip"
+   ],
+   "signposts": [
+    "the plain-lane query for a full sentence",
+    "takes text; returns a value",
+    "calls findall, lower, join, len"
+   ]
+  },
+  {
+   "object": "react.is_bare_action",
+   "object_keywords": [
+    "is_bare_action",
+    "bare",
+    "action",
+    "react",
+    "react.py",
+    "text"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "true when the line carries no content of its own beyond fillers — a bare/chained action that only the carried object can anchor",
+    "takes text; returns a value",
+    "calls strip, split, sub, lower"
+   ]
+  },
+  {
+   "object": "react.is_carry_turn",
+   "object_keywords": [
+    "is_carry_turn",
+    "carry",
+    "turn",
+    "react",
+    "react.py",
+    "text"
+   ],
+   "action": "carry",
+   "action_keywords": [
+    "carry"
+   ],
+   "signposts": [
+    "true when the line's object slot is the carried object",
+    "takes text; returns a value",
+    "calls strip, split, is_bare_action, any, sub"
+   ]
+  },
+  {
+   "object": "react.carry_probe",
+   "object_keywords": [
+    "carry_probe",
+    "carry",
+    "probe",
+    "react",
+    "react.py",
+    "agent",
+    "query"
+   ],
+   "action": "carry",
+   "action_keywords": [
+    "carry"
+   ],
+   "signposts": [
+    "bm25 top-1 + v5 object anchor + coverage gate",
+    "takes agent, query; returns a value",
+    "calls bm25_search, findall, update, any, wall"
+   ]
+  },
+  {
+   "object": "react.React",
+   "object_keywords": [
+    "React",
+    "react",
+    "react.py",
+    "fleet"
+   ],
+   "action": "carry",
+   "action_keywords": [
+    "carry",
+    "carry-anchor"
+   ],
+   "signposts": [
+    "mortar-instruct-react loop under carry-anchor governance",
+    "class; constructor takes fleet",
+    "calls reversed, match, next, bm25_search, _carrying_agent; defines methods __init__, _owning_agent, _last_action, _remember, _claim_answer"
+   ]
+  },
+  {
+   "object": "react.run_demo",
+   "object_keywords": [
+    "run_demo",
+    "run",
+    "demo",
+    "react",
+    "react.py"
+   ],
+   "action": "run",
+   "action_keywords": [
+    "run"
+   ],
+   "signposts": [
+    "takes react; returns none",
+    "calls print, step, len"
+   ]
+  },
+  {
+   "object": "react.run_repl",
+   "object_keywords": [
+    "run_repl",
+    "run",
+    "repl",
+    "react",
+    "react.py"
+   ],
+   "action": "run",
+   "action_keywords": [
+    "run"
+   ],
+   "signposts": [
+    "takes react; returns none",
+    "calls print, step, endswith, input, size"
+   ]
+  },
+  {
+   "object": "records.Unknown",
+   "object_keywords": [
+    "Unknown",
+    "unknown",
+    "records",
+    "records.py",
+    "why"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "class; constructor takes why",
+    "defines methods __init__, __bool__, __repr__"
+   ]
+  },
+  {
+   "object": "records.WorldFacts",
+   "object_keywords": [
+    "WorldFacts",
+    "world",
+    "facts",
+    "records",
+    "records.py"
+   ],
+   "action": "read",
+   "action_keywords": [
+    "read"
+   ],
+   "signposts": [
+    "named buckets of observed state, keyed for the operators that read them",
+    "class; constructor takes no arguments",
+    "calls join, len, getattr; defines methods __init__, summary"
+   ]
+  },
+  {
+   "object": "records._check_in",
+   "object_keywords": [
+    "_check_in",
+    "check",
+    "records",
+    "records.py",
+    "rec",
+    "facts"
+   ],
+   "action": "check",
+   "action_keywords": [
+    "check"
+   ],
+   "signposts": [
+    "subject within object's set/scope",
+    "takes rec, facts; returns a value",
+    "calls Unknown, items"
+   ]
+  },
+  {
+   "object": "records._check_of",
+   "object_keywords": [
+    "_check_of",
+    "check",
+    "records",
+    "records.py",
+    "rec",
+    "facts"
+   ],
+   "action": "check",
+   "action_keywords": [
+    "check"
+   ],
+   "signposts": [
+    "dotted chains (engine.temperature) and possession",
+    "takes rec, facts; returns a value",
+    "calls any, Unknown, lower, startswith, items"
+   ]
+  },
+  {
+   "object": "records._check_to",
+   "object_keywords": [
+    "_check_to",
+    "check",
+    "records",
+    "records.py",
+    "rec",
+    "facts"
+   ],
+   "action": "check",
+   "action_keywords": [
+    "check"
+   ],
+   "signposts": [
+    "subject moves/points toward object",
+    "takes rec, facts; returns a value",
+    "calls get, Unknown"
+   ]
+  },
+  {
+   "object": "records._check_from",
+   "object_keywords": [
+    "_check_from",
+    "check",
+    "from",
+    "records",
+    "records.py",
+    "rec",
+    "facts"
+   ],
+   "action": "check",
+   "action_keywords": [
+    "check"
+   ],
+   "signposts": [
+    "from — origin: subject draws from object",
+    "takes rec, facts; returns a value",
+    "calls Unknown, items"
+   ]
+  },
+  {
+   "object": "records._check_with",
+   "object_keywords": [
+    "_check_with",
+    "check",
+    "with",
+    "records",
+    "records.py",
+    "rec",
+    "facts"
+   ],
+   "action": "check",
+   "action_keywords": [
+    "check"
+   ],
+   "signposts": [
+    "with — companionship: co-present",
+    "takes rec, facts; returns a value",
+    "calls get, Unknown"
+   ]
+  },
+  {
+   "object": "records._check_for",
+   "object_keywords": [
+    "_check_for",
+    "check",
+    "for",
+    "records",
+    "records.py",
+    "rec",
+    "facts"
+   ],
+   "action": "check",
+   "action_keywords": [
+    "check"
+   ],
+   "signposts": [
+    "for — purpose: subject serves object",
+    "takes rec, facts; returns a value",
+    "calls Unknown, items"
+   ]
+  },
+  {
+   "object": "records._check_as",
+   "object_keywords": [
+    "_check_as",
+    "check",
+    "records",
+    "records.py",
+    "rec",
+    "facts"
+   ],
+   "action": "check",
+   "action_keywords": [
+    "check"
+   ],
+   "signposts": [
+    "as — identity/interpretation: subject read as object",
+    "takes rec, facts; returns a value",
+    "calls get, Unknown"
+   ]
+  },
+  {
+   "object": "records._check_is",
+   "object_keywords": [
+    "_check_is",
+    "check",
+    "records",
+    "records.py",
+    "rec",
+    "facts"
+   ],
+   "action": "check",
+   "action_keywords": [
+    "check"
+   ],
+   "signposts": [
+    "is — equality/identity (self-identity needs no fact",
+    "takes rec, facts; returns a value",
+    "calls get, Unknown"
+   ]
+  },
+  {
+   "object": "records._check_between",
+   "object_keywords": [
+    "_check_between",
+    "check",
+    "between",
+    "records",
+    "records.py",
+    "rec",
+    "facts"
+   ],
+   "action": "check",
+   "action_keywords": [
+    "check"
+   ],
+   "signposts": [
+    "subject lies between two objects (object is a..b or a pair)",
+    "takes rec, facts; returns a value",
+    "calls isinstance, get, Unknown, tuple, lower"
+   ]
+  },
+  {
+   "object": "records.Operator",
+   "object_keywords": [
+    "Operator",
+    "operator",
+    "records",
+    "records.py",
+    "name",
+    "gloss",
+    "check"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "class; constructor takes name, gloss, check",
+    "defines methods __init__, __repr__"
+   ]
+  },
+  {
+   "object": "records._verdict",
+   "object_keywords": [
+    "_verdict",
+    "verdict",
+    "records",
+    "records.py"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes v; returns a value",
+    "calls isinstance, repr"
+   ]
+  },
+  {
+   "object": "records.RelationshipRecord",
+   "object_keywords": [
+    "RelationshipRecord",
+    "relationship",
+    "record",
+    "records",
+    "records.py",
+    "rid",
+    "subject",
+    "operator",
+    "object",
+    "valid_when",
+    "evidence",
+    "provenance"
+   ],
+   "action": "record",
+   "action_keywords": [
+    "record"
+   ],
+   "signposts": [
+    "one addressable relationship fact (record type relationship)",
+    "class; constructor takes rid, subject, operator, object, valid_when, evidence (+2 more)",
+    "calls statement; defines methods __init__, __repr__"
+   ]
+  },
+  {
+   "object": "records.RecordStore",
+   "object_keywords": [
+    "RecordStore",
+    "record",
+    "store",
+    "records",
+    "records.py",
+    "bus",
+    "facts"
+   ],
+   "action": "record",
+   "action_keywords": [
+    "record",
+    "records"
+   ],
+   "signposts": [
+    "records live in the shared ledger",
+    "class; constructor takes bus, facts",
+    "raises KeyError, ValueError; calls emit, RelationshipRecord, _signal, append, get; defines methods __init__, _rid, add, transition, retire"
+   ]
+  },
+  {
+   "object": "relationships._tokens",
+   "object_keywords": [
+    "_tokens",
+    "tokens",
+    "relationships",
+    "relationships.py",
+    "text"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes text; returns a value",
+    "calls findall, lower"
+   ]
+  },
+  {
+   "object": "relationships._stem",
+   "object_keywords": [
+    "_stem",
+    "stem",
+    "relationships",
+    "relationships.py"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes w; returns a value",
+    "calls rstrip"
+   ]
+  },
+  {
+   "object": "relationships._hit",
+   "object_keywords": [
+    "_hit",
+    "hit",
+    "relationships",
+    "relationships.py",
+    "word",
+    "vocab"
+   ],
+   "action": "match",
+   "action_keywords": [
+    "match"
+   ],
+   "signposts": [
+    "equal stems or shared 4-char head (charge/charging)",
+    "takes word, vocab; returns a bool",
+    "calls _stem, len"
+   ]
+  },
+  {
+   "object": "relationships.nodes_of",
+   "object_keywords": [
+    "nodes_of",
+    "nodes",
+    "relationships",
+    "relationships.py",
+    "path"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes path; returns a value"
+   ]
+  },
+  {
+   "object": "relationships.Edge",
+   "object_keywords": [
+    "Edge",
+    "edge",
+    "relationships",
+    "relationships.py",
+    "src",
+    "dst",
+    "rel",
+    "condition"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "class; constructor takes src, dst, rel, condition",
+    "defines methods __init__, __repr__"
+   ]
+  },
+  {
+   "object": "relationships.WorldGraph",
+   "object_keywords": [
+    "WorldGraph",
+    "world",
+    "graph",
+    "relationships",
+    "relationships.py",
+    "edges",
+    "node_words"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "the glue between boxes: edges + direction + validity condition",
+    "class; constructor takes edges, node_words",
+    "calls defaultdict, sorted, get, lower, _hit; defines methods __init__, nodes, _words, _pat_hit, edges_from"
+   ]
+  },
+  {
+   "object": "relationships.wall_evidence",
+   "object_keywords": [
+    "wall_evidence",
+    "wall",
+    "evidence",
+    "relationships",
+    "relationships.py",
+    "fleet",
+    "node"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes fleet, node; returns reply",
+    "calls ask_bm25, startswith, stitch, wall"
+   ]
+  },
+  {
+   "object": "relationships._strip_tag",
+   "object_keywords": [
+    "_strip_tag",
+    "strip",
+    "tag",
+    "relationships",
+    "relationships.py",
+    "reply"
+   ],
+   "action": "strip",
+   "action_keywords": [
+    "strip"
+   ],
+   "signposts": [
+    "takes reply; returns a value",
+    "calls sub"
+   ]
+  },
+  {
+   "object": "sensors._section",
+   "object_keywords": [
+    "_section",
+    "section",
+    "sensors",
+    "sensors.py",
+    "text",
+    "start",
+    "end"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "text between two markers (\"\" if the marker pair is missing)",
+    "takes text, start, end; returns a value",
+    "calls find, len"
+   ]
+  },
+  {
+   "object": "sensors._to_float",
+   "object_keywords": [
+    "_to_float",
+    "float",
+    "sensors",
+    "sensors.py"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes s; returns a value",
+    "calls strip, float"
+   ]
+  },
+  {
+   "object": "sensors.sample_once",
+   "object_keywords": [
+    "sample_once",
+    "sample",
+    "once",
+    "sensors",
+    "sensors.py"
+   ],
+   "action": "call",
+   "action_keywords": [
+    "call",
+    "calls"
+   ],
+   "signposts": [
+    "one ssh call, positional parse",
+    "takes no arguments; returns (readings, skipped)",
+    "calls _to_float, strip, run, append, _section"
+   ]
+  },
+  {
+   "object": "sensors._log_of",
+   "object_keywords": [
+    "_log_of",
+    "log",
+    "sensors",
+    "sensors.py",
+    "fleet_or_ledger"
+   ],
+   "action": "log",
+   "action_keywords": [
+    "log"
+   ],
+   "signposts": [
+    "(log list, emit fn) for a bus, a ledger, or a plain list",
+    "takes fleet_or_ledger; returns (log, append)",
+    "calls isinstance, getattr"
+   ]
+  },
+  {
+   "object": "sensors.observe",
+   "object_keywords": [
+    "observe",
+    "sensors",
+    "sensors.py",
+    "fleet_or_ledger",
+    "readings",
+    "seq"
+   ],
+   "action": "emit",
+   "action_keywords": [
+    "emit",
+    "emitted"
+   ],
+   "signposts": [
+    "emit one signal per real reading into a ledger-compatible log",
+    "takes fleet_or_ledger, readings, seq; returns emitted",
+    "calls _log_of, items, Signal, emit, append"
+   ]
+  },
+  {
+   "object": "sensors._by_seq",
+   "object_keywords": [
+    "_by_seq",
+    "seq",
+    "sensors",
+    "sensors.py",
+    "led",
+    "obj"
+   ],
+   "action": "read",
+   "action_keywords": [
+    "read",
+    "reading"
+   ],
+   "signposts": [
+    "the reading of one object at one sample seq, as (position, value) or none",
+    "takes led, obj, seq; returns a NoneType",
+    "calls history, get"
+   ]
+  },
+  {
+   "object": "sensors.answer_cpu_load_at",
+   "object_keywords": [
+    "answer_cpu_load_at",
+    "answer",
+    "cpu",
+    "load",
+    "sensors",
+    "sensors.py",
+    "led",
+    "seq"
+   ],
+   "action": "answer",
+   "action_keywords": [
+    "answer"
+   ],
+   "signposts": [
+    "takes led, seq; returns (OBS)",
+    "calls _by_seq"
+   ]
+  },
+  {
+   "object": "sensors.answer_memory_trend",
+   "object_keywords": [
+    "answer_memory_trend",
+    "answer",
+    "memory",
+    "trend",
+    "sensors",
+    "sensors.py",
+    "led"
+   ],
+   "action": "answer",
+   "action_keywords": [
+    "answer"
+   ],
+   "signposts": [
+    "takes led, a, b; returns (OBS)",
+    "calls _by_seq"
+   ]
+  },
+  {
+   "object": "sensors.answer_disk_now",
+   "object_keywords": [
+    "answer_disk_now",
+    "answer",
+    "disk",
+    "now",
+    "sensors",
+    "sensors.py",
+    "led"
+   ],
+   "action": "answer",
+   "action_keywords": [
+    "answer"
+   ],
+   "signposts": [
+    "takes led; returns (OBS)",
+    "calls last"
+   ]
+  },
+  {
+   "object": "sensors._append_jsonl",
+   "object_keywords": [
+    "_append_jsonl",
+    "append",
+    "jsonl",
+    "sensors",
+    "sensors.py",
+    "seq",
+    "readings",
+    "skipped"
+   ],
+   "action": "append",
+   "action_keywords": [
+    "append"
+   ],
+   "signposts": [
+    "one line: {\"seq\", \"readings\", \"provenance\": \"observation\"} (+ honest skips)",
+    "takes seq, readings, skipped; returns rec",
+    "calls mkdir, open, write, dumps"
+   ]
+  },
+  {
+   "object": "sensors._next_seq",
+   "object_keywords": [
+    "_next_seq",
+    "next",
+    "seq",
+    "sensors",
+    "sensors.py"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "stream seq continues the accumulated history (max existing seq + 1)",
+    "takes no arguments; returns a value",
+    "calls exists, splitlines, read_text, max, int"
+   ]
+  },
+  {
+   "object": "sensors.stream",
+   "object_keywords": [
+    "stream",
+    "sensors",
+    "sensors.py"
+   ],
+   "action": "append",
+   "action_keywords": [
+    "append",
+    "appended"
+   ],
+   "signposts": [
+    "n samples at 30s intervals, appended in arrival order",
+    "takes n; returns none",
+    "calls print, range, _next_seq, sample_once, _append_jsonl"
+   ]
+  },
+  {
+   "object": "serve.parse_reply",
+   "object_keywords": [
+    "parse_reply",
+    "parse",
+    "reply",
+    "serve",
+    "serve.py"
+   ],
+   "action": "parse",
+   "action_keywords": [
+    "parse"
+   ],
+   "signposts": [
+    "split a fleet reply into (domain, remainder)",
+    "takes reply; returns (rest)",
+    "calls match, startswith, group, split, end"
+   ]
+  },
+  {
+   "object": "serve.is_refusal",
+   "object_keywords": [
+    "is_refusal",
+    "refusal",
+    "serve",
+    "serve.py",
+    "reply"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "true when the reply is an honest silence — \"[no wall]\" / \"[no wall·...]\" or a closed-world hit \"[<domain>·closed world] ...\" (the wall exists but holds no matching signposts)",
+    "takes reply; returns a value",
+    "calls match, group, startswith, endswith"
+   ]
+  },
+  {
+   "object": "serve.log",
+   "object_keywords": [
+    "log",
+    "serve",
+    "serve.py",
+    "msg"
+   ],
+   "action": "log",
+   "action_keywords": [
+    "log"
+   ],
+   "signposts": [
+    "takes msg; returns none",
+    "calls print"
+   ]
+  },
+  {
+   "object": "serve.Handler",
+   "object_keywords": [
+    "Handler",
+    "handler",
+    "serve",
+    "serve.py"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "class; constructor takes no arguments",
+    "raises ValueError; calls encode, send_response, send_header, end_headers, write; defines methods _send, log_message, do_GET, do_POST"
+   ]
+  },
+  {
+   "object": "serve._read_work_orders",
+   "object_keywords": [
+    "_read_work_orders",
+    "read",
+    "work",
+    "orders",
+    "serve",
+    "serve.py",
+    "limit"
+   ],
+   "action": "read",
+   "action_keywords": [
+    "read"
+   ],
+   "signposts": [
+    "the appetite's own jsonl ledger, parsed, oldest first",
+    "takes limit; returns out",
+    "calls open, splitlines, append, loads, read"
+   ]
+  },
+  {
+   "object": "serve._sync_fleet_views",
+   "object_keywords": [
+    "_sync_fleet_views",
+    "sync",
+    "fleet",
+    "views",
+    "serve",
+    "serve.py"
+   ],
+   "action": "sync",
+   "action_keywords": [
+    "sync"
+   ],
+   "signposts": [
+    "point the lane at a rebuilt fleet (a taught wall just joined agents\\) without losing state",
+    "takes fleet; returns none",
+    "calls set"
+   ]
+  },
+  {
+   "object": "serve.maybe_autonomy",
+   "object_keywords": [
+    "maybe_autonomy",
+    "maybe",
+    "autonomy",
+    "serve",
+    "serve.py",
+    "text"
+   ],
+   "action": "call",
+   "action_keywords": [
+    "call",
+    "called",
+    "calls"
+   ],
+   "signposts": [
+    "called right after a refusal feed",
+    "takes text; returns result",
+    "calls next, enumerate, log, time, append"
+   ]
+  },
+  {
+   "object": "stitcher.smooth",
+   "object_keywords": [
+    "smooth",
+    "stitcher",
+    "stitcher.py",
+    "text"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes text; returns (dt)",
+    "calls encode, Request, perf_counter, urlopen, load"
+   ]
+  },
+  {
+   "object": "swe_harness.file_at",
+   "object_keywords": [
+    "file_at",
+    "file",
+    "swe_harness",
+    "swe_harness.py",
+    "rev",
+    "path"
+   ],
+   "action": "read",
+   "action_keywords": [
+    "read",
+    "read-only"
+   ],
+   "signposts": [
+    "read-only git show rev:path",
+    "takes rev, path; returns (out)",
+    "calls git, splitlines, strip"
+   ]
+  },
+  {
+   "object": "swe_harness.top_level_names",
+   "object_keywords": [
+    "top_level_names",
+    "top",
+    "level",
+    "names",
+    "swe_harness",
+    "swe_harness.py",
+    "src"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "ordered top-level def/class/assign names via ast (the diff-hunk-header vocabulary",
+    "takes src; returns names",
+    "calls parse, isinstance, append"
+   ]
+  },
+  {
+   "object": "swe_harness.function_regions",
+   "object_keywords": [
+    "function_regions",
+    "function",
+    "regions",
+    "swe_harness",
+    "swe_harness.py",
+    "src"
+   ],
+   "action": "start",
+   "action_keywords": [
+    "start",
+    "start_line"
+   ],
+   "signposts": [
+    "(start_line, end_line)} for top-level defs/classes — 1-based, inclusive",
+    "takes src; returns regions",
+    "calls parse, isinstance, hasattr"
+   ]
+  },
+  {
+   "object": "swe_harness.mine_wall_seed",
+   "object_keywords": [
+    "mine_wall_seed",
+    "mine",
+    "wall",
+    "seed",
+    "swe_harness",
+    "swe_harness.py"
+   ],
+   "action": "mine",
+   "action_keywords": [
+    "mine"
+   ],
+   "signposts": [
+    "takes no arguments; returns a value",
+    "calls git, sorted, set, append, splitext"
+   ]
+  },
+  {
+   "object": "swe_harness.git_ledger_lane",
+   "object_keywords": [
+    "git_ledger_lane",
+    "git",
+    "ledger",
+    "lane",
+    "swe_harness",
+    "swe_harness.py"
+   ],
+   "action": "read",
+   "action_keywords": [
+    "read",
+    "read-only"
+   ],
+   "signposts": [
+    "the parallel git_ledger lane, when it has landed (read-only use)",
+    "takes no arguments; returns a NoneType",
+    "calls join, exists"
+   ]
+  },
+  {
+   "object": "swe_harness.wall_seed_from_lane",
+   "object_keywords": [
+    "wall_seed_from_lane",
+    "wall",
+    "seed",
+    "from",
+    "lane",
+    "swe_harness",
+    "swe_harness.py"
+   ],
+   "action": "seed",
+   "action_keywords": [
+    "seed"
+   ],
+   "signposts": [
+    "build the seed from git_ledger.py's data (its own walk is read-only",
+    "takes gl; returns seed",
+    "calls walk_commits, mine, commit_numstat, commit_hunks, classify"
+   ]
+  },
+  {
+   "object": "swe_harness.ensure_wall",
+   "object_keywords": [
+    "ensure_wall",
+    "ensure",
+    "wall",
+    "swe_harness",
+    "swe_harness.py"
+   ],
+   "action": "build",
+   "action_keywords": [
+    "build"
+   ],
+   "signposts": [
+    "build the swe-mortar wall once (idempotent, deterministic) preference",
+    "takes no arguments; returns a value",
+    "calls git_ledger_lane, exists, range, open, load"
+   ]
+  },
+  {
+   "object": "swe_harness.repo_py_files",
+   "object_keywords": [
+    "repo_py_files",
+    "repo",
+    "files",
+    "swe_harness",
+    "swe_harness.py"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes no arguments; returns _REPO_PY",
+    "calls git, set, strip, splitlines, endswith"
+   ]
+  },
+  {
+   "object": "swe_harness.extract_predictions",
+   "object_keywords": [
+    "extract_predictions",
+    "extract",
+    "predictions",
+    "swe_harness",
+    "swe_harness.py",
+    "text"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes text; returns (pred_files, pred_fns)",
+    "calls findall, append, repo_py_files"
+   ]
+  },
+  {
+   "object": "swe_harness.humanized",
+   "object_keywords": [
+    "humanized",
+    "swe_harness",
+    "swe_harness.py",
+    "name"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes name; returns a value",
+    "calls git_ledger_lane, strip, lower, replace"
+   ]
+  },
+  {
+   "object": "swe_harness.reverse_fn_index",
+   "object_keywords": [
+    "reverse_fn_index",
+    "reverse",
+    "index",
+    "swe_harness",
+    "swe_harness.py"
+   ],
+   "action": "reverse",
+   "action_keywords": [
+    "reverse"
+   ],
+   "signposts": [
+    "humanized top-level name -> ordered [(file, name)] over head",
+    "takes no arguments; returns _REVERSE_IDX",
+    "calls sorted, repo_py_files, git, top_level_names, append"
+   ]
+  },
+  {
+   "object": "swe_harness.map_object",
+   "object_keywords": [
+    "map_object",
+    "map",
+    "object",
+    "swe_harness",
+    "swe_harness.py",
+    "agent",
+    "obj"
+   ],
+   "action": "map",
+   "action_keywords": [
+    "map"
+   ],
+   "signposts": [
+    "(object, action) -> predicted (files, functions)",
+    "takes agent, obj; returns a tuple",
+    "calls set, sorted, get, repo_py_files, splitext"
+   ]
+  },
+  {
+   "object": "swe_harness.navigate",
+   "object_keywords": [
+    "navigate",
+    "swe_harness",
+    "swe_harness.py",
+    "issue"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "the fleet's gated bm25 route, fleet.ask_bm25(issue)",
+    "takes issue; returns a value",
+    "calls ask_bm25, next, startswith, Fleet, bm25_search"
+   ]
+  },
+  {
+   "object": "swe_harness.anchor_ok",
+   "object_keywords": [
+    "anchor_ok",
+    "anchor",
+    "swe_harness",
+    "swe_harness.py",
+    "agent",
+    "obj",
+    "act",
+    "issue"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "a query content word must anchor the candidate patch's object region (same rule fleet.ask_bm25 applies)",
+    "takes agent, obj, act, issue; returns a value",
+    "calls findall, update, any, lower, split"
+   ]
+  },
+  {
+   "object": "swe_harness.qwen4_reachable",
+   "object_keywords": [
+    "qwen4_reachable",
+    "qwen4",
+    "reachable",
+    "swe_harness",
+    "swe_harness.py"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes no arguments; returns a bool",
+    "calls urlopen"
+   ]
+  },
+  {
+   "object": "swe_harness.chat",
+   "object_keywords": [
+    "chat",
+    "swe_harness",
+    "swe_harness.py",
+    "prompt"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes prompt; returns a value",
+    "calls encode, Request, urlopen, dumps, loads"
+   ]
+  },
+  {
+   "object": "swe_harness.extract_json",
+   "object_keywords": [
+    "extract_json",
+    "extract",
+    "json",
+    "swe_harness",
+    "swe_harness.py",
+    "text"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "first balanced {...} in the reply (fences tolerated)",
+    "takes text; returns a NoneType",
+    "calls enumerate, loads"
+   ]
+  },
+  {
+   "object": "swe_harness.normalize_lines",
+   "object_keywords": [
+    "normalize_lines",
+    "normalize",
+    "lines",
+    "swe_harness",
+    "swe_harness.py"
+   ],
+   "action": "normalize",
+   "action_keywords": [
+    "normalize"
+   ],
+   "signposts": [
+    "takes v; returns a value",
+    "calls isinstance, str, join"
+   ]
+  },
+  {
+   "object": "swe_harness.solve_task",
+   "object_keywords": [
+    "solve_task",
+    "solve",
+    "task",
+    "swe_harness",
+    "swe_harness.py",
+    "nav",
+    "mode"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "both arms share this solver",
+    "takes task, nav, mode; returns patch",
+    "calls chat, extract_json, setdefault, normalize_lines, file_at"
+   ]
+  },
+  {
+   "object": "swe_harness.score_patch",
+   "object_keywords": [
+    "score_patch",
+    "score",
+    "patch",
+    "swe_harness",
+    "swe_harness.py",
+    "task"
+   ],
+   "action": "score",
+   "action_keywords": [
+    "score"
+   ],
+   "signposts": [
+    "patch names a gold file function_hit",
+    "takes task, patch; returns a value",
+    "calls basename, bool, strip, set, file_at"
+   ]
+  },
+  {
+   "object": "swe_harness.run_task",
+   "object_keywords": [
+    "run_task",
+    "run",
+    "task",
+    "swe_harness",
+    "swe_harness.py",
+    "navigator"
+   ],
+   "action": "run",
+   "action_keywords": [
+    "run"
+   ],
+   "signposts": [
+    "takes task, navigator; returns result",
+    "calls bool, navigate, set, solve_task, get"
+   ]
+  },
+  {
+   "object": "swe_harness.load_tasks",
+   "object_keywords": [
+    "load_tasks",
+    "load",
+    "tasks",
+    "swe_harness",
+    "swe_harness.py"
+   ],
+   "action": "load",
+   "action_keywords": [
+    "load",
+    "loads"
+   ],
+   "signposts": [
+    "takes no arguments; returns a value",
+    "calls open, loads, strip"
+   ]
+  },
+  {
+   "object": "swebench_prep.http_json",
+   "object_keywords": [
+    "http_json",
+    "http",
+    "json",
+    "swebench_prep",
+    "swebench_prep.py",
+    "url",
+    "retries"
+   ],
+   "action": "get",
+   "action_keywords": [
+    "get"
+   ],
+   "signposts": [
+    "get a url and parse json, with retries for the flaky thin line",
+    "takes url, retries; returns a value",
+    "raises RuntimeError; calls range, Request, urlopen, loads, sleep"
+   ]
+  },
+  {
+   "object": "swebench_prep.run_git",
+   "object_keywords": [
+    "run_git",
+    "run",
+    "git",
+    "swebench_prep",
+    "swebench_prep.py",
+    "args",
+    "cwd",
+    "check"
+   ],
+   "action": "run",
+   "action_keywords": [
+    "run"
+   ],
+   "signposts": [
+    "takes args, cwd, check; returns a value",
+    "calls run, str"
+   ]
+  },
+  {
+   "object": "swebench_prep.fetch_dev_rows",
+   "object_keywords": [
+    "fetch_dev_rows",
+    "fetch",
+    "dev",
+    "rows",
+    "swebench_prep",
+    "swebench_prep.py"
+   ],
+   "action": "fetch",
+   "action_keywords": [
+    "fetch"
+   ],
+   "signposts": [
+    "task instances from hf datasets-server (dev split, 23 rows)",
+    "takes no arguments; returns rows",
+    "calls http_json, get, print, len"
+   ]
+  },
+  {
+   "object": "swebench_prep.measure_repo_trees",
+   "object_keywords": [
+    "measure_repo_trees",
+    "measure",
+    "repo",
+    "trees",
+    "swebench_prep",
+    "swebench_prep.py",
+    "shas"
+   ],
+   "action": "measure",
+   "action_keywords": [
+    "measure"
+   ],
+   "signposts": [
+    "working-tree blob bytes at each base commit -> (avg mb, total mb)",
+    "takes repo, shas; returns a tuple",
+    "calls http_json, get, append, sleep, sum"
+   ]
+  },
+  {
+   "object": "swebench_prep.choose_repo",
+   "object_keywords": [
+    "choose_repo",
+    "choose",
+    "repo",
+    "swebench_prep",
+    "swebench_prep.py",
+    "rows"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "smallest-clone repo with enough tasks in the sample",
+    "takes rows; returns (repo, chosen)",
+    "raises RuntimeError; calls sorted, print, min, append, items"
+   ]
+  },
+  {
+   "object": "swebench_prep.clone_repo",
+   "object_keywords": [
+    "clone_repo",
+    "clone",
+    "repo",
+    "swebench_prep",
+    "swebench_prep.py"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "shallow + blobless clone keeps it small",
+    "takes repo; returns dest",
+    "calls exists, mkdir, print, run_git, split"
+   ]
+  },
+  {
+   "object": "swebench_prep.checkout_task",
+   "object_keywords": [
+    "checkout_task",
+    "checkout",
+    "task",
+    "swebench_prep",
+    "swebench_prep.py",
+    "repo_dir",
+    "base_commit"
+   ],
+   "action": "fetch",
+   "action_keywords": [
+    "fetch"
+   ],
+   "signposts": [
+    "fetch one base commit (shallow) and check it out verify head",
+    "takes repo_dir, base_commit; returns a value",
+    "calls strip, run_git"
+   ]
+  },
+  {
+   "object": "swebench_prep.write_tasks",
+   "object_keywords": [
+    "write_tasks",
+    "write",
+    "tasks",
+    "swebench_prep",
+    "swebench_prep.py",
+    "chosen"
+   ],
+   "action": "write",
+   "action_keywords": [
+    "write"
+   ],
+   "signposts": [
+    "the curated jsonl for the tier-b harness",
+    "takes chosen; returns n",
+    "calls mkdir, open, write, dumps"
+   ]
+  },
+  {
+   "object": "swebench_prep.verify_tasks",
+   "object_keywords": [
+    "verify_tasks",
+    "verify",
+    "tasks",
+    "swebench_prep",
+    "swebench_prep.py"
+   ],
+   "action": "verify",
+   "action_keywords": [
+    "verify"
+   ],
+   "signposts": [
+    ">=3 entries, every field non-empty, clones check out",
+    "takes no arguments; returns a value",
+    "calls enumerate, loads, len, append, splitlines"
+   ]
+  },
+  {
+   "object": "swebench_prep.du_mb",
+   "object_keywords": [
+    "du_mb",
+    "swebench_prep",
+    "swebench_prep.py",
+    "path"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes path; returns a value",
+    "calls run, str, int, split"
+   ]
+  },
+  {
+   "object": "swebench_prep.report",
+   "object_keywords": [
+    "report",
+    "swebench_prep",
+    "swebench_prep.py",
+    "repo",
+    "rows",
+    "chosen"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes repo, rows, chosen; returns none",
+    "calls du_mb, print, items, strip, split"
+   ]
+  },
+  {
+   "object": "sweep.run_suite",
+   "object_keywords": [
+    "run_suite",
+    "run",
+    "suite",
+    "sweep",
+    "sweep.py",
+    "fleet"
+   ],
+   "action": "run",
+   "action_keywords": [
+    "run"
+   ],
+   "signposts": [
+    "run the full bench suite once under the current module constants",
+    "takes fleet; returns out",
+    "calls ask_bm25, parse_domain"
+   ]
+  },
+  {
+   "object": "sweep.score",
+   "object_keywords": [
+    "score",
+    "sweep",
+    "sweep.py",
+    "results"
+   ],
+   "action": "score",
+   "action_keywords": [
+    "score",
+    "scoring"
+   ],
+   "signposts": [
+    "mirror bench.py's scoring exactly",
+    "takes results; returns (rp, hp, op)",
+    "calls items, get, append"
+   ]
+  },
+  {
+   "object": "teacher.Teacher",
+   "object_keywords": [
+    "Teacher",
+    "teacher",
+    "teacher.py"
+   ],
+   "action": "patch",
+   "action_keywords": [
+    "patch",
+    "patches"
+   ],
+   "signposts": [
+    "proposes wall patches from qwen4",
+    "class; constructor takes no arguments",
+    "raises RuntimeError; calls findall, Request, format, chat, strip; defines methods needs, slug, _http_json, teach, _tally"
+   ]
+  },
+  {
+   "object": "tense._tokens",
+   "object_keywords": [
+    "_tokens",
+    "tokens",
+    "tense",
+    "tense.py",
+    "text"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes text; returns a value",
+    "calls findall, lower"
+   ]
+  },
+  {
+   "object": "tense._cue_hit",
+   "object_keywords": [
+    "_cue_hit",
+    "cue",
+    "hit",
+    "tense",
+    "tense.py",
+    "tokens"
+   ],
+   "action": "cue",
+   "action_keywords": [
+    "cue"
+   ],
+   "signposts": [
+    "takes tokens, cue; returns a value",
+    "calls split, len, any, range"
+   ]
+  },
+  {
+   "object": "tense._first_cue",
+   "object_keywords": [
+    "_first_cue",
+    "first",
+    "cue",
+    "tense",
+    "tense.py",
+    "tokens",
+    "cues"
+   ],
+   "action": "cue",
+   "action_keywords": [
+    "cue",
+    "cues"
+   ],
+   "signposts": [
+    "takes tokens, cues; returns a NoneType",
+    "calls _cue_hit"
+   ]
+  },
+  {
+   "object": "tense.detect_tense",
+   "object_keywords": [
+    "detect_tense",
+    "detect",
+    "tense",
+    "tense.py",
+    "question"
+   ],
+   "action": "detect",
+   "action_keywords": [
+    "detect"
+   ],
+   "signposts": [
+    "future cues first, then past, then present",
+    "takes question; returns a tuple",
+    "calls _tokens, _first_cue, content_words"
+   ]
+  },
+  {
+   "object": "tense._future_answer",
+   "object_keywords": [
+    "_future_answer",
+    "future",
+    "answer",
+    "tense",
+    "tense.py",
+    "question"
+   ],
+   "action": "answer",
+   "action_keywords": [
+    "answer"
+   ],
+   "signposts": [
+    "takes question; returns a value",
+    "calls run, enumerate, join, append, Projection"
+   ]
+  },
+  {
+   "object": "tense._word_hit",
+   "object_keywords": [
+    "_word_hit",
+    "word",
+    "hit",
+    "tense",
+    "tense.py",
+    "words"
+   ],
+   "action": "match",
+   "action_keywords": [
+    "match"
+   ],
+   "signposts": [
+    "the engine's match forms: exact, de-pluralised, 4-char stem",
+    "takes word, words; returns a value",
+    "calls bool, rstrip, set"
+   ]
+  },
+  {
+   "object": "tense._past_answer",
+   "object_keywords": [
+    "_past_answer",
+    "past",
+    "answer",
+    "tense",
+    "tense.py",
+    "question"
+   ],
+   "action": "answer",
+   "action_keywords": [
+    "answer"
+   ],
+   "signposts": [
+    "takes question; returns a value",
+    "calls Ledger, content_words, history, _bus, set"
+   ]
+  },
+  {
+   "object": "tense._fleet",
+   "object_keywords": [
+    "_fleet",
+    "fleet",
+    "tense",
+    "tense.py"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes no arguments; returns _FLEET",
+    "calls Fleet"
+   ]
+  },
+  {
+   "object": "tense._short",
+   "object_keywords": [
+    "_short",
+    "short",
+    "tense",
+    "tense.py",
+    "text"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes text, n; returns a value",
+    "calls join, split, len, str"
+   ]
+  },
+  {
+   "object": "tense._compose_answer",
+   "object_keywords": [
+    "_compose_answer",
+    "compose",
+    "answer",
+    "tense",
+    "tense.py",
+    "question",
+    "fleet"
+   ],
+   "action": "compose",
+   "action_keywords": [
+    "compose"
+   ],
+   "signposts": [
+    "report honestly what compose returns",
+    "takes question, fleet; returns a value",
+    "calls compose, sorted, _short, append, len"
+   ]
+  },
+  {
+   "object": "tense._spans_multiple_walls",
+   "object_keywords": [
+    "_spans_multiple_walls",
+    "spans",
+    "multiple",
+    "walls",
+    "tense",
+    "tense.py",
+    "question"
+   ],
+   "action": "span",
+   "action_keywords": [
+    "span"
+   ],
+   "signposts": [
+    "the architecture's own cross-wall detector",
+    "takes question; returns a value",
+    "calls len, set, get, explain, WorldGraph"
+   ]
+  },
+  {
+   "object": "tense._traversal_answer",
+   "object_keywords": [
+    "_traversal_answer",
+    "traversal",
+    "answer",
+    "tense",
+    "tense.py",
+    "question",
+    "fleet"
+   ],
+   "action": "answer",
+   "action_keywords": [
+    "answer"
+   ],
+   "signposts": [
+    "the relationship graph's causal chain, when it threads >= 2 walls",
+    "takes question, fleet; returns a value",
+    "calls append, join, explain, len, get"
+   ]
+  },
+  {
+   "object": "tense._appetite_note",
+   "object_keywords": [
+    "_appetite_note",
+    "appetite",
+    "note",
+    "tense",
+    "tense.py",
+    "question"
+   ],
+   "action": "trigger",
+   "action_keywords": [
+    "trigger"
+   ],
+   "signposts": [
+    "one honest silence is a work order in waiting",
+    "takes question; returns a value",
+    "calls Appetite, feed_refusal, emit, _fleet, content_words"
+   ]
+  },
+  {
+   "object": "tense._present_answer",
+   "object_keywords": [
+    "_present_answer",
+    "present",
+    "answer",
+    "tense",
+    "tense.py",
+    "question",
+    "fleet"
+   ],
+   "action": "answer",
+   "action_keywords": [
+    "answer"
+   ],
+   "signposts": [
+    "takes question, fleet; returns a tuple",
+    "calls ask_bm25, _spans_multiple_walls, compose, _traversal_answer, startswith"
+   ]
+  },
+  {
+   "object": "tense.route",
+   "object_keywords": [
+    "route",
+    "tense",
+    "tense.py",
+    "question"
+   ],
+   "action": "route",
+   "action_keywords": [
+    "route"
+   ],
+   "signposts": [
+    "one front door. returns {tense, answer, via}",
+    "takes question; returns a value",
+    "calls detect_tense, _present_answer, _fleet, _future_answer, _past_answer"
+   ]
+  },
+  {
+   "object": "tev1_data.dedupe",
+   "object_keywords": [
+    "dedupe",
+    "tev1_data",
+    "tev1_data.py",
+    "seq"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes seq; returns out",
+    "calls set, add, append"
+   ]
+  },
+  {
+   "object": "tev1_data.content_words",
+   "object_keywords": [
+    "content_words",
+    "content",
+    "words",
+    "tev1_data",
+    "tev1_data.py",
+    "texts",
+    "exclude"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "content words (len>=4, non-stopword) from a list of phrases",
+    "takes texts, exclude; returns a value",
+    "calls set, dedupe, update, findall, split"
+   ]
+  },
+  {
+   "object": "tev1_data.gold_candidates_for_patch",
+   "object_keywords": [
+    "gold_candidates_for_patch",
+    "gold",
+    "candidates",
+    "for",
+    "patch",
+    "tev1_data",
+    "tev1_data.py"
+   ],
+   "action": "patch",
+   "action_keywords": [
+    "patch"
+   ],
+   "signposts": [
+    "all distinct paraphrase texts for one patch (deterministic order)",
+    "takes patch; returns a value",
+    "calls dedupe, content_words, append, list, lower"
+   ]
+  },
+  {
+   "object": "tev1_data.wrong_actions_for",
+   "object_keywords": [
+    "wrong_actions_for",
+    "wrong",
+    "actions",
+    "for",
+    "tev1_data",
+    "tev1_data.py",
+    "agent",
+    "fleet",
+    "pair_index"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "action words that are plausible but never pair with this agent's objects",
+    "takes agent, fleet, pair_index; returns out",
+    "calls sorted, dedupe, append"
+   ]
+  },
+  {
+   "object": "tev1_data.verify_foreign",
+   "object_keywords": [
+    "verify_foreign",
+    "verify",
+    "foreign",
+    "tev1_data",
+    "tev1_data.py",
+    "cands",
+    "fleet"
+   ],
+   "action": "verify",
+   "action_keywords": [
+    "verify"
+   ],
+   "signposts": [
+    "keep candidates whose name (and any word of it) touches no wall at all",
+    "takes cands, fleet; returns ok",
+    "calls set, lower, split, any, append"
+   ]
+  },
+  {
+   "object": "tev1_data.wall_free",
+   "object_keywords": [
+    "wall_free",
+    "wall",
+    "free",
+    "tev1_data",
+    "tev1_data.py",
+    "text",
+    "fleet"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "true when no agent's object name or object keyword appears in text",
+    "takes text, fleet; returns a bool",
+    "calls lower, get, strip, len"
+   ]
+  },
+  {
+   "object": "tev1_data.wall_free_text",
+   "object_keywords": [
+    "wall_free_text",
+    "wall",
+    "free",
+    "text",
+    "tev1_data",
+    "tev1_data.py"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes text; returns a value",
+    "calls lower, any"
+   ]
+  },
+  {
+   "object": "tev1_data.would_answer_gold",
+   "object_keywords": [
+    "would_answer_gold",
+    "would",
+    "answer",
+    "gold",
+    "tev1_data",
+    "tev1_data.py",
+    "text",
+    "fleet"
+   ],
+   "action": "answer",
+   "action_keywords": [
+    "answer"
+   ],
+   "signposts": [
+    "true when some agent's keyword decider resolves this text to a real pair",
+    "takes text, fleet; returns a bool",
+    "calls decide"
+   ]
+  },
+  {
+   "object": "tev1_data.split_quota",
+   "object_keywords": [
+    "split_quota",
+    "split",
+    "quota",
+    "tev1_data",
+    "tev1_data.py",
+    "total",
+    "n_small",
+    "n_big"
+   ],
+   "action": "split",
+   "action_keywords": [
+    "split"
+   ],
+   "signposts": [
+    "takes total, n_small, n_big; returns (small_q)",
+    "calls int, divmod, range"
+   ]
+  },
+  {
+   "object": "tev1_data.round_robin_take",
+   "object_keywords": [
+    "round_robin_take",
+    "round",
+    "robin",
+    "take",
+    "tev1_data",
+    "tev1_data.py",
+    "pools",
+    "quota",
+    "rng",
+    "used",
+    "label",
+    "domain_of"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use",
+    "used"
+   ],
+   "signposts": [
+    "one candidate per pool per round until quota",
+    "takes pools, quota, rng, used, label, domain_of (+2 more); returns got",
+    "calls list, shuffle, range, len, any"
+   ]
+  },
+  {
+   "object": "tev1_data.build_lines",
+   "object_keywords": [
+    "build_lines",
+    "build",
+    "lines",
+    "tev1_data",
+    "tev1_data.py",
+    "fleet",
+    "rng",
+    "quotas",
+    "used",
+    "split_name"
+   ],
+   "action": "build",
+   "action_keywords": [
+    "build"
+   ],
+   "signposts": [
+    "takes fleet, rng, quotas, used, split_name; returns lines",
+    "raises SystemExit; calls sorted, split_quota, report, verify_foreign, shuffle"
+   ]
+  },
+  {
+   "object": "tev1_data.write_jsonl",
+   "object_keywords": [
+    "write_jsonl",
+    "write",
+    "jsonl",
+    "tev1_data",
+    "tev1_data.py",
+    "path",
+    "lines"
+   ],
+   "action": "write",
+   "action_keywords": [
+    "write"
+   ],
+   "signposts": [
+    "takes path, lines; returns none",
+    "calls open, write, dumps"
+   ]
+  }
+ ]
+}
