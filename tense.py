@@ -25,6 +25,7 @@ import re
 import mortar
 import compose
 import mc
+import relationships
 from bus import Bus, Signal
 from ledger import Ledger
 from relationships import WorldGraph, _n
@@ -197,8 +198,34 @@ def _compose_answer(question, fleet):
 def _spans_multiple_walls(question):
     """The architecture's own cross-wall detector: the world graph's explain()
     threads a causal path; if that path touches two or more walls, the ask
-    spans multiple worlds and belongs to compose."""
+    spans multiple worlds and belongs to the graph/compose layer."""
     return len(set(WorldGraph().explain(question).get("walls", ()))) >= 2
+
+
+def _traversal_answer(question, fleet):
+    """The relationship graph's causal chain, when it threads >= 2 walls.
+    The graph walks where words don't reach: each step carries the edge's
+    validity condition and the step's wall evidence. Returns None when the
+    graph cannot compose (then compose's wider net gets its turn)."""
+    try:
+        ex = WorldGraph().explain(question)
+    except Exception:
+        return None
+    if len(ex.get("walls", [])) < 2 or not ex.get("path"):
+        return None
+    lines = [f"[graph] {len(ex['path'])}-edge causal chain across "
+             f"{len(ex['walls'])} walls: {', '.join(ex['walls'])}"]
+    nodes = [ex["path"][0].src] + [e.dst for e in ex["path"]]
+    lines.append("  path: " + " -> ".join(_n(nd) for nd in nodes))
+    for nd in nodes:
+        lines.append(f"  [wall] {_n(nd)}: "
+                     + _short(relationships.wall_evidence(fleet, nd), 110))
+    for e in ex["path"]:
+        lines.append(f"  [valid when] {_n(e.src)} -{e.rel}-> {_n(e.dst)}: "
+                     + _short(e.condition, 100))
+    lines.append(f"  [unverified] {len(ex['path'])} condition(s) listed, "
+                 "0 checked — Mortar cannot check physical state.")
+    return "\n".join(lines)
 
 
 def _appetite_note(question):
@@ -221,12 +248,21 @@ def _appetite_note(question):
 def _present_answer(question, fleet):
     wall_reply = fleet.ask_bm25(question)
     if _spans_multiple_walls(question):
+        # The graph walks where words don't reach: the traversal composes
+        # the causal chain with evidence per step. Compose's fragment net
+        # gets its turn only when the graph cannot thread the walls.
+        trav = _traversal_answer(question, fleet)
+        if trav is not None:
+            return trav, "graph"
         return _compose_answer(question, fleet), "compose"
     if not wall_reply.startswith("[no wall"):
         return wall_reply, "walls"
     # Refusal -> the wider composition net.
     res = compose.compose(question, fleet)
     if res["fragments"]:
+        trav = _traversal_answer(question, fleet)
+        if trav is not None:
+            return trav, "graph"
         return _compose_answer(question, fleet), "compose"
     # Still insufficient -> the honest silence PLUS the appetite note.
     gap = res["missing"][0] if res["missing"] else "no wall anchored those nouns"
@@ -273,15 +309,17 @@ CHECKS = [
      "future", "monte-carlo"),
     ("the tent pegs keep pulling out", "present", "walls"),
     ("why does my solar battery stop charging when I connect another "
-     "appliance?", "present", "compose"),
-    ("my drone's battery is swollen", "present", "walls"),
+     "appliance?", "present", "graph"),
+    ("my drone's battery is swollen", "present", "compose"),  # served by the
+    # taught wall (teacher.py lesson) through the wider compose net
 ]
 
 
 def main():
     print("=== MORTAR tense router — M10: the tense picks the component ===")
     print("routing law: past -> ledger | future -> monte-carlo | "
-          "present -> walls | multi-wall -> compose\n")
+          "present -> walls | multi-wall -> graph traversal (compose as "
+          "fallback)\n")
     for q in DEMO_QUESTIONS:
         tense, cue = detect_tense(q)
         r = route(q)

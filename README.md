@@ -31,18 +31,29 @@ And in graph terms: content words are **nodes**, glue words are **edges**, a phr
 ## The tiers — each does exactly one job
 
 ```text
+  TENSE ROUTER  dispatches   past → ledger · future → monte carlo ·
+                             present → walls · cross-world → graph/compose
   the WALL      recalls      SQLite FTS5 walls of pre-written signposts,
                              keyed by object — mmap'd, SSD-resident
   BM25          routes       1994's finest: term matching, zero training
   COVERAGE      gates        "did the wall cover your words?" — if weak,
                              honest silence instead of a guess
+  the GRAPH     traverses    first-class edges with validity conditions —
+                             walks the causal chain where words don't reach
   the STITCHER  smooths      one small model (4B), joins fragments only —
                              optional, 0.7 s, facts preserved exactly
   LEDGER        sequences    Godot-style signals + gates: events, order,
                              happens-before. The log IS the history.
+  MONTE CARLO   projects     N counterfactual ledgers — the future as a
+                             distribution with its causal paths attached
   AUDIT         explains     the cognitive ledger: walls probed, evidence
                              selected, gates fired, what remains unknown —
                              every answer carries its reasoning trail
+  the APPETITE  grows        refusals cluster into work orders; ledger
+                             events name wall-less objects; admission law
+                             gates the join — silence names its own cure
+  the TEACHER   learns       on refusal, asks Qwen4, mines the answer into
+                             provenance-tagged patches, never asks again
   tev1          verifies     (M3, dataset banked) a 0.8B decider that
                              judges lookups where thresholds saturate
 ```
@@ -77,6 +88,8 @@ The ledger records the system's own cognitive operations too: question asked, wa
 | Wall build | **265k patches/s**; 0.21 KB/patch → 10M patches ≈ **2 GB on SSD** |
 | Qwen4-scale parallel | a 20B-param n-gram engram ships this pattern at production scale (`--ple`, mmap) |
 | tev1 dataset | **7,200 lines** banked, zero train/val leakage, three label kinds |
+| Monte Carlo machinery | **5/5** — determinism, monotonicity, path soundness, degenerate collapse, silence |
+| The learning wire | refusal → Qwen4 → **5 provenance-tagged patches** → admitted → the same question answered |
 
 ## The laws
 
@@ -89,30 +102,44 @@ The ledger records the system's own cognitive operations too: question asked, wa
 
 ```bash
 pip install nothing        # stdlib only
-python mortar.py           # fleet demo across 12 mortar-agents
+python tense.py            # THE FRONT DOOR: past→ledger · future→monte carlo · present→walls
+python mortar.py           # fleet demo across the mortar-agents
 python mortar.py bm25 "the dog needs a walk"
+python mc.py               # the projector: 10,000 counterfactual worlds
+python relationships.py    # the causal graph: edges, conditions, traversal
 python react.py demo       # MORTAR-INSTRUCT-REACT: multi-turn, object carry-over
+python teacher.py          # the learning wire: refuse → ask Qwen4 → learn forever
 python bench.py            # the gated suite — exit 0 or the engine doesn't ship
-python serve.py            # HTTP API :8765 → ask / agents / health
+python mc_bench.py         # the projector's gate — determinism, monotonicity, collapse
+python serve.py            # HTTP API :8765 → ask /agents /appetite /health (+ audit trails)
 python client.py "how do I parse json"   # from any lane, any machine
 ```
 
-Fleet: **14 mortar-agents** — `workshop kitchen campsite garage music firstaid laundry pets photo cooking electronics` + the language walls: **pylib** (1,419 patches from real CPython docstrings), **c** (618 patches from 596 C standard-library man pages), **git** (3,227 patches, carry-anchor governed). Grow it by mining: `miner.py`, `godot_miner.py`, `c_miner.py`, `java_miner.py` — any corpus becomes an agent; java (3,678 JDK patches) sits in fixtures pending governance.
+Fleet: **16+ mortar-agents** — twelve household worlds + the language walls (**pylib** 1,419 CPython patches · **c** 618 man-page patches · **git** 3,227, carry-anchor governed) + **walls the system taught itself** (the teacher's lessons join after admission). Grow it three ways: mining (`miner.py`, `c_miner.py` — any corpus becomes an agent), the appetite (refusals cluster into work orders), or the teacher (asks Qwen4, learns forever).
 
 ## Architecture
 
 ```text
-ask ──▶ BM25 per-wall top-K ──▶ coverage ≥ 0.75 ──▶ object-anchor ──▶ stitch ──▶ reply
-                                     │                                   (optional,
-                                     ▼                                    0.7 s)
-                              weak? → honest silence
+                    ┌── past ──▶ LEDGER       one history, evidence
+ask ──▶ TENSE ROUTER┼── future ▶ MONTE CARLO  N counterfactual worlds
+                    └── present
+                         ├── single wall ──▶ BM25 + coverage + stitch
+                         ├── no wall ──▶ honest silence ──▶ appetite
+                         │                    └─▶ teacher ──▶ learn
+                         └── multi-world ──▶ GRAPH TRAVERSAL
+                                              (edges + validity conditions)
 ```
 
-- `mortar.py` — engine: walls, BM25, coverage gate, fleet routing (coverage-first)
+- `mortar.py` — engine: walls, BM25, coverage gate, V5 object-anchor, fleet routing
+- `tense.py` — the front door: past/future/present dispatch
 - `bus.py` / `ledger.py` — signals, gate chains, parallel chains, happens-before
-- `react.py` — the instruct-react loop (object carry-over, action chains)
-- `serve.py` / `client.py` / `godot/mortar_client.gd` — fleet-facing HTTP + Godot bridge
-- `miner.py`, `godot_miner.py` — corpus → wall (Python docstrings, Git docs proven)
+- `relationships.py` — first-class edges: direction + validity condition + traversal
+- `mc.py` / `mc_bench.py` — the projector and its machinery gate
+- `audit.py` — the cognitive ledger: typed reasoning trails, position-cited
+- `appetite.py` — the growth trigger: refusals cluster, events name objects
+- `teacher.py` — the learning wire: refusal → Qwen4 → provenance-tagged patches → admission
+- `react.py` — the instruct-react loop; `serve.py` / `client.py` / `godot/mortar_client.gd` — the fleet face
+- `miner.py`, `c_miner.py`, `godot_miner.py`, `java_miner.py`, `edge_miner.py` — corpus and edge miners
 - `bench.py`, `sweep.py`, `coverage.py`, `bench_collision.py`, `gate_prototype.py` — the gate and its lab
 - `data/tev1_*.jsonl` — the verifier's training set, shelf-stable
 
@@ -120,9 +147,10 @@ ask ──▶ BM25 per-wall top-K ──▶ coverage ≥ 0.75 ──▶ object-a
 
 - **tev1 verifier** — dataset banked; trains when walls go dense
 - **signpost provenance** — every signpost carries its source and confidence, so "stored" and "true" stay distinct
-- **compositional assembly** — multi-wall answers: retrieve relationships across independent knowledge stores and know when the evidence runs out (walls for the first experiment — battery, circuits, solar — are being built; the target question: *"why does my solar battery stop charging when I connect another appliance?"*)
+- **edge quality** — mined edges are proposals (27% in-world rediscovery measured); traversal upgrades them to verified connections
+- **calibration bank** — 30 cited-truth scenarios → Brier score for the projector (Tier 2)
+- **appetite triggers 3–4** — traversal pressure and miner opportunity feeding the daemon
 - **stitcher-LM v1** — fluency only at the joints, never per-word
-- **fleet governance** — carry-anchor validated 24/24; big-wall re-admission law (rank-floor capped on walls > 500 patches)
 
 ## Honest limits
 
