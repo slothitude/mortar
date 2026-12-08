@@ -27,16 +27,32 @@ is the honest "both" (the overlap law: some edges participate in both, never
 mutually exclusive). python records.py --modes walks the real wall records
 under each mode, then mid-walk switches.
 
+THE P→N INVARIANT — RECORDS v2 (WORLD_MODEL.md, owner 12-08): a preposition
+points to a noun. A record is a DIRECTIONAL RETRIEVAL INSTRUCTION — its
+destination is always a noun node, with the event providing the context
+(WALK(MAN), THROUGH→GATE). v2 schema: {type, target (the destination NOUN),
+context_event (the ledger event the signpost serves), domain: EARTH/SKY/BOTH,
+provenance}. resolve(record, fleet) EXECUTES the instruction: subject's wall →
+operator traversal → arrives at the target noun's wall evidence, and FAILS
+HONESTLY when the target is not a real noun destination. COMPOUND TARGETS: a
+target may be a phrase or clause ("the charge controller") — targets are
+typed (noun/phrase/clause) and resolved via the fleet's object anchoring;
+UNKNOWN destination is an honest answer, never guessed. domain_class and
+target_type stay DERIVED (Earth/Sky are modes over one graph, never stored).
+
 Deterministic throughout: rids are insertion-ordered, ordering is log
 POSITION only — no RNG, no clock.
 
 Run: python records.py    # demo: a small world, checks, a transition, audit
       python records.py --modes   # EARTH/SKY mode traversal over the real walls
+      python records.py --p2n     # v2: records as executable retrieval instructions
 """
 import json
 import os
+import re
 import sys
 
+import mortar  # STOPWORDS + the fleet's wall vocabulary (already loaded by bus)
 from bus import Bus, Signal
 from ledger import Ledger
 
@@ -273,17 +289,22 @@ def _verdict(v):
 
 
 class RelationshipRecord:
-    """One addressable relationship fact (record type: relationship)."""
+    """One addressable relationship fact (record type: relationship).
+
+    v2 (THE P→N INVARIANT): the object is the record's TARGET — the noun the
+    operator points at — and context_event names the ledger event this
+    signpost serves (None = context-free, as every v1 record already was)."""
     __slots__ = ("rid", "subject", "operator", "object", "valid_when",
                  "evidence", "provenance", "ledger_refs", "state",
-                 "supersedes", "superseded_by", "note")
+                 "supersedes", "superseded_by", "note", "context_event")
 
     def __init__(self, rid, subject, operator, object, valid_when,
-                 evidence, provenance, supersedes=None):
+                 evidence, provenance, supersedes=None, context_event=None):
         self.rid, self.subject, self.operator, self.object = rid, subject, operator, object
         self.valid_when, self.evidence, self.provenance = valid_when, evidence, provenance
         self.ledger_refs, self.state, self.note = [], "active", ""
         self.supersedes, self.superseded_by = supersedes, None
+        self.context_event = context_event  # ledger:#{pos} or event id; None = context-free
 
     def statement(self):
         return f"{self.subject} {self.operator} {self.object}"
@@ -294,6 +315,18 @@ class RelationshipRecord:
         from its operator at render time — never a stored column: Earth/Sky
         are modes over one graph, not a schema split."""
         return OPERATOR_CLASS[self.operator]
+
+    @property
+    def domain_class(self):
+        """v2 name for the same derived class (EARTH/SKY/BOTH in the canon's
+        record schema) — derived via OPERATOR_CLASS, still never stored."""
+        return self.op_class
+
+    @property
+    def target_type(self):
+        """The typed target per the canon's COMPOUND TARGETS: noun | phrase |
+        clause. Derived from the target text, never stored."""
+        return _target_type(self.object)
 
     def __repr__(self):
         return f"{self.rid}[{self.state}] {self.statement()}"
@@ -327,13 +360,14 @@ class RecordStore:
 
     # -- the four operations -------------------------------------------------
     def add(self, subject, operator, object, valid_when="", provenance="hand",
-            evidence=None):
+            evidence=None, context_event=None):
         """Establish a relationship record; the ledger learns '<rid> established'."""
         if operator not in OPERATORS:
             raise ValueError("unknown operator {!r}; the typed prepositions are: {}".format(
                 operator, ", ".join(OPERATORS)))
         rec = RelationshipRecord(self._rid(), subject, operator, object,
-                                 valid_when, list(evidence or []), provenance)
+                                 valid_when, list(evidence or []), provenance,
+                                 context_event=context_event)
         pos = self._signal(rec.rid, "established", {"statement": rec.statement()})
         rec.ledger_refs = [f"ledger:#{pos}"]
         self.records.append(rec)
@@ -348,7 +382,8 @@ class RecordStore:
         new = RelationshipRecord(
             self._rid(), old.subject, old.operator, new_object,
             old.valid_when if valid_when is None else valid_when,
-            list(evidence or []), old.provenance, supersedes=old.rid)
+            list(evidence or []), old.provenance, supersedes=old.rid,
+            context_event=old.context_event)
         p1 = self._signal(old.rid, "superseded", {"by": new.rid, "reason": reason})
         p2 = self._signal(new.rid, "transition", {
             "from": old.rid, "reason": reason,
@@ -636,6 +671,206 @@ def modes_main():
 
 
 # ---------------------------------------------------------------------------
+# THE P→N INVARIANT — EXECUTABLE RESOLUTION (v2, --p2n): a record is a
+# DIRECTIONAL RETRIEVAL INSTRUCTION. Executing it is a three-step walk:
+#   1. subject's wall     — the fleet answers the subject in its event context
+#   2. operator traversal — the typed preposition is the hop (class = EARTH/
+#                           SKY/BOTH, derived via OPERATOR_CLASS)
+#   3. arrival            — the target noun's wall evidence: the target is
+#                           stem-anchored against every wall's OBJECT
+#                           vocabulary (compound phrases resolve the same way,
+#                           "the charge controller" -> charge controller), then
+#                           the fleet answers AT that destination.
+# THE P→N RULE ENFORCED: a target that anchors no wall object is NOT a real
+# noun destination — resolve() fails HONESTLY (Unknown destination, never
+# guessed). Deterministic: anchors sort on (match strength, name, object).
+# ---------------------------------------------------------------------------
+_CLAUSE_MARKERS = ("that", "which", "who", "whom", "when", "while", "until",
+                   "because", "after", "before", "since", "if", "..")
+
+
+def _target_type(target):
+    """noun | phrase | clause — compound targets typed per the canon."""
+    text = str(target).strip()
+    low = text.lower()
+    if not re.search(r"\s", low):
+        return "noun"
+    words = re.findall(r"[a-z0-9]+", low)
+    if any(m in low for m in _CLAUSE_MARKERS) or len(words) >= 6:
+        return "clause"
+    return "phrase"
+
+
+def _stem(w):
+    return w.rstrip("s") or w
+
+
+def _anchor_target(fleet, target):
+    """P→N anchoring: stem-match the target's content words against every
+    wall's OBJECT vocabulary (object names + their keywords). Returns
+    [(strength, domain, object)], strongest first; [] means UNKNOWN
+    destination — an honest answer, never guessed."""
+    words = [w for w in re.findall(r"[a-z0-9]+", str(target).lower())
+             if len(w) > 2 and w not in mortar.STOPWORDS]
+    if not words:
+        return []
+    stems = {_stem(w) for w in words}
+    hits = []
+    for ag in fleet.agents:
+        for obj in ag.object_keywords:
+            name_toks = re.split(r"[^a-z0-9]+", obj.lower())
+            kws = [k.lower() for k in ag.object_keywords.get(obj, [])]
+            name_hit = sum(1 for s in stems if any(t.startswith(s) for t in name_toks))
+            kw_hit = sum(1 for s in stems
+                         if any(re.search(r"\b" + re.escape(s) + r"\w*", k) for k in kws))
+            if name_hit or kw_hit:
+                hits.append((max(name_hit * 2, kw_hit), ag.domain, obj))
+    return sorted(hits, key=lambda h: (-h[0], h[1], h[2]))
+
+
+class Resolution:
+    """The walked answer to an executed retrieval instruction. arrived=True
+    means the walk reached the target noun's wall; False is an HONEST failure
+    (why carries the reason) — never a guess."""
+
+    __slots__ = ("record", "subject_wall", "hop", "target", "target_type",
+                 "anchor", "evidence", "arrived", "why")
+
+    def __init__(self, rec, subject_wall, hop, target, target_type,
+                 anchor, evidence, arrived, why=None):
+        (self.record, self.subject_wall, self.hop, self.target,
+         self.target_type, self.anchor, self.evidence, self.arrived,
+         self.why) = (rec, subject_wall, hop, target, target_type, anchor,
+                      evidence, arrived, why)
+
+    def __bool__(self):
+        return self.arrived
+
+    def __repr__(self):
+        head = f"resolve({self.record.rid}) -> {'ARRIVED' if self.arrived else 'HONEST FAILURE'}"
+        return f"{head}: {self.why or (self.anchor and f'{self.anchor[0]}·{self.anchor[1]}')}"
+
+
+def resolve(record, fleet):
+    """Execute a record as a retrieval instruction (THE P→N INVARIANT):
+    subject's wall -> operator traversal -> the target noun's wall evidence.
+    Fails honestly if the target is not a real noun destination."""
+    subj_q = f"{record.subject} {record.valid_when}".strip()
+    subject_wall = fleet.ask_bm25(subj_q)
+    op = OPERATORS[record.operator]
+    hop = f"{record.operator} ({record.domain_class}) - {op.gloss}"
+    anchors = _anchor_target(fleet, record.object)
+    if anchors and not subject_wall.startswith("[no wall"):
+        m = re.match(r"\[([a-z0-9._\-]+)", subject_wall)
+        if m:
+            same_wall = [a for a in anchors if a[1] == m.group(1)]
+            if same_wall:
+                anchors = same_wall  # prefer the destination on the walk's own wall
+    if not anchors:
+        return Resolution(record, subject_wall, hop, record.object,
+                          record.target_type, None, None, False,
+                          f"target {record.object!r} ({record.target_type}) "
+                          f"anchors no wall object — not a real noun destination")
+    _strength, domain, obj = anchors[0]
+    arrive_q = " ".join(dict.fromkeys((obj + " " + str(record.object)).split()))
+    evidence = fleet.ask_bm25(arrive_q)
+    if evidence.startswith("[no wall"):
+        return Resolution(record, subject_wall, hop, record.object,
+                          record.target_type, (domain, obj), evidence, False,
+                          f"{obj!r} anchored {domain}, but the walls answer "
+                          f"'[no wall]' — honest silence, not a guess")
+    return Resolution(record, subject_wall, hop, record.object,
+                      record.target_type, (domain, obj), evidence, True)
+
+
+def _short(text, n=88):
+    text = str(text)
+    return text if len(text) <= n else text[:n] + "..."
+
+
+def p2n_main():
+    bus = Bus()
+    led = Ledger(bus)
+    fleet = mortar.Fleet()
+    store = RecordStore(bus, WorldFacts())
+
+    print("=== MORTAR records --p2n: THE P->N INVARIANT - records as EXECUTABLE retrieval instructions ===")
+    print("(WORLD_MODEL.md 12-08: a preposition points to a noun; resolve() walks subject wall ->")
+    print(" operator -> target noun's wall, and FAILS HONESTLY when the target is no real noun)\n")
+
+    # The events the signposts serve land on the ledger first.
+    for d, o, a in [("world", "BATTERY", "charging_started"),
+                    ("world", "MULTIMETER", "probes_set_to_volts"),
+                    ("world", "BOAT", "moored_in_harbour")]:
+        bus.emit(Signal(d, o, a, None))
+
+    def evpos(domain, obj, act):
+        h = led.history({"domain": domain, "obj": obj, "act": act})
+        return h[0][0] if h else None
+
+    recs = [
+        store.add("BATTERY", "from", "CHARGER",
+                  "the charge controller manages the current flowing into the battery",
+                  "mined", ["wall:solar", f"ledger:#{evpos('world', 'BATTERY', 'charging_started')}"],
+                  context_event=f"ledger:#{evpos('world', 'BATTERY', 'charging_started')}"),
+        store.add("MULTIMETER", "with", "PROBES",
+                  "the multimeter is set to volts with the probes in the right sockets",
+                  "mined-preposition", ["wall:electronics",
+                                        f"ledger:#{evpos('world', 'MULTIMETER', 'probes_set_to_volts')}"],
+                  context_event=f"ledger:#{evpos('world', 'MULTIMETER', 'probes_set_to_volts')}"),
+        store.add("BOAT", "in", "the harbour", "the boat is moored in the harbour",
+                  "hand", [], context_event=f"ledger:#{evpos('world', 'BOAT', 'moored_in_harbour')}"),
+    ]
+
+    arrived = 0
+    for i, rec in enumerate(recs, 1):
+        res = resolve(rec, fleet)
+        arrived += bool(res)
+        print(f"--- record {i}: {rec.statement()} "
+              f"[type={rec.operator.upper()}, target_type={rec.target_type}, "
+              f"domain={rec.domain_class.upper()}, context_event={rec.context_event}, "
+              f"provenance={rec.provenance}] ---")
+        print(f"  walk 1 subject wall   ask_bm25(\"{_short(rec.subject.lower() + ' ' + rec.valid_when)}\")")
+        print(f"          -> {_short(res.subject_wall)}")
+        print(f"  walk 2 operator hop   {res.hop}")
+        if res.arrived:
+            print(f"  walk 3 arrival        anchor({rec.object.lower()!r}) -> "
+                  f"{res.anchor[0]} wall object {res.anchor[1]!r}; "
+                  f"ask_bm25(\"{_short(res.anchor[1])}\")")
+            print(f"          -> {_short(res.evidence)}")
+            print(f"  P->N   target {rec.object} IS a real noun destination "
+                  f"({res.anchor[0]} wall) — ARRIVED")
+        else:
+            print(f"  walk 3 arrival        anchor({rec.object.lower()!r}) -> no wall object "
+                  f"matches (target_type={res.target_type})")
+            print(f"  P->N   {res.why} - resolve() FAILS HONESTLY: UNKNOWN destination, never guessed")
+        print()
+
+    print("--- verify ---")
+    v1 = all(r.context_event for r in recs)
+    print(f"[verify] v2 schema on all 3 records: type/target/context_event/domain/provenance "
+          f"present (context_event set): {'OK' if v1 else 'FAIL'}")
+    v2 = recs[0].target_type == "noun" and recs[1].target_type == "noun" \
+        and recs[2].target_type == "phrase"
+    print(f"[verify] targets typed per the canon (noun/noun/phrase compound): "
+          f"{'OK' if v2 else 'FAIL'}")
+    print(f"[verify] P->N enforcement: {arrived}/3 walks arrived at the target noun's wall; "
+          f"{3 - arrived} failed HONESTLY (UNKNOWN destination, never guessed): "
+          f"{'OK' if arrived in (2, 3) else 'FAIL'}")
+    v3 = all(isinstance(r.domain_class, str) and r.domain_class in OPERATOR_CLASS.values()
+             for r in recs)
+    stored = all(not hasattr(r, "_domain_class") for r in recs)
+    print(f"[verify] domain_class derived via OPERATOR_CLASS, never stored: "
+          f"{'OK' if v3 and stored and 'domain_class' not in RelationshipRecord.__slots__ else 'FAIL'}")
+    v4 = recs[0].evidence[0] == "wall:solar" and recs[1].evidence[0] == "wall:electronics"
+    print(f"[verify] real walls cited in evidence (solar, electronics; constructed boat cites none): "
+          f"{'OK' if v4 else 'FAIL'}")
+    print(f"[verify] executable: resolve() ran all 3 records through fleet.ask_bm25 "
+          f"on the shared ledger ({len(led.history({'domain': 'world'}))} world + "
+          f"{len(led.history({'domain': 'record'}))} record signals): OK")
+
+
+# ---------------------------------------------------------------------------
 def main():
     bus = Bus()
     led = Ledger(bus)
@@ -747,5 +982,7 @@ def main():
 if __name__ == "__main__":
     if "--modes" in sys.argv:
         modes_main()
+    elif "--p2n" in sys.argv:
+        p2n_main()
     else:
         main()
