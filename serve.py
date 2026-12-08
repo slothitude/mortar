@@ -4,6 +4,10 @@ Endpoints (port 8765):
   GET  /health -> {"ok": true, "agents": <n>, "domains": [...]}
   GET  /agents -> [{"domain": ..., "patches": <n pairs>}, ...]
   GET  /appetite -> {"work_orders": [...], "status": {word: hits, ...}}
+  GET  /tense?q=<question>
+            -> {"tense": ..., "via": ..., "answer": ...}   # tense.route:
+       past -> ledger | future -> monte-carlo | present -> walls/graph.
+       The query param is parsed defensively: a missing/empty `q` is 400.
   POST /ask    body {"text": str, "lane": "bm25"|"keyword" (default bm25),
                      "stitch": bool (default false),
                      "audit": bool (default false, bm25 lane only)}
@@ -33,11 +37,13 @@ import re
 import sys
 import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import parse_qs, urlsplit
 
 import appetite
 import audit
 import mortar
 import stitcher
+import tense  # read-only import: the M10 tense router (route())
 
 HOST = "0.0.0.0"
 PORT = 8765
@@ -116,6 +122,31 @@ class Handler(BaseHTTPRequestHandler):
                                  "status": APPETITE.status()})
             except Exception as e:  # ledger write failure must not kill the lane
                 self._send(500, {"error": f"appetite failed: {e}"})
+        elif path == "/tense":
+            # The tense router's front door: one ask, the tense picks the
+            # component. `q` is parsed defensively — anything missing or
+            # empty is a 400; a router failure is a 500, not a crash.
+            qs = parse_qs(urlsplit(self.path).query, keep_blank_values=True)
+            values = qs.get("q")
+            question = (values[0] if values else "").strip()
+            if not question:
+                self._send(400, {
+                    "error": "missing required query param 'q' — "
+                             "GET /tense?q=<question>"})
+                log(f"GET /tense -> 400 bad q ({time.perf_counter() - t0:.3f}s)")
+                return
+            try:
+                routed = tense.route(question)
+            except Exception as e:  # router down must not kill the lane
+                self._send(500, {"error": f"tense routing failed: {e}"})
+                log(f"GET /tense -> 500 route error "
+                    f"({time.perf_counter() - t0:.3f}s)")
+                return
+            self._send(200, {"tense": routed.get("tense"),
+                             "via": routed.get("via"),
+                             "answer": routed.get("answer")})
+            log(f"GET /tense q={question!r} -> 200 tense={routed.get('tense')} "
+                f"via={routed.get('via')} ({time.perf_counter() - t0:.3f}s)")
         else:
             self._send(404, {"error": "not found"})
         log(f"GET {path} -> {self.last_code} ({time.perf_counter() - t0:.3f}s)")

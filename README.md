@@ -49,11 +49,17 @@ And in graph terms: content words are **nodes**, glue words are **edges**, a phr
   AUDIT         explains     the cognitive ledger: walls probed, evidence
                              selected, gates fired, what remains unknown —
                              every answer carries its reasoning trail
-  the APPETITE  grows        refusals cluster into work orders; ledger
-                             events name wall-less objects; admission law
-                             gates the join — silence names its own cure
+  the APPETITE  grows        four triggers: refusal clusters, ledger events
+                             on wall-less objects, traversal pressure, miner
+                             offers ("an offer is not a demand")
   the TEACHER   learns       on refusal, asks Qwen4, mines the answer into
                              provenance-tagged patches, never asks again
+  NEURION       learns       the time domain's unit: exact temporal core +
+                             plastic causal sheath + interventional tier —
+                             causal strength earned by do-operator, not guessed
+  RECORDS       address      relationships as first-class facts: 9 typed
+                             preposition operators, provenance, ledger refs —
+                             transitions supersede, never delete
   tev1          verifies     (M3, dataset banked) a 0.8B decider that
                              judges lookups where thresholds saturate
 ```
@@ -89,7 +95,9 @@ The ledger records the system's own cognitive operations too: question asked, wa
 | Qwen4-scale parallel | a 20B-param n-gram engram ships this pattern at production scale (`--ple`, mmap) |
 | tev1 dataset | **7,200 lines** banked, zero train/val leakage, three label kinds |
 | Monte Carlo machinery | **5/5** — determinism, monotonicity, path soundness, degenerate collapse, silence |
+| Neurion confound discrimination | **PASSED** — decoy weight collapsed 0.260 → 0.024 by do-operator intervention; true cause stayed high |
 | The learning wire | refusal → Qwen4 → **5 provenance-tagged patches** → admitted → the same question answered |
+| Fleet deployment | **live on the network** — Lappy :8765, 17 walls, tense-dispatched, audit trails, appetite growing |
 
 ## The laws
 
@@ -134,9 +142,11 @@ ask ──▶ TENSE ROUTER┼── future ▶ MONTE CARLO  N counterfactual wor
 - `tense.py` — the front door: past/future/present dispatch
 - `bus.py` / `ledger.py` — signals, gate chains, parallel chains, happens-before
 - `relationships.py` — first-class edges: direction + validity condition + traversal
-- `mc.py` / `mc_bench.py` — the projector and its machinery gate
+- `mc.py` / `mc_bench.py` / `calibration.py` — the projector, its machinery gate, its calibration bank
+- `neurion.py` / `intervention.py` — the time domain's learning unit and its do-operator
 - `audit.py` — the cognitive ledger: typed reasoning trails, position-cited
-- `appetite.py` — the growth trigger: refusals cluster, events name objects
+- `records.py` — relationships as addressable facts: 9 typed preposition operators
+- `appetite.py` — the growth trigger: all four triggers live
 - `teacher.py` — the learning wire: refusal → Qwen4 → provenance-tagged patches → admission
 - `react.py` — the instruct-react loop; `serve.py` / `client.py` / `godot/mortar_client.gd` — the fleet face
 - `miner.py`, `c_miner.py`, `godot_miner.py`, `java_miner.py`, `edge_miner.py` — corpus and edge miners
@@ -147,9 +157,8 @@ ask ──▶ TENSE ROUTER┼── future ▶ MONTE CARLO  N counterfactual wor
 
 - **tev1 verifier** — dataset banked; trains when walls go dense
 - **signpost provenance** — every signpost carries its source and confidence, so "stored" and "true" stay distinct
-- **edge quality** — mined edges are proposals (27% in-world rediscovery measured); traversal upgrades them to verified connections
-- **calibration bank** — 30 cited-truth scenarios → Brier score for the projector (Tier 2)
-- **appetite triggers 3–4** — traversal pressure and miner opportunity feeding the daemon
+- **edge quality** — mined edges are proposals (27% in-world rediscovery measured); traversal + operator typing upgrade them to verified connections
+- **external calibration** — the bank's machinery is proven (Brier 0.0 self-consistent); an independent truth set grades the projector for real
 - **stitcher-LM v1** — fluency only at the joints, never per-word
 
 ## Honest limits
