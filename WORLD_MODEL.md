@@ -401,3 +401,25 @@ same word can point to different bodies? If it succeeds: language is
 GENERATED from the world model, rather than the world model being
 constructed out of language — language becomes the voice of the assembled
 world, not the container in which the world has to live.
+
+## The drives and the fixation law (owner pattern "ThoughtFormCloud", 12-08)
+
+Mortar has two motivational drives, legally separated from truth:
+HUNGER (the appetite — missing walls demand building) and FIXATION
+(recurring attention on one idea — a dense thought-form demanding
+resolution). Both PRIORITIZE behavior (what to ask, what to grow,
+what to project); NEITHER validates anything.
+
+THE FIXATION LAW (foundational): DENSITY IS NOT TRUTH. Attention and
+evidence are different currencies. The cloud pattern (density
+accumulation → threshold → autonomous heartbeat → self-feeding at
+higher intensity) is real and dangerous: its demo self-feeds its own
+output — a rumination amplifier with no evidence gate. A self-feeding
+loop may grow forever as a SPECULATION cloud (every self-generated
+thought labeled INFERENCE/SIMULATED), but promotion from speculation
+to fact requires the do-operator or the admission law — NEVER density.
+THE ATTRACTOR'S ANTIDOTE: the Neurion's confound discrimination — a
+fixation must survive forced variation, a question self-feeding never
+asks. An intelligence with drives but no evidence gate is exactly the
+rumination loop; an intelligence with evidence but no drives never
+acts. Mortar keeps both, legally separated.
