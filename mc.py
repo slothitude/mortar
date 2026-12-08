@@ -23,6 +23,19 @@ EVIDENCE_P = 0.85   # condition anchored by the question's own nouns
 PRIOR_P = 0.50      # unanchored condition — honest prior, labeled
 SEED = 42
 
+# Neurion-earned strengths, when the time domain has learned them. Lazy
+# singleton; unlearned pairs fall through to the hand-prior logic, labeled
+# honestly. The projector never invents learning that hasn't happened.
+_NEURION = None
+
+
+def get_neurion():
+    global _NEURION
+    if _NEURION is None:
+        from neurion import Neurion
+        _NEURION = Neurion()
+    return _NEURION
+
 
 # ---------------------------------------------------------------------------
 class Projection:
@@ -36,7 +49,12 @@ class Projection:
         self.note = ex.get("note", "")
 
     def _p_of(self, edge, nouns):
-        """Evidence-boosted when the question anchors the edge's boxes."""
+        """Neurion-earned first, then evidence-anchored, then honest PRIOR."""
+        neu = get_neurion()
+        src, dst = edge.src
+        st = neu.strength(src, dst)
+        if neu.occ.get(src, 0) >= 3 and st > 0:
+            return (st, "neurion-earned")
         vocab = self.graph._words(edge.src) | self.graph._words(edge.dst)
         hits = sum(1 for w in nouns
                    if any(w.rstrip("s") == x.rstrip("s") for x in vocab))
