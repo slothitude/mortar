@@ -22,17 +22,37 @@ Endpoints (port 8765):
   Honest silences feed the appetite (appetite.M9, trigger 1): every
   "[no wall]"/"[no wall·...]" or "[<domain>·closed world]" reply is fed to
   the Appetite as the ask's content words (audit's extraction law: len>2,
-  stopwords dropped). GET /appetite emits fresh — refusal clusters of
-  >=3 asks on a shared content word confirm an object candidate and are
-  appended to data/appetite_work_orders.jsonl by appetite's own ledger;
-  confirmed candidates drain, so nothing is re-emitted. "status" carries
-  the noted-not-built candidates under threshold.
+  stopwords dropped). GET /appetite emits fresh — "work_orders" are the
+  orders emitted by THAT call (confirmed candidates drain, so nothing is
+  re-emitted); "ledger_orders" echoes the appetite's own JSONL ledger
+  (data/appetite_work_orders.jsonl) so a work order stays visible after the
+  ask that fired it. "status" carries the noted-not-built candidates under
+  threshold.
 
-Builds the Fleet once at startup and reuses it for every ask.
+  M11 AUTONOMY WIRE: after feeding a refusal, /ask calls Appetite.emit()
+  right there and the governor decides. A refusal_cluster order with
+  count >= TEACH_MIN_CLUSTER fires teacher.Teacher.teach() + admit()
+  programmatically (no HTTP duplication — teacher.py's own flow), gated by
+  AUTONOMY_ENABLED and rate-limited to MAX_TEACH_PER_HOUR completed teaches
+  in a rolling hour. The response then carries "autonomy":
+    {"taught": true, "admitted": true|false, "rid_or_seed": <seed path>}
+  or the honest failure field (taught/admitted false + "reason"):
+  rate-limited / Qwen4 at :8201 unreachable / admission failed. A successful
+  admission joins the wall to agents\\ and the lane's fleet is rebuilt in
+  place (appetite history kept), so the repeat ask now answers with no
+  human hands. ledger_event orders are NEVER auto-fired — a world-first
+  build needs human blessing. Every auto-teach action logs with
+  "[autonomy]" and failures never crash the lane.
+
+Builds the Fleet once at startup and reuses it for every ask (replaced
+in-place only by a successful taught admission).
 
 Run:  python serve.py
 """
+import contextlib
+import io
 import json
+import os
 import re
 import sys
 import time
@@ -43,12 +63,26 @@ import appetite
 import audit
 import mortar
 import stitcher
+import teacher  # read-only import: the M11 teacher (teach + admission law)
 import tense  # read-only import: the M10 tense router (route())
 
 HOST = "0.0.0.0"
 PORT = 8765
 AUDIT_CAP = 60  # max ledger entries echoed per audited ask
 AUDIT_TAIL = 4  # conclusion entries (inference + unknowns) kept under the cap
+
+# ---------------------------------------------------------------------------
+# M11 GOVERNOR — the autonomy wire's law, as constants. The appetite says
+# WHEN a box is demanded; this says whether the machine may act on it alone.
+# ---------------------------------------------------------------------------
+AUTONOMY_ENABLED = True   # master switch: work orders may fire the teacher
+MAX_TEACH_PER_HOUR = 3    # completed teaches allowed in a rolling hour
+TEACH_MIN_CLUSTER = 3     # refusal_cluster count gate for auto-teaching;
+                          # ledger_event orders always stay human
+TEACH_WINDOW_S = 3600     # the rolling hour (the one wall clock on the lane:
+                          # a rate limit is inherently temporal; appetite's
+                          # own refusal window stays positional, no clocks)
+AUTONOMY = "[autonomy] "  # log prefix for every auto-teach action
 
 # Reply prefixes look like "[pylib·bm25 1.23] ...", "[pets] ...",
 # "[kitchen·closed world] ...", "[no wall·bm25] ...", "[no wall] ..."
@@ -116,12 +150,17 @@ class Handler(BaseHTTPRequestHandler):
             # Live: emit() fresh on every request. New work orders are
             # appended to data/appetite_work_orders.jsonl by appetite's own
             # ledger; confirmed candidates drain out of the pending pool, so
-            # a built candidate is never re-emitted.
+            # a built candidate is never re-emitted. "ledger_orders" echoes
+            # that JSONL — a work order stays visible after the ask that
+            # fired it (and after the M11 auto-teach acted on it).
             try:
-                self._send(200, {"work_orders": APPETITE.emit(),
-                                 "status": APPETITE.status()})
+                fresh = APPETITE.emit()
             except Exception as e:  # ledger write failure must not kill the lane
                 self._send(500, {"error": f"appetite failed: {e}"})
+            else:
+                self._send(200, {"work_orders": fresh,
+                                 "ledger_orders": _read_work_orders(),
+                                 "status": APPETITE.status()})
         elif path == "/tense":
             # The tense router's front door: one ask, the tense picks the
             # component. `q` is parsed defensively — anything missing or
@@ -220,10 +259,20 @@ class Handler(BaseHTTPRequestHandler):
                 audit_error = f"audit failed: {e}"
 
         domain, remainder = parse_reply(reply)
+        autonomy = None
         if is_refusal(reply):
             # honest silence -> appetite trigger 1 (noted, not built). The ask
             # travels as its content words, audit's extraction law.
             APPETITE.feed_refusal(LEDGER._content_words(text), "serve")
+            # M11: the governor watches emit() in this same ask's path — a
+            # qualifying refusal_cluster order fires the teacher here. Any
+            # wire failure stays an honest field, never a crash.
+            try:
+                autonomy = maybe_autonomy(text)
+            except Exception as e:
+                log(AUTONOMY + f"autonomy wire crashed: {e}")
+                autonomy = {"taught": False, "admitted": False,
+                            "reason": f"autonomy error: {e}"}
         out = {
             "domain": domain,
             "reply": reply,
@@ -234,6 +283,8 @@ class Handler(BaseHTTPRequestHandler):
             out["error"] = audit_error
         if want_audit:
             out["audit"] = audit_entries
+        if autonomy is not None:
+            out["autonomy"] = autonomy
         if stitch:
             try:
                 smooth, dt = stitcher.smooth(remainder)
@@ -247,6 +298,8 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, out)
         log(f"POST /ask lane={lane} stitch={stitch}"
             + (f" audit={len(audit_entries)}" if audit_entries is not None else "")
+            + (f" autonomy={'taught' if autonomy.get('taught') else 'failed'}"
+               if autonomy else "")
             + f" -> 200 domain={domain} "
             f"({time.perf_counter() - t0:.3f}s)")
 
@@ -260,10 +313,174 @@ LEDGER = audit.CognitiveLedger(FLEET)
 # /appetite emits its work orders. Walls are read-only on disk, so it shares
 # the fleet instead of building its own.
 APPETITE = appetite.Appetite(FLEET)
+# M11: one teacher for the lane's whole life (teacher.py's own flow, reused
+# programmatically — teach() stages the seed, admit() runs the bench gate)
+# plus the rate-limit bookkeeping: wall-clock stamps of COMPLETED teach()
+# runs. appetite's refusal window stays positional; the rate limit is the
+# lane's one temporal measurement.
+TEACHER = teacher.Teacher()
+_TEACH_TIMES = []
+# last autonomy outcome per candidate ("telescope" -> {...}). A repeat ask of
+# an already-worked topic still refuses when the wall never joined, and it
+# then carries that attempt's note instead of silence.
+_AUTONOMY_HISTORY = {}
+
+
+def _read_work_orders(limit=200):
+    """The appetite's own JSONL ledger, parsed, oldest first. emit() only
+    returns orders emitted by THAT call (confirmed candidates drain), so the
+    lane echoes the ledger to keep work orders visible after their ask."""
+    try:
+        with open(appetite.WORK_ORDER_PATH, encoding="utf-8") as f:
+            lines = f.read().splitlines()
+    except OSError:
+        return []
+    out = []
+    for line in lines[-limit:]:
+        try:
+            out.append(json.loads(line))
+        except ValueError:
+            continue  # a torn line never kills the endpoint
+    return out
+
+
+def _sync_fleet_views(fleet):
+    """Point the lane at a rebuilt fleet (a taught wall just joined agents\\)
+    without losing state: the ledger's log and the appetite's feed history
+    live on those objects, so they are re-aimed, not recreated."""
+    global FLEET
+    FLEET = fleet
+    LEDGER.fleet = fleet
+    APPETITE.fleet = fleet
+    APPETITE.pairs = set()
+    for ag in fleet.agents:
+        APPETITE.pairs |= ag.pairs
+
+
+def maybe_autonomy(text):
+    """The M11 governor. Called right after a refusal feed; returns the
+    response's "autonomy" field, or None when this ask produced nothing
+    teachable. Never raises: every failure degrades into an honest field so
+    the lane keeps answering.
+
+    The loop: emit() -> qualifying refusal_cluster order (count >=
+    TEACH_MIN_CLUSTER) -> rate-limit check -> TEACHER.teach() (Qwen4 ->
+    patches -> staged seed) -> TEACHER.admit() (bench gate) -> on PASS the
+    wall joins agents\\ and the fleet is rebuilt in place, so the repeat ask
+    answers. ledger_event orders are never auto-fired."""
+    if not AUTONOMY_ENABLED:
+        return None
+    try:
+        orders = APPETITE.emit()
+    except Exception as e:
+        log(AUTONOMY + f"appetite emit failed: {e}")
+        return None
+
+    first = next((i for i, o in enumerate(orders)
+                  if o["type"] == "refusal_cluster"
+                  and o.get("count", 0) >= TEACH_MIN_CLUSTER), None)
+    for i, o in enumerate(orders):
+        if i == first:
+            continue
+        why = ("left in the ledger — one auto-teach per ask"
+               if (o["type"] == "refusal_cluster"
+                   and o.get("count", 0) >= TEACH_MIN_CLUSTER)
+               else "not auto-teachable — needs a human")
+        log(AUTONOMY + f"work order {o['type']}:{o['object_candidate']} "
+            f"(x{o.get('count')}) {why}")
+    if first is None:
+        # Nothing emitted now — but if this ask names a candidate that was
+        # already worked and whose wall never joined, the honest thing is to
+        # say so again rather than go silent about the autonomy wire.
+        words = set(LEDGER._content_words(text))
+        hit = next((c for c in sorted(_AUTONOMY_HISTORY) if c in words), None)
+        if hit:
+            result = dict(_AUTONOMY_HISTORY[hit])
+            if not (result.get("taught") and result.get("admitted")):
+                result["note"] = (f"'{hit}' was already worked; wall never "
+                                  f"joined — ask still refused honestly")
+                return result
+        return None
+    order = orders[first]
+    candidate = order["object_candidate"]
+    log(AUTONOMY + f"refusal_cluster '{candidate}' x{order['count']} qualifies "
+        f"(min {TEACH_MIN_CLUSTER}) — firing the teacher")
+
+    # rate limit: only teaches completed inside the rolling hour count
+    now = time.time()
+    while _TEACH_TIMES and now - _TEACH_TIMES[0] >= TEACH_WINDOW_S:
+        _TEACH_TIMES.pop(0)
+    if len(_TEACH_TIMES) >= MAX_TEACH_PER_HOUR:
+        log(AUTONOMY + f"rate-limited: {len(_TEACH_TIMES)} teaches in the "
+            f"last hour (max {MAX_TEACH_PER_HOUR}) — '{candidate}' stays "
+            f"in the work-order ledger")
+        result = {"taught": False, "admitted": False,
+                  "reason": (f"rate-limited: {len(_TEACH_TIMES)} teaches in the "
+                             f"last hour (max {MAX_TEACH_PER_HOUR})")}
+        _AUTONOMY_HISTORY[candidate] = result
+        return result
+
+    # teach: Qwen4 proposes the patches (a dead :8201 raises fast and stays
+    # an honest field; a completed teach counts against the rate limit)
+    try:
+        t = TEACHER.teach(text, order["needed_signposts"])
+    except Exception as e:
+        reason = str(e)
+        if "unreachable" in reason.lower():
+            log(AUTONOMY + f"teach failed for '{candidate}' — {reason}")
+            reason = f"qwen4 unreachable: {reason}"
+        else:
+            log(AUTONOMY + f"teach failed for '{candidate}': {reason}")
+        result = {"taught": False, "admitted": False, "reason": reason}
+        _AUTONOMY_HISTORY[candidate] = result
+        return result
+    _TEACH_TIMES.append(time.time())
+    log(AUTONOMY + f"taught '{candidate}': {t['n_patches']} patches staged "
+        f"(model {t['model_used']}, seed {os.path.basename(t['seed_path'])}) "
+        f"— running the admission law")
+
+    # admit: bench scores baseline vs candidate; PASS joins, FAIL quarantines
+    try:
+        v = TEACHER.admit(t["seed_path"])
+    except Exception as e:
+        log(AUTONOMY + f"admission crashed for '{candidate}': {e}")
+        result = {"taught": True, "admitted": False,
+                  "rid_or_seed": t["seed_path"],
+                  "reason": f"admission failed: {e}"}
+        _AUTONOMY_HISTORY[candidate] = result
+        return result
+    if v["admitted"]:
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            _sync_fleet_views(mortar.Fleet())   # the new wall rides the lane
+        log(AUTONOMY + f"ADMITTED '{candidate}': candidate "
+            f"{v['candidate_total'][0]}/{v['candidate_total'][1]} >= gate, "
+            f"route ok — wall joined, fleet now {FLEET.size()} agents")
+        result = {"taught": True, "admitted": True,
+                  "rid_or_seed": t["seed_path"],
+                  "domain": os.path.splitext(
+                      os.path.basename(t["seed_path"]))[0]}
+        _AUTONOMY_HISTORY[candidate] = result
+        return result
+    log(AUTONOMY + f"QUARANTINED '{candidate}': overall_ok={v['overall_ok']} "
+        f"route_ok={v['route_ok']} candidate "
+        f"{v['candidate_total'][0]}/{v['candidate_total'][1]} — seed stays "
+        f"in taught\\, agents\\ untouched")
+    result = {"taught": True, "admitted": False,
+              "rid_or_seed": t["seed_path"],
+              "reason": (f"admission failed: overall_ok={v['overall_ok']} "
+                         f"route_ok={v['route_ok']} candidate "
+                         f"{v['candidate_total'][0]}/{v['candidate_total'][1]}")}
+    _AUTONOMY_HISTORY[candidate] = result
+    return result
+
 
 if __name__ == "__main__":
     log(f"[mortar-serve] fleet ready: {FLEET.size()} agents "
         f"({', '.join(ag.domain for ag in FLEET.agents)})")
+    log(f"[mortar-serve] autonomy: enabled={AUTONOMY_ENABLED} "
+        f"max_teach/hour={MAX_TEACH_PER_HOUR} "
+        f"min_cluster={TEACH_MIN_CLUSTER}")
     log(f"[mortar-serve] listening on {HOST}:{PORT}")
     try:
         HTTPServer((HOST, PORT), Handler).serve_forever()
