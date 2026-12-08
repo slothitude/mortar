@@ -1,0 +1,157 @@
+{
+ "min_observations_for_discovery": 24,
+ "model_version": "organs-v0",
+ "organisms": {
+  "lappy.cpu_load": {
+   "compartment_count": 2,
+   "compartments": [
+    {
+     "candidate_function": null,
+     "compartment_id": "noun:lappy.cpu_load:c1",
+     "confidence": null,
+     "couplings": [],
+     "evidence": [
+      "selected tau 0.15 (k=2 of 8 candidates)",
+      "refined tau 0.15 over N=121 obs (seq 1..121)",
+      "subsample tau agreement 2/3 (even/odd/first80 refits)",
+      "active in 105/121 samples, amplitude 8.45",
+      "basis corr row [1.0, 0.9795] (merge backstop 0.99)",
+      "canon passed 5/5; held-out R2 -0.8210",
+      "held-out R2 -0.8210 outside [0, 1] (the fit is worse than the holdout mean): confidence withheld, not faked",
+      "interpreted: sampling-scale load tracking: the pass-through compartment carrying the instantaneous level (per-sample fluctuation around the operating plateau) | provenance=interpreted (separate from discovery) | source: git_ledger.jsonl positions 15, 30, 32, 36 (the Lappy GPU-server lane) + this record's measured incident windows (seqs 43-48, seqs 69-83) | the collapse CAUSE is not recorded -> UNKNOWN, not invented"
+     ],
+     "latent_dimension": 1,
+     "node_id": "lappy.cpu_load",
+     "response_time": 0.15,
+     "state": null,
+     "status": "confirmed"
+    },
+    {
+     "candidate_function": null,
+     "compartment_id": "noun:lappy.cpu_load:c2",
+     "confidence": null,
+     "couplings": [],
+     "evidence": [
+      "selected tau 1.168 (k=2 of 8 candidates)",
+      "refined tau 1.168 over N=121 obs (seq 1..121)",
+      "subsample tau agreement 2/3 (even/odd/first80 refits)",
+      "active in 106/121 samples, amplitude 8.38",
+      "basis corr row [0.9795, 1.0] (merge backstop 0.99)",
+      "retired: canon failed: useful",
+      "held-out R2 -0.8210 outside [0, 1] (the fit is worse than the holdout mean): confidence withheld, not faked"
+     ],
+     "latent_dimension": 1,
+     "node_id": "lappy.cpu_load",
+     "response_time": 1.167973,
+     "state": null,
+     "status": "retired"
+    }
+   ],
+   "discovery_status": "discovered",
+   "last_updated_seq": 122,
+   "model_confidence": null,
+   "model_version": "organs-v0",
+   "node_id": "lappy.cpu_load",
+   "node_kind": "noun",
+   "observation_count": 122
+  },
+  "lappy.disk": {
+   "compartment_count": 0,
+   "compartments": [],
+   "discovery_status": "discovery_uncertain",
+   "last_updated_seq": 122,
+   "model_confidence": null,
+   "model_version": "organs-v0",
+   "node_id": "lappy.disk",
+   "node_kind": "noun",
+   "observation_count": 122
+  },
+  "lappy.memory": {
+   "compartment_count": 1,
+   "compartments": [
+    {
+     "candidate_function": null,
+     "compartment_id": "noun:lappy.memory:c1",
+     "confidence": null,
+     "couplings": [],
+     "evidence": [
+      "selected tau 0.2538 (k=1 of 8 candidates)",
+      "refined tau 0.2538 over N=121 obs (seq 1..121)",
+      "subsample tau agreement 3/3 (even/odd/first80 refits)",
+      "active in 121/121 samples, amplitude 19",
+      "basis corr row [1.0] (merge backstop 0.99)",
+      "retired: canon failed: useful",
+      "held-out R2 undefined (zero-variance holdout segment): confidence withheld, not faked"
+     ],
+     "latent_dimension": 1,
+     "node_id": "lappy.memory",
+     "response_time": 0.253753,
+     "state": null,
+     "status": "retired"
+    }
+   ],
+   "discovery_status": "discovery_uncertain",
+   "last_updated_seq": 122,
+   "model_confidence": null,
+   "model_version": "organs-v0",
+   "node_id": "lappy.memory",
+   "node_kind": "noun",
+   "observation_count": 122
+  }
+ },
+ "signals": [
+  {
+   "act": "compartment born",
+   "domain": "organs",
+   "obj": "lappy.cpu_load",
+   "payload": {
+    "compartment_id": "noun:lappy.cpu_load:c1",
+    "note": "discovery N=121",
+    "response_time": 0.15
+   },
+   "seq": 0
+  },
+  {
+   "act": "compartment born",
+   "domain": "organs",
+   "obj": "lappy.cpu_load",
+   "payload": {
+    "compartment_id": "noun:lappy.cpu_load:c2",
+    "note": "discovery N=121",
+    "response_time": 1.167973
+   },
+   "seq": 1
+  },
+  {
+   "act": "retired",
+   "domain": "organs",
+   "obj": "lappy.cpu_load",
+   "payload": {
+    "compartment_id": "noun:lappy.cpu_load:c2",
+    "note": "canon applied"
+   },
+   "seq": 2
+  },
+  {
+   "act": "compartment born",
+   "domain": "organs",
+   "obj": "lappy.memory",
+   "payload": {
+    "compartment_id": "noun:lappy.memory:c1",
+    "note": "discovery N=121",
+    "response_time": 0.253753
+   },
+   "seq": 3
+  },
+  {
+   "act": "retired",
+   "domain": "organs",
+   "obj": "lappy.memory",
+   "payload": {
+    "compartment_id": "noun:lappy.memory:c1",
+    "note": "canon applied"
+   },
+   "seq": 4
+  }
+ ]
+}
