@@ -63,6 +63,12 @@ Mortar's gap = TIME and SEQUENCE OF EVENTS. Owner's fix: Godot's signal idea.
   forecasts. LAW EXTENSION: simulated worlds are labeled SIMULATED and
   never blend with the observed ledger (observation ≠ projection). Each
   walk is µs-class — 10,000 futures cost less than one LLM word.
+- TEMPORAL SPLIT LAW (owner, 12-08): "monte carlo for future time, ledger
+  for past." ONE causal graph, two tenses: the Ledger walks it BACKWARD
+  (the past — one history, observed, evidence); the projector walks it
+  FORWARD (the future — N histories, sampled, projection). Same edges,
+  same conditions, opposite directions of time. Neither may impersonate
+  the other.
 
 ## Naming law (owner, 12-08)
 - **MORTAR** — the wall system itself: decider + phrase wall + stitcher.
