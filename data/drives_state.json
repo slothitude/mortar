@@ -1,0 +1,60 @@
+{
+ "feeds": [
+  [
+   [
+    "drone",
+    "battery",
+    "pack",
+    "will",
+    "not",
+    "charge"
+   ],
+   "chat"
+  ],
+  [
+   [
+    "drone",
+    "battery",
+    "swollen"
+   ],
+   "chat"
+  ],
+  [
+   [
+    "drone",
+    "charger",
+    "specs",
+    "mismatched"
+   ],
+   "workshop"
+  ],
+  [
+   [
+    "telescope",
+    "lens",
+    "cleaning"
+   ],
+   "chat"
+  ],
+  [
+   [
+    "telescope",
+    "mount",
+    "wobbles",
+    "tripod"
+   ],
+   "chat"
+  ],
+  [
+   [
+    "fish",
+    "tank",
+    "water",
+    "cloudy"
+   ],
+   "serve"
+  ]
+ ],
+ "version": 1,
+ "window": 12
+}
