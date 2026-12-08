@@ -67,3 +67,57 @@ serve.py process on Lappy: PID 108664 (`python3 serve.py`), log at
   test asks were the only load. Llama.cpp bench lane untouched — no GPU, no
   systemd, no docker touched on Lappy.
 - Anything outside `/home/aaron/mortar/` on Lappy was not modified.
+
+
+---
+
+## REFRESH 2026-12-08 (engine V5 + new walls + audit endpoint)
+
+Server had gone stale (deployed before the V5 anchor, the battery/circuits/solar/git
+walls, and the audit endpoint). Refreshed from Rog by scp, Rog sources untouched
+(copy-only). Nothing outside /home/aaron/mortar/ on Lappy was modified; no systemd,
+no docker, no GPU touched.
+
+### Files copied Rog -> Lappy (/home/aaron/mortar/)
+
+- mortar.py, serve.py, stitcher.py, audit.py, ledger.py, bus.py, react.py, client.py, bench.py
+- agents/*.seed.json + agents/*.sqlite (16 walls: battery, campsite, circuits, cooking,
+  electronics, firstaid, garage, git, kitchen, laundry, music, pets, photo, pylib,
+  solar, workshop)
+- data/tev1_train.jsonl, data/tev1_val.jsonl
+- Skipped by design: fixtures/, __pycache__/, *.log
+
+### Restart (kill by PID -- NOT pkill: pkill -f 'python3 serve.py' matches the ssh
+wrapper's own cmdline and kills the session; this bit us this refresh)
+
+```bash
+pgrep -f 'python3 serve.py'        # note the pids
+kill <pids>
+cd /home/aaron/mortar && nohup python3 serve.py > /home/aaron/mortar/serve.log 2>&1 < /dev/null & disown; sleep 2
+```
+
+### Verification outputs (2026-12-08)
+
+`python C:\Users\aaron\mortar\client.py --agents` -> 16 domains:
+battery, campsite, circuits, cooking, electronics, firstaid, garage, git, kitchen,
+laundry, music, pets, photo, pylib, solar, workshop
+
+`python C:\Users\aaron\mortar\client.py "the dog needs a walk"`:
+
+```
+[pets·bm25 -5.11] The dog is pacing by the door and clearly overdue a walk — keep the lead short near the road and let him sniff along the way; wipe muddy paws off at the mat before he gets to the carpet.
+```
+
+Audit ask via curl:
+
+```
+curl -s http://192.168.0.33:8765/ask -H "Content-Type: application/json" -d '{"text":"encode bytes to base64","audit":true}'
+```
+
+-> domain pylib; response includes "audit": true as an array with 60 entries
+   (first entry: {"etype": "question", "note": "ask: 'encode bytes to base64'",
+   "based_on": 0}).
+
+Health (`curl -s http://192.168.0.33:8765/health`): {"ok": true, "agents": 16,
+"domains": [battery, campsite, circuits, cooking, electronics, firstaid, garage,
+git, kitchen, laundry, music, pets, photo, pylib, solar, workshop]}

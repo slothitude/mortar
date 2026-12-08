@@ -110,11 +110,21 @@ Known limit (honest): everyday nouns that are also library object names
 (generator, thread, socket) can still collide — noun-collision corpus
 expansion before trusting 100%-class numbers.
 
+## M7 — composition DEMONSTRATED (12-08, the reviewer's challenge answered)
+Baseline measured → compose v0 honestly refused (lexical boundary) →
+relationships.py traversal crossed it: 5-edge causal chain across 3
+independent walls (solar.charge-controller →supplies→ appliance-priority
+→adds-branch-to→ circuit.load →raises→ overload →cuts→ battery.charging
+→trips→ disconnecting), wall-evidenced per step, 5 unverified edge
+conditions stated separately. Honest limits: hand-authored edges, one
+world-triple, conditions unverified (0 checked). Next: auto-mined edges,
+more worlds, condition checking against the ledger's observations.
+
 ## M6 — Mortar for the languages (owner direction 12-08)
 "the mortar of python/c/java" — language docs as walls: pylib proved the
-pattern (real stdlib docstrings, rank −19 answers). C from Lappy man3 pages,
-Java from JDK javadoc (src.zip) — both lanes bench-gated (admission law:
-< 90% or route regressions → fixtures/ quarantine).
+pattern (real stdlib docstrings, rank −19 answers). C ADMITTED (618 patches
+from 596 man pages, bench 92.5%); Java mined (3,678 JDK-25 patches) and
+banked in fixtures pending governance.
 
 ## M1+ (not started, need owner word)
 - tev1 verifier (M3 spec above) — now confirmed needed on REAL corpus too:
