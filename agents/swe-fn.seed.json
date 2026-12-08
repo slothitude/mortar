@@ -1,7 +1,7 @@
 {
  "domain": "swe-fn",
  "mined_by": "function_miner",
- "mined_at_sha": "82b23c95230a6f6ee55b7a68e8bc7c30b8e8cdfb",
+ "mined_at_sha": "e9df7cdaefea46ff14f4933bfa5e650f3259251c",
  "patches": [
   {
    "object": "appetite._path_nodes",
@@ -10,7 +10,10 @@
     "path",
     "nodes",
     "appetite",
-    "appetite.py"
+    "appetite.py",
+    "first",
+    "src",
+    "dst"
    ],
    "action": "start",
    "action_keywords": [
@@ -30,7 +33,11 @@
     "label",
     "appetite",
     "appetite.py",
-    "nodes"
+    "nodes",
+    "names",
+    "rel",
+    "join",
+    "rels"
    ],
    "action": "compose",
    "action_keywords": [
@@ -52,7 +59,15 @@
     "appetite",
     "appetite.py",
     "fleet",
-    "pairs"
+    "pairs",
+    "reply",
+    "refusal",
+    "complete",
+    "ask",
+    "bm25",
+    "missing",
+    "act",
+    "obj"
    ],
    "action": "resolve",
    "action_keywords": [
@@ -72,7 +87,15 @@
     "appetite.py",
     "fleet",
     "threshold",
-    "window"
+    "window",
+    "thin",
+    "refusals",
+    "evidence",
+    "cluster",
+    "orders",
+    "refusal",
+    "needed",
+    "events"
    ],
    "action": "trigger",
    "action_keywords": [
@@ -97,7 +120,12 @@
     "act",
     "note",
     "data",
-    "based_on"
+    "based_on",
+    "based",
+    "matches",
+    "pattern",
+    "init",
+    "items"
    ],
    "action": "signal",
    "action_keywords": [
@@ -118,7 +146,15 @@
     "ledger",
     "audit",
     "audit.py",
-    "fleet"
+    "fleet",
+    "needs",
+    "trail",
+    "win",
+    "anchor",
+    "emit",
+    "winner",
+    "candidate",
+    "near"
    ],
    "action": "run",
    "action_keywords": [
@@ -138,7 +174,9 @@
     "domain",
     "bench",
     "bench.py",
-    "reply"
+    "reply",
+    "group",
+    "dom"
    ],
    "action": "parse",
    "action_keywords": [
@@ -158,7 +196,11 @@
     "domain",
     "bench",
     "bench.py",
-    "out"
+    "out",
+    "search",
+    "wall",
+    "bm25",
+    "group"
    ],
    "action": "parse",
    "action_keywords": [
@@ -177,7 +219,14 @@
     "load",
     "fleet",
     "bench",
-    "bench.py"
+    "bench.py",
+    "string",
+    "mortar",
+    "getvalue",
+    "contextlib",
+    "redirect",
+    "buf",
+    "stdout"
    ],
    "action": "load",
    "action_keywords": [
@@ -199,7 +248,15 @@
     "bench_collision",
     "bench_collision.py",
     "fleet",
-    "text"
+    "text",
+    "passing",
+    "rank",
+    "wall",
+    "stitch",
+    "search",
+    "coverage",
+    "floor",
+    "gate"
    ],
    "action": "replay",
    "action_keywords": [
@@ -217,7 +274,14 @@
     "classify",
     "bench_collision",
     "bench_collision.py",
-    "reply"
+    "reply",
+    "pylib",
+    "toy",
+    "silent",
+    "split",
+    "wall",
+    "dom",
+    "strip"
    ],
    "action": "use",
    "action_keywords": [
@@ -238,7 +302,14 @@
     "domain",
     "obj",
     "act",
-    "payload"
+    "payload",
+    "time",
+    "matches",
+    "pattern",
+    "init",
+    "localtime",
+    "strftime",
+    "items"
    ],
    "action": "signal",
    "action_keywords": [
@@ -258,7 +329,15 @@
     "bus",
     "bus.py",
     "name",
-    "steps"
+    "steps",
+    "step",
+    "signal",
+    "emit",
+    "done",
+    "event",
+    "matches",
+    "ask",
+    "time"
    ],
    "action": "run",
    "action_keywords": [
@@ -280,7 +359,15 @@
     "c_miner",
     "c_miner.py",
     "cmd",
-    "timeout"
+    "timeout",
+    "runtime",
+    "ssh",
+    "error",
+    "failed",
+    "subprocess",
+    "replace",
+    "returncode",
+    "stderr"
    ],
    "action": "run",
    "action_keywords": [
@@ -299,7 +386,12 @@
     "list",
     "pages",
     "c_miner",
-    "c_miner.py"
+    "c_miner.py",
+    "run",
+    "splitlines",
+    "endswith",
+    "out",
+    "strip"
    ],
    "action": "use",
    "action_keywords": [
@@ -319,7 +411,15 @@
     "batch",
     "c_miner",
     "c_miner.py",
-    "names"
+    "names",
+    "man",
+    "cat",
+    "run",
+    "inner",
+    "dev",
+    "echo",
+    "page",
+    "done"
    ],
    "action": "fetch",
    "action_keywords": [
@@ -339,7 +439,15 @@
     "pages",
     "c_miner",
     "c_miner.py",
-    "all_names"
+    "all_names",
+    "chosen",
+    "names",
+    "page",
+    "priority",
+    "noise",
+    "cap",
+    "seen",
+    "prefixes"
    ],
    "action": "select",
    "action_keywords": [
@@ -356,7 +464,15 @@
     "unwrap",
     "c_miner",
     "c_miner.py",
-    "lines"
+    "lines",
+    "line",
+    "raw",
+    "box",
+    "search",
+    "rstrip",
+    "sub",
+    "join",
+    "append"
    ],
    "action": "join",
    "action_keywords": [
@@ -375,7 +491,15 @@
     "junk",
     "c_miner",
     "c_miner.py",
-    "clause"
+    "clause",
+    "box",
+    "search",
+    "words",
+    "see",
+    "isalnum",
+    "alpha",
+    "isalpha",
+    "dateish"
    ],
    "action": "use",
    "action_keywords": [
@@ -394,7 +518,15 @@
     "from",
     "c_miner",
     "c_miner.py",
-    "paras"
+    "paras",
+    "junk",
+    "sub",
+    "part",
+    "seen",
+    "split",
+    "para",
+    "append",
+    "sent"
    ],
    "action": "use",
    "action_keywords": [
@@ -413,7 +545,15 @@
     "page",
     "c_miner",
     "c_miner.py",
-    "text"
+    "text",
+    "description",
+    "sections",
+    "line",
+    "order",
+    "section",
+    "get",
+    "sub",
+    "group"
    ],
    "action": "parse",
    "action_keywords": [
@@ -433,7 +573,15 @@
     "stem",
     "c_miner",
     "c_miner.py",
-    "tok"
+    "tok",
+    "verbs",
+    "tried",
+    "cand",
+    "ing",
+    "ies",
+    "suf",
+    "append",
+    "endswith"
    ],
    "action": "use",
    "action_keywords": [
@@ -451,7 +599,8 @@
     "tokens",
     "c_miner",
     "c_miner.py",
-    "clause"
+    "clause",
+    "split"
    ],
    "action": "use",
    "action_keywords": [
@@ -471,7 +620,15 @@
     "for",
     "c_miner",
     "c_miner.py",
-    "clauses"
+    "clauses",
+    "gen",
+    "keyword",
+    "most",
+    "stem",
+    "cap",
+    "ing",
+    "split",
+    "rstrip"
    ],
    "action": "use",
    "action_keywords": [
@@ -494,7 +651,15 @@
     "name",
     "members",
     "desc_clauses",
-    "sub_names"
+    "sub_names",
+    "verb",
+    "counts",
+    "tokens",
+    "stem",
+    "most",
+    "act",
+    "names",
+    "clauses"
    ],
    "action": "use",
    "action_keywords": [
@@ -517,7 +682,15 @@
     "c_miner.py",
     "name",
     "members",
-    "desc_line"
+    "desc_line",
+    "keyword",
+    "block",
+    "tokens",
+    "cap",
+    "line",
+    "append",
+    "isdigit",
+    "kws"
    ],
    "action": "build",
    "action_keywords": [
@@ -540,7 +713,15 @@
     "name",
     "text",
     "buckets",
-    "stats"
+    "stats",
+    "primary",
+    "keys",
+    "line",
+    "sections",
+    "keep",
+    "clauses",
+    "pages",
+    "texts"
    ],
    "action": "mine",
    "action_keywords": [
@@ -565,7 +746,15 @@
     "act",
     "lead",
     "clauses",
-    "subs"
+    "subs",
+    "ordered",
+    "scored",
+    "kept",
+    "verb",
+    "clause",
+    "primary",
+    "tokens",
+    "stem"
    ],
    "action": "mine",
    "action_keywords": [
@@ -584,7 +773,15 @@
     "c_miner",
     "c_miner.py",
     "pages",
-    "fetch"
+    "fetch",
+    "page",
+    "time",
+    "batch",
+    "buckets",
+    "stats",
+    "line",
+    "texts",
+    "miner"
    ],
    "action": "mine",
    "action_keywords": [
@@ -603,7 +800,15 @@
     "seed",
     "c_miner",
     "c_miner.py",
-    "buckets"
+    "buckets",
+    "clauses",
+    "keywords",
+    "action",
+    "patches",
+    "domain",
+    "act",
+    "signposts",
+    "obj"
    ],
    "action": "build",
    "action_keywords": [
@@ -620,7 +825,15 @@
     "validate",
     "c_miner",
     "c_miner.py",
-    "seed_path"
+    "seed_path",
+    "engine",
+    "gate",
+    "ask",
+    "agent",
+    "rank",
+    "hit",
+    "stitched",
+    "time"
    ],
    "action": "validate",
    "action_keywords": [
@@ -638,7 +851,15 @@
     "build",
     "bank",
     "calibration",
-    "calibration.py"
+    "calibration.py",
+    "truth",
+    "facts",
+    "chain",
+    "expected",
+    "write",
+    "scenarios",
+    "json",
+    "source"
    ],
    "action": "build",
    "action_keywords": [
@@ -655,7 +876,12 @@
     "_loads",
     "loads",
     "calibration",
-    "calibration.py"
+    "calibration.py",
+    "load",
+    "watts",
+    "endswith",
+    "startswith",
+    "items"
    ],
    "action": "load",
    "action_keywords": [
@@ -672,7 +898,13 @@
     "evaluate",
     "calibration",
     "calibration.py",
-    "scenario"
+    "scenario",
+    "check",
+    "link",
+    "facts",
+    "chain",
+    "checks",
+    "get"
    ],
    "action": "resolve",
    "action_keywords": [
@@ -691,7 +923,8 @@
     "mortar",
     "error",
     "client",
-    "client.py"
+    "client.py",
+    "runtime"
    ],
    "action": "answer",
    "action_keywords": [
@@ -712,7 +945,15 @@
     "client.py",
     "host",
     "port",
-    "timeout"
+    "timeout",
+    "http",
+    "create",
+    "python",
+    "serve",
+    "cannot",
+    "start",
+    "mortar",
+    "socket"
    ],
    "action": "open",
    "action_keywords": [
@@ -735,7 +976,15 @@
     "method",
     "path",
     "body",
-    "headers"
+    "headers",
+    "http",
+    "status",
+    "raw",
+    "python",
+    "read",
+    "mortar",
+    "dropped",
+    "serve"
    ],
    "action": "decode",
    "action_keywords": [
@@ -758,7 +1007,15 @@
     "stitch",
     "host",
     "port",
-    "timeout"
+    "timeout",
+    "default",
+    "encode",
+    "keyword",
+    "mortar",
+    "shape",
+    "bm25",
+    "reply",
+    "post"
    ],
    "action": "use",
    "action_keywords": [
@@ -778,7 +1035,15 @@
     "client.py",
     "host",
     "port",
-    "timeout"
+    "timeout",
+    "default",
+    "shape",
+    "mortar",
+    "request",
+    "error",
+    "close",
+    "get",
+    "conn"
    ],
    "action": "patch",
    "action_keywords": [
@@ -799,7 +1064,11 @@
     "words",
     "compose",
     "compose.py",
-    "text"
+    "text",
+    "mortar",
+    "stopwords",
+    "findall",
+    "lower"
    ],
    "action": "use",
    "action_keywords": [
@@ -818,7 +1087,8 @@
     "word",
     "forms",
     "compose",
-    "compose.py"
+    "compose.py",
+    "rstrip"
    ],
    "action": "match",
    "action_keywords": [
@@ -840,7 +1110,12 @@
     "compose.py",
     "agent",
     "obj",
-    "act"
+    "act",
+    "update",
+    "keywords",
+    "get",
+    "split",
+    "lower"
    ],
    "action": "use",
    "action_keywords": [
@@ -860,7 +1135,8 @@
     "anchors",
     "compose",
     "compose.py",
-    "word"
+    "word",
+    "forms"
    ],
    "action": "use",
    "action_keywords": [
@@ -880,7 +1156,11 @@
     "compose",
     "compose.py",
     "agent",
-    "word"
+    "word",
+    "region",
+    "pairs",
+    "act",
+    "obj"
    ],
    "action": "patch",
    "action_keywords": [
@@ -903,7 +1183,15 @@
     "agent",
     "obj",
     "act",
-    "words"
+    "words",
+    "word",
+    "doc",
+    "forms",
+    "where",
+    "wall",
+    "action",
+    "split",
+    "row"
    ],
    "action": "use",
    "action_keywords": [
@@ -921,7 +1209,15 @@
     "compose",
     "compose.py",
     "question",
-    "fleet"
+    "fleet",
+    "noun",
+    "anchors",
+    "probe",
+    "net",
+    "admitted",
+    "glue",
+    "region",
+    "fragments"
    ],
    "action": "compose",
    "action_keywords": [
@@ -941,7 +1237,13 @@
     "query",
     "coverage",
     "coverage.py",
-    "text"
+    "text",
+    "terms",
+    "isalnum",
+    "replace",
+    "split",
+    "join",
+    "lower"
    ],
    "action": "search",
    "action_keywords": [
@@ -961,7 +1263,11 @@
     "words",
     "coverage",
     "coverage.py",
-    "text"
+    "text",
+    "token",
+    "stopwords",
+    "findall",
+    "lower"
    ],
    "action": "use",
    "action_keywords": [
@@ -979,7 +1285,15 @@
     "coverage",
     "coverage.py",
     "con",
-    "text"
+    "text",
+    "query",
+    "where",
+    "rank",
+    "fts",
+    "token",
+    "doc",
+    "limit",
+    "order"
    ],
    "action": "score",
    "action_keywords": [
@@ -999,7 +1313,11 @@
     "line",
     "coverage",
     "coverage.py",
-    "vals"
+    "vals",
+    "statistics",
+    "median",
+    "p25",
+    "p75"
    ],
    "action": "use",
    "action_keywords": [
@@ -1016,7 +1334,10 @@
     "hist",
     "coverage",
     "coverage.py",
-    "vals"
+    "vals",
+    "join",
+    "append",
+    "out"
    ],
    "action": "use",
    "action_keywords": [
@@ -1028,13 +1349,328 @@
    ]
   },
   {
+   "object": "earth_quat.qmul",
+   "object_keywords": [
+    "qmul",
+    "earth_quat",
+    "earth_quat.py"
+   ],
+   "action": "apply",
+   "action_keywords": [
+    "apply"
+   ],
+   "signposts": [
+    "hamilton product a*b (apply a first, then b, to a vector)",
+    "takes a, b; returns a tuple"
+   ]
+  },
+  {
+   "object": "earth_quat.qconj",
+   "object_keywords": [
+    "qconj",
+    "earth_quat",
+    "earth_quat.py"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes q; returns a tuple"
+   ]
+  },
+  {
+   "object": "earth_quat.qnorm",
+   "object_keywords": [
+    "qnorm",
+    "earth_quat",
+    "earth_quat.py",
+    "math",
+    "sqrt"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes q; returns a value",
+    "calls sqrt"
+   ]
+  },
+  {
+   "object": "earth_quat.q_inverse",
+   "object_keywords": [
+    "q_inverse",
+    "inverse",
+    "earth_quat",
+    "earth_quat.py",
+    "qconj"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "unit quaternion: inverse = conjugate (general form: conj / |q|^2)",
+    "takes q; returns a tuple",
+    "calls qconj"
+   ]
+  },
+  {
+   "object": "earth_quat.qrot",
+   "object_keywords": [
+    "qrot",
+    "earth_quat",
+    "earth_quat.py",
+    "inverse",
+    "qmul"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "q = q v q^-1 — rotate the 3-vector v by unit quaternion q",
+    "takes q, v; returns a tuple",
+    "calls qmul, q_inverse"
+   ]
+  },
+  {
+   "object": "earth_quat.q_axis",
+   "object_keywords": [
+    "q_axis",
+    "axis",
+    "earth_quat",
+    "earth_quat.py",
+    "radians",
+    "math",
+    "sin",
+    "sqrt",
+    "cos"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "axis-angle unit quaternion (axis need not be unit)",
+    "takes axis, radians; returns a tuple",
+    "calls sqrt, sin, cos"
+   ]
+  },
+  {
+   "object": "earth_quat.q_axis_deg",
+   "object_keywords": [
+    "q_axis_deg",
+    "axis",
+    "deg",
+    "earth_quat",
+    "earth_quat.py",
+    "degrees",
+    "math",
+    "radians"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes axis, degrees; returns a value",
+    "calls q_axis, radians"
+   ]
+  },
+  {
+   "object": "earth_quat._unit3",
+   "object_keywords": [
+    "_unit3",
+    "unit3",
+    "earth_quat",
+    "earth_quat.py",
+    "math",
+    "sqrt"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes v; returns a tuple",
+    "calls sqrt"
+   ]
+  },
+  {
+   "object": "earth_quat._cross",
+   "object_keywords": [
+    "_cross",
+    "cross",
+    "earth_quat",
+    "earth_quat.py"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes a, b; returns a tuple"
+   ]
+  },
+  {
+   "object": "earth_quat._dot3",
+   "object_keywords": [
+    "_dot3",
+    "dot3",
+    "earth_quat",
+    "earth_quat.py"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes a, b; returns a value"
+   ]
+  },
+  {
+   "object": "earth_quat._perpendicular",
+   "object_keywords": [
+    "_perpendicular",
+    "perpendicular",
+    "earth_quat",
+    "earth_quat.py",
+    "dot3",
+    "unit3"
+   ],
+   "action": "align",
+   "action_keywords": [
+    "align"
+   ],
+   "signposts": [
+    "unit axis perpendicular to u (least-aligned coordinate axis)",
+    "takes u; returns a value",
+    "calls _unit3, abs, _dot3"
+   ]
+  },
+  {
+   "object": "earth_quat.q_between",
+   "object_keywords": [
+    "q_between",
+    "between",
+    "earth_quat",
+    "earth_quat.py",
+    "cross",
+    "axis",
+    "math",
+    "perpendicular",
+    "dot3",
+    "unit3",
+    "atan2",
+    "sqrt"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "the preposition from position a to position b",
+    "takes a, b; returns a value",
+    "calls _cross, sqrt, _dot3, q_axis, _unit3"
+   ]
+  },
+  {
+   "object": "earth_quat.boat3d",
+   "object_keywords": [
+    "boat3d",
+    "earth_quat",
+    "earth_quat.py",
+    "position",
+    "battery",
+    "prototype",
+    "solar",
+    "rotation",
+    "priority",
+    "appliance",
+    "charging"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes no arguments; returns a tuple",
+    "calls derive_position"
+   ]
+  },
+  {
+   "object": "earth_quat.lift",
+   "object_keywords": [
+    "lift",
+    "earth_quat",
+    "earth_quat.py",
+    "pos"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "a star-derived fix lifted into 3-space on the boat's keel plane",
+    "takes pos; returns a tuple"
+   ]
+  },
+  {
+   "object": "earth_quat.rot_x",
+   "object_keywords": [
+    "rot_x",
+    "rot",
+    "earth_quat",
+    "earth_quat.py",
+    "deg",
+    "math",
+    "sin",
+    "cos",
+    "radians"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes p, deg; returns a tuple",
+    "calls radians, cos, sin"
+   ]
+  },
+  {
+   "object": "earth_quat.rot_z",
+   "object_keywords": [
+    "rot_z",
+    "rot",
+    "earth_quat",
+    "earth_quat.py",
+    "deg",
+    "math",
+    "sin",
+    "cos",
+    "radians"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes p, deg; returns a tuple",
+    "calls radians, cos, sin"
+   ]
+  },
+  {
    "object": "edge_miner._tokens",
    "object_keywords": [
     "_tokens",
     "tokens",
     "edge_miner",
     "edge_miner.py",
-    "text"
+    "text",
+    "findall",
+    "lower"
    ],
    "action": "use",
    "action_keywords": [
@@ -1051,7 +1687,12 @@
     "_stem",
     "stem",
     "edge_miner",
-    "edge_miner.py"
+    "edge_miner.py",
+    "stripped",
+    "ing",
+    "suf",
+    "ttpgnmdb",
+    "endswith"
    ],
    "action": "use",
    "action_keywords": [
@@ -1069,7 +1710,8 @@
     "_canon",
     "canon",
     "edge_miner",
-    "edge_miner.py"
+    "edge_miner.py",
+    "endswith"
    ],
    "action": "use",
    "action_keywords": [
@@ -1087,7 +1729,9 @@
     "_loose",
     "loose",
     "edge_miner",
-    "edge_miner.py"
+    "edge_miner.py",
+    "canon",
+    "stem"
    ],
    "action": "match",
    "action_keywords": [
@@ -1107,7 +1751,10 @@
     "forms",
     "edge_miner",
     "edge_miner.py",
-    "stem"
+    "stem",
+    "ing",
+    "aeiou",
+    "endswith"
    ],
    "action": "use",
    "action_keywords": [
@@ -1126,7 +1773,12 @@
     "verb",
     "edge_miner",
     "edge_miner.py",
-    "toks"
+    "toks",
+    "tier",
+    "hit",
+    "stem",
+    "tokens",
+    "get"
    ],
    "action": "use",
    "action_keywords": [
@@ -1144,7 +1796,15 @@
     "Vocab",
     "vocab",
     "edge_miner",
-    "edge_miner.py"
+    "edge_miner.py",
+    "weight",
+    "rare",
+    "key",
+    "canon",
+    "head",
+    "node",
+    "doc",
+    "loose"
    ],
    "action": "use",
    "action_keywords": [
@@ -1165,7 +1825,15 @@
     "and",
     "patches",
     "edge_miner",
-    "edge_miner.py"
+    "edge_miner.py",
+    "tokens",
+    "node",
+    "seed",
+    "action",
+    "seeds",
+    "keywords",
+    "json",
+    "get"
    ],
    "action": "load",
    "action_keywords": [
@@ -1186,7 +1854,15 @@
     "edge_miner.py",
     "vocab",
     "node",
-    "seed_name"
+    "seed_name",
+    "verb",
+    "subject",
+    "first",
+    "pronoun",
+    "dst",
+    "tokens",
+    "score",
+    "condition"
    ],
    "action": "use",
    "action_keywords": [
@@ -1208,7 +1884,15 @@
     "edge_miner",
     "edge_miner.py",
     "vocab",
-    "patches"
+    "patches",
+    "pair",
+    "ranked",
+    "order",
+    "kept",
+    "seed",
+    "clause",
+    "seeded",
+    "dst"
    ],
    "action": "mine",
    "action_keywords": [
@@ -1227,7 +1911,15 @@
     "edge_miner",
     "edge_miner.py",
     "vocab",
-    "patches"
+    "patches",
+    "relates",
+    "edges",
+    "pair",
+    "verb",
+    "node",
+    "first",
+    "strength",
+    "dst"
    ],
    "action": "mine",
    "action_keywords": [
@@ -1246,7 +1938,15 @@
     "validate",
     "edge_miner",
     "edge_miner.py",
-    "mined"
+    "mined",
+    "hand",
+    "pair",
+    "world",
+    "table",
+    "hits",
+    "edges",
+    "pairs",
+    "hit"
    ],
    "action": "validate",
    "action_keywords": [
@@ -1258,11 +1958,805 @@
    ]
   },
   {
+   "object": "function_miner.name_parts",
+   "object_keywords": [
+    "name_parts",
+    "name",
+    "parts",
+    "function_miner",
+    "function_miner.py",
+    "miner",
+    "part",
+    "split",
+    "extend",
+    "mminer",
+    "humanize",
+    "out"
+   ],
+   "action": "carry",
+   "action_keywords": [
+    "carry",
+    "carrygovernor"
+   ],
+   "signposts": [
+    "carrygovernor -> [carry, governor]; run_baseline -> [run, baseline]",
+    "takes name; returns out",
+    "calls split, extend, humanize"
+   ]
+  },
+  {
+   "object": "function_miner.fn_verb_stem",
+   "object_keywords": [
+    "fn_verb_stem",
+    "verb",
+    "stem",
+    "function_miner",
+    "function_miner.py",
+    "tok",
+    "lexicon",
+    "tried",
+    "cand",
+    "ing",
+    "suf",
+    "endswith"
+   ],
+   "action": "join",
+   "action_keywords": [
+    "join",
+    "joined"
+   ],
+   "signposts": [
+    "miner.verb_stem over the joined lexicon (prose verbs + fn_verbs)",
+    "takes tok; returns a NoneType",
+    "calls endswith, len"
+   ]
+  },
+  {
+   "object": "function_miner.is_informative",
+   "object_keywords": [
+    "is_informative",
+    "informative",
+    "function_miner",
+    "function_miner.py",
+    "name",
+    "stripped",
+    "parts",
+    "verb",
+    "generic",
+    "stem",
+    "names",
+    "lower",
+    "strip"
+   ],
+   "action": "signal",
+   "action_keywords": [
+    "signal"
+   ],
+   "signposts": [
+    "the name alone carries signal",
+    "takes name; returns a value",
+    "calls name_parts, any, lower, len, fn_verb_stem"
+   ]
+  },
+  {
+   "object": "function_miner.action_for",
+   "object_keywords": [
+    "action_for",
+    "action",
+    "for",
+    "function_miner",
+    "function_miner.py",
+    "name",
+    "doc_first_line",
+    "verb",
+    "stem",
+    "first",
+    "doc",
+    "parts",
+    "line",
+    "tok",
+    "findall"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "the name's own verb tokens, then the docstring first line's first verb, then miner's use fallback",
+    "takes name, doc_first_line; returns a str",
+    "calls name_parts, fn_verb_stem, findall, lower"
+   ]
+  },
+  {
+   "object": "function_miner.arg_names",
+   "object_keywords": [
+    "arg_names",
+    "arg",
+    "names",
+    "function_miner",
+    "function_miner.py",
+    "node",
+    "args",
+    "kwonlyargs"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes node; returns a value",
+    "calls list"
+   ]
+  },
+  {
+   "object": "function_miner._elt_name",
+   "object_keywords": [
+    "_elt_name",
+    "elt",
+    "name",
+    "function_miner",
+    "function_miner.py",
+    "ast",
+    "attribute",
+    "attr"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes e; returns a NoneType",
+    "calls isinstance"
+   ]
+  },
+  {
+   "object": "function_miner.returns_desc",
+   "object_keywords": [
+    "returns_desc",
+    "returns",
+    "desc",
+    "function_miner",
+    "function_miner.py",
+    "node",
+    "walk",
+    "ast",
+    "names",
+    "value",
+    "name",
+    "constant",
+    "values",
+    "join"
+   ],
+   "action": "return",
+   "action_keywords": [
+    "return",
+    "returns"
+   ],
+   "signposts": [
+    "honest return shape from the body (first value-return wins)",
+    "takes node; returns a str",
+    "calls any, walk, isinstance, _elt_name, join"
+   ]
+  },
+  {
+   "object": "function_miner.signature_clause",
+   "object_keywords": [
+    "signature_clause",
+    "signature",
+    "clause",
+    "function_miner",
+    "function_miner.py",
+    "node",
+    "kind",
+    "returns",
+    "more",
+    "takes",
+    "names",
+    "function",
+    "ast",
+    "constructor",
+    "init"
+   ],
+   "action": "return",
+   "action_keywords": [
+    "return",
+    "returns",
+    "returns_desc"
+   ],
+   "signposts": [
+    "args/returns clause straight off the signature and body",
+    "takes node, kind; returns a value",
+    "calls arg_names, next, join, len, returns_desc"
+   ]
+  },
+  {
+   "object": "function_miner.body_clause",
+   "object_keywords": [
+    "body_clause",
+    "body",
+    "clause",
+    "function_miner",
+    "function_miner.py",
+    "node",
+    "kind",
+    "own_name",
+    "raises",
+    "calls",
+    "methods",
+    "call",
+    "parts",
+    "ast",
+    "function",
+    "walk"
+   ],
+   "action": "raise",
+   "action_keywords": [
+    "raise",
+    "raised"
+   ],
+   "signposts": [
+    "raised exceptions, key calls, class methods",
+    "takes node, kind, own_name; returns a value",
+    "calls walk, set, add, isinstance, append"
+   ]
+  },
+  {
+   "object": "function_miner.summary_clause",
+   "object_keywords": [
+    "summary_clause",
+    "summary",
+    "clause",
+    "function_miner",
+    "function_miner.py",
+    "doc",
+    "first",
+    "clauses",
+    "markup",
+    "miner",
+    "sub",
+    "words",
+    "split",
+    "mminer"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "first informative docstring clause (miner's own shaping)",
+    "takes doc; returns a str",
+    "calls doc_clauses, next, lower, len, strip"
+   ]
+  },
+  {
+   "object": "function_miner.module_imports",
+   "object_keywords": [
+    "module_imports",
+    "module",
+    "imports",
+    "function_miner",
+    "function_miner.py",
+    "tree",
+    "root",
+    "walk",
+    "ast",
+    "names",
+    "name",
+    "split",
+    "asname",
+    "out"
+   ],
+   "action": "import",
+   "action_keywords": [
+    "import"
+   ],
+   "signposts": [
+    "module root} for every import in the file — read-only context telling body-keyword mining which module names the body actually exercises (json/random/os stay",
+    "takes tree; returns out",
+    "calls walk, isinstance, split"
+   ]
+  },
+  {
+   "object": "function_miner.prose_tokens",
+   "object_keywords": [
+    "prose_tokens",
+    "prose",
+    "tokens",
+    "function_miner",
+    "function_miner.py",
+    "tree",
+    "docstring",
+    "function",
+    "ast",
+    "walk",
+    "doc",
+    "parts",
+    "module",
+    "string"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "the repo's own prose vocabulary, counted",
+    "takes tree; returns out",
+    "calls Counter, walk, isinstance, findall, get_docstring"
+   ]
+  },
+  {
+   "object": "function_miner.prose_weight",
+   "object_keywords": [
+    "prose_weight",
+    "prose",
+    "weight",
+    "function_miner",
+    "function_miner.py",
+    "ptf",
+    "floor",
+    "half"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "prose_floor at zero prose occurrences, full weight once the repo's own docstrings say the token often enough",
+    "takes ptf; returns a value"
+   ]
+  },
+  {
+   "object": "function_miner.body_candidates",
+   "object_keywords": [
+    "body_candidates",
+    "body",
+    "candidates",
+    "function_miner",
+    "function_miner.py",
+    "node",
+    "imports",
+    "call",
+    "walk",
+    "assign",
+    "function",
+    "load",
+    "string",
+    "pos",
+    "ast"
+   ],
+   "action": "patch",
+   "action_keywords": [
+    "patch",
+    "patch's"
+   ],
+   "signposts": [
+    "the patch's own vocabulary, mined from the body — the words an issue about this code actually collides with (\"handler\" issues say ask/audit/http",
+    "takes node, imports; returns a value",
+    "calls set, walk, sorted, name_parts, isinstance"
+   ]
+  },
+  {
+   "object": "function_miner.rank_body_keywords",
+   "object_keywords": [
+    "rank_body_keywords",
+    "rank",
+    "body",
+    "keywords",
+    "function_miner",
+    "function_miner.py",
+    "patches",
+    "prose_tf",
+    "prose",
+    "weight",
+    "added",
+    "scored",
+    "log",
+    "math",
+    "keyword",
+    "cap"
+   ],
+   "action": "patch",
+   "action_keywords": [
+    "patch",
+    "patches"
+   ],
+   "signposts": [
+    "per-patch body candidates -> the final body_kw_cap keywords, scored with the wall's own ranking law — lucene bm25 idf x tf saturation, then the graded prose prior",
+    "takes patches, prose_tf; returns none",
+    "calls len, sorted, get, append, prose_weight"
+   ]
+  },
+  {
+   "object": "function_miner.object_keywords",
+   "object_keywords": [
+    "object_keywords",
+    "object",
+    "keywords",
+    "function_miner",
+    "function_miner.py",
+    "name",
+    "modname",
+    "stem",
+    "path",
+    "node",
+    "kind",
+    "args",
+    "function",
+    "parts",
+    "names",
+    "ast",
+    "body",
+    "keyword",
+    "cap"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "v1 keyword shape (name/module/path/args, still capped at 12)",
+    "takes name, modname, stem, path, node, kind; returns out",
+    "calls next, name_parts, split, append, len"
+   ]
+  },
+  {
+   "object": "function_miner.make_patch",
+   "object_keywords": [
+    "make_patch",
+    "make",
+    "patch",
+    "function_miner",
+    "function_miner.py",
+    "modname",
+    "path",
+    "node",
+    "imports",
+    "summary",
+    "candidates",
+    "clause",
+    "signature",
+    "docstring",
+    "doc",
+    "signpost",
+    "first"
+   ],
+   "action": "make",
+   "action_keywords": [
+    "make"
+   ],
+   "signposts": [
+    "takes modname, path, node, imports; returns a value",
+    "calls next, action_for, get_docstring, splitext, isinstance"
+   ]
+  },
+  {
+   "object": "function_miner.tracked_py",
+   "object_keywords": [
+    "tracked_py",
+    "tracked",
+    "function_miner",
+    "function_miner.py",
+    "repo",
+    "files",
+    "walk",
+    "run",
+    "git",
+    "replace",
+    "subprocess",
+    "path",
+    "join"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes repo; returns a value",
+    "calls run, walk, sorted, set, endswith"
+   ]
+  },
+  {
+   "object": "function_miner.modname_of",
+   "object_keywords": [
+    "modname_of",
+    "modname",
+    "function_miner",
+    "function_miner.py",
+    "path",
+    "parts",
+    "pkg",
+    "split",
+    "init",
+    "join"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes path; returns a value",
+    "calls split, join"
+   ]
+  },
+  {
+   "object": "function_miner.head_sha",
+   "object_keywords": [
+    "head_sha",
+    "head",
+    "sha",
+    "function_miner",
+    "function_miner.py",
+    "repo",
+    "run",
+    "git",
+    "subprocess",
+    "parse",
+    "rev",
+    "replace",
+    "returncode",
+    "stdout"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes repo; returns a value",
+    "calls run, strip"
+   ]
+  },
+  {
+   "object": "function_miner.mine_repo",
+   "object_keywords": [
+    "mine_repo",
+    "mine",
+    "repo",
+    "function_miner",
+    "function_miner.py",
+    "limit",
+    "prose",
+    "informative",
+    "docstring",
+    "mined",
+    "defs",
+    "full",
+    "module",
+    "gap"
+   ],
+   "action": "mine",
+   "action_keywords": [
+    "mine"
+   ],
+   "signposts": [
+    "walk the repo's .py files (worktree state), one patch per top-level def/class",
+    "takes repo, limit; returns (stats)",
+    "calls Counter, rank_body_keywords, len, tracked_py, join"
+   ]
+  },
+  {
+   "object": "function_miner.make_fleet",
+   "object_keywords": [
+    "make_fleet",
+    "make",
+    "fleet",
+    "function_miner",
+    "function_miner.py",
+    "exclude_fn",
+    "string",
+    "agents",
+    "engine",
+    "domain",
+    "mortar",
+    "contextlib",
+    "redirect",
+    "buf"
+   ],
+   "action": "make",
+   "action_keywords": [
+    "make"
+   ],
+   "signposts": [
+    "takes exclude_fn; returns fleet",
+    "calls StringIO, redirect_stdout, Fleet"
+   ]
+  },
+  {
+   "object": "function_miner.fn_arm",
+   "object_keywords": [
+    "fn_arm",
+    "arm",
+    "function_miner",
+    "function_miner.py",
+    "issue",
+    "harness",
+    "swe",
+    "top",
+    "level",
+    "anchor",
+    "file",
+    "files",
+    "names"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "the swe-fn wall as a fleet navigator, mirroring swe_harness.navigate's ungated fallback",
+    "takes ag, issue; returns a value",
+    "calls bm25_search, map_object, wall, file_at, anchor_ok"
+   ]
+  },
+  {
+   "object": "function_miner.nav_rows",
+   "object_keywords": [
+    "nav_rows",
+    "nav",
+    "rows",
+    "function_miner",
+    "function_miner.py",
+    "tasks",
+    "fleet",
+    "fn_agent",
+    "harness",
+    "swe",
+    "files",
+    "predicted",
+    "gold",
+    "functions",
+    "arm",
+    "issue"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "mortar arm (swe_harness.navigate, unchanged semantics) + the swe-fn arm's function predictions when fn_agent is given",
+    "takes tasks, fleet, fn_agent; returns rows",
+    "calls navigate, sorted, append, list, fn_arm"
+   ]
+  },
+  {
+   "object": "function_miner.run_bench",
+   "object_keywords": [
+    "run_bench",
+    "run",
+    "bench",
+    "function_miner",
+    "function_miner.py",
+    "overall",
+    "line",
+    "sys",
+    "subprocess",
+    "replace",
+    "path",
+    "join",
+    "here"
+   ],
+   "action": "run",
+   "action_keywords": [
+    "run"
+   ],
+   "signposts": [
+    "takes no arguments; returns (returncode)",
+    "calls run, next, strip, join, splitlines"
+   ]
+  },
+  {
+   "object": "function_miner.quarantine",
+   "object_keywords": [
+    "quarantine",
+    "function_miner",
+    "function_miner.py",
+    "out_path",
+    "exists",
+    "remove",
+    "path",
+    "sqlite",
+    "splitext",
+    "out"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "pull the swe-fn wall out of the fleet",
+    "takes out_path; returns none",
+    "calls exists, remove, splitext"
+   ]
+  },
+  {
+   "object": "function_miner.build_wall",
+   "object_keywords": [
+    "build_wall",
+    "build",
+    "wall",
+    "function_miner",
+    "function_miner.py",
+    "seed_path",
+    "time",
+    "agent",
+    "engine",
+    "mortar",
+    "seed",
+    "error",
+    "path",
+    "attempt"
+   ],
+   "action": "build",
+   "action_keywords": [
+    "build",
+    "build_agent_wall"
+   ],
+   "signposts": [
+    "takes seed_path; returns a value",
+    "calls range, build_agent_wall, sleep"
+   ]
+  },
+  {
+   "object": "function_miner.validate",
+   "object_keywords": [
+    "validate",
+    "function_miner",
+    "function_miner.py",
+    "tasks",
+    "seed",
+    "out_path",
+    "bench",
+    "swe",
+    "file",
+    "hit",
+    "run",
+    "nav",
+    "stays",
+    "agent"
+   ],
+   "action": "validate",
+   "action_keywords": [
+    "validate"
+   ],
+   "signposts": [
+    "takes tasks, seed, out_path; returns (fb, fa)",
+    "calls print, make_fleet, nav_rows, run_bench, build_wall"
+   ]
+  },
+  {
+   "object": "function_miner.demo",
+   "object_keywords": [
+    "demo",
+    "function_miner",
+    "function_miner.py",
+    "repo",
+    "seed_out",
+    "engine",
+    "ask",
+    "mine",
+    "build",
+    "call",
+    "wall",
+    "module",
+    "inference"
+   ],
+   "action": "mine",
+   "action_keywords": [
+    "mine",
+    "mine_repo"
+   ],
+   "signposts": [
+    "mine any repo and prove the function wall through the real engine in a temp dir — nothing lands in agents/",
+    "takes repo, seed_out; returns none",
+    "calls mine_repo, makedirs, build_agent_wall, open_wall, print"
+   ]
+  },
+  {
    "object": "gate_prototype.forms",
    "object_keywords": [
     "forms",
     "gate_prototype",
-    "gate_prototype.py"
+    "gate_prototype.py",
+    "rstrip"
    ],
    "action": "search",
    "action_keywords": [
@@ -1283,7 +2777,9 @@
     "gate_prototype",
     "gate_prototype.py",
     "word_set",
-    "target"
+    "target",
+    "forms",
+    "word"
    ],
    "action": "set",
    "action_keywords": [
@@ -1303,7 +2799,15 @@
     "regions",
     "gate_prototype",
     "gate_prototype.py",
-    "fleet"
+    "fleet",
+    "field",
+    "forms",
+    "stems",
+    "action",
+    "update",
+    "domain",
+    "agents",
+    "split"
    ],
    "action": "build",
    "action_keywords": [
@@ -1321,7 +2825,15 @@
     "gate_prototype",
     "gate_prototype.py",
     "fleet",
-    "text"
+    "text",
+    "terms",
+    "doc",
+    "content",
+    "hits",
+    "rank",
+    "forms",
+    "stopwords",
+    "cov"
    ],
    "action": "use",
    "action_keywords": [
@@ -1339,7 +2851,13 @@
     "base",
     "gate",
     "gate_prototype",
-    "gate_prototype.py"
+    "gate_prototype.py",
+    "mortar",
+    "cov",
+    "coverage",
+    "floor",
+    "rank",
+    "bm25"
    ],
    "action": "use",
    "action_keywords": [
@@ -1355,7 +2873,10 @@
     "v1_gate",
     "gate",
     "gate_prototype",
-    "gate_prototype.py"
+    "gate_prototype.py",
+    "coverage",
+    "mortar",
+    "cov"
    ],
    "action": "use",
    "action_keywords": [
@@ -1373,7 +2894,13 @@
     "fit",
     "gate_prototype",
     "gate_prototype.py",
-    "content"
+    "content",
+    "hit",
+    "stem",
+    "split",
+    "act",
+    "tok",
+    "lower"
    ],
    "action": "use",
    "action_keywords": [
@@ -1393,7 +2920,14 @@
     "anchor",
     "gate_prototype",
     "gate_prototype.py",
-    "acontent"
+    "acontent",
+    "region",
+    "hit",
+    "stem",
+    "domain",
+    "act",
+    "obj",
+    "regions"
    ],
    "action": "match",
    "action_keywords": [
@@ -1414,7 +2948,14 @@
     "best",
     "gate_prototype",
     "gate_prototype.py",
-    "cands"
+    "cands",
+    "key",
+    "order",
+    "rank",
+    "cov",
+    "domain",
+    "append",
+    "cur"
    ],
    "action": "use",
    "action_keywords": [
@@ -1434,7 +2975,13 @@
     "gate_prototype.py",
     "cands",
     "gate",
-    "rerank"
+    "rerank",
+    "passing",
+    "agent",
+    "rank",
+    "best",
+    "cov",
+    "per"
    ],
    "action": "use",
    "action_keywords": [
@@ -1455,7 +3002,15 @@
     "gate_prototype.py",
     "fleet",
     "gathers",
-    "name"
+    "name",
+    "anchor",
+    "gate",
+    "base",
+    "rerank",
+    "hybrid",
+    "fit",
+    "content",
+    "action"
    ],
    "action": "run",
    "action_keywords": [
@@ -1472,7 +3027,15 @@
     "score",
     "gate_prototype",
     "gate_prototype.py",
-    "results"
+    "results",
+    "route",
+    "honest",
+    "bench",
+    "failed",
+    "cases",
+    "kind",
+    "got",
+    "wall"
    ],
    "action": "score",
    "action_keywords": [
@@ -1490,7 +3053,15 @@
     "walk",
     "commits",
     "git_ledger",
-    "git_ledger.py"
+    "git_ledger.py",
+    "raw",
+    "subject",
+    "date",
+    "body",
+    "git",
+    "sha",
+    "log",
+    "split"
    ],
    "action": "walk",
    "action_keywords": [
@@ -1510,7 +3081,15 @@
     "numstat",
     "git_ledger",
     "git_ledger.py",
-    "sha"
+    "sha",
+    "adds",
+    "files",
+    "diff",
+    "git",
+    "line",
+    "tree",
+    "path",
+    "root"
    ],
    "action": "patch",
    "action_keywords": [
@@ -1530,7 +3109,15 @@
     "hunks",
     "git_ledger",
     "git_ledger.py",
-    "sha"
+    "sha",
+    "current",
+    "count",
+    "start",
+    "diff",
+    "git",
+    "hunk",
+    "line",
+    "show"
    ],
    "action": "use",
    "action_keywords": [
@@ -1549,7 +3136,12 @@
     "merge",
     "count",
     "git_ledger",
-    "git_ledger.py"
+    "git_ledger.py",
+    "git",
+    "merges",
+    "log",
+    "pretty",
+    "splitlines"
    ],
    "action": "merge",
    "action_keywords": [
@@ -1568,7 +3160,15 @@
     "git_ledger.py",
     "subject",
     "body",
-    "files"
+    "files",
+    "fix",
+    "code",
+    "search",
+    "docs",
+    "feature",
+    "infra",
+    "text",
+    "path"
    ],
    "action": "use",
    "action_keywords": [
@@ -1586,7 +3186,10 @@
     "clean",
     "git_ledger",
     "git_ledger.py",
-    "text"
+    "text",
+    "sub",
+    "strip",
+    "lower"
    ],
    "action": "clean",
    "action_keywords": [
@@ -1604,7 +3207,15 @@
     "finish",
     "git_ledger",
     "git_ledger.py",
-    "parts"
+    "parts",
+    "pending",
+    "kept",
+    "search",
+    "words",
+    "split",
+    "sha",
+    "url",
+    "join"
    ],
    "action": "clean",
    "action_keywords": [
@@ -1623,7 +3234,15 @@
     "subject",
     "clauses",
     "git_ledger",
-    "git_ledger.py"
+    "git_ledger.py",
+    "clean",
+    "label",
+    "pattern",
+    "sub",
+    "split",
+    "finish",
+    "subj",
+    "dash"
    ],
    "action": "use",
    "action_keywords": [
@@ -1643,7 +3262,15 @@
     "clauses",
     "git_ledger",
     "git_ledger.py",
-    "subject"
+    "subject",
+    "owner",
+    "named",
+    "clean",
+    "lines",
+    "line",
+    "raw",
+    "bullet",
+    "label"
    ],
    "action": "use",
    "action_keywords": [
@@ -1664,7 +3291,15 @@
     "git_ledger",
     "git_ledger.py",
     "clauses",
-    "names"
+    "names",
+    "counts",
+    "miner",
+    "stem",
+    "verb",
+    "pick",
+    "split",
+    "tok",
+    "counter"
    ],
    "action": "use",
    "action_keywords": [
@@ -1688,7 +3323,15 @@
     "act",
     "clauses",
     "names",
-    "source"
+    "source",
+    "miner",
+    "aliases",
+    "keywords",
+    "action",
+    "keyword",
+    "signposts",
+    "split",
+    "cap"
    ],
    "action": "patch",
    "action_keywords": [
@@ -1705,7 +3348,15 @@
     "mine",
     "git_ledger",
     "git_ledger.py",
-    "commits"
+    "commits",
+    "dropped",
+    "commit",
+    "slot",
+    "miner",
+    "pool",
+    "base",
+    "doc",
+    "patch"
    ],
    "action": "mine",
    "action_keywords": [
@@ -1725,7 +3376,15 @@
     "ledger",
     "git_ledger",
     "git_ledger.py",
-    "commits"
+    "commits",
+    "event",
+    "files",
+    "binary",
+    "position",
+    "hunks",
+    "body",
+    "json",
+    "sha"
    ],
    "action": "write",
    "action_keywords": [
@@ -1742,7 +3401,15 @@
     "validate",
     "git_ledger",
     "git_ledger.py",
-    "seed_path"
+    "seed_path",
+    "engine",
+    "floor",
+    "rank",
+    "build",
+    "hit",
+    "ask",
+    "agent",
+    "coverage"
    ],
    "action": "validate",
    "action_keywords": [
@@ -1759,7 +3426,13 @@
     "humanize",
     "godot_miner",
     "godot_miner.py",
-    "name"
+    "name",
+    "sub",
+    "replace",
+    "split",
+    "join",
+    "strip",
+    "lower"
    ],
    "action": "use",
    "action_keywords": [
@@ -1777,7 +3450,10 @@
     "heading_ok",
     "heading",
     "godot_miner",
-    "godot_miner.py"
+    "godot_miner.py",
+    "search",
+    "words",
+    "findall"
    ],
    "action": "use",
    "action_keywords": [
@@ -1797,7 +3473,11 @@
     "markup",
     "godot_miner",
     "godot_miner.py",
-    "line"
+    "line",
+    "repl",
+    "inline",
+    "bullet",
+    "sub"
    ],
    "action": "strip",
    "action_keywords": [
@@ -1816,7 +3496,15 @@
     "junk",
     "godot_miner",
     "godot_miner.py",
-    "clause"
+    "clause",
+    "count",
+    "search",
+    "words",
+    "phrases",
+    "word",
+    "git",
+    "line",
+    "sub"
    ],
    "action": "use",
    "action_keywords": [
@@ -1836,7 +3524,15 @@
     "clauses",
     "godot_miner",
     "godot_miner.py",
-    "lines"
+    "lines",
+    "junk",
+    "line",
+    "raw",
+    "markup",
+    "search",
+    "sub",
+    "part",
+    "split"
    ],
    "action": "use",
    "action_keywords": [
@@ -1856,7 +3552,13 @@
     "stem",
     "godot_miner",
     "godot_miner.py",
-    "tok"
+    "tok",
+    "verbs",
+    "tried",
+    "cand",
+    "ing",
+    "suf",
+    "endswith"
    ],
    "action": "record",
    "action_keywords": [
@@ -1876,7 +3578,8 @@
     "tokens",
     "godot_miner",
     "godot_miner.py",
-    "clause"
+    "clause",
+    "split"
    ],
    "action": "use",
    "action_keywords": [
@@ -1896,7 +3599,15 @@
     "godot_miner",
     "godot_miner.py",
     "clauses",
-    "source_names"
+    "source_names",
+    "verb",
+    "counts",
+    "stem",
+    "tokens",
+    "source",
+    "names",
+    "split",
+    "rstrip"
    ],
    "action": "use",
    "action_keywords": [
@@ -1917,7 +3628,15 @@
     "for",
     "godot_miner",
     "godot_miner.py",
-    "clauses"
+    "clauses",
+    "gen",
+    "keyword",
+    "most",
+    "stem",
+    "cap",
+    "ing",
+    "split",
+    "rstrip"
    ],
    "action": "seed",
    "action_keywords": [
@@ -1937,7 +3656,15 @@
     "aliases",
     "godot_miner",
     "godot_miner.py",
-    "clauses"
+    "clauses",
+    "most",
+    "verbs",
+    "tokens",
+    "stop",
+    "common",
+    "toks",
+    "counter",
+    "collections"
    ],
    "action": "mine",
    "action_keywords": [
@@ -1961,7 +3688,15 @@
     "godot_miner.py",
     "obj",
     "extra_names",
-    "clauses"
+    "clauses",
+    "aliases",
+    "keyword",
+    "most",
+    "tokens",
+    "cap",
+    "names",
+    "split",
+    "stop"
    ],
    "action": "build",
    "action_keywords": [
@@ -1980,7 +3715,15 @@
     "walk",
     "corpus",
     "godot_miner",
-    "godot_miner.py"
+    "godot_miner.py",
+    "file",
+    "files",
+    "skip",
+    "adoc",
+    "cap",
+    "root",
+    "prefixes",
+    "path"
    ],
    "action": "walk",
    "action_keywords": [
@@ -2000,7 +3743,15 @@
     "file",
     "godot_miner",
     "godot_miner.py",
-    "path"
+    "path",
+    "parts",
+    "corpus",
+    "stem",
+    "adoc",
+    "obj",
+    "rel",
+    "root",
+    "replace"
    ],
    "action": "use",
    "action_keywords": [
@@ -2020,7 +3771,15 @@
     "sections",
     "godot_miner",
     "godot_miner.py",
-    "text"
+    "text",
+    "level",
+    "under",
+    "head",
+    "body",
+    "line",
+    "lines",
+    "atx",
+    "underline"
    ],
    "action": "parse",
    "action_keywords": [
@@ -2040,7 +3799,15 @@
     "clause",
     "godot_miner",
     "godot_miner.py",
-    "sections"
+    "sections",
+    "block",
+    "head",
+    "level",
+    "markup",
+    "body",
+    "clauses",
+    "split",
+    "txt"
    ],
    "action": "use",
    "action_keywords": [
@@ -2057,7 +3824,15 @@
    "object_keywords": [
     "mine",
     "godot_miner",
-    "godot_miner.py"
+    "godot_miner.py",
+    "docs",
+    "summary",
+    "head",
+    "level",
+    "file",
+    "heading",
+    "parent",
+    "prose"
    ],
    "action": "mine",
    "action_keywords": [
@@ -2074,7 +3849,15 @@
     "validate",
     "godot_miner",
     "godot_miner.py",
-    "seed_path"
+    "seed_path",
+    "engine",
+    "gate",
+    "floor",
+    "build",
+    "hit",
+    "agent",
+    "rank",
+    "ask"
    ],
    "action": "validate",
    "action_keywords": [
@@ -2094,7 +3877,15 @@
     "and",
     "git",
     "governance",
-    "governance.py"
+    "governance.py",
+    "test",
+    "agent",
+    "string",
+    "build",
+    "mortar",
+    "seed",
+    "wall",
+    "path"
    ],
    "action": "load",
    "action_keywords": [
@@ -2113,7 +3904,15 @@
     "governance",
     "governance.py",
     "carried_object",
-    "text"
+    "text",
+    "react",
+    "bare",
+    "carried",
+    "chain",
+    "words",
+    "filler",
+    "sub",
+    "split"
    ],
    "action": "reconstruct",
    "action_keywords": [
@@ -2134,7 +3933,15 @@
     "governance",
     "governance.py",
     "agent",
-    "query"
+    "query",
+    "small",
+    "region",
+    "content",
+    "anchored",
+    "bm25",
+    "mortar",
+    "rank",
+    "big"
    ],
    "action": "carry",
    "action_keywords": [
@@ -2154,7 +3961,15 @@
     "action",
     "governance",
     "governance.py",
-    "text"
+    "text",
+    "react",
+    "kept",
+    "chain",
+    "words",
+    "filler",
+    "sub",
+    "split",
+    "prefixes"
    ],
    "action": "use",
    "action_keywords": [
@@ -2175,7 +3990,15 @@
     "governance",
     "governance.py",
     "fleet",
-    "git_agent"
+    "git_agent",
+    "carried",
+    "carrying",
+    "named",
+    "query",
+    "chained",
+    "probe",
+    "ask",
+    "react"
    ],
    "action": "carry",
    "action_keywords": [
@@ -2198,7 +4021,11 @@
     "domain",
     "governance",
     "governance.py",
-    "reply"
+    "reply",
+    "turn",
+    "sub",
+    "group",
+    "dom"
    ],
    "action": "parse",
    "action_keywords": [
@@ -2218,7 +4045,15 @@
     "governance",
     "governance.py",
     "fleet",
-    "checks"
+    "checks",
+    "step",
+    "react",
+    "reply",
+    "full",
+    "ask",
+    "bm25",
+    "parse",
+    "domain"
    ],
    "action": "run",
    "action_keywords": [
@@ -2240,7 +4075,15 @@
     "governance",
     "governance.py",
     "git_fleet",
-    "checks"
+    "checks",
+    "step",
+    "react",
+    "reply",
+    "full",
+    "ask",
+    "bm25",
+    "parse",
+    "fleet"
    ],
    "action": "run",
    "action_keywords": [
@@ -2262,7 +4105,15 @@
     "governance",
     "governance.py",
     "gov",
-    "checks"
+    "checks",
+    "ask",
+    "reply",
+    "full",
+    "parse",
+    "domain",
+    "text",
+    "kind",
+    "obj"
    ],
    "action": "run",
    "action_keywords": [
@@ -2283,7 +4134,13 @@
     "governance",
     "governance.py",
     "fleet",
-    "gov"
+    "gov",
+    "changed",
+    "carry",
+    "cases",
+    "ask",
+    "bm25",
+    "text"
    ],
    "action": "carry",
    "action_keywords": [
@@ -2306,7 +4163,15 @@
     "intervention",
     "intervention.py",
     "rng",
-    "do_event"
+    "do_event",
+    "pressure",
+    "truth",
+    "valve",
+    "random",
+    "stream",
+    "step",
+    "gull",
+    "event"
    ],
    "action": "use",
    "action_keywords": [
@@ -2329,7 +4194,15 @@
     "target",
     "n_do",
     "do_generator",
-    "seed"
+    "seed",
+    "natural",
+    "core",
+    "adjacent",
+    "neurion",
+    "generator",
+    "random",
+    "event",
+    "stream"
    ],
    "action": "run",
    "action_keywords": [
@@ -2348,7 +4221,15 @@
     "interventional",
     "neurion",
     "intervention",
-    "intervention.py"
+    "intervention.py",
+    "entry",
+    "target",
+    "interventions",
+    "typed",
+    "record",
+    "log",
+    "entries",
+    "recorded"
    ],
    "action": "use",
    "action_keywords": [
@@ -2367,7 +4248,10 @@
     "counts",
     "intervention",
     "intervention.py",
-    "neu"
+    "neu",
+    "occ",
+    "trans",
+    "items"
    ],
    "action": "strip",
    "action_keywords": [
@@ -2388,7 +4272,13 @@
     "stem",
     "java_miner",
     "java_miner.py",
-    "tok"
+    "tok",
+    "verbs",
+    "tried",
+    "cand",
+    "ing",
+    "suf",
+    "endswith"
    ],
    "action": "open",
    "action_keywords": [
@@ -2410,7 +4300,15 @@
     "java_miner",
     "java_miner.py",
     "clauses",
-    "source_names"
+    "source_names",
+    "verb",
+    "counts",
+    "stem",
+    "miner",
+    "source",
+    "split",
+    "names",
+    "rstrip"
    ],
    "action": "open",
    "action_keywords": [
@@ -2431,7 +4329,15 @@
     "for",
     "java_miner",
     "java_miner.py",
-    "clauses"
+    "clauses",
+    "stems",
+    "most",
+    "split",
+    "rstrip",
+    "append",
+    "isalpha",
+    "toks",
+    "kws"
    ],
    "action": "use",
    "action_keywords": [
@@ -2452,7 +4358,15 @@
     "src",
     "zip",
     "java_miner",
-    "java_miner.py"
+    "java_miner.py",
+    "java",
+    "lib",
+    "base",
+    "root",
+    "run",
+    "where",
+    "corpus",
+    "line"
    ],
    "action": "find",
    "action_keywords": [
@@ -2471,7 +4385,13 @@
     "link",
     "text",
     "java_miner",
-    "java_miner.py"
+    "java_miner.py",
+    "label",
+    "ref",
+    "split",
+    "sub",
+    "group",
+    "strip"
    ],
    "action": "use",
    "action_keywords": [
@@ -2490,7 +4410,15 @@
     "inline",
     "tags",
     "java_miner",
-    "java_miner.py"
+    "java_miner.py",
+    "link",
+    "inner",
+    "plain",
+    "code",
+    "literal",
+    "prev",
+    "sub",
+    "doc"
    ],
    "action": "resolve",
    "action_keywords": [
@@ -2509,7 +4437,13 @@
     "strip",
     "html",
     "java_miner",
-    "java_miner.py"
+    "java_miner.py",
+    "sub",
+    "replace",
+    "blockquote",
+    "entity",
+    "pre",
+    "items"
    ],
    "action": "strip",
    "action_keywords": [
@@ -2529,7 +4463,14 @@
     "prose",
     "java_miner",
     "java_miner.py",
-    "body"
+    "body",
+    "tags",
+    "html",
+    "inline",
+    "sub",
+    "join",
+    "splitlines",
+    "strip"
    ],
    "action": "clean",
    "action_keywords": [
@@ -2550,7 +4491,15 @@
     "prose",
     "java_miner",
     "java_miner.py",
-    "raw"
+    "raw",
+    "tag",
+    "tags",
+    "section",
+    "body",
+    "drop",
+    "param",
+    "lines",
+    "throws"
    ],
    "action": "use",
    "action_keywords": [
@@ -2570,7 +4519,10 @@
     "type",
     "java_miner",
     "java_miner.py",
-    "src"
+    "src",
+    "search",
+    "sub",
+    "group"
    ],
    "action": "strip",
    "action_keywords": [
@@ -2593,7 +4545,15 @@
     "java_miner",
     "java_miner.py",
     "name",
-    "clauses"
+    "clauses",
+    "keyword",
+    "verb",
+    "stem",
+    "word",
+    "miner",
+    "cap",
+    "split",
+    "stop"
    ],
    "action": "use",
    "action_keywords": [
@@ -2613,7 +4573,15 @@
     "files",
     "java_miner",
     "java_miner.py",
-    "limit"
+    "limit",
+    "lane",
+    "java",
+    "lanes",
+    "names",
+    "priority",
+    "skip",
+    "seen",
+    "taken"
    ],
    "action": "use",
    "action_keywords": [
@@ -2631,7 +4599,15 @@
     "mine",
     "java_miner",
     "java_miner.py",
-    "limit"
+    "limit",
+    "corpus",
+    "top",
+    "prose",
+    "block",
+    "types",
+    "stats",
+    "javadoc",
+    "clauses"
    ],
    "action": "mine",
    "action_keywords": [
@@ -2648,7 +4624,15 @@
     "validate",
     "java_miner",
     "java_miner.py",
-    "seed_path"
+    "seed_path",
+    "engine",
+    "gate",
+    "floor",
+    "hit",
+    "rank",
+    "stitched",
+    "ask",
+    "time"
    ],
    "action": "validate",
    "action_keywords": [
@@ -2666,7 +4650,10 @@
     "pat",
     "ledger",
     "ledger.py",
-    "pattern"
+    "pattern",
+    "domain",
+    "act",
+    "obj"
    ],
    "action": "accept",
    "action_keywords": [
@@ -2684,7 +4671,15 @@
     "Ledger",
     "ledger",
     "ledger.py",
-    "bus_or_log"
+    "bus_or_log",
+    "history",
+    "signal",
+    "matches",
+    "bus",
+    "log",
+    "pos",
+    "done",
+    "pattern"
    ],
    "action": "use",
    "action_keywords": [
@@ -2722,7 +4717,15 @@
     "mc.py",
     "question",
     "graph",
-    "seed"
+    "seed",
+    "evidence",
+    "fired",
+    "random",
+    "neurion",
+    "simulated",
+    "edge",
+    "fail",
+    "hold"
    ],
    "action": "use",
    "action_keywords": [
@@ -2740,7 +4743,8 @@
     "strip",
     "mc",
     "mc.py",
-    "reply"
+    "reply",
+    "sub"
    ],
    "action": "strip",
    "action_keywords": [
@@ -2764,7 +4768,15 @@
     "graph",
     "target_key",
     "forced_p",
-    "seed"
+    "seed",
+    "forced",
+    "target",
+    "key",
+    "bench",
+    "nouns",
+    "init",
+    "dst",
+    "src"
    ],
    "action": "use",
    "action_keywords": [
@@ -2787,7 +4799,8 @@
     "question",
     "graph",
     "forced_p",
-    "seed"
+    "seed",
+    "init"
    ],
    "action": "use",
    "action_keywords": [
@@ -2805,7 +4818,15 @@
     "snapshot",
     "mc_bench",
     "mc_bench.py",
-    "result"
+    "result",
+    "fired",
+    "fail",
+    "nouns",
+    "verdict",
+    "trials",
+    "first",
+    "get",
+    "outcome"
    ],
    "action": "seed",
    "action_keywords": [
@@ -2827,7 +4848,15 @@
     "rolls",
     "mc_bench",
     "mc_bench.py",
-    "proj"
+    "proj",
+    "fired",
+    "hold",
+    "first",
+    "fail",
+    "nouns",
+    "random",
+    "trials",
+    "kind"
    ],
    "action": "replay",
    "action_keywords": [
@@ -2850,7 +4879,15 @@
     "mc_bench.py",
     "proj",
     "replay",
-    "need"
+    "need",
+    "edge",
+    "held",
+    "roll",
+    "first",
+    "checks",
+    "failing",
+    "rolls",
+    "fail"
    ],
    "action": "use",
    "action_keywords": [
@@ -2869,7 +4906,15 @@
     "test",
     "determinism",
     "mc_bench",
-    "mc_bench.py"
+    "mc_bench.py",
+    "projection",
+    "baseline",
+    "world",
+    "graph",
+    "snapshot",
+    "main",
+    "run",
+    "fail"
    ],
    "action": "test",
    "action_keywords": [
@@ -2887,7 +4932,15 @@
     "test",
     "monotonicity",
     "mc_bench",
-    "mc_bench.py"
+    "mc_bench.py",
+    "baseline",
+    "projection",
+    "single",
+    "world",
+    "graph",
+    "edge",
+    "main",
+    "probe"
    ],
    "action": "test",
    "action_keywords": [
@@ -2906,7 +4959,15 @@
     "path",
     "soundness",
     "mc_bench",
-    "mc_bench.py"
+    "mc_bench.py",
+    "audit",
+    "fired",
+    "verified",
+    "replay",
+    "trial",
+    "edges",
+    "projection",
+    "world"
    ],
    "action": "test",
    "action_keywords": [
@@ -2924,7 +4985,15 @@
     "test",
     "degenerate",
     "mc_bench",
-    "mc_bench.py"
+    "mc_bench.py",
+    "fired",
+    "forced",
+    "projection",
+    "conditions",
+    "world",
+    "graph",
+    "baseline",
+    "fail"
    ],
    "action": "test",
    "action_keywords": [
@@ -2942,7 +5011,15 @@
     "test",
     "silence",
     "mc_bench",
-    "mc_bench.py"
+    "mc_bench.py",
+    "state",
+    "silent",
+    "rng",
+    "graph",
+    "lines",
+    "projection",
+    "verdict",
+    "world"
    ],
    "action": "test",
    "action_keywords": [
@@ -2959,7 +5036,13 @@
     "humanize",
     "miner",
     "miner.py",
-    "name"
+    "name",
+    "replace",
+    "sub",
+    "split",
+    "join",
+    "lower",
+    "strip"
    ],
    "action": "use",
    "action_keywords": [
@@ -2978,7 +5061,9 @@
     "strip",
     "markup",
     "miner",
-    "miner.py"
+    "miner.py",
+    "replace",
+    "sub"
    ],
    "action": "strip",
    "action_keywords": [
@@ -2997,7 +5082,15 @@
     "junk",
     "miner",
     "miner.py",
-    "clause"
+    "clause",
+    "count",
+    "search",
+    "words",
+    "phrases",
+    "word",
+    "grid",
+    "alnum",
+    "isalpha"
    ],
    "action": "use",
    "action_keywords": [
@@ -3016,7 +5109,15 @@
     "doc",
     "clauses",
     "miner",
-    "miner.py"
+    "miner.py",
+    "table",
+    "junk",
+    "line",
+    "raw",
+    "parts",
+    "markup",
+    "search",
+    "sub"
    ],
    "action": "use",
    "action_keywords": [
@@ -3036,7 +5137,13 @@
     "stem",
     "miner",
     "miner.py",
-    "tok"
+    "tok",
+    "verbs",
+    "tried",
+    "cand",
+    "ing",
+    "suf",
+    "endswith"
    ],
    "action": "perform",
    "action_keywords": [
@@ -3058,7 +5165,15 @@
     "miner",
     "miner.py",
     "clauses",
-    "source_names"
+    "source_names",
+    "verb",
+    "counts",
+    "stem",
+    "source",
+    "split",
+    "names",
+    "rstrip",
+    "tok"
    ],
    "action": "open",
    "action_keywords": [
@@ -3079,7 +5194,15 @@
     "for",
     "miner",
     "miner.py",
-    "clauses"
+    "clauses",
+    "stems",
+    "most",
+    "split",
+    "rstrip",
+    "append",
+    "kws",
+    "common",
+    "toks"
    ],
    "action": "use",
    "action_keywords": [
@@ -3100,7 +5223,15 @@
     "aliases",
     "miner",
     "miner.py",
-    "clauses"
+    "clauses",
+    "most",
+    "verbs",
+    "stop",
+    "common",
+    "toks",
+    "counter",
+    "findall",
+    "collections"
    ],
    "action": "mine",
    "action_keywords": [
@@ -3120,7 +5251,15 @@
     "walk",
     "corpus",
     "miner",
-    "miner.py"
+    "miner.py",
+    "depth",
+    "files",
+    "root",
+    "cap",
+    "rel",
+    "skip",
+    "path",
+    "split"
    ],
    "action": "walk",
    "action_keywords": [
@@ -3138,7 +5277,15 @@
     "module",
     "miner",
     "miner.py",
-    "path"
+    "path",
+    "parts",
+    "stdlib",
+    "corpus",
+    "root",
+    "replace",
+    "rel",
+    "split",
+    "init"
    ],
    "action": "use",
    "action_keywords": [
@@ -3158,7 +5305,15 @@
     "miner",
     "miner.py",
     "tree",
-    "modname"
+    "modname",
+    "docstring",
+    "function",
+    "ast",
+    "module",
+    "body",
+    "method",
+    "get",
+    "name"
    ],
    "action": "use",
    "action_keywords": [
@@ -3180,7 +5335,15 @@
     "miner.py",
     "kind",
     "class_name",
-    "modname"
+    "modname",
+    "objects",
+    "generic",
+    "method",
+    "obj",
+    "name",
+    "humanize",
+    "lstrip",
+    "strip"
    ],
    "action": "use",
    "action_keywords": [
@@ -3198,7 +5361,15 @@
     "mine",
     "miner",
     "miner.py",
-    "limit"
+    "limit",
+    "module",
+    "parsed",
+    "nodes",
+    "doc",
+    "clauses",
+    "files",
+    "aliases",
+    "corpus"
    ],
    "action": "mine",
    "action_keywords": [
@@ -3215,7 +5386,15 @@
     "validate",
     "miner",
     "miner.py",
-    "seed_path"
+    "seed_path",
+    "engine",
+    "gate",
+    "floor",
+    "build",
+    "hit",
+    "rank",
+    "stitched",
+    "ask"
    ],
    "action": "validate",
    "action_keywords": [
@@ -3235,7 +5414,15 @@
     "wall",
     "mortar",
     "mortar.py",
-    "seed_path"
+    "seed_path",
+    "phrase",
+    "table",
+    "commit",
+    "create",
+    "action",
+    "signposts",
+    "connect",
+    "load"
    ],
    "action": "build",
    "action_keywords": [
@@ -3254,7 +5441,15 @@
     "wall",
     "mortar",
     "mortar.py",
-    "wall_path"
+    "wall_path",
+    "connect",
+    "size",
+    "path",
+    "sqlite3",
+    "mmap",
+    "con",
+    "execute",
+    "pragma"
    ],
    "action": "open",
    "action_keywords": [
@@ -3274,7 +5469,15 @@
     "mortar",
     "mortar.py",
     "con",
-    "text"
+    "text",
+    "terms",
+    "coverage",
+    "doc",
+    "hits",
+    "content",
+    "rank",
+    "forms",
+    "words"
    ],
    "action": "search",
    "action_keywords": [
@@ -3293,7 +5496,15 @@
     "mortar",
     "agent",
     "mortar.py",
-    "seed_path"
+    "seed_path",
+    "local",
+    "pairs",
+    "keywords",
+    "action",
+    "load",
+    "seed",
+    "wall",
+    "best"
    ],
    "action": "use",
    "action_keywords": [
@@ -3312,7 +5523,15 @@
     "mortar.py",
     "con",
     "obj",
-    "act"
+    "act",
+    "sentence",
+    "phrases",
+    "phrase",
+    "clause",
+    "order",
+    "rows",
+    "where",
+    "final"
    ],
    "action": "stitch",
    "action_keywords": [
@@ -3329,7 +5548,15 @@
     "Fleet",
     "fleet",
     "mortar",
-    "mortar.py"
+    "mortar.py",
+    "passing",
+    "closed",
+    "build",
+    "agent",
+    "agents",
+    "region",
+    "holds",
+    "anchored"
    ],
    "action": "use",
    "action_keywords": [
@@ -3347,7 +5574,15 @@
     "gen",
     "patches",
     "mortar_scale",
-    "mortar_scale.py"
+    "mortar_scale.py",
+    "random",
+    "choice",
+    "rng",
+    "vocabulary",
+    "key",
+    "actions",
+    "keywords",
+    "action"
    ],
    "action": "patch",
    "action_keywords": [
@@ -3364,7 +5599,15 @@
    "object_keywords": [
     "Neurion",
     "neurion",
-    "neurion.py"
+    "neurion.py",
+    "occ",
+    "trans",
+    "target",
+    "prev",
+    "stats",
+    "given",
+    "observe",
+    "name"
    ],
    "action": "use",
    "action_keywords": [
@@ -3384,7 +5627,15 @@
     "world",
     "neurion",
     "neurion.py",
-    "rng"
+    "rng",
+    "pressure",
+    "valve",
+    "truth",
+    "random",
+    "stream",
+    "gull",
+    "bell",
+    "choice"
    ],
    "action": "use",
    "action_keywords": [
@@ -3403,7 +5654,12 @@
     "tokens",
     "neurion_feed",
     "neurion_feed.py",
-    "text"
+    "text",
+    "words",
+    "stopwords",
+    "mortar",
+    "findall",
+    "lower"
    ],
    "action": "use",
    "action_keywords": [
@@ -3423,7 +5679,15 @@
     "feed",
     "neurion_feed",
     "neurion_feed.py",
-    "state_path"
+    "state_path",
+    "state",
+    "events",
+    "occ",
+    "trans",
+    "ingest",
+    "literal",
+    "observations",
+    "strengths"
    ],
    "action": "feed",
    "action_keywords": [
@@ -3441,7 +5705,10 @@
     "toks",
     "operator_miner",
     "operator_miner.py",
-    "text"
+    "text",
+    "sub",
+    "findall",
+    "lower"
    ],
    "action": "use",
    "action_keywords": [
@@ -3457,7 +5724,9 @@
    "object_keywords": [
     "verbish",
     "operator_miner",
-    "operator_miner.py"
+    "operator_miner.py",
+    "verb",
+    "stems"
    ],
    "action": "use",
    "action_keywords": [
@@ -3473,7 +5742,15 @@
     "Vocab",
     "vocab",
     "operator_miner",
-    "operator_miner.py"
+    "operator_miner.py",
+    "exact",
+    "stems",
+    "head",
+    "rank",
+    "names",
+    "load",
+    "hit",
+    "domain"
    ],
    "action": "use",
    "action_keywords": [
@@ -3491,7 +5768,13 @@
     "clean",
     "span",
     "operator_miner",
-    "operator_miner.py"
+    "operator_miner.py",
+    "det",
+    "verbish",
+    "particles",
+    "pron",
+    "coord",
+    "endswith"
    ],
    "action": "clean",
    "action_keywords": [
@@ -3509,7 +5792,13 @@
     "y_span",
     "span",
     "operator_miner",
-    "operator_miner.py"
+    "operator_miner.py",
+    "clean",
+    "operators",
+    "verbish",
+    "coord",
+    "preps",
+    "other"
    ],
    "action": "span",
    "action_keywords": [
@@ -3532,7 +5821,15 @@
     "obj",
     "obj_stems",
     "vocab",
-    "domain"
+    "domain",
+    "left",
+    "anchor",
+    "clean",
+    "tail",
+    "prev",
+    "stems",
+    "span",
+    "names"
    ],
    "action": "use",
    "action_keywords": [
@@ -3550,7 +5847,15 @@
     "mine",
     "operator_miner",
     "operator_miner.py",
-    "vocab"
+    "vocab",
+    "operator",
+    "tier",
+    "operators",
+    "anchor",
+    "clean",
+    "how",
+    "raw",
+    "provenance"
    ],
    "action": "mine",
    "action_keywords": [
@@ -3569,7 +5874,13 @@
     "interleave",
     "operator_miner",
     "operator_miner.py",
-    "by_op"
+    "by_op",
+    "buckets",
+    "total",
+    "idx",
+    "append",
+    "items",
+    "out"
    ],
    "action": "interleave",
    "action_keywords": [
@@ -3588,7 +5899,15 @@
     "operator_miner",
     "operator_miner.py",
     "cands",
-    "cap"
+    "cap",
+    "sweep",
+    "phrase",
+    "tier",
+    "operator",
+    "order",
+    "quota",
+    "anchored",
+    "key"
    ],
    "action": "select",
    "action_keywords": [
@@ -3607,7 +5926,15 @@
     "operator_miner",
     "operator_miner.py",
     "records",
-    "vocab"
+    "vocab",
+    "hand",
+    "real",
+    "anchored",
+    "echoes",
+    "pairs",
+    "relationships",
+    "rate",
+    "subject"
    ],
    "action": "validate",
    "action_keywords": [
@@ -3628,7 +5955,15 @@
     "react",
     "react.py",
     "fleet",
-    "text"
+    "text",
+    "score",
+    "hits",
+    "search",
+    "agents",
+    "keywords",
+    "obj",
+    "escape",
+    "kws"
    ],
    "action": "use",
    "action_keywords": [
@@ -3647,7 +5982,15 @@
     "react",
     "react.py",
     "carried_object",
-    "text"
+    "text",
+    "bare",
+    "words",
+    "carried",
+    "chain",
+    "filler",
+    "mortar",
+    "stopwords",
+    "sub"
    ],
    "action": "reconstruct",
    "action_keywords": [
@@ -3665,7 +6008,14 @@
     "denoise",
     "react",
     "react.py",
-    "text"
+    "text",
+    "kept",
+    "mortar",
+    "words",
+    "stopwords",
+    "join",
+    "findall",
+    "lower"
    ],
    "action": "strip",
    "action_keywords": [
@@ -3685,7 +6035,15 @@
     "action",
     "react",
     "react.py",
-    "text"
+    "text",
+    "kept",
+    "chain",
+    "words",
+    "filler",
+    "sub",
+    "split",
+    "prefixes",
+    "lower"
    ],
    "action": "use",
    "action_keywords": [
@@ -3705,7 +6063,15 @@
     "turn",
     "react",
     "react.py",
-    "text"
+    "text",
+    "bare",
+    "words",
+    "action",
+    "chain",
+    "tail",
+    "sub",
+    "split",
+    "prefixes"
    ],
    "action": "carry",
    "action_keywords": [
@@ -3726,7 +6092,15 @@
     "react",
     "react.py",
     "agent",
-    "query"
+    "query",
+    "small",
+    "region",
+    "content",
+    "anchored",
+    "bm25",
+    "mortar",
+    "rank",
+    "big"
    ],
    "action": "carry",
    "action_keywords": [
@@ -3744,7 +6118,15 @@
     "React",
     "react",
     "react.py",
-    "fleet"
+    "fleet",
+    "carry",
+    "turn",
+    "query",
+    "carrying",
+    "owning",
+    "end",
+    "answer",
+    "prior"
    ],
    "action": "carry",
    "action_keywords": [
@@ -3764,7 +6146,15 @@
     "run",
     "demo",
     "react",
-    "react.py"
+    "react.py",
+    "carried",
+    "turns",
+    "step",
+    "turn",
+    "last",
+    "instruct",
+    "text",
+    "done"
    ],
    "action": "run",
    "action_keywords": [
@@ -3782,7 +6172,15 @@
     "run",
     "repl",
     "react",
-    "react.py"
+    "react.py",
+    "step",
+    "instruction",
+    "reaction",
+    "line",
+    "domains",
+    "size",
+    "instruct",
+    "done"
    ],
    "action": "run",
    "action_keywords": [
@@ -3800,7 +6198,9 @@
     "unknown",
     "records",
     "records.py",
-    "why"
+    "why",
+    "slots",
+    "init"
    ],
    "action": "use",
    "action_keywords": [
@@ -3818,7 +6218,15 @@
     "world",
     "facts",
     "records",
-    "records.py"
+    "records.py",
+    "identity",
+    "owns",
+    "state",
+    "moves",
+    "summary",
+    "buckets",
+    "contain",
+    "serves"
    ],
    "action": "read",
    "action_keywords": [
@@ -3838,7 +6246,15 @@
     "records",
     "records.py",
     "rec",
-    "facts"
+    "facts",
+    "key",
+    "subject",
+    "unknown",
+    "contain",
+    "about",
+    "fact",
+    "containment",
+    "other"
    ],
    "action": "check",
    "action_keywords": [
@@ -3858,7 +6274,15 @@
     "records",
     "records.py",
     "rec",
-    "facts"
+    "facts",
+    "owns",
+    "state",
+    "dotted",
+    "unknown",
+    "subject",
+    "measured",
+    "ties",
+    "fact"
    ],
    "action": "check",
    "action_keywords": [
@@ -3878,7 +6302,15 @@
     "records",
     "records.py",
     "rec",
-    "facts"
+    "facts",
+    "direction",
+    "unknown",
+    "subject",
+    "moves",
+    "about",
+    "fact",
+    "get",
+    "targets"
    ],
    "action": "check",
    "action_keywords": [
@@ -3899,7 +6331,15 @@
     "records",
     "records.py",
     "rec",
-    "facts"
+    "facts",
+    "key",
+    "subject",
+    "unknown",
+    "origin",
+    "src",
+    "about",
+    "fact",
+    "other"
    ],
    "action": "check",
    "action_keywords": [
@@ -3920,7 +6360,14 @@
     "records",
     "records.py",
     "rec",
-    "facts"
+    "facts",
+    "near",
+    "unknown",
+    "subject",
+    "about",
+    "fact",
+    "get",
+    "presence"
    ],
    "action": "check",
    "action_keywords": [
@@ -3941,7 +6388,15 @@
     "records",
     "records.py",
     "rec",
-    "facts"
+    "facts",
+    "key",
+    "subject",
+    "unknown",
+    "serves",
+    "about",
+    "fact",
+    "purpose",
+    "other"
    ],
    "action": "check",
    "action_keywords": [
@@ -3961,7 +6416,15 @@
     "records",
     "records.py",
     "rec",
-    "facts"
+    "facts",
+    "unknown",
+    "subject",
+    "about",
+    "fact",
+    "interpretation",
+    "get",
+    "roles",
+    "role"
    ],
    "action": "check",
    "action_keywords": [
@@ -3981,7 +6444,13 @@
     "records",
     "records.py",
     "rec",
-    "facts"
+    "facts",
+    "identity",
+    "subject",
+    "unknown",
+    "get",
+    "about",
+    "fact"
    ],
    "action": "check",
    "action_keywords": [
@@ -4002,7 +6471,15 @@
     "records",
     "records.py",
     "rec",
-    "facts"
+    "facts",
+    "pair",
+    "state",
+    "unknown",
+    "count",
+    "subject",
+    "value",
+    "test",
+    "obj"
    ],
    "action": "check",
    "action_keywords": [
@@ -4023,7 +6500,9 @@
     "records.py",
     "name",
     "gloss",
-    "check"
+    "check",
+    "slots",
+    "init"
    ],
    "action": "use",
    "action_keywords": [
@@ -4040,7 +6519,8 @@
     "_verdict",
     "verdict",
     "records",
-    "records.py"
+    "records.py",
+    "unknown"
    ],
    "action": "use",
    "action_keywords": [
@@ -4065,7 +6545,15 @@
     "object",
     "valid_when",
     "evidence",
-    "provenance"
+    "provenance",
+    "state",
+    "valid",
+    "ledger",
+    "refs",
+    "superseded",
+    "note",
+    "statement",
+    "slots"
    ],
    "action": "record",
    "action_keywords": [
@@ -4086,7 +6574,15 @@
     "records",
     "records.py",
     "bus",
-    "facts"
+    "facts",
+    "law",
+    "relationship",
+    "operator",
+    "signal",
+    "evidence",
+    "what",
+    "reason",
+    "transition"
    ],
    "action": "record",
    "action_keywords": [
@@ -4106,7 +6602,9 @@
     "tokens",
     "relationships",
     "relationships.py",
-    "text"
+    "text",
+    "findall",
+    "lower"
    ],
    "action": "use",
    "action_keywords": [
@@ -4123,7 +6621,8 @@
     "_stem",
     "stem",
     "relationships",
-    "relationships.py"
+    "relationships.py",
+    "rstrip"
    ],
    "action": "use",
    "action_keywords": [
@@ -4142,7 +6641,8 @@
     "relationships",
     "relationships.py",
     "word",
-    "vocab"
+    "vocab",
+    "stem"
    ],
    "action": "match",
    "action_keywords": [
@@ -4161,7 +6661,9 @@
     "nodes",
     "relationships",
     "relationships.py",
-    "path"
+    "path",
+    "dst",
+    "src"
    ],
    "action": "use",
    "action_keywords": [
@@ -4181,7 +6683,9 @@
     "src",
     "dst",
     "rel",
-    "condition"
+    "condition",
+    "slots",
+    "init"
    ],
    "action": "use",
    "action_keywords": [
@@ -4201,7 +6705,15 @@
     "relationships",
     "relationships.py",
     "edges",
-    "node_words"
+    "node_words",
+    "known",
+    "matched",
+    "matches",
+    "walls",
+    "nouns",
+    "start",
+    "conditions",
+    "nodes"
    ],
    "action": "use",
    "action_keywords": [
@@ -4222,7 +6734,15 @@
     "relationships",
     "relationships.py",
     "fleet",
-    "node"
+    "node",
+    "reply",
+    "ask",
+    "stitch",
+    "bm25",
+    "pairs",
+    "mortar",
+    "patch",
+    "act"
    ],
    "action": "use",
    "action_keywords": [
@@ -4241,7 +6761,8 @@
     "tag",
     "relationships",
     "relationships.py",
-    "reply"
+    "reply",
+    "sub"
    ],
    "action": "strip",
    "action_keywords": [
@@ -4253,6 +6774,110 @@
    ]
   },
   {
+   "object": "rotation_prototype.star_bearings",
+   "object_keywords": [
+    "star_bearings",
+    "star",
+    "bearings",
+    "rotation_prototype",
+    "rotation_prototype.py",
+    "node",
+    "stars",
+    "edges",
+    "dst",
+    "src",
+    "index",
+    "items"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "bearing weights from a node to each star",
+    "takes node; returns w",
+    "calls len, items"
+   ]
+  },
+  {
+   "object": "rotation_prototype.derive_position",
+   "object_keywords": [
+    "derive_position",
+    "derive",
+    "position",
+    "rotation_prototype",
+    "rotation_prototype.py",
+    "node",
+    "star",
+    "bearings",
+    "math",
+    "total",
+    "sin",
+    "angles",
+    "radians",
+    "cos"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "the weighted centroid of the star bearings",
+    "takes node; returns (x, y)",
+    "calls star_bearings, sum, cos, enumerate, sin"
+   ]
+  },
+  {
+   "object": "rotation_prototype.rotate",
+   "object_keywords": [
+    "rotate",
+    "rotation_prototype",
+    "rotation_prototype.py",
+    "pos",
+    "degrees",
+    "math",
+    "sin",
+    "cos",
+    "radians"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "takes pos, degrees; returns a tuple",
+    "calls radians, cos, sin"
+   ]
+  },
+  {
+   "object": "rotation_prototype.nearest_noun",
+   "object_keywords": [
+    "nearest_noun",
+    "nearest",
+    "noun",
+    "rotation_prototype",
+    "rotation_prototype.py",
+    "pos",
+    "exclude",
+    "position",
+    "node",
+    "nodes",
+    "math",
+    "best",
+    "hypot",
+    "derive"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "the real noun node nearest to the proposed position — the graph picks among one-to-many candidates",
+    "takes pos, exclude; returns (best, bd)",
+    "calls nodes, derive_position, hypot"
+   ]
+  },
+  {
    "object": "sensors._section",
    "object_keywords": [
     "_section",
@@ -4261,7 +6886,9 @@
     "sensors.py",
     "text",
     "start",
-    "end"
+    "end",
+    "find",
+    "body"
    ],
    "action": "use",
    "action_keywords": [
@@ -4279,7 +6906,10 @@
     "_to_float",
     "float",
     "sensors",
-    "sensors.py"
+    "sensors.py",
+    "value",
+    "error",
+    "strip"
    ],
    "action": "use",
    "action_keywords": [
@@ -4297,7 +6927,15 @@
     "sample",
     "once",
     "sensors",
-    "sensors.py"
+    "sensors.py",
+    "temp",
+    "section",
+    "skipped",
+    "pct",
+    "lappy",
+    "readings",
+    "ssh",
+    "disk"
    ],
    "action": "call",
    "action_keywords": [
@@ -4317,7 +6955,12 @@
     "log",
     "sensors",
     "sensors.py",
-    "fleet_or_ledger"
+    "fleet_or_ledger",
+    "ledger",
+    "bus",
+    "fleet",
+    "emit",
+    "append"
    ],
    "action": "log",
    "action_keywords": [
@@ -4337,7 +6980,15 @@
     "sensors.py",
     "fleet_or_ledger",
     "readings",
-    "seq"
+    "seq",
+    "unit",
+    "emitted",
+    "signal",
+    "emit",
+    "log",
+    "provenance",
+    "key",
+    "measured"
    ],
    "action": "emit",
    "action_keywords": [
@@ -4358,7 +7009,14 @@
     "sensors",
     "sensors.py",
     "led",
-    "obj"
+    "obj",
+    "history",
+    "measured",
+    "domain",
+    "payload",
+    "value",
+    "get",
+    "act"
    ],
    "action": "read",
    "action_keywords": [
@@ -4381,7 +7039,15 @@
     "sensors",
     "sensors.py",
     "led",
-    "seq"
+    "seq",
+    "sample",
+    "hit",
+    "val",
+    "pos",
+    "position",
+    "reading",
+    "obs",
+    "ledger"
    ],
    "action": "answer",
    "action_keywords": [
@@ -4401,7 +7067,15 @@
     "trend",
     "sensors",
     "sensors.py",
-    "led"
+    "led",
+    "sample",
+    "positions",
+    "missing",
+    "seq",
+    "verb",
+    "cannot",
+    "held",
+    "reading"
    ],
    "action": "answer",
    "action_keywords": [
@@ -4421,7 +7095,15 @@
     "now",
     "sensors",
     "sensors.py",
-    "led"
+    "led",
+    "observation",
+    "hit",
+    "pos",
+    "position",
+    "last",
+    "measured",
+    "sample",
+    "reading"
    ],
    "action": "answer",
    "action_keywords": [
@@ -4442,7 +7124,15 @@
     "sensors.py",
     "seq",
     "readings",
-    "skipped"
+    "skipped",
+    "provenance",
+    "stream",
+    "write",
+    "parent",
+    "json",
+    "path",
+    "mkdir",
+    "rec"
    ],
    "action": "append",
    "action_keywords": [
@@ -4461,7 +7151,15 @@
     "next",
     "seq",
     "sensors",
-    "sensors.py"
+    "sensors.py",
+    "last",
+    "stream",
+    "read",
+    "json",
+    "exists",
+    "line",
+    "loads",
+    "error"
    ],
    "action": "use",
    "action_keywords": [
@@ -4478,7 +7176,15 @@
    "object_keywords": [
     "stream",
     "sensors",
-    "sensors.py"
+    "sensors.py",
+    "once",
+    "skipped",
+    "jsonl",
+    "sample",
+    "seq",
+    "readings",
+    "time",
+    "appended"
    ],
    "action": "append",
    "action_keywords": [
@@ -4498,7 +7204,15 @@
     "parse",
     "reply",
     "serve",
-    "serve.py"
+    "serve.py",
+    "tag",
+    "end",
+    "rest",
+    "prefix",
+    "wall",
+    "group",
+    "split",
+    "middot"
    ],
    "action": "parse",
    "action_keywords": [
@@ -4517,7 +7231,15 @@
     "refusal",
     "serve",
     "serve.py",
-    "reply"
+    "reply",
+    "tag",
+    "closed",
+    "world",
+    "prefix",
+    "wall",
+    "group",
+    "endswith",
+    "startswith"
    ],
    "action": "use",
    "action_keywords": [
@@ -4552,7 +7274,15 @@
     "Handler",
     "handler",
     "serve",
-    "serve.py"
+    "serve.py",
+    "audit",
+    "tense",
+    "autonomy",
+    "feed",
+    "routed",
+    "stitcher",
+    "lane",
+    "neurion"
    ],
    "action": "use",
    "action_keywords": [
@@ -4572,7 +7302,15 @@
     "orders",
     "serve",
     "serve.py",
-    "limit"
+    "limit",
+    "appetite",
+    "lines",
+    "line",
+    "json",
+    "loads",
+    "order",
+    "error",
+    "value"
    ],
    "action": "read",
    "action_keywords": [
@@ -4592,7 +7330,11 @@
     "fleet",
     "views",
     "serve",
-    "serve.py"
+    "serve.py",
+    "appetite",
+    "pairs",
+    "ledger",
+    "agents"
    ],
    "action": "sync",
    "action_keywords": [
@@ -4612,7 +7354,15 @@
     "autonomy",
     "serve",
     "serve.py",
-    "text"
+    "text",
+    "teach",
+    "candidate",
+    "taught",
+    "admission",
+    "times",
+    "cluster",
+    "teacher",
+    "reason"
    ],
    "action": "call",
    "action_keywords": [
@@ -4632,7 +7382,15 @@
     "smooth",
     "stitcher",
     "stitcher.py",
-    "text"
+    "text",
+    "model",
+    "encode",
+    "time",
+    "content",
+    "request",
+    "json",
+    "load",
+    "body"
    ],
    "action": "use",
    "action_keywords": [
@@ -4651,7 +7409,14 @@
     "swe_harness",
     "swe_harness.py",
     "rev",
-    "path"
+    "path",
+    "show",
+    "git",
+    "failed",
+    "err",
+    "splitlines",
+    "out",
+    "strip"
    ],
    "action": "read",
    "action_keywords": [
@@ -4673,7 +7438,15 @@
     "names",
     "swe_harness",
     "swe_harness.py",
-    "src"
+    "src",
+    "node",
+    "function",
+    "ast",
+    "tree",
+    "parse",
+    "assign",
+    "name",
+    "body"
    ],
    "action": "use",
    "action_keywords": [
@@ -4693,7 +7466,15 @@
     "regions",
     "swe_harness",
     "swe_harness.py",
-    "src"
+    "src",
+    "end",
+    "node",
+    "ast",
+    "tree",
+    "parse",
+    "name",
+    "body",
+    "error"
    ],
    "action": "start",
    "action_keywords": [
@@ -4714,7 +7495,15 @@
     "wall",
     "seed",
     "swe_harness",
-    "swe_harness.py"
+    "swe_harness.py",
+    "head",
+    "top",
+    "level",
+    "docstring",
+    "git",
+    "signposts",
+    "stem",
+    "summary"
    ],
    "action": "mine",
    "action_keywords": [
@@ -4733,7 +7522,14 @@
     "ledger",
     "lane",
     "swe_harness",
-    "swe_harness.py"
+    "swe_harness.py",
+    "exists",
+    "jsonl",
+    "data",
+    "path",
+    "join",
+    "script",
+    "here"
    ],
    "action": "read",
    "action_keywords": [
@@ -4755,7 +7551,15 @@
     "from",
     "lane",
     "swe_harness",
-    "swe_harness.py"
+    "swe_harness.py",
+    "commit",
+    "commits",
+    "mine",
+    "walk",
+    "event",
+    "files",
+    "hunks",
+    "numstat"
    ],
    "action": "seed",
    "action_keywords": [
@@ -4774,7 +7578,15 @@
     "ensure",
     "wall",
     "swe_harness",
-    "swe_harness.py"
+    "swe_harness.py",
+    "mined",
+    "lane",
+    "need",
+    "build",
+    "swe",
+    "inline",
+    "mine",
+    "ledger"
    ],
    "action": "build",
    "action_keywords": [
@@ -4793,7 +7605,12 @@
     "repo",
     "files",
     "swe_harness",
-    "swe_harness.py"
+    "swe_harness.py",
+    "git",
+    "splitlines",
+    "endswith",
+    "out",
+    "strip"
    ],
    "action": "use",
    "action_keywords": [
@@ -4812,7 +7629,14 @@
     "predictions",
     "swe_harness",
     "swe_harness.py",
-    "text"
+    "text",
+    "files",
+    "repo",
+    "pred",
+    "append",
+    "fns",
+    "bfunction",
+    "findall"
    ],
    "action": "use",
    "action_keywords": [
@@ -4829,7 +7653,15 @@
     "humanized",
     "swe_harness",
     "swe_harness.py",
-    "name"
+    "name",
+    "lane",
+    "ledger",
+    "git",
+    "miner",
+    "replace",
+    "cache",
+    "humanize",
+    "lower"
    ],
    "action": "use",
    "action_keywords": [
@@ -4847,7 +7679,15 @@
     "reverse",
     "index",
     "swe_harness",
-    "swe_harness.py"
+    "swe_harness.py",
+    "top",
+    "humanized",
+    "level",
+    "head",
+    "repo",
+    "git",
+    "names",
+    "files"
    ],
    "action": "reverse",
    "action_keywords": [
@@ -4868,7 +7708,15 @@
     "swe_harness",
     "swe_harness.py",
     "agent",
-    "obj"
+    "obj",
+    "humanized",
+    "files",
+    "hits",
+    "index",
+    "repo",
+    "stem",
+    "get",
+    "path"
    ],
    "action": "map",
    "action_keywords": [
@@ -4886,7 +7734,15 @@
     "navigate",
     "swe_harness",
     "swe_harness.py",
-    "issue"
+    "issue",
+    "swe",
+    "lane",
+    "predicted",
+    "reply",
+    "anchor",
+    "files",
+    "doc",
+    "fallback"
    ],
    "action": "use",
    "action_keywords": [
@@ -4908,7 +7764,15 @@
     "agent",
     "obj",
     "act",
-    "issue"
+    "issue",
+    "region",
+    "content",
+    "update",
+    "words",
+    "keywords",
+    "get",
+    "split",
+    "rstrip"
    ],
    "action": "use",
    "action_keywords": [
@@ -4927,7 +7791,14 @@
     "qwen4",
     "reachable",
     "swe_harness",
-    "swe_harness.py"
+    "swe_harness.py",
+    "probe",
+    "models",
+    "base",
+    "request",
+    "timeout",
+    "urlopen",
+    "urllib"
    ],
    "action": "use",
    "action_keywords": [
@@ -4944,7 +7815,15 @@
     "chat",
     "swe_harness",
     "swe_harness.py",
-    "prompt"
+    "prompt",
+    "qwen4",
+    "model",
+    "encode",
+    "read",
+    "request",
+    "content",
+    "json",
+    "body"
    ],
    "action": "use",
    "action_keywords": [
@@ -4963,7 +7842,12 @@
     "json",
     "swe_harness",
     "swe_harness.py",
-    "text"
+    "text",
+    "start",
+    "depth",
+    "loads",
+    "error",
+    "decode"
    ],
    "action": "use",
    "action_keywords": [
@@ -4982,7 +7866,8 @@
     "normalize",
     "lines",
     "swe_harness",
-    "swe_harness.py"
+    "swe_harness.py",
+    "join"
    ],
    "action": "normalize",
    "action_keywords": [
@@ -5002,7 +7887,15 @@
     "swe_harness",
     "swe_harness.py",
     "nav",
-    "mode"
+    "mode",
+    "parent",
+    "predicted",
+    "full",
+    "patch",
+    "file",
+    "raw",
+    "lines",
+    "code"
    ],
    "action": "use",
    "action_keywords": [
@@ -5022,7 +7915,15 @@
     "patch",
     "swe_harness",
     "swe_harness.py",
-    "task"
+    "task",
+    "file",
+    "method",
+    "pos",
+    "attempted",
+    "function",
+    "hit",
+    "gold",
+    "count"
    ],
    "action": "score",
    "action_keywords": [
@@ -5042,7 +7943,15 @@
     "task",
     "swe_harness",
     "swe_harness.py",
-    "navigator"
+    "navigator",
+    "solver",
+    "predicted",
+    "file",
+    "status",
+    "nav",
+    "lane",
+    "functions",
+    "result"
    ],
    "action": "run",
    "action_keywords": [
@@ -5060,7 +7969,13 @@
     "load",
     "tasks",
     "swe_harness",
-    "swe_harness.py"
+    "swe_harness.py",
+    "line",
+    "json",
+    "loads",
+    "path",
+    "utf",
+    "strip"
    ],
    "action": "load",
    "action_keywords": [
@@ -5081,7 +7996,15 @@
     "swebench_prep",
     "swebench_prep.py",
     "url",
-    "retries"
+    "retries",
+    "token",
+    "runtime",
+    "read",
+    "last",
+    "request",
+    "time",
+    "swebench",
+    "loads"
    ],
    "action": "get",
    "action_keywords": [
@@ -5103,7 +8026,8 @@
     "swebench_prep.py",
     "args",
     "cwd",
-    "check"
+    "check",
+    "subprocess"
    ],
    "action": "run",
    "action_keywords": [
@@ -5122,7 +8046,15 @@
     "dev",
     "rows",
     "swebench_prep",
-    "swebench_prep.py"
+    "swebench_prep.py",
+    "data",
+    "http",
+    "lite",
+    "datasets",
+    "server",
+    "default",
+    "total",
+    "swe"
    ],
    "action": "fetch",
    "action_keywords": [
@@ -5143,7 +8075,15 @@
     "trees",
     "swebench_prep",
     "swebench_prep.py",
-    "shas"
+    "shas",
+    "data",
+    "http",
+    "time",
+    "tree",
+    "api",
+    "repos",
+    "sha",
+    "json"
    ],
    "action": "measure",
    "action_keywords": [
@@ -5163,7 +8103,15 @@
     "repo",
     "swebench_prep",
     "swebench_prep.py",
-    "rows"
+    "rows",
+    "measured",
+    "candidates",
+    "tasks",
+    "candidate",
+    "commit",
+    "runtime",
+    "chosen",
+    "working"
    ],
    "action": "use",
    "action_keywords": [
@@ -5182,7 +8130,15 @@
     "clone",
     "repo",
     "swebench_prep",
-    "swebench_prep.py"
+    "swebench_prep.py",
+    "git",
+    "already",
+    "exists",
+    "present",
+    "run",
+    "blob",
+    "depth",
+    "name"
    ],
    "action": "use",
    "action_keywords": [
@@ -5203,7 +8159,15 @@
     "swebench_prep",
     "swebench_prep.py",
     "repo_dir",
-    "base_commit"
+    "base_commit",
+    "commit",
+    "base",
+    "run",
+    "git",
+    "repo",
+    "head",
+    "fetch",
+    "parse"
    ],
    "action": "fetch",
    "action_keywords": [
@@ -5223,7 +8187,15 @@
     "tasks",
     "swebench_prep",
     "swebench_prep.py",
-    "chosen"
+    "chosen",
+    "problem",
+    "patch",
+    "commit",
+    "test",
+    "base",
+    "repo",
+    "statement",
+    "parent"
    ],
    "action": "write",
    "action_keywords": [
@@ -5242,7 +8214,15 @@
     "verify",
     "tasks",
     "swebench_prep",
-    "swebench_prep.py"
+    "swebench_prep.py",
+    "entries",
+    "field",
+    "repo",
+    "checks",
+    "repos",
+    "commit",
+    "failed",
+    "task"
    ],
    "action": "verify",
    "action_keywords": [
@@ -5260,7 +8240,13 @@
     "du_mb",
     "swebench_prep",
     "swebench_prep.py",
-    "path"
+    "path",
+    "run",
+    "subprocess",
+    "split",
+    "pathlib",
+    "stdout",
+    "out"
    ],
    "action": "use",
    "action_keywords": [
@@ -5279,7 +8265,15 @@
     "swebench_prep.py",
     "repo",
     "rows",
-    "chosen"
+    "chosen",
+    "link",
+    "clone",
+    "tasks",
+    "tier",
+    "head",
+    "total",
+    "plain",
+    "astroid"
    ],
    "action": "use",
    "action_keywords": [
@@ -5298,7 +8292,15 @@
     "suite",
     "sweep",
     "sweep.py",
-    "fleet"
+    "fleet",
+    "bench",
+    "cases",
+    "reply",
+    "ask",
+    "bm25",
+    "text",
+    "parse",
+    "domain"
    ],
    "action": "run",
    "action_keywords": [
@@ -5316,7 +8318,15 @@
     "score",
     "sweep",
     "sweep.py",
-    "results"
+    "results",
+    "bug",
+    "route",
+    "honest",
+    "failed",
+    "kind",
+    "got",
+    "text",
+    "get"
    ],
    "action": "score",
    "action_keywords": [
@@ -5334,7 +8344,15 @@
    "object_keywords": [
     "Teacher",
     "teacher",
-    "teacher.py"
+    "teacher.py",
+    "taught",
+    "route",
+    "model",
+    "qwen4",
+    "bench",
+    "data",
+    "clean",
+    "baseline"
    ],
    "action": "patch",
    "action_keywords": [
@@ -5354,7 +8372,9 @@
     "tokens",
     "tense",
     "tense.py",
-    "text"
+    "text",
+    "findall",
+    "lower"
    ],
    "action": "use",
    "action_keywords": [
@@ -5373,7 +8393,9 @@
     "hit",
     "tense",
     "tense.py",
-    "tokens"
+    "tokens",
+    "words",
+    "split"
    ],
    "action": "cue",
    "action_keywords": [
@@ -5393,7 +8415,8 @@
     "tense",
     "tense.py",
     "tokens",
-    "cues"
+    "cues",
+    "hit"
    ],
    "action": "cue",
    "action_keywords": [
@@ -5412,7 +8435,15 @@
     "detect",
     "tense",
     "tense.py",
-    "question"
+    "question",
+    "present",
+    "first",
+    "cue",
+    "compose",
+    "future",
+    "tokens",
+    "past",
+    "default"
    ],
    "action": "detect",
    "action_keywords": [
@@ -5432,7 +8463,15 @@
     "answer",
     "tense",
     "tense.py",
-    "question"
+    "question",
+    "result",
+    "projection",
+    "simulated",
+    "edge",
+    "count",
+    "parts",
+    "world",
+    "observed"
    ],
    "action": "answer",
    "action_keywords": [
@@ -5451,7 +8490,9 @@
     "hit",
     "tense",
     "tense.py",
-    "words"
+    "words",
+    "forms",
+    "rstrip"
    ],
    "action": "match",
    "action_keywords": [
@@ -5471,7 +8512,15 @@
     "answer",
     "tense",
     "tense.py",
-    "question"
+    "question",
+    "events",
+    "history",
+    "recorded",
+    "chain",
+    "compose",
+    "order",
+    "ledger",
+    "bus"
    ],
    "action": "answer",
    "action_keywords": [
@@ -5488,7 +8537,8 @@
     "_fleet",
     "fleet",
     "tense",
-    "tense.py"
+    "tense.py",
+    "mortar"
    ],
    "action": "use",
    "action_keywords": [
@@ -5506,7 +8556,9 @@
     "short",
     "tense",
     "tense.py",
-    "text"
+    "text",
+    "split",
+    "join"
    ],
    "action": "use",
    "action_keywords": [
@@ -5526,7 +8578,15 @@
     "tense",
     "tense.py",
     "question",
-    "fleet"
+    "fleet",
+    "gap",
+    "short",
+    "fragments",
+    "walls",
+    "parts",
+    "missing",
+    "gaps",
+    "head"
    ],
    "action": "compose",
    "action_keywords": [
@@ -5547,7 +8607,12 @@
     "walls",
     "tense",
     "tense.py",
-    "question"
+    "question",
+    "explain",
+    "world",
+    "graph",
+    "relationships",
+    "get"
    ],
    "action": "span",
    "action_keywords": [
@@ -5568,7 +8633,15 @@
     "tense",
     "tense.py",
     "question",
-    "fleet"
+    "fleet",
+    "walls",
+    "short",
+    "evidence",
+    "causal",
+    "graph",
+    "across",
+    "lines",
+    "explain"
    ],
    "action": "answer",
    "action_keywords": [
@@ -5588,7 +8661,15 @@
     "note",
     "tense",
     "tense.py",
-    "question"
+    "question",
+    "refusal",
+    "orders",
+    "feed",
+    "recorded",
+    "compose",
+    "emit",
+    "needs",
+    "noted"
    ],
    "action": "trigger",
    "action_keywords": [
@@ -5609,7 +8690,15 @@
     "tense",
     "tense.py",
     "question",
-    "fleet"
+    "fleet",
+    "traversal",
+    "compose",
+    "walls",
+    "appetite",
+    "gap",
+    "spans",
+    "short",
+    "reply"
    ],
    "action": "answer",
    "action_keywords": [
@@ -5626,7 +8715,15 @@
     "route",
     "tense",
     "tense.py",
-    "question"
+    "question",
+    "answer",
+    "future",
+    "present",
+    "past",
+    "insufficient",
+    "carlo",
+    "monte",
+    "nothing"
    ],
    "action": "route",
    "action_keywords": [
@@ -5644,7 +8741,11 @@
     "dedupe",
     "tev1_data",
     "tev1_data.py",
-    "seq"
+    "seq",
+    "seen",
+    "append",
+    "add",
+    "out"
    ],
    "action": "use",
    "action_keywords": [
@@ -5664,7 +8765,15 @@
     "tev1_data",
     "tev1_data.py",
     "texts",
-    "exclude"
+    "exclude",
+    "dedupe",
+    "update",
+    "split",
+    "stop",
+    "append",
+    "bad",
+    "findall",
+    "lower"
    ],
    "action": "use",
    "action_keywords": [
@@ -5685,7 +8794,15 @@
     "for",
     "patch",
     "tev1_data",
-    "tev1_data.py"
+    "tev1_data.py",
+    "dedupe",
+    "content",
+    "action",
+    "cap",
+    "keywords",
+    "act",
+    "words",
+    "obj"
    ],
    "action": "patch",
    "action_keywords": [
@@ -5708,7 +8825,15 @@
     "tev1_data.py",
     "agent",
     "fleet",
-    "pair_index"
+    "pair_index",
+    "pairs",
+    "pool",
+    "dedupe",
+    "acts",
+    "pair",
+    "generic",
+    "index",
+    "agents"
    ],
    "action": "use",
    "action_keywords": [
@@ -5729,7 +8854,15 @@
     "tev1_data",
     "tev1_data.py",
     "cands",
-    "fleet"
+    "fleet",
+    "words",
+    "keywords",
+    "get",
+    "agents",
+    "split",
+    "action",
+    "obj",
+    "patches"
    ],
    "action": "verify",
    "action_keywords": [
@@ -5750,7 +8883,15 @@
     "tev1_data",
     "tev1_data.py",
     "text",
-    "fleet"
+    "fleet",
+    "agents",
+    "keywords",
+    "obj",
+    "patches",
+    "get",
+    "seed",
+    "lower",
+    "strip"
    ],
    "action": "use",
    "action_keywords": [
@@ -5770,7 +8911,10 @@
     "free",
     "text",
     "tev1_data",
-    "tev1_data.py"
+    "tev1_data.py",
+    "fleet",
+    "words",
+    "lower"
    ],
    "action": "use",
    "action_keywords": [
@@ -5791,7 +8935,11 @@
     "tev1_data",
     "tev1_data.py",
     "text",
-    "fleet"
+    "fleet",
+    "pairs",
+    "agents",
+    "nowall",
+    "decide"
    ],
    "action": "answer",
    "action_keywords": [
@@ -5813,7 +8961,12 @@
     "tev1_data.py",
     "total",
     "n_small",
-    "n_big"
+    "n_big",
+    "small",
+    "big",
+    "share",
+    "base",
+    "rem"
    ],
    "action": "split",
    "action_keywords": [
@@ -5838,7 +8991,15 @@
     "rng",
     "used",
     "label",
-    "domain_of"
+    "domain_of",
+    "check",
+    "order",
+    "line",
+    "got",
+    "text",
+    "update",
+    "domain",
+    "cand"
    ],
    "action": "use",
    "action_keywords": [
@@ -5863,7 +9024,15 @@
     "rng",
     "quotas",
     "used",
-    "split_name"
+    "split_name",
+    "take",
+    "small",
+    "big",
+    "report",
+    "robin",
+    "pair",
+    "gold",
+    "candidates"
    ],
    "action": "build",
    "action_keywords": [
@@ -5883,7 +9052,11 @@
     "tev1_data",
     "tev1_data.py",
     "path",
-    "lines"
+    "lines",
+    "line",
+    "json",
+    "dumps",
+    "utf"
    ],
    "action": "write",
    "action_keywords": [

@@ -12,7 +12,20 @@ names, so the object's suffix IS the prediction):
               docstring first line (miner's closed VERBS enum + a function-name
               supplement; "use" fallback, miner convention)
   keywords  = [funcname, name parts, module, module parts, file path, stem,
-               argument names (>=3 chars)]
+               argument names (>=3 chars)]  +  v2: up to 8 BODY identifiers —
+               string-literal tokens (URLs, JSON keys, log/print text),
+               assigned names, called names, nested def/class names,
+               referenced loads, raised exceptions, decorator names, imported
+               modules the body exercises — ranked by the wall's own BM25 law
+               (idf x tf-saturation) with a graded prose prior: the more often
+               the repo's own docstrings say a token, the closer it sits to
+               full keyword weight, because issues are written in prose and
+               rare-boilerplate call names never collide with one. Docstrings
+               themselves are prose, never keywords (v1 carries them as
+               signposts; a docstring that quotes an ask must not become a
+               collision word). Python-reserved words and English filler never
+               enter. THESE keywords are what BM25 matches and what the
+               object-anchor region holds.
   signposts = [docstring summary clause, args/returns clause, one body-informed
                clause (raises / key calls / class methods)]
 
@@ -33,9 +46,13 @@ from __future__ import annotations
 
 import argparse
 import ast
+import builtins
+import collections
 import contextlib
 import io
 import json
+import keyword
+import math
 import os
 import re
 import shutil
@@ -57,9 +74,38 @@ import swe_harness               # read-only Tier A: navigate, anchor_ok, map_ob
 FN_DOMAIN = "swe-fn"
 SEED_PATH = os.path.join(HERE, "agents", "swe-fn.seed.json")
 FILE_CAP = 1500                  # corpus bound (miner.py convention)
-KEYWORD_CAP = 12
+KEYWORD_CAP = 20                 # 12 v1 name/module/args keywords + up to 8 body
+BODY_KW_CAP = 8                  # v2: body identifiers per patch (the BM25 diet)
+BODY_CAND_CAP = 64               # v2 pass-1 candidate bound before the df ranking
+PROSE_FLOOR = 0.15               # v2 prior floor: a pure-code token (never in
+                                 # the repo's prose) keeps this much weight
+PROSE_HALF = 2.0                 # v2 prior: prose occurrences that halve the gap
+                                 # to full weight (tf/(tf+2) graded curve)
 SIGNPOST_CAP = 3                 # summary + args/returns + body-informed
 MIN_KW_LEN = 3                   # junk keywords (single letters) never enter a wall
+
+# Pure-python-reserved words never become keywords (the v2 body-identifier law):
+# the language's own vocabulary — keywords, soft keywords, builtins, and the
+# self/cls receiver. `except Exception` and `: dict` annotations are code
+# boilerplate, not issue vocabulary.
+PY_RESERVED = ({k.lower() for k in keyword.kwlist}
+               | {k.lower() for k in getattr(keyword, "softkwlist", [])}
+               | {k.lower() for k in dir(builtins) if not k.startswith("_")}
+               | {"self", "cls"})
+# English filler that prose strings (docstrings, log lines, JSON text) carry but
+# no issue collides on — the string-literal bucket's own stopword law.
+STRING_STOP = {
+    "the", "a", "an", "and", "or", "of", "to", "for", "with", "without",
+    "that", "this", "these", "those", "is", "are", "was", "were", "be", "been",
+    "being", "it", "its", "as", "at", "by", "in", "on", "into", "from", "over",
+    "when", "then", "than", "so", "if", "not", "no", "nor", "but", "we", "our",
+    "you", "your", "they", "their", "there", "here", "can", "may", "will",
+    "must", "should", "would", "do", "does", "did", "has", "have", "had",
+    "also", "any", "all", "each", "per", "via", "up", "out", "off", "own",
+    "new", "one", "two", "only", "same", "other", "such", "use", "used",
+    "using", "non", "never", "every", "after", "before", "still",
+    "even", "now", "yet", "his", "her", "him", "them",
+}
 
 # Function-name verb supplement: identifiers whose verb is real but missing from
 # miner's prose lexicon. Still a closed enum — no open-ended verb guessing.
@@ -252,7 +298,189 @@ def summary_clause(doc):
     return ""
 
 
+def module_imports(tree):
+    """{bound alias: module root} for every import in the file — read-only
+    context telling body-keyword mining which module names the body actually
+    exercises (json/random/os stay; never-imported words are code, not modules)."""
+    out = {}
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Import):
+            for a in n.names:
+                root = a.name.split(".")[0]
+                out[a.asname or root] = root
+        elif isinstance(n, ast.ImportFrom) and n.module:
+            root = n.module.split(".")[0]
+            for a in n.names:
+                if a.name != "*":
+                    out[a.asname or a.name] = root
+    return out
+
+
+def prose_tokens(tree):
+    """The repo's own prose vocabulary, counted: every docstring's significant
+    tokens (module, def, class, nested) with their prose frequency — the
+    observable issue-language of the repo being mined. Issues are written in
+    prose; body identifiers the prose never says are API/boilerplate tokens."""
+    out = collections.Counter()
+    for n in ast.walk(tree):
+        if isinstance(n, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef,
+                          ast.ClassDef)):
+            doc = ast.get_docstring(n) or ""
+            for w in re.findall(r"[A-Za-z][A-Za-z0-9_]*", doc):
+                for part in name_parts(w):
+                    p = part.strip("_")
+                    if (len(p) >= MIN_KW_LEN and p not in PY_RESERVED
+                            and p not in STRING_STOP):
+                        out[p] += 1
+    return out
+
+
+def prose_weight(ptf):
+    """Graded prose prior: PROSE_FLOOR at zero prose occurrences, full weight
+    once the repo's own docstrings say the token often enough."""
+    return PROSE_FLOOR + (1.0 - PROSE_FLOOR) * ptf / (ptf + PROSE_HALF)
+
+
+def body_candidates(node, imports):
+    """V2 pass 1: the patch's own vocabulary, mined from the BODY — the words
+    an issue about this code actually collides with ("Handler" issues say
+    ask/audit/http; "Projection" issues say outcome/counterfactual/condition).
+
+    Buckets: string-literal tokens (URLs, JSON keys, log/print text — closest
+    to issue language), assigned names, called names, nested def/class names,
+    referenced loads (module constants, foreign objects), raised exceptions,
+    decorator names, imported modules the body exercises. Snake/camel parts,
+    python-reserved words and English filler never enter. Returns (token, tf)
+    candidates, tf-ordered, uncapped at BODY_CAND_CAP — pass 2 (the corpus df)
+    decides the final 8."""
+    buckets = {}
+    freq = {}
+
+    def tok(word, bucket):
+        for part in name_parts(word):
+            p = part.strip("_")
+            if len(p) < MIN_KW_LEN or p in PY_RESERVED:
+                continue
+            buckets.setdefault(bucket, []).append(p)
+            freq[p] = freq.get(p, 0) + 1
+
+    def targets(t):
+        for sub in ast.walk(t):
+            nm = _elt_name(sub) if isinstance(sub, (ast.Name, ast.Attribute)) else None
+            if nm:
+                tok(nm, "assign")
+
+    # Docstrings are PROSE, not body identifiers — v1 already carries them as
+    # signposts, and a docstring that quotes an ask ("how do I commit changes")
+    # or names example vocabulary ("Handler issues say ask/audit/http") must
+    # never become a collision keyword.
+    doc_ids = set()
+    for n in ast.walk(node):
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            b = getattr(n, "body", [])
+            if (b and isinstance(b[0], ast.Expr)
+                    and isinstance(b[0].value, ast.Constant)
+                    and isinstance(b[0].value.value, str)):
+                doc_ids.add(id(b[0].value))
+
+    used_imports = set()
+    for n in ast.walk(node):
+        if isinstance(n, ast.Constant) and isinstance(n.value, str):
+            if id(n) in doc_ids:
+                continue
+            for w in re.findall(r"[A-Za-z_][A-Za-z0-9_]*", n.value):
+                if w.lower() not in STRING_STOP:
+                    tok(w, "string")
+        elif isinstance(n, (ast.Assign, ast.AnnAssign, ast.AugAssign,
+                            ast.For, ast.NamedExpr)):
+            if isinstance(n, ast.Assign):
+                for t in n.targets:
+                    targets(t)
+            else:
+                targets(n.target)
+        elif isinstance(n, ast.With):
+            for item in n.items:
+                if item.optional_vars is not None:
+                    targets(item.optional_vars)
+        elif isinstance(n, ast.Call):
+            f = n.func
+            nm = f.id if isinstance(f, ast.Name) else (
+                f.attr if isinstance(f, ast.Attribute) else None)
+            if nm:
+                tok(nm, "call")
+        elif isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load):
+            tok(n.id, "load")
+            if n.id in imports:
+                used_imports.add(imports[n.id])
+        elif isinstance(n, ast.Attribute) and isinstance(n.ctx, ast.Load):
+            tok(n.attr, "load")
+        elif isinstance(n, ast.Raise):
+            e = n.exc
+            if isinstance(e, ast.Call) and isinstance(e.func, (ast.Name, ast.Attribute)):
+                e = e.func
+            if isinstance(e, ast.Name):
+                tok(e.id, "raise")
+            elif isinstance(e, ast.Attribute):
+                tok(e.attr, "raise")
+        elif isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            if n is not node:
+                tok(n.name, "def")
+            for d in n.decorator_list:
+                nm = d.id if isinstance(d, ast.Name) else (
+                    d.attr if isinstance(d, ast.Attribute) else None)
+                if nm:
+                    tok(nm, "deco")
+    for m in sorted(used_imports):
+        tok(m, "import")
+
+    order = ("string", "assign", "call", "def", "load", "raise", "deco", "import")
+    pos = {}
+    for b in order:
+        for i, w in enumerate(buckets.get(b, [])):
+            pos.setdefault((b, w), i)
+
+    def rank(w):
+        b, i = min((order.index(b), pos[(b, w)]) for b in order if (b, w) in pos)
+        return (-freq[w], b, i)
+
+    return [(w, freq[w]) for w in sorted(freq, key=rank)[:BODY_CAND_CAP]]
+
+
+def rank_body_keywords(patches, prose_tf):
+    """V2 pass 2: per-patch body candidates -> the final BODY_KW_CAP keywords,
+    scored with the wall's own ranking law — Lucene BM25 idf x tf saturation,
+    then the graded prose prior. A token nearly every patch carries (print,
+    get, log) scores ~0; a token only this body reaches for tops the cap —
+    scaled by how often the repo's own docstrings say it (pure-code boilerplate
+    like send_response/makedirs sits at the floor). Ties: higher tf, then
+    alphabetical — deterministic."""
+    n = len(patches)
+    if not n:
+        return
+    df = {}
+    for p in patches:
+        for w, _tf in p["_body_cands"]:
+            df[w] = df.get(w, 0) + 1
+    for p in patches:
+        scored = sorted(
+            ((math.log(1 + (n - df[w] + 0.5) / (df[w] + 0.5)) * tf / (tf + 1.2)
+              * prose_weight(prose_tf[w]),
+              -tf, w) for w, tf in p["_body_cands"]),
+            key=lambda x: (-x[0], x[1], x[2]))
+        kws = p["object_keywords"]
+        added = 0
+        for _s, _tf, w in scored:
+            if added >= BODY_KW_CAP or len(kws) >= KEYWORD_CAP:
+                break
+            if w not in kws:
+                kws.append(w)
+                added += 1
+        del p["_body_cands"]
+
+
 def object_keywords(name, modname, stem, path, node, kind="func"):
+    """v1 keyword shape (name/module/path/args, still capped at 12); the v2
+    body identifiers are appended by rank_body_keywords' second pass."""
     kws = [name]
     kws += [p for p in name_parts(name) if len(p) >= MIN_KW_LEN]
     kws += [modname, stem, path]
@@ -268,12 +496,12 @@ def object_keywords(name, modname, stem, path, node, kind="func"):
     for k in kws:
         if k and k not in out:
             out.append(k)
-        if len(out) >= KEYWORD_CAP:
+        if len(out) >= KEYWORD_CAP - BODY_KW_CAP:
             break
     return out
 
 
-def make_patch(modname, path, node):
+def make_patch(modname, path, node, imports):
     name = node.name
     doc = ast.get_docstring(node) or ""
     stem = os.path.splitext(os.path.basename(path))[0]
@@ -289,6 +517,7 @@ def make_patch(modname, path, node):
         "action": act,
         "action_keywords": mminer.action_keywords_for(act, signposts or [name]),
         "signposts": signposts,
+        "_body_cands": body_candidates(node, imports),   # pass-2 ranked
     }
 
 
@@ -331,6 +560,7 @@ def mine_repo(repo, limit=FILE_CAP):
     stats = {"files": len(files), "parsed": 0, "parse_errors": 0, "defs": 0,
              "docstring_defs": 0, "no_doc_kept": 0, "gap_skipped": 0, "patches": 0}
     patches = []
+    prose_tf = collections.Counter()   # repo-wide prose frequency (v2 prior)
     for path in files:
         full = os.path.join(repo, *path.split("/"))
         try:
@@ -345,6 +575,8 @@ def mine_repo(repo, limit=FILE_CAP):
             continue
         stats["parsed"] += 1
         modname = modname_of(path)
+        imports = module_imports(tree)
+        prose_tf.update(prose_tokens(tree))
         for node in tree.body:
             if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
                 continue
@@ -357,7 +589,8 @@ def mine_repo(repo, limit=FILE_CAP):
                 continue
             else:
                 stats["no_doc_kept"] += 1
-            patches.append(make_patch(modname, path, node))
+            patches.append(make_patch(modname, path, node, imports))
+    rank_body_keywords(patches, prose_tf)   # v2 pass 2: df + prose-ranked
     stats["patches"] = len(patches)
     return {"domain": FN_DOMAIN, "mined_by": "function_miner",
             "mined_at_sha": head_sha(repo), "patches": patches}, stats
