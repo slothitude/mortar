@@ -4,8 +4,15 @@ Endpoints (port 8765):
   GET  /health -> {"ok": true, "agents": <n>, "domains": [...]}
   GET  /agents -> [{"domain": ..., "patches": <n pairs>}, ...]
   POST /ask    body {"text": str, "lane": "bm25"|"keyword" (default bm25),
-                     "stitch": bool (default false)}
-            -> {"domain": ..., "reply": ..., "stitched": ..., "stitch_seconds": ...}
+                     "stitch": bool (default false),
+                     "audit": bool (default false, bm25 lane only)}
+            -> {"domain": ..., "reply": ..., "stitched": ...,
+                "stitch_seconds": ..., "audit": [...]}   # audit only when asked
+
+  With "audit": true the ask runs through audit.CognitiveLedger and the
+  response carries "audit": a compact typed reasoning trail (max 60 entries;
+  trails longer than that are head-trimmed, the closing inference/unknown
+  entries always kept), each entry {etype, note, based_on: <citation count>}.
 
 Builds the Fleet once at startup and reuses it for every ask.
 
@@ -17,11 +24,14 @@ import sys
 import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
+import audit
 import mortar
 import stitcher
 
 HOST = "0.0.0.0"
 PORT = 8765
+AUDIT_CAP = 60  # max ledger entries echoed per audited ask
+AUDIT_TAIL = 4  # conclusion entries (inference + unknowns) kept under the cap
 
 # Reply prefixes look like "[pylib·bm25 1.23] ...", "[pets] ...",
 # "[kitchen·closed world] ...", "[no wall·bm25] ...", "[no wall] ..."
@@ -103,6 +113,7 @@ class Handler(BaseHTTPRequestHandler):
         text = body.get("text")
         lane = body.get("lane", "bm25")
         stitch = body.get("stitch", False)
+        want_audit = body.get("audit", False)
         if not isinstance(text, str) or not text.strip():
             self._send(400, {"error": "'text' must be a non-empty string"})
             log(f"POST /ask -> 400 bad text ({time.perf_counter() - t0:.3f}s)")
@@ -113,6 +124,13 @@ class Handler(BaseHTTPRequestHandler):
             return
         if not isinstance(stitch, bool):
             stitch = bool(stitch)
+        if not isinstance(want_audit, bool):
+            want_audit = bool(want_audit)
+        if want_audit and lane != "bm25":
+            self._send(400, {"error": "'audit' requires lane 'bm25' — "
+                             "the CognitiveLedger mirrors ask_bm25"})
+            log(f"POST /ask -> 400 audit+keyword ({time.perf_counter() - t0:.3f}s)")
+            return
 
         try:
             reply = FLEET.ask_bm25(text) if lane == "bm25" else FLEET.ask(text)
@@ -121,6 +139,23 @@ class Handler(BaseHTTPRequestHandler):
             log(f"POST /ask -> 500 fleet error ({time.perf_counter() - t0:.3f}s)")
             return
 
+        audit_entries = None
+        audit_error = None
+        if want_audit:
+            try:
+                reply, trail = LEDGER.ask(text)  # cross-checked vs the engine
+                # Cap at AUDIT_CAP compact entries; when the trail is longer
+                # the gate-fire detail is head-trimmed but the conclusion
+                # (inference + unknowns) always rides at the end.
+                kept = trail if len(trail) <= AUDIT_CAP else (
+                    trail[:AUDIT_CAP - AUDIT_TAIL] + trail[-AUDIT_TAIL:])
+                audit_entries = [{"etype": e.etype, "note": e.note,
+                                  "based_on": len(e.based_on)}
+                                 for e in kept]
+            except Exception as e:  # ledger down -> the answer still ships
+                audit_entries = None
+                audit_error = f"audit failed: {e}"
+
         domain, remainder = parse_reply(reply)
         out = {
             "domain": domain,
@@ -128,6 +163,10 @@ class Handler(BaseHTTPRequestHandler):
             "stitched": None,
             "stitch_seconds": None,
         }
+        if audit_error:
+            out["error"] = audit_error
+        if want_audit:
+            out["audit"] = audit_entries
         if stitch:
             try:
                 smooth, dt = stitcher.smooth(remainder)
@@ -139,11 +178,17 @@ class Handler(BaseHTTPRequestHandler):
                 out["error"] = f"stitcher failed: {e}"
 
         self._send(200, out)
-        log(f"POST /ask lane={lane} stitch={stitch} -> 200 domain={domain} "
+        log(f"POST /ask lane={lane} stitch={stitch}"
+            + (f" audit={len(audit_entries)}" if audit_entries is not None else "")
+            + f" -> 200 domain={domain} "
             f"({time.perf_counter() - t0:.3f}s)")
 
 
 FLEET = mortar.Fleet()
+# One ledger for the lane's whole life: every audited ask appends to the same
+# position-ordered log, constructed over the fleet's agents (audit demo form,
+# fleet shared instead of rebuilt).
+LEDGER = audit.CognitiveLedger(FLEET)
 
 if __name__ == "__main__":
     log(f"[mortar-serve] fleet ready: {FLEET.size()} agents "
