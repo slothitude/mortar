@@ -54,6 +54,16 @@ Language is the interface that navigates these four. Nothing more.
    LLM's embedding space is learned and opaque (unnamed axes); Mortar's
    preposition space is explicit and walkable — every coordinate has a
    word, every word has a check.
+   **RELATIONSHIP OPERATORS AND RECORDS** (12-08): programming languages
+   canonicalized prepositions as operators (of→., to→->, in→in, is→==;
+   `car.engine.temperature` is three "of"s in dot notation). Mortar's edge
+   schema upgrades to the RELATIONSHIP RECORD: {subject, operator (the
+   typed preposition: in/of/to/from/with/for/as/is/between), object,
+   valid_when, evidence[], provenance, ledger_refs} — an ADDRESSABLE fact
+   with an ID, so audit/compose/traversal/ledger all cite relationships,
+   state transitions are record updates (CAT WAS IN BOX → CAT ON MAT), and
+   the four record types (word/object/relationship/event) each get their
+   own address — the don't-confuse principle, enforced by schema.
 4. **Time emerges from doings** — charger connected → charging begins → load
    connected → voltage falls. The Ledger records ordering and relationship.
    Time is structural (event order + causality), not prose.
