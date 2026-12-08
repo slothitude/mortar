@@ -169,6 +169,33 @@ Language is the interface that navigates these four. Nothing more.
    knowledge woven into landscape is an architectural inspiration only —
    songline traditions carry cultural, spiritual and custodial dimensions
    no graph database reproduces.
+   **THE FORMAL STATEMENT** (external synthesis, owner-adopted 12-08):
+   We are building a SELF-ORGANISING MODEL OF REALITY that learns how to
+   represent and navigate what it observes — provisionally a
+   geometric-algebraic intelligence architecture. The working hypothesis:
+
+   ┌─────────────────────────────────────────────────────────────┐
+   │ REPRESENTATION + NAVIGATION + TRANSFORMATION + TIME         │
+   │   + DISCOVERY                                               │
+   └─────────────────────────────────────────────────────────────┘
+
+   — rather than making a neural network responsible for everything.
+   The four unusual ideas, each measured today: intelligence through
+   NAVIGATION (walls/traversal — file-hit 100% delta); through INTERNAL
+   DYNAMICS (compartments with different response times — the Neurion's
+   two-timescale validation); through TRANSFORMATIONS (rotations and
+   operators, order matters — 0.1281 non-commutativity); through
+   EXPERIENCE (the Ledger reconstructs trajectories — positions-only
+   answers). The kangaroo test is the shape: locate node → inspect
+   states → navigate relationships → find the event → follow signposts →
+   reconstruct the sequence → cite the supporting observations. The
+   language model translates the result; it does not invent the world.
+   THE DISTINCTION: not teaching a machine all the words humans know —
+   giving it a mathematical structure through which it DISCOVERS what
+   those words point to. NOT yet AGI; not yet fully proven (composition
+   demonstrated on one world-triple, calibration self-consistent, SWE
+   Tier A navigation-only) — but a serious alternative architecture,
+   under investigation with measured behavior.
    **THE_BOOK CONNECTION**: build a navigable model of the world from
    which descriptions can be generated — not an encyclopaedia containing
    descriptions. (the_book is its own project; this is the shared
