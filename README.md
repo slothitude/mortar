@@ -97,6 +97,11 @@ The ledger records the system's own cognitive operations too: question asked, wa
 | Monte Carlo machinery | **5/5** — determinism, monotonicity, path soundness, degenerate collapse, silence |
 | Neurion confound discrimination | **PASSED** — decoy weight collapsed 0.260 → 0.024 by do-operator intervention; true cause stayed high |
 | The learning wire | refusal → Qwen4 → **5 provenance-tagged patches** → admitted → the same question answered |
+| Composition discovery | **5/5 criteria** — 4/4 held-out pairs discovered by composition, 0 invented, ambiguity + insufficiency honest |
+| Rule discovery (M13) | the composition RULES hidden — the rule **DISCOVERED** from raw edges alone; **12/12** predictions true, FDR 6.9% |
+| Temporal entity discovery | **6/6 entities, 0 labels** — births and deaths discovered (E born at tick 100, F died at 120); prediction beats noise floor |
+| Organ system (Phases 1–4) | synthetic **7/7** + real data honest: confidence withheld, variation refused, 0 invented |
+| SWE navigation | Tier A **file-hit 12/12 delta** on home repo; Tier B fn-hit **Δ+1** on external astroid (file-level saturated by Qwen4 training knowledge — honest ceiling) |
 | Fleet deployment | **live on the network** — Lappy :8765, 17 walls, tense-dispatched, audit trails, appetite growing |
 
 ## The laws
