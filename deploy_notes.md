@@ -121,3 +121,8 @@ curl -s http://192.168.0.33:8765/ask -H "Content-Type: application/json" -d '{"t
 Health (`curl -s http://192.168.0.33:8765/health`): {"ok": true, "agents": 16,
 "domains": [battery, campsite, circuits, cooking, electronics, firstaid, garage,
 git, kitchen, laundry, music, pets, photo, pylib, solar, workshop]}
+
+## Teacher tunnel (12-08)
+Qwen4 teaching from Rog needs the Lappy Qwen4 server forwarded:
+`ssh -N -L 8201:127.0.0.1:8201 aaron@192.168.0.33` (background, stays up while teaching).
+Better: run teaching on Lappy itself, where 127.0.0.1:8201 is native (serve.py already lives there).
