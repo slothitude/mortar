@@ -1,0 +1,93 @@
+{
+  "domain": "music",
+  "patches": [
+    {
+      "object": "guitar",
+      "object_keywords": ["guitar", "strings", "acoustic", "electric"],
+      "action": "tune",
+      "action_keywords": ["tune", "out of tune", "detuned", "flat"],
+      "signposts": [
+        "the guitar has drifted out of tune since the last session",
+        "tune each string up to pitch so the gearing takes up the slack",
+        "stretch the strings gently and re-check twice before playing"
+      ]
+    },
+    {
+      "object": "piano",
+      "object_keywords": ["piano", "keys", "keyboard", "upright"],
+      "action": "clean",
+      "action_keywords": ["clean", "dust", "sticky", "wipe"],
+      "signposts": [
+        "the piano keys look dusty and slightly sticky",
+        "wipe each key with a barely damp soft cloth instead of spraying liquid on them",
+        "dry them straight away so no moisture seeps under the keys"
+      ]
+    },
+    {
+      "object": "drum_kit",
+      "object_keywords": ["drum", "drums", "kit", "heads", "snare"],
+      "action": "tune",
+      "action_keywords": ["tune", "tighten", "dull", "muffled"],
+      "signposts": [
+        "the drum kit heads sound dull and boomy",
+        "tighten the lugs a little at a time in a star pattern across each head",
+        "tap near each lug and match the pitches before moving on"
+      ]
+    },
+    {
+      "object": "microphone",
+      "object_keywords": ["microphone", "mic", "stand", "clip"],
+      "action": "position",
+      "action_keywords": ["position", "move", "noise", "hiss", "gain"],
+      "signposts": [
+        "the microphone is picking up too much room noise",
+        "move it closer to the source and turn the gain down a touch",
+        "keep it just off axis so breath doesn't thump the capsule"
+      ]
+    },
+    {
+      "object": "amplifier",
+      "object_keywords": ["amplifier", "amp", "speaker", "cab"],
+      "action": "fix",
+      "action_keywords": ["hum", "buzz", "fix", "noisy"],
+      "signposts": [
+        "the amplifier is humming even with nothing plugged into it",
+        "try a different cable and wall socket before touching anything inside",
+        "never poke around in there, the capacitors hold a charge after it's switched off"
+      ]
+    },
+    {
+      "object": "sheet_music",
+      "object_keywords": ["sheet", "music", "score", "notes"],
+      "action": "mark",
+      "action_keywords": ["mark", "annotate", "scribble", "messy"],
+      "signposts": [
+        "the sheet music is covered in old pencil marks from last practice",
+        "erase them first, then write fresh fingerings lightly beside one line only",
+        "keep a clean spare copy so no mistake ever becomes permanent"
+      ]
+    },
+    {
+      "object": "metronome",
+      "object_keywords": ["metronome", "click", "beat", "tempo"],
+      "action": "set",
+      "action_keywords": ["set", "tempo", "speed", "slow", "faster"],
+      "signposts": [
+        "the metronome is set too fast for the passage you're learning",
+        "drop the tempo until every note lands clean, then nudge it up in small steps",
+        "run it for a few minutes only, then try the line without it"
+      ]
+    },
+    {
+      "object": "headphones",
+      "object_keywords": ["headphones", "cable", "earbuds", "cord", "jack"],
+      "action": "untangle",
+      "action_keywords": ["untangle", "knot", "tangled", "coil"],
+      "signposts": [
+        "the headphones are knotted and the cable has gone stiff in the drawer",
+        "loosen the loops slowly instead of yanking the cord straight",
+        "coil them loosely after practice so the cable keeps its shape"
+      ]
+    }
+  ]
+}

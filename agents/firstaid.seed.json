@@ -1,0 +1,93 @@
+{
+  "domain": "firstaid",
+  "patches": [
+    {
+      "object": "burn",
+      "object_keywords": ["burn", "scald", "burnt skin", "burned skin"],
+      "action": "treat",
+      "action_keywords": ["treat", "hurt", "pain", "care"],
+      "signposts": [
+        "a fresh burn needs cool water first",
+        "hold it under gently running cool water for around twenty minutes",
+        "never put ice, butter, or ointments on burned skin"
+      ]
+    },
+    {
+      "object": "cut",
+      "object_keywords": ["cut", "gash", "open wound", "nicked skin"],
+      "action": "treat",
+      "action_keywords": ["treat", "bleeding", "bandage", "care"],
+      "signposts": [
+        "a fresh cut usually bleeds freely at first",
+        "press firmly on it with a clean cloth and hold the pressure without peeking",
+        "once the bleeding settles, cover it with a clean dressing and keep it dry"
+      ]
+    },
+    {
+      "object": "splinter",
+      "object_keywords": ["splinter", "wood shard", "thorn", "fine sliver"],
+      "action": "remove",
+      "action_keywords": ["remove", "pull out", "tweeze", "extract"],
+      "signposts": [
+        "a splinter sitting close to the skin surface can often be lifted out at home",
+        "clean the area first, then ease it out with tweezers at the same angle it went in",
+        "wash the spot afterwards and stop digging if it will not come free"
+      ]
+    },
+    {
+      "object": "sprain",
+      "object_keywords": ["sprain", "twisted ankle", "strained wrist", "sore joint"],
+      "action": "rest",
+      "action_keywords": ["rest", "recover", "support", "settle"],
+      "signposts": [
+        "a freshly twisted joint tends to swell and stiffen over the next few hours",
+        "rest it, keep it raised, and hold something cool against it in short stretches",
+        "keep weight off it while it settles, and give it easy days before testing it again"
+      ]
+    },
+    {
+      "object": "nosebleed",
+      "object_keywords": ["nosebleed", "nose bleed", "bloody nose", "nose dripping blood"],
+      "action": "stop",
+      "action_keywords": ["stop", "bleeding", "control", "calm"],
+      "signposts": [
+        "a fresh nosebleed often looks far worse than it is",
+        "sit upright, lean slightly forward, and pinch the soft part of the nose for ten unhurried minutes",
+        "breathe through the mouth and resist checking early, since peeking restarts the flow"
+      ]
+    },
+    {
+      "object": "blister",
+      "object_keywords": ["blister", "fluid bump", "friction bubble", "skin bubble"],
+      "action": "protect",
+      "action_keywords": ["protect", "cover", "cushion", "pad"],
+      "signposts": [
+        "an intact blister is its own best natural cover",
+        "wash gently around it and pad it so rubbing stays off the raised skin",
+        "leave the skin unbroken until it flattens on its own rather than popping it"
+      ]
+    },
+    {
+      "object": "sting",
+      "object_keywords": ["sting", "insect sting", "bee sting", "stung skin"],
+      "action": "soothe",
+      "action_keywords": ["soothe", "itch", "swelling", "cool"],
+      "signposts": [
+        "a fresh sting usually brings a sharp itch and a small raised spot",
+        "scrape away any leftover stinger with a flat edge and hold something cool against the spot",
+        "keep hands off the itch as it fades, and ask for help promptly if swelling spreads far beyond the spot"
+      ]
+    },
+    {
+      "object": "bruise",
+      "object_keywords": ["bruise", "black and blue mark", "bump mark", "tender swelling"],
+      "action": "ease",
+      "action_keywords": ["ease", "soothe", "recover", "reduce"],
+      "signposts": [
+        "a fresh bruise starts as a tender patch that darkens over a day",
+        "rest the area and hold something cool against it in short stretches during that first day",
+        "raise it when you can and let the colour fade through its shades without rubbing it"
+      ]
+    }
+  ]
+}

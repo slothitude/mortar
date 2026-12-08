@@ -1,0 +1,93 @@
+{
+  "domain": "pets",
+  "patches": [
+    {
+      "object": "dog",
+      "object_keywords": ["dog", "puppy", "pup", "hound"],
+      "action": "walk",
+      "action_keywords": ["walk", "walkies", "restless", "leash"],
+      "signposts": [
+        "the dog is pacing by the door and clearly overdue a walk",
+        "keep the lead short near the road and let him sniff along the way",
+        "wipe muddy paws off at the mat before he gets to the carpet"
+      ]
+    },
+    {
+      "object": "cat",
+      "object_keywords": ["cat", "kitten", "moggy"],
+      "action": "feed",
+      "action_keywords": ["feed", "dinner", "hungry", "won't eat"],
+      "signposts": [
+        "the cat is winding round your legs an hour before dinner time",
+        "serve the usual portion at the usual time and top the water bowl up while you're there",
+        "if she walks away from a fresh bowl twice, cover it and try again later"
+      ]
+    },
+    {
+      "object": "cat",
+      "object_keywords": ["cat", "kitten", "fur"],
+      "action": "groom",
+      "action_keywords": ["groom", "moulting", "brush", "furballs"],
+      "signposts": [
+        "the cat is leaving fur on every cushion now the moulting has started",
+        "a few minutes with the brush each evening catches the loose coat before it lands",
+        "brush in one corner of the room so the sweep up afterwards stays easy"
+      ]
+    },
+    {
+      "object": "fish tank",
+      "object_keywords": ["fish tank", "tank", "aquarium"],
+      "action": "clean",
+      "action_keywords": ["clean", "cloudy", "algae", "water change"],
+      "signposts": [
+        "the fish tank is going cloudy with a green film across the glass",
+        "swap a quarter of the water out and give the front pane a gentle scrape",
+        "let the fresh water reach room temperature before it goes back in"
+      ]
+    },
+    {
+      "object": "bird cage",
+      "object_keywords": ["bird cage", "cage", "budgie"],
+      "action": "clean",
+      "action_keywords": ["clean", "messy", "seed husks", "paper liner"],
+      "signposts": [
+        "the bird cage floor is buried in seed husks by midweek",
+        "roll the paper liner up whole and slide a fresh sheet under the perches",
+        "clean in the morning so the bird has the whole day to settle"
+      ]
+    },
+    {
+      "object": "rabbit hutch",
+      "object_keywords": ["rabbit hutch", "hutch", "rabbit"],
+      "action": "clean",
+      "action_keywords": ["clean", "smells off", "bedding", "soiled"],
+      "signposts": [
+        "the rabbit hutch is starting to smell off under the bedding",
+        "lift the damp layer out in one go and tuck fresh hay into the sleeping corner",
+        "plain bedding is plenty, keep anything scented well away from the hutch"
+      ]
+    },
+    {
+      "object": "hamster wheel",
+      "object_keywords": ["hamster wheel", "wheel", "hamster"],
+      "action": "quiet",
+      "action_keywords": ["squeak", "noisy", "night", "spin"],
+      "signposts": [
+        "the hamster wheel is squeaking through every night again",
+        "one drop of plain cooking oil on the axle quiets it far better than wiggling it",
+        "never lift the wheel out while the hamster is up and about"
+      ]
+    },
+    {
+      "object": "litter tray",
+      "object_keywords": ["litter tray", "litter box", "tray"],
+      "action": "scoop",
+      "action_keywords": ["scoop", "smells", "clumps", "full"],
+      "signposts": [
+        "the litter tray has needed a second scoop before lunch already",
+        "break the clumps right down to the base so nothing damp is left behind",
+        "top the litter back to the usual depth or she will dig down to the plastic"
+      ]
+    }
+  ]
+}

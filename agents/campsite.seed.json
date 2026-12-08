@@ -1,0 +1,93 @@
+{
+  "domain": "campsite",
+  "patches": [
+    {
+      "object": "tent",
+      "object_keywords": ["tent", "canvas", "poles"],
+      "action": "pitch",
+      "action_keywords": ["pitch", "set up", "erect", "stake"],
+      "signposts": [
+        "the tent is out of its bag and the patch of ground looks level enough",
+        "lay the groundsheet down first and peg the corners square",
+        "keep the door away from the morning sun before you tension the last pole"
+      ]
+    },
+    {
+      "object": "campfire",
+      "object_keywords": ["campfire", "fire", "kindling", "wood"],
+      "action": "light",
+      "action_keywords": ["light", "start", "build", "ignite"],
+      "signposts": [
+        "the campfire pit is cleared and the wood is stacked close by",
+        "start with dry kindling in a small teepee and feed the flames slowly",
+        "keep a bucket of water within reach in case the wind shifts"
+      ]
+    },
+    {
+      "object": "sleeping bag",
+      "object_keywords": ["sleeping bag", "bag", "quilt", "bedding"],
+      "action": "air out",
+      "action_keywords": ["air out", "dry", "air", "shake out"],
+      "signposts": [
+        "the sleeping bag is damp from the night and needs air",
+        "spread it over a low branch or the clothesline until the filling dries through",
+        "never leave it in strong sun for long or the shell will fade"
+      ]
+    },
+    {
+      "object": "cooler",
+      "object_keywords": ["cooler", "icebox", "ice", "food"],
+      "action": "pack",
+      "action_keywords": ["pack", "load", "fill", "stack"],
+      "signposts": [
+        "the cooler is empty and sitting open on the bench",
+        "freeze the blocks overnight and layer ice under and over the food",
+        "keep the lid shut as much as you can so the cold holds for days"
+      ]
+    },
+    {
+      "object": "lantern",
+      "object_keywords": ["lantern", "lamp", "light", "glow"],
+      "action": "hang",
+      "action_keywords": ["hang", "place", "set up", "string up"],
+      "signposts": [
+        "the lantern is charged and dusk is settling over the site",
+        "hang it high on a branch away from the tent walls and low branches",
+        "drop it low before bed so nobody trips over guy lines in the dark"
+      ]
+    },
+    {
+      "object": "hiking boots",
+      "object_keywords": ["hiking boots", "boots", "shoes", "footwear"],
+      "action": "break in",
+      "action_keywords": ["break in", "wear", "soften", "stretch"],
+      "signposts": [
+        "the hiking boots are stiff and straight out of the box",
+        "wear them around the house and on short walks before any long trail",
+        "stop and change socks the moment you feel a hot spot forming"
+      ]
+    },
+    {
+      "object": "water filter",
+      "object_keywords": ["water filter", "filter", "purifier", "cartridge"],
+      "action": "rinse",
+      "action_keywords": ["rinse", "backflush", "flush", "clean"],
+      "signposts": [
+        "the water filter is clogged and the flow has slowed to a trickle",
+        "backflush it with clean water and squeeze the cartridge until it runs clear",
+        "never let it freeze or dry out completely or the fibres are done for"
+      ]
+    },
+    {
+      "object": "camp stove",
+      "object_keywords": ["camp stove", "stove", "burner", "cooker"],
+      "action": "light",
+      "action_keywords": ["light", "ignite", "turn on", "spark"],
+      "signposts": [
+        "the camp stove is level on flat ground away from the tent",
+        "check the fuel connection is tight and turn the gas on slowly before you spark",
+        "shield the flame from the wind and never leave it burning on its own"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "domain": "cooking",
+  "patches": [
+    {
+      "object": "rice",
+      "object_keywords": ["rice", "white rice", "grain", "pot"],
+      "action": "steaming rice on the stove",
+      "action_keywords": ["boil", "simmer", "lid", "fluff"],
+      "signposts": [
+        "rice rinsed and settled in measured water",
+        "bring it to a boil then clamp the lid and drop the heat to its lowest",
+        "leave it steaming off the heat for ten minutes before fluffing with a fork"
+      ]
+    },
+    {
+      "object": "pasta water",
+      "object_keywords": ["pasta water", "boiling water", "salt", "pot"],
+      "action": "salting pasta water",
+      "action_keywords": ["salt", "boil", "season", "drain"],
+      "signposts": [
+        "pasta water climbing toward a rolling boil",
+        "salt it until it tastes like the sea before any noodles go in",
+        "ladle out a cup of the starchy water before draining for the sauce"
+      ]
+    },
+    {
+      "object": "steak",
+      "object_keywords": ["steak", "beef", "crust", "pan"],
+      "action": "searing a steak",
+      "action_keywords": ["sear", "crust", "flip", "rest"],
+      "signposts": [
+        "steak patted dry and waiting at room temperature",
+        "lay it into a smoking hot pan and leave it alone until a crust forms",
+        "flip once and let it rest loosely covered so the juices stay in the meat"
+      ]
+    },
+    {
+      "object": "eggs",
+      "object_keywords": ["eggs", "curds", "whisked", "bowl"],
+      "action": "scrambling eggs",
+      "action_keywords": ["scramble", "stir", "curd", "low heat"],
+      "signposts": [
+        "eggs whisked smooth with a pinch of salt",
+        "pour them into a low heat pan and pull curds in from the edges slowly",
+        "stop while they still look glossy since the pan keeps cooking them"
+      ]
+    },
+    {
+      "object": "stock",
+      "object_keywords": ["stock", "bones", "broth", "pot"],
+      "action": "simmering stock",
+      "action_keywords": ["simmer", "skim", "clear", "slow"],
+      "signposts": [
+        "stock bones covered with cold water in a deep pot",
+        "raise the heat slowly and hold it at a bare murmur instead of a boil",
+        "skim the gray foam early and often or the broth turns cloudy"
+      ]
+    },
+    {
+      "object": "dough",
+      "object_keywords": ["dough", "flour", "counter", "gluten"],
+      "action": "kneading dough",
+      "action_keywords": ["knead", "fold", "smooth", "elastic"],
+      "signposts": [
+        "dough sitting shaggy on a lightly floured counter",
+        "fold it in half and push away with the heel of your hand then turn and repeat",
+        "it is ready when it springs back from a poke instead of sticking"
+      ]
+    },
+    {
+      "object": "onions",
+      "object_keywords": ["onions", "sliced", "butter", "pan"],
+      "action": "caramelizing onions",
+      "action_keywords": ["caramelize", "amber", "stir", "low heat"],
+      "signposts": [
+        "onions sliced thin and softening in a wide pan",
+        "keep the flame low and stir now and then as they turn deep amber",
+        "a splash of water loosens anything catching on the bottom before it burns"
+      ]
+    },
+    {
+      "object": "sauce",
+      "object_keywords": ["sauce", "pan sauce", "simmering", "spoon"],
+      "action": "reducing a sauce",
+      "action_keywords": ["reduce", "thicken", "coat", "season"],
+      "signposts": [
+        "sauce simmering loose and thin in the pan",
+        "let it bubble wide open until it coats the back of a spoon",
+        "salt only at the end since reducing concentrates whatever is already there"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "domain": "photo",
+  "patches": [
+    {
+      "object": "lens",
+      "object_keywords": ["lens", "glass", "zoom", "filter"],
+      "action": "clean",
+      "action_keywords": ["clean", "smudge", "dust", "fingerprint", "smear"],
+      "signposts": [
+        "the lens front element has picked up a stubborn smudge",
+        "blow the dust off first, then one gentle wipe with a microfibre cloth",
+        "never rub a dry lens with your shirt"
+      ]
+    },
+    {
+      "object": "camera body",
+      "object_keywords": ["camera", "body", "dslr", "mirrorless"],
+      "action": "troubleshoot",
+      "action_keywords": ["troubleshoot", "frozen", "dead battery", "won't turn on"],
+      "signposts": [
+        "the camera body is dead and won't power up",
+        "pop the battery out, seat it firmly back, and give it a full charge",
+        "if it still stays black, check the battery contacts for grime or a bent pin"
+      ]
+    },
+    {
+      "object": "tripod",
+      "object_keywords": ["tripod", "legs", "head"],
+      "action": "tighten",
+      "action_keywords": ["tighten", "loose", "wobbly", "droop", "leg locks"],
+      "signposts": [
+        "the tripod legs are loose and the camera slowly droops",
+        "hand-tighten each leg lock and snug the head's mounting screw, then relevel",
+        "don't wrench plastic locks closed, they crack under force"
+      ]
+    },
+    {
+      "object": "memory card",
+      "object_keywords": ["memory card", "card", "sd card"],
+      "action": "recover",
+      "action_keywords": ["recover", "corrupted", "unreadable", "deleted photos", "lost"],
+      "signposts": [
+        "the memory card came up corrupted on the computer",
+        "stop shooting on it right away and run a recovery tool from a reader",
+        "every extra write lowers the odds of getting those shots back"
+      ]
+    },
+    {
+      "object": "sensor",
+      "object_keywords": ["sensor", "spots", "dust bunnies", "dust"],
+      "action": "clean",
+      "action_keywords": ["clean", "spots", "blower", "swab"],
+      "signposts": [
+        "the sensor has dust spots showing in every sky shot",
+        "confirm with a small aperture wall shot, then use a hand blower before reaching for swabs",
+        "keep the mount facing down while you work so dust falls out instead of in"
+      ]
+    },
+    {
+      "object": "camera bag",
+      "object_keywords": ["camera bag", "bag", "pack", "pouch"],
+      "action": "organize",
+      "action_keywords": ["organize", "cluttered", "jumbled", "lost gear"],
+      "signposts": [
+        "the camera bag has turned into a jumble of caps and cables",
+        "give each pocket one job, caps here and cables there, one thing per slot",
+        "a bag you can search blind pays off at golden hour"
+      ]
+    },
+    {
+      "object": "flash unit",
+      "object_keywords": ["flash", "flashgun", "strobe", "hot shoe"],
+      "action": "fix",
+      "action_keywords": ["fix", "won't fire", "misfire", "weak"],
+      "signposts": [
+        "the flash unit won't fire when the shutter goes",
+        "clean the hot shoe contacts and reseat the flash until it clicks",
+        "fresh batteries next, weak cells cause most misfires"
+      ]
+    }
+  ]
+}

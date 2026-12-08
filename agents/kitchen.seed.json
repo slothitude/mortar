@@ -1,0 +1,93 @@
+{
+  "domain": "kitchen",
+  "patches": [
+    {
+      "object": "kettle",
+      "object_keywords": ["kettle", "scale", "limescale", "chalky"],
+      "action": "descale",
+      "action_keywords": ["descale", "scale", "chalky", "cloudy"],
+      "signposts": [
+        "the kettle has a chalky white scale lining the inside",
+        "boil a half and half mix of water and white vinegar and let it sit for an hour",
+        "rinse with two fresh boils before making a cuppa"
+      ]
+    },
+    {
+      "object": "oven",
+      "object_keywords": ["oven", "racks", "grease", "door"],
+      "action": "degrease",
+      "action_keywords": ["degrease", "grease", "caked", "grimy"],
+      "signposts": [
+        "the oven is caked with baked-on grease around the racks",
+        "pull the racks out and soak them in hot soapy water overnight",
+        "wear gloves because old oven grease stains skin and clothes fast"
+      ]
+    },
+    {
+      "object": "knife",
+      "object_keywords": ["knife", "blade", "edge", "dull"],
+      "action": "sharpen",
+      "action_keywords": ["sharpen", "dull", "drags", "edge"],
+      "signposts": [
+        "the chef knife has gone dull and drags through ripe tomatoes",
+        "run it along a whetstone at a steady angle about ten strokes a side",
+        "hone it on a steel every few uses to keep the edge true"
+      ]
+    },
+    {
+      "object": "chopping board",
+      "object_keywords": ["board", "chopping", "smells", "lingering"],
+      "action": "deodorize",
+      "action_keywords": ["deodorize", "smell", "stink", "lingering"],
+      "signposts": [
+        "the chopping board holds a lingering smell of onion and garlic",
+        "scrub it with coarse salt and half a lemon then rinse well",
+        "stand it on its edge to dry so it never warps"
+      ]
+    },
+    {
+      "object": "fridge",
+      "object_keywords": ["fridge", "freezer", "ice", "frosting"],
+      "action": "defrost",
+      "action_keywords": ["defrost", "frost", "ice", "iced"],
+      "signposts": [
+        "the fridge is iced up behind the freezer shelf",
+        "empty the shelves and let the ice melt over towels for a few hours",
+        "leave a bowl of bicarb inside afterwards to keep the air fresh"
+      ]
+    },
+    {
+      "object": "spice jars",
+      "object_keywords": ["spice", "jars", "stale", "aroma"],
+      "action": "sort",
+      "action_keywords": ["sort", "stale", "faded", "expired"],
+      "signposts": [
+        "the spice jars have gone stale and their labels have faded",
+        "crush a pinch between your fingers to test whether the aroma still lifts",
+        "buy smaller amounts more often so nothing sits past its season"
+      ]
+    },
+    {
+      "object": "sink",
+      "object_keywords": ["sink", "plughole", "drain", "gurgling"],
+      "action": "unclog",
+      "action_keywords": ["unclog", "clog", "slow", "blocked"],
+      "signposts": [
+        "the sink is draining slow and gurgling at the plughole",
+        "clear the strainer by hand then pour down a kettle of near-boiling water",
+        "never mix chemicals down the trap if a first flush fails"
+      ]
+    },
+    {
+      "object": "toaster",
+      "object_keywords": ["toaster", "slots", "crumbs", "smoke"],
+      "action": "clean",
+      "action_keywords": ["clean", "crumbs", "smoke", "tray"],
+      "signposts": [
+        "the toaster is shooting smoke every morning from old crumbs",
+        "unplug it and shake the crumb tray out over the bin",
+        "never poke the slots with metal even when they jam"
+      ]
+    }
+  ]
+}

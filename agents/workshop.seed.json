@@ -1,0 +1,105 @@
+{
+  "domain": "workshop",
+  "patches": [
+    {
+      "object": "cat",
+      "object_keywords": ["cat", "kitten", "feline", "moggy"],
+      "action": "feed",
+      "action_keywords": ["feed", "hungry", "food", "dinner", "meal"],
+      "signposts": [
+        "the cat needs feeding twice a day",
+        "morning and evening suit it best",
+        "it turns up the moment the pantry door opens",
+        "keep the bowl topped up between meals"
+      ]
+    },
+    {
+      "object": "cat",
+      "object_keywords": ["cat", "kitten", "feline", "moggy"],
+      "action": "vet",
+      "action_keywords": ["vet", "checkup", "sick", "unwell"],
+      "signposts": [
+        "the cat is due at the vet soon",
+        "the yearly checkup is easy to let slip",
+        "book it before the weekend rush"
+      ]
+    },
+    {
+      "object": "boat",
+      "object_keywords": ["boat", "hull", "dinghy", "vessel"],
+      "action": "clean",
+      "action_keywords": ["clean", "scrub", "dirty", "grime", "filthy", "barnacle"],
+      "signposts": [
+        "the boat wants a scrub before it goes back in",
+        "barnacles settle fast in warm water",
+        "hose the hull, then wax the topsides"
+      ]
+    },
+    {
+      "object": "boat",
+      "object_keywords": ["boat", "hull", "dinghy", "vessel"],
+      "action": "fix",
+      "action_keywords": ["fix", "broken", "loose", "worn", "repair", "wrong"],
+      "signposts": [
+        "the boat has a loose fitting on the rail",
+        "one bolt and a washer will sort it",
+        "do it dry-dock, not on the water"
+      ]
+    },
+    {
+      "object": "garden",
+      "object_keywords": ["garden", "lawn", "beds", "plants", "veggie"],
+      "action": "water",
+      "action_keywords": ["water", "thirsty", "dry", "soak"],
+      "signposts": [
+        "the garden is thirsty in this heat",
+        "deep soak twice a week beats a daily sprinkle",
+        "evenings are kindest to the leaves"
+      ]
+    },
+    {
+      "object": "garden",
+      "object_keywords": ["garden", "lawn", "beds", "plants", "veggie"],
+      "action": "prune",
+      "action_keywords": ["prune", "cut", "overgrown", "trim"],
+      "signposts": [
+        "the garden needs a hard prune this month",
+        "cut back anything crossing or dead",
+        "it will thank you in spring"
+      ]
+    },
+    {
+      "object": "printer",
+      "object_keywords": ["printer", "print", "jam", "paper"],
+      "action": "fix",
+      "action_keywords": ["fix", "broken", "jam", "loose", "worn", "repair", "wrong"],
+      "signposts": [
+        "the printer is jamming on every third page",
+        "the feed rollers are worn smooth",
+        "a replacement roller kit is cheap and quick"
+      ]
+    },
+    {
+      "object": "bike",
+      "object_keywords": ["bike", "bicycle", "chain", "pedal"],
+      "action": "fix",
+      "action_keywords": ["fix", "broken", "skip", "worn", "repair", "wrong"],
+      "signposts": [
+        "the bike needs its chain looked at",
+        "it skips under load on the hills",
+        "degrease, check for stretch, then re-tension"
+      ]
+    },
+    {
+      "object": "kettle",
+      "object_keywords": ["kettle", "boil", "cuppa", "tea"],
+      "action": "clean",
+      "action_keywords": ["clean", "fur", "furred", "taste", "slow", "smell"],
+      "signposts": [
+        "the kettle is furred up inside",
+        "a citric acid soak fixes it in an hour",
+        "rinse twice before the next cup"
+      ]
+    }
+  ]
+}

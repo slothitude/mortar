@@ -1,0 +1,93 @@
+{
+  "domain": "garage",
+  "patches": [
+    {
+      "object": "car battery",
+      "object_keywords": ["battery", "flat battery", "terminals"],
+      "action": "charge",
+      "action_keywords": ["charge", "flat", "dead", "jump"],
+      "signposts": [
+        "the car battery is looking flat and sluggish",
+        "clean the terminals before you clip the charger on",
+        "slow-charge overnight rather than jump-starting every time"
+      ]
+    },
+    {
+      "object": "lawnmower",
+      "object_keywords": ["mower", "lawnmower", "blades"],
+      "action": "sharpen",
+      "action_keywords": ["sharpen", "dull", "blade", "edge"],
+      "signposts": [
+        "the lawnmower is tearing the grass instead of cutting it",
+        "take the blade off and give the edge a proper file",
+        "balance it on a screwdriver before you bolt it back on"
+      ]
+    },
+    {
+      "object": "toolbox",
+      "object_keywords": ["toolbox", "tool box", "drawers"],
+      "action": "organise",
+      "action_keywords": ["organise", "sort", "tidy", "arrange"],
+      "signposts": [
+        "the toolbox is a jumble of loose odds and ends",
+        "sort everything into trays by size and type",
+        "keep the allen keys together so they stop wandering off"
+      ]
+    },
+    {
+      "object": "tyres",
+      "object_keywords": ["tyres", "tires", "tread"],
+      "action": "rotate",
+      "action_keywords": ["rotate", "swap", "wear", "uneven"],
+      "signposts": [
+        "the tyres are wearing unevenly across the tread",
+        "swap the front and rear wheels while the car sits level",
+        "check the pressures the same day so nothing sits soft"
+      ]
+    },
+    {
+      "object": "ladder",
+      "object_keywords": ["ladder", "rungs", "steps"],
+      "action": "inspect",
+      "action_keywords": ["inspect", "check", "creaky", "wobble"],
+      "signposts": [
+        "the ladder is stiff and creaky after a wet winter",
+        "check every rung and foot for cracks or wobble",
+        "grease the hinges lightly and store it off the ground"
+      ]
+    },
+    {
+      "object": "power drill",
+      "object_keywords": ["drill", "power drill", "bits"],
+      "action": "change bits",
+      "action_keywords": ["bit", "bits", "change", "chuck"],
+      "signposts": [
+        "the power drill is chewing holes instead of drilling them clean",
+        "open the chuck and seat a fresh bit dead centre",
+        "match the bit to the material or you will snap it"
+      ]
+    },
+    {
+      "object": "oil can",
+      "object_keywords": ["oil can", "oiler", "spout"],
+      "action": "refill",
+      "action_keywords": ["refill", "empty", "top up", "oil"],
+      "signposts": [
+        "the oil can is running on fumes and dribbling more than it pours",
+        "top it up with clean oil and reseat the nozzle",
+        "keep it off the dusty shelf or the spout will gum up"
+      ]
+    },
+    {
+      "object": "workbench",
+      "object_keywords": ["workbench", "bench", "vice"],
+      "action": "clear",
+      "action_keywords": ["clear", "clutter", "tidy", "mess"],
+      "signposts": [
+        "the workbench is buried under half-finished jobs",
+        "strip it back to bare timber and sweep the sawdust off",
+        "leave the vice free so the next job starts clean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "domain": "electronics",
+  "patches": [
+    {
+      "object": "solder iron",
+      "object_keywords": ["solder", "iron", "soldering", "tip", "ironing"],
+      "action": "solder a joint",
+      "action_keywords": ["solder", "joint", "wire", "flow", "tin"],
+      "signposts": [
+        "the solder iron is hot and resting safely in its stand",
+        "touch the tip to the joint and feed a little fresh wire until it flows around the lead",
+        "wipe the tip on the damp sponge before you set it down"
+      ]
+    },
+    {
+      "object": "breadboard",
+      "object_keywords": ["breadboard", "rails", "holes", "rows"],
+      "action": "insert components",
+      "action_keywords": ["insert", "components", "leads", "holes", "prototype"],
+      "signposts": [
+        "the breadboard is bare and its power rails have been checked",
+        "push each lead into its own hole and keep every row short",
+        "watch the middle channel so no long leg bridges across to the other side"
+      ]
+    },
+    {
+      "object": "multimeter",
+      "object_keywords": ["multimeter", "probes", "meter", "dial"],
+      "action": "measure voltage",
+      "action_keywords": ["measure", "voltage", "volts", "reading", "probes"],
+      "signposts": [
+        "the multimeter is set to volts with the probes in the right sockets",
+        "hold black on ground and red on the test point until the number settles",
+        "turn the dial off the amps position before you pack up so the fuse stays protected"
+      ]
+    },
+    {
+      "object": "capacitor",
+      "object_keywords": ["capacitor", "charge", "polarity", "electrolytic"],
+      "action": "discharge capacitor",
+      "action_keywords": ["discharge", "bleed", "charge", "resistor", "safe"],
+      "signposts": [
+        "the capacitor is out of circuit and its case looks flat and undamaged",
+        "bleed the stored charge through a resistor before touching the bare leads",
+        "mark the stripe side first so it goes back with the polarity the right way round"
+      ]
+    },
+    {
+      "object": "resistor pack",
+      "object_keywords": ["resistor", "pack", "colour", "bands", "ohms"],
+      "action": "read colour bands",
+      "action_keywords": ["read", "colour", "bands", "value", "ohms"],
+      "signposts": [
+        "the resistor pack is open with the colour bands facing you",
+        "read each one from the grouped end toward the lone band and write the value down",
+        "measure one with the meter so a colour guess never becomes a wrong part"
+      ]
+    },
+    {
+      "object": "ribbon cable",
+      "object_keywords": ["ribbon", "cable", "plug", "connector", "pins"],
+      "action": "seat connector",
+      "action_keywords": ["seat", "connector", "press", "align", "plug"],
+      "signposts": [
+        "the ribbon cable is trimmed square with the striped edge lined up on pin one",
+        "seat the plug flat and press it down evenly until both rows click home",
+        "pull it out later by the plug body, never by the wires"
+      ]
+    },
+    {
+      "object": "switch contacts",
+      "object_keywords": ["switch", "contacts", "button", "click"],
+      "action": "clean contacts",
+      "action_keywords": ["clean", "contacts", "cleaner", "oxidised", "click"],
+      "signposts": [
+        "the switch contacts are dull and the click has gone unreliable",
+        "work a drop of contact cleaner through the button while pressing it a dozen times",
+        "leave it to dry fully before power comes back on"
+      ]
+    },
+    {
+      "object": "heat-shrink tubing",
+      "object_keywords": ["heat-shrink", "tubing", "sleeve", "splice", "insulation"],
+      "action": "shrink tubing",
+      "action_keywords": ["shrink", "tubing", "heat", "sleeve", "seal"],
+      "signposts": [
+        "the heat-shrink tubing is slid onto the wire before the splice is made",
+        "solder the joint first, then slide the sleeve over the bare metal",
+        "warm it from the middle outward so it seals tight without scorching"
+      ]
+    }
+  ]
+}

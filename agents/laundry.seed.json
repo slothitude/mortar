@@ -1,0 +1,93 @@
+{
+  "domain": "laundry",
+  "patches": [
+    {
+      "object": "jeans",
+      "object_keywords": ["jeans", "denim", "blue jeans"],
+      "action": "wash",
+      "action_keywords": ["wash", "faded", "stiff", "shrunk"],
+      "signposts": [
+        "these jeans have faded and gone stiff in the wash",
+        "turn them inside out and run a cold cycle with a little detergent to hold the colour",
+        "hang them to dry instead of tumbling so they keep their shape"
+      ]
+    },
+    {
+      "object": "wool jumper",
+      "object_keywords": ["wool", "jumper", "sweater", "knit"],
+      "action": "dry",
+      "action_keywords": ["dry", "shrunk", "stretched", "damp"],
+      "signposts": [
+        "the wool jumper has shrunk after a hot wash",
+        "soak it in lukewarm water with a little hair conditioner to relax the fibres",
+        "ease it back to size while damp and dry it flat on a towel"
+      ]
+    },
+    {
+      "object": "towels",
+      "object_keywords": ["towels", "towel", "bath towels"],
+      "action": "wash",
+      "action_keywords": ["wash", "musty", "smells musty", "stiff"],
+      "signposts": [
+        "the towels have gone stiff and smell musty",
+        "wash them hot with an extra rinse and skip the softener",
+        "a splash of white vinegar in the rinse strips the detergent that traps the smell"
+      ]
+    },
+    {
+      "object": "sheets",
+      "object_keywords": ["sheets", "bed linen", "bedding"],
+      "action": "change",
+      "action_keywords": ["change", "sweaty", "creased", "strip the bed"],
+      "signposts": [
+        "the sheets have gone creased and sweaty after a hot week",
+        "strip the bed and run a warm cycle with an extra rinse",
+        "keep a spare set made up so the next change takes two minutes"
+      ]
+    },
+    {
+      "object": "socks",
+      "object_keywords": ["socks", "odd socks", "pairs"],
+      "action": "sort",
+      "action_keywords": ["sort", "odd", "missing", "pairs"],
+      "signposts": [
+        "the drawer is full of odd socks after the wash",
+        "clip pairs together before they go in the machine and they stop separating",
+        "check the drum seal and the dryer drum first, odd socks usually lodge there"
+      ]
+    },
+    {
+      "object": "delicates basket",
+      "object_keywords": ["delicates", "lingerie", "bras", "lace"],
+      "action": "hand wash",
+      "action_keywords": ["hand wash", "handwash", "snagged", "underwire"],
+      "signposts": [
+        "the delicates basket is overflowing with bras and lace that keep getting snagged",
+        "wash them by hand in cool water with a gentle detergent and air them on a rack",
+        "close the hooks and use a mesh bag for anything that has to go in the machine"
+      ]
+    },
+    {
+      "object": "dryer lint filter",
+      "object_keywords": ["lint filter", "dryer", "lint"],
+      "action": "clean",
+      "action_keywords": ["clean", "clogged", "lint", "slow drying"],
+      "signposts": [
+        "the lint filter is clogged and every load is taking twice as long to dry",
+        "peel the lint off by hand and rinse the mesh under warm water once a month",
+        "let the mesh dry fully before slotting it back or it will clog straight away"
+      ]
+    },
+    {
+      "object": "iron",
+      "object_keywords": ["iron", "ironing", "soleplate"],
+      "action": "clean",
+      "action_keywords": ["clean", "sticky", "scorch", "spitting"],
+      "signposts": [
+        "the iron is leaving sticky marks and spitting brown spots on shirts",
+        "unplug it and rub the cooled soleplate with a paste of bicarbonate of soda and water",
+        "empty the tank after every session so mineral build-up never starts"
+      ]
+    }
+  ]
+}
