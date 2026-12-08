@@ -181,6 +181,40 @@ Language is the interface that navigates these four. Nothing more.
    because we know one exists." Consequence: organ birth/merge/retire
    re-evaluates as evidence accumulates (appetite's trigger design,
    applied inside nodes); the organ count is never permanent.
+   **SKY VERDICT — DIRECTED RELATION ALGEBRA** (owner experiment,
+   12-08, provisional): modelled as binary relations between nouns
+   (directed sets, not coordinates). Closure PASS · associativity PASS
+   (10,000 random tests) · identity PASS · non-commutativity
+   INTENTIONAL (4/10 pairs commute) · no universal inverse
+   INTENTIONAL (one-to-many, directional, context-dependent relations
+   are real and a rotation system cannot represent them) · one-to-many
+   PASS (the relation does not invent a unique answer — the graph
+   resolves). NOT a metric space (directed matrix asymmetric,
+   disconnected): Sky navigates without geometry. Converse ≠ inverse:
+   reversing a relation is not undoing an operation.
+   **THE DECISIVE EXPERIMENT — DISCOVERY BY COMPOSITION** (specified
+   12-08): give Mortar unknown objects and observations WITHOUT the
+   relationships. Test: (1) discover relationships from observations;
+   (2) compose relationships never directly observed; (3) navigate
+   through multiple relationships to a correct destination; (4)
+   recognise ambiguity rather than invent certainty; (5) report
+   insufficient evidence. The crucial measure: discovery of a NEW
+   relationship BY COMPOSITION, not retrieval of one already stored —
+   held-out pairs predicted by composition, coincidence controls
+   rejecting co-occurrence without a path.
+   **COMPOSITION-DISCOVERY RESULT** (owner experiment, 12-08): 25
+   withheld T = R∘S relationships recovered — 100% precision, 100%
+   recall; under 20–30% missing observations: 17/25 (68% recall),
+   100% precision, **0 invented** — the system failed honestly rather
+   than fabricating. Ambiguity: 3 destinations reported, not forced.
+   THE HONEST LIMITATION: the composition RULE (T = R∘S) was supplied
+   — relational inference within a rule, not autonomous rule discovery.
+   **THE NEXT SERIOUS TEST — RULE DISCOVERY** (owner-specified): hide
+   the observations AND the relationship rules. Can Mortar discover
+   WHICH relationships compose, which do not, and when the evidence is
+   insufficient — from observations alone? That is hypothesis discovery
+   (the actual discovery claim at the heart of Mortar), one level above
+   deduction-within-a-rule.
    We are building a SELF-ORGANISING MODEL OF REALITY that learns how to
    represent and navigate what it observes — provisionally a
    geometric-algebraic intelligence architecture. The working hypothesis:
