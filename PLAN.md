@@ -126,6 +126,21 @@ pattern (real stdlib docstrings, rank −19 answers). C ADMITTED (618 patches
 from 596 man pages, bench 92.5%); Java mined (3,678 JDK-25 patches) and
 banked in fixtures pending governance.
 
+## M9 — THE APPETITE (in build, owner word 12-08)
+The wall-growth trigger daemon. Four triggers, priority order:
+1. Refusal pressure (primary): audit UNKNOWN clusters ≥3 hits on shared
+   content words → work order. One refusal = noted, not built.
+2. Ledger events (world-first): signals naming a wall-less object prove it
+   exists — the box builds from observed history.
+3. Traversal pressure: composed paths through thin nodes demand that box.
+4. Miner opportunity (informational).
+Pipeline: work order → builder (miner/author) → ADMISSION LAW → join.
+Law: the trigger comes from Mortar's own honest signals, never from
+guessing. The silence names its own cure; the ledger names its children.
+GPU trade-off recorded (owner decision): 92k context kept, experts on CPU,
+gen ceiling ~14.9 tok/s — KV+attention fill the 6GB card at 94k ctx
+(measured, NO_FIT_FOUND across all expert splits); hardware revisit later.
+
 ## M1+ (not started, need owner word)
 - tev1 verifier (M3 spec above) — now confirmed needed on REAL corpus too:
   fnmatch docs out-rank `re` (miner validation ask 5)
