@@ -54,6 +54,27 @@ Language is the interface that navigates these four. Nothing more.
    LLM's embedding space is learned and opaque (unnamed axes); Mortar's
    preposition space is explicit and walkable — every coordinate has a
    word, every word has a check.
+   **CELESTIAL NAVIGATION** (owner, 12-08): "celestial navigation will
+   allow reverse mapping so we go spherical." The navigator's upgrade:
+   THE STARS = the most-verified wall objects (admission-proven,
+   observation-heavy, stable); THE SEXTANT = the coverage/anchor
+   measurements every ask already takes against every wall; THE FIX =
+   triangulate the ask's position from its ANGLES to N stars, not the
+   single nearest wall. Reverse mapping: locate the unknown from its
+   bearings to the permanent. THE SPHERE: preposition space gains
+   curvature — no privileged origin, bearings instead of neighbors.
+   Mechanism value: nearest-neighbor routing produced the mower
+   hallucination; triangulation against multiple stars exposes
+   positionless asks as honest silence, geometrically.
+   **TWO SPHERES, NODE STARS** (owner, 12-08): two preposition spheres —
+   the OBSERVED sphere (the Ledger's past, positions earned by evidence)
+   and the PROJECTED sphere (Monte Carlo's future, positions sampled).
+   The same NODE STARS hold both fixed: the permanent objects sit at
+   stable positions in both spheres, and every other position is
+   measured against them. The angular difference between the spheres
+   at a star = the uncertainty at that object. Real navigation's dual:
+   the globe (observed) read against the celestial sphere (projected),
+   the fix held against the permanent stars.
    **RELATIONSHIP OPERATORS AND RECORDS** (12-08): programming languages
    canonicalized prepositions as operators (of→., to→->, in→in, is→==;
    `car.engine.temperature` is three "of"s in dot notation). Mortar's edge
