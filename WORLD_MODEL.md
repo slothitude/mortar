@@ -37,6 +37,15 @@ Language is the interface that navigates these four. Nothing more.
    graph is not a claim that every connection is always valid (charger
    supplies battery — valid when the controller feeds both and no protection
    has cut the circuit). First-class edges = edge + direction + condition.
+   **PREPOSITIONS ARE THE EDGE LABELS** (12-08): prepositions are the
+   specific edge vocabulary of English, each family an edge class —
+   direction (to/from/into/through/across) = traversal edges · time
+   (before/after/during/since) = Ledger edges · place (in/on/under/between)
+   = position edges · of/with/for/by = possession/companionship. One
+   sentence = one traversal: "walked from the house, through the gate,
+   across the road, into the shop" is a 4-edge walk read aloud. The edge
+   miner scans causal verbs AND preposition patterns; conjunctions are
+   meta-edges between statements, verbs are what nodes do.
 4. **Time emerges from doings** — charger connected → charging begins → load
    connected → voltage falls. The Ledger records ordering and relationship.
    Time is structural (event order + causality), not prose.
