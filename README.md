@@ -50,7 +50,7 @@ And in graph terms: content words are **nodes**, glue words are **edges**, a phr
 |---|---|
 | Full reply, no stitch | **< 1 ms** (decider µs + keyed read 33.9 µs + stitch µs) |
 | Wall reads at fleet scale | **33.9 µs** keyed, hot-set skewed 9:1 |
-| Untrained routing on the gate | **93.8%** — 80-case bench (route/honest/carry/big-wall), exit-gated |
+| Untrained routing on the gate | **90–94%**, suite-gated and honest as the fleet grows (80-case bench: route/honest/carry/big-wall) — the gate is the contract; current: 90.0% with 13 walls, exactly at gate. History: 98.5% (constants sweep, pre-V5) → 95.6% (V5 anchor, closes the hallucination class) → 90.0% (git wall re-admitted) |
 | Coverage gate vs rank floor | **96.7%** vs 50% balanced at scale |
 | V5 object-anchor | closed the constants-proof hallucination class (bench-proven, adversarially spot-checked) |
 | Wall build | **265k patches/s**; 0.21 KB/patch → 10M patches ≈ **2 GB on SSD** |
@@ -98,6 +98,8 @@ ask ──▶ BM25 per-wall top-K ──▶ coverage ≥ 0.75 ──▶ object-a
 ## Roadmap
 
 - **tev1 verifier** — dataset banked; trains when walls go dense
+- **signpost provenance** — every signpost carries its source and confidence, so "stored" and "true" stay distinct
+- **compositional assembly** — multi-wall answers: retrieve relationships across independent knowledge stores and know when the evidence runs out (the experiment this architecture exists to run)
 - **stitcher-LM v1** — fluency only at the joints, never per-word
 - **fleet governance** — carry-anchor governance validated 24/24 (git re-admission)
 - **language walls** — *the mortar of Python / C / Java*
