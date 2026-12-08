@@ -92,6 +92,23 @@ Language is the interface that navigates these four. Nothing more.
    physical-past (the tyre reconstruction), abstract-future (Monte
    Carlo), and the mixed modes the router must learn. records.py's 9
    operators each gain their Earth/Sky class.
+   **THE P→N INVARIANT** (owner, 12-08): a preposition points to a noun.
+   Prepositions are DIRECTIONAL RETRIEVAL INSTRUCTIONS — they do not
+   merely connect two arbitrary objects; their destination is always a
+   noun node, with the verb providing the action context
+   (WALK(MAN), THROUGH→GATE). Earth and Sky are therefore SIGNPOST
+   FIELDS: navigable fields of noun destinations, not collections of
+   labels. CONSEQUENCE — the preposition record v2 schema:
+   {type: THROUGH, target: GATE (the destination noun), context:
+   WALK_EVENT (the event the signpost serves), domain: EARTH, provenance}
+   — records become EXECUTABLE retrieval instructions: executing a chain
+   of records reconstructs the meaning of the sentence that created it.
+   COMPOUND TARGETS: prepositions can point at noun phrases and clauses —
+   targets are typed, not just simple nouns.
+   THE INVESTIGATION ANSWER: yes — the sphere-as-field view is what
+   traversal already implements (executing an edge = resolving the
+   pointer: from subject, follow operator, to destination). v2 makes the
+   field explicit and typed per preposition.
    **RELATIONSHIP OPERATORS AND RECORDS** (12-08): programming languages
    canonicalized prepositions as operators (of→., to→->, in→in, is→==;
    `car.engine.temperature` is three "of"s in dot notation). Mortar's edge
