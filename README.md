@@ -40,9 +40,30 @@ And in graph terms: content words are **nodes**, glue words are **edges**, a phr
                              optional, 0.7 s, facts preserved exactly
   LEDGER        sequences    Godot-style signals + gates: events, order,
                              happens-before. The log IS the history.
+  AUDIT         explains     the cognitive ledger: walls probed, evidence
+                             selected, gates fired, what remains unknown —
+                             every answer carries its reasoning trail
   tev1          verifies     (M3, dataset banked) a 0.8B decider that
                              judges lookups where thresholds saturate
 ```
+
+## Three memories, three operations
+
+| Memory | Component | Remembers |
+|---|---|---|
+| What is **known** | the phrase walls | verified signposts, keyed by object |
+| What **happened** | the ledger | events in causal order — before = position, not timestamp |
+| What **relates** | signals | connections, sequences, what followed what |
+
+Operations run in order, and the last one is the least intelligent:
+
+1. **KNOW** — retrieve established knowledge from the walls
+2. **UNDERSTAND** — follow relationships, order and constraints through the ledger
+3. **RESPOND** — render it in language with the stitcher
+
+The ledger records the system's own cognitive operations too: question asked, walls searched, evidence selected, gates passed or refused, conclusion reached, what remains unknown. Answers are auditable, not opaque.
+
+**Sequence ≠ causation** — the ledger establishes order (observations); rules (gates) assert causation. A gate is a rule; the log is a record. Never confuse the two.
 
 ## The numbers
 
@@ -76,7 +97,7 @@ python serve.py            # HTTP API :8765 → ask / agents / health
 python client.py "how do I parse json"   # from any lane, any machine
 ```
 
-Fleet: `workshop kitchen campsite garage music firstaid laundry pets photo cooking electronics` + **pylib** (1,419 patches mined from real CPython docstrings). Grow it by mining: `miner.py`, `godot_miner.py` — any corpus becomes an agent.
+Fleet: **14 mortar-agents** — `workshop kitchen campsite garage music firstaid laundry pets photo cooking electronics` + the language walls: **pylib** (1,419 patches from real CPython docstrings), **c** (618 patches from 596 C standard-library man pages), **git** (3,227 patches, carry-anchor governed). Grow it by mining: `miner.py`, `godot_miner.py`, `c_miner.py`, `java_miner.py` — any corpus becomes an agent; java (3,678 JDK patches) sits in fixtures pending governance.
 
 ## Architecture
 
@@ -99,10 +120,9 @@ ask ──▶ BM25 per-wall top-K ──▶ coverage ≥ 0.75 ──▶ object-a
 
 - **tev1 verifier** — dataset banked; trains when walls go dense
 - **signpost provenance** — every signpost carries its source and confidence, so "stored" and "true" stay distinct
-- **compositional assembly** — multi-wall answers: retrieve relationships across independent knowledge stores and know when the evidence runs out (the experiment this architecture exists to run)
+- **compositional assembly** — multi-wall answers: retrieve relationships across independent knowledge stores and know when the evidence runs out (walls for the first experiment — battery, circuits, solar — are being built; the target question: *"why does my solar battery stop charging when I connect another appliance?"*)
 - **stitcher-LM v1** — fluency only at the joints, never per-word
-- **fleet governance** — carry-anchor governance validated 24/24 (git re-admission)
-- **language walls** — *the mortar of Python / C / Java*
+- **fleet governance** — carry-anchor validated 24/24; big-wall re-admission law (rank-floor capped on walls > 500 patches)
 
 ## Honest limits
 
