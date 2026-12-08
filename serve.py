@@ -3,6 +3,7 @@
 Endpoints (port 8765):
   GET  /health -> {"ok": true, "agents": <n>, "domains": [...]}
   GET  /agents -> [{"domain": ..., "patches": <n pairs>}, ...]
+  GET  /appetite -> {"work_orders": [...], "status": {word: hits, ...}}
   POST /ask    body {"text": str, "lane": "bm25"|"keyword" (default bm25),
                      "stitch": bool (default false),
                      "audit": bool (default false, bm25 lane only)}
@@ -14,6 +15,15 @@ Endpoints (port 8765):
   trails longer than that are head-trimmed, the closing inference/unknown
   entries always kept), each entry {etype, note, based_on: <citation count>}.
 
+  Honest silences feed the appetite (appetite.M9, trigger 1): every
+  "[no wall]"/"[no wall·...]" or "[<domain>·closed world]" reply is fed to
+  the Appetite as the ask's content words (audit's extraction law: len>2,
+  stopwords dropped). GET /appetite emits fresh — refusal clusters of
+  >=3 asks on a shared content word confirm an object candidate and are
+  appended to data/appetite_work_orders.jsonl by appetite's own ledger;
+  confirmed candidates drain, so nothing is re-emitted. "status" carries
+  the noted-not-built candidates under threshold.
+
 Builds the Fleet once at startup and reuses it for every ask.
 
 Run:  python serve.py
@@ -24,6 +34,7 @@ import sys
 import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
+import appetite
 import audit
 import mortar
 import stitcher
@@ -49,6 +60,17 @@ def parse_reply(reply: str):
     if tag.startswith("no wall"):
         return None, rest
     return tag.split(MIDDOT)[0], rest
+
+
+def is_refusal(reply: str) -> bool:
+    """True when the reply is an honest silence — "[no wall]" / "[no wall·...]"
+    or a closed-world hit "[<domain>·closed world] ..." (the wall exists but
+    holds no matching signposts). These are the appetite's raw feed."""
+    m = PREFIX_RE.match(reply)
+    if not m:
+        return False
+    tag = m.group(1)
+    return tag.startswith("no wall") or tag.endswith("closed world")
 
 
 def log(msg: str):
@@ -84,6 +106,16 @@ class Handler(BaseHTTPRequestHandler):
                 {"domain": ag.domain, "patches": len(ag.pairs)}
                 for ag in FLEET.agents
             ])
+        elif path == "/appetite":
+            # Live: emit() fresh on every request. New work orders are
+            # appended to data/appetite_work_orders.jsonl by appetite's own
+            # ledger; confirmed candidates drain out of the pending pool, so
+            # a built candidate is never re-emitted.
+            try:
+                self._send(200, {"work_orders": APPETITE.emit(),
+                                 "status": APPETITE.status()})
+            except Exception as e:  # ledger write failure must not kill the lane
+                self._send(500, {"error": f"appetite failed: {e}"})
         else:
             self._send(404, {"error": "not found"})
         log(f"GET {path} -> {self.last_code} ({time.perf_counter() - t0:.3f}s)")
@@ -157,6 +189,10 @@ class Handler(BaseHTTPRequestHandler):
                 audit_error = f"audit failed: {e}"
 
         domain, remainder = parse_reply(reply)
+        if is_refusal(reply):
+            # honest silence -> appetite trigger 1 (noted, not built). The ask
+            # travels as its content words, audit's extraction law.
+            APPETITE.feed_refusal(LEDGER._content_words(text), "serve")
         out = {
             "domain": domain,
             "reply": reply,
@@ -189,6 +225,10 @@ FLEET = mortar.Fleet()
 # position-ordered log, constructed over the fleet's agents (audit demo form,
 # fleet shared instead of rebuilt).
 LEDGER = audit.CognitiveLedger(FLEET)
+# One appetite for the lane's whole life: honest silences from /ask feed it,
+# /appetite emits its work orders. Walls are read-only on disk, so it shares
+# the fleet instead of building its own.
+APPETITE = appetite.Appetite(FLEET)
 
 if __name__ == "__main__":
     log(f"[mortar-serve] fleet ready: {FLEET.size()} agents "
