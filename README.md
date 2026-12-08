@@ -124,11 +124,17 @@ python react.py demo       # MORTAR-INSTRUCT-REACT: multi-turn, object carry-ove
 python teacher.py          # the learning wire: refuse → ask Qwen4 → learn forever
 python bench.py            # the gated suite — exit 0 or the engine doesn't ship
 python mc_bench.py         # the projector's gate — determinism, monotonicity, collapse
-python serve.py            # HTTP API :8765 → ask /agents /appetite /health (+ audit trails)
+python composition_discovery.py  # discover relationships never directly observed
+python rule_discovery.py         # M13: the composition RULES hidden — found from edges alone
+python entity_persistence.py     # temporal discovery: entities, births, deaths — 0 labels
+python git_ledger.py             # the repo's own history as a causal ledger
+python swe_harness.py            # the SWE A/B: navigation vs no-navigation
+python drives.py                 # hunger + fixation — drives that prioritize, never validate
+python serve.py            # HTTP API :8765 → ask /agents /appetite /tense /neurion /health
 python client.py "how do I parse json"   # from any lane, any machine
 ```
 
-Fleet: **16+ mortar-agents** — twelve household worlds + the language walls (**pylib** 1,419 CPython patches · **c** 618 man-page patches · **git** 3,227, carry-anchor governed) + **walls the system taught itself** (the teacher's lessons join after admission). Grow it three ways: mining (`miner.py`, `c_miner.py` — any corpus becomes an agent), the appetite (refusals cluster into work orders), or the teacher (asks Qwen4, learns forever).
+Fleet: **20 mortar-agents** — twelve household worlds + the language walls (**pylib** 1,419 CPython patches · **c** 618 man-page patches · **git** 3,227, carry-anchor governed) + **walls the system taught itself** (the teacher's lessons join after admission). Grow it three ways: mining (`miner.py`, `c_miner.py` — any corpus becomes an agent), the appetite (refusals cluster into work orders), or the teacher (asks Qwen4, learns forever).
 
 ## Architecture
 
@@ -156,6 +162,11 @@ ask ──▶ TENSE ROUTER┼── future ▶ MONTE CARLO  N counterfactual wor
 - `react.py` — the instruct-react loop; `serve.py` / `client.py` / `godot/mortar_client.gd` — the fleet face
 - `miner.py`, `c_miner.py`, `godot_miner.py`, `java_miner.py`, `edge_miner.py` — corpus and edge miners
 - `bench.py`, `sweep.py`, `coverage.py`, `bench_collision.py`, `gate_prototype.py` — the gate and its lab
+- `composition_discovery.py` / `rule_discovery.py` — discovery by composition; the rules themselves hidden (M13)
+- `entity_persistence.py` — temporal identity tracking: births, deaths, persistence — 0 labels
+- `organs.py` / `organs_real.py` / `discovery_validate.py` — the organ system: compartments discovered from evidence
+- `drives.py` — hunger + fixation: drives that prioritize, never validate (the fixation law)
+- `git_ledger.py` / `swe_harness.py` / `swe_astroid.py` / `tier_c.py` — the SWE ladder: the repo's history as a causal ledger, the A/B harness, the staged Lite sample
 - `data/tev1_*.jsonl` — the verifier's training set, shelf-stable
 
 ## Roadmap
