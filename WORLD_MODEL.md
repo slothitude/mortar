@@ -376,3 +376,28 @@ Monte Carlo simulation (what might happen — P(W_{t+1}|L_t), each
 trajectory a HYPOTHESIS, not a fact). The loop: Ledger records → world
 reconstructed → MC explores → new observations → predictions compared
 → outcomes enter the Ledger → the world model evolves.
+
+## The grammar hypotheses and the bank experiment (external synthesis, owner-adopted 12-08)
+
+GRAMMAR AS MORTAR FUNCTIONS — hypotheses to test, never rules to hardcode:
+nouns = identifiable bodies · verbs = transformations involving bodies ·
+prepositions = navigational relationship operators · adjectives = state
+distinctions within or between bodies · adverbs = modifiers of
+transformations · conjunctions = binding operations between assemblies ·
+tense = position in the temporal Ledger.
+
+MEANING BECOMES ASSEMBLY: the word "bank" stores no fixed meaning — Mortar
+assembles different bodies depending on context (bank of a river: water,
+boundary, land · bank holding money: money, custody, transactions). The
+same organ participates in different bodies without duplication. WORDS ARE
+NOT THE MEANING — words are the means by which we point towards, assemble
+and navigate meaning.
+
+THE CRUCIAL EXPERIMENT (before language-architecture status): give Mortar
+observations WITHOUT words. Let organs emerge in the air, let bodies
+assemble, then introduce words as labels and signals. Test: can it learn
+that different sentences point to the same assembled meaning, and that the
+same word can point to different bodies? If it succeeds: language is
+GENERATED from the world model, rather than the world model being
+constructed out of language — language becomes the voice of the assembled
+world, not the container in which the world has to live.
