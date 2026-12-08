@@ -1,0 +1,69 @@
+# THE WORLD MODEL — Mortar's destination architecture
+
+Owner-endorsed (12-08, "Yes") in dialogue with an external review. This is
+the north star; everything in the repo is a step toward it.
+
+## The reversal
+
+Traditional: train a network on language, hope a world model emerges.
+Mortar: **build the world first. Let language point into it.**
+
+The world model can exist before it has a language interface. English is one
+way to access and communicate the structure — not the substance.
+
+## Four fundamentals
+
+| Element | Purpose | Mortar home today |
+|---|---|---|
+| **Object** | what exists | wall patches keyed by object; anchors |
+| **Wall** | everything known about an object | phrase walls (signposts pointing in) |
+| **Relationship** | how objects connect | signals, connections between boxes |
+| **Ledger** | what happens and in what order | the signal log; happens-before |
+
+Language is the interface that navigates these four. Nothing more.
+
+## Building the world from nothing
+
+1. **An empty world** — no objects, no relationships, no events.
+2. **A box around an object** — an object anchor, the words that point to it
+   (battery, cell, 12V, power source), and its doings (stores, charges,
+   discharges). The box is an addressable region of knowledge; different
+   words point to the same object.
+3. **The glue between boxes** — relationships (charger *supplies* battery,
+   battery *supplies power to* load). The glue words — *the, is, to, from,
+   before, because* — are the language of traversing these connections, not
+   pointers to objects themselves.
+   **Relationships carry validity conditions**: a conceptual relationship
+   graph is not a claim that every connection is always valid (charger
+   supplies battery — valid when the controller feeds both and no protection
+   has cut the circuit). First-class edges = edge + direction + condition.
+4. **Time emerges from doings** — charger connected → charging begins → load
+   connected → voltage falls. The Ledger records ordering and relationship.
+   Time is structural (event order + causality), not prose.
+
+## The principle that keeps it honest
+
+**Don't confuse a word, an object, a relationship, and an event.**
+
+*Charging* is a word; charging is an action; a particular charging operation
+is an event; charger→battery is a connection. Related, never identical. Keep
+the distinctions clean and the world model is language-independent.
+
+## Three memories, three operations
+
+| Memory | Component | Remembers |
+|---|---|---|
+| What is known | walls | verified signposts |
+| What happened | ledger | causal order |
+| What relates | signals | connections |
+
+**KNOW** (walls) → **UNDERSTAND** (ledger + signals) → **RESPOND**
+(stitcher). Responding is the final operation, never the central
+intelligence. The ledger also records the system's own cognitive operations —
+question, walls searched, evidence selected, gates passed or refused,
+conclusion, what remains unknown — so answers are auditable, not opaque.
+
+## The laws (full text in NOTES.md)
+
+Speed law · coverage law · honest silence · time law · sequence ≠ causation ·
+the bus orchestrates, the walls answer.
