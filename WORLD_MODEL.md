@@ -109,6 +109,30 @@ Language is the interface that navigates these four. Nothing more.
    traversal already implements (executing an edge = resolving the
    pointer: from subject, follow operator, to destination). v2 makes the
    field explicit and typed per preposition.
+   **THE ROTATION EXPERIMENTS** (owner-computed, 12-08 — the mathematics
+   tested computationally): (1) rotation navigates between nouns: PASS;
+   (2) rotations compose exactly: PASS; (3) ONE-TO-MANY FAILS pure
+   rotation — R_beside(B)=JETTY and R_beside(B)=PIER cannot both hold
+   (destinations differed by 0.518 units): rotation is underdetermined,
+   the missing mechanism is graph destination resolution — THE MOWER
+   HALLUCINATION IN GEOMETRIC FORM, and the graph layer is its fix;
+   (4) Earth/Sky rotations DO NOT COMMUTE in 3D — navigation order
+   changes the result, confirming the measured M7 lesson.
+   **THE FAMILY LAW** (owner recommendation, adopted): never assign a
+   fixed angle per preposition — each preposition defines a FAMILY of
+   rotations R_p(θ, c), context c determining the transformation. The
+   Neurion learns the family from ledger histories; the projector
+   samples from the learned family. BESIDE points where the situation
+   says, not where the dictionary says.
+   **THE PROTOTYPE HYPOTHESIS** (next build): nouns are positions,
+   prepositions are rotations, verbs are transformations of the
+   resulting positions. Candidate algebra: quaternions for the Earth
+   sub-layer (physical rotations compose efficiently in 3D); Sky's
+   algebra is open (abstract relations may be non-metric). THE KEY MOVE
+   for honesty: noun positions are DERIVED FROM THE STARS — a noun's
+   vector is its prepositional bearings to the node stars
+   (triangulated), never arbitrarily assigned. Positions computed from
+   the graph, like a navigator's fix from star bearings.
    **RELATIONSHIP OPERATORS AND RECORDS** (12-08): programming languages
    canonicalized prepositions as operators (of→., to→->, in→in, is→==;
    `car.engine.temperature` is three "of"s in dot notation). Mortar's edge
