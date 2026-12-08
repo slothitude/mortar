@@ -312,3 +312,67 @@ conclusion, what remains unknown — so answers are auditable, not opaque.
 
 Speed law · coverage law · honest silence · time law · sequence ≠ causation ·
 the bus orchestrates, the walls answer.
+
+## The formal statement and the three new laws (external synthesis, owner-adopted 12-08)
+
+**THE FORMAL STATEMENT**: We are building a SELF-ORGANISING MODEL OF REALITY
+that learns how to represent and navigate what it observes — provisionally a
+geometric-algebraic intelligence architecture.
+
+```text
+┌───────────────────────────────────────────────────────────────┐
+│ REPRESENTATION + NAVIGATION + TRANSFORMATION + TIME           │
+│   + DISCOVERY                                                 │
+└───────────────────────────────────────────────────────────────┘
+```
+
+The four unusual ideas, each measured today: intelligence through
+NAVIGATION (walls/traversal — file-hit 100% delta); through INTERNAL
+DYNAMICS (compartments with different response times — the Neurion's
+two-timescale validation); through TRANSFORMATIONS (rotations and
+operators, order matters — 0.1281 non-commutativity); through EXPERIENCE
+(the Ledger reconstructs trajectories — positions-only answers). The
+kangaroo test is the shape: locate node → inspect states → navigate
+relationships → find the event → follow signposts → reconstruct the
+sequence → cite the supporting observations. The language model
+translates the result; it does not invent the world. THE DISTINCTION:
+not teaching a machine all the words humans know — giving it a
+mathematical structure through which it DISCOVERS what those words
+point to. NOT yet AGI; not yet fully proven — but a serious alternative
+architecture, under investigation with measured behavior.
+
+**THE BOTTOM-UP LAW**:
+
+```text
+┌───────────────────────────────────────────────────────────────┐
+│ WORLD → OBSERVATIONS → ORGANS → BODIES → LANGUAGE             │
+└───────────────────────────────────────────────────────────────┘
+```
+
+Observations produce distinctions; distinctions reveal regularities;
+regularities give birth to organs; relationships between organs give
+rise to bodies. Organs carry four properties — STATE, BEHAVIOUR,
+DEPENDENCIES, EVIDENCE — plus their history: Mortar must trace why it
+created one. Organs SPLIT and MERGE as observations accumulate; neither
+operation is permanent. Raw observations are not organs — they are the
+material from which organs are discovered. THE AIR IS NOT EMPTY: it is
+a continually growing population of discovered possibilities.
+
+**THE MC THREE PROCESSES**: (1) WORLD DISCOVERY — sample possible
+organs, relationships and body assemblies; (2) WORLD EVOLUTION —
+simulate possible future states; (3) WORLD REVISION — new evidence
+updates, splits, merges or discards hypotheses. Bayesian:
+P(M|D) = P(D|M)P(M)/P(D); related to particle filtering and sequential
+Monte Carlo; variable-size structures may need birth/death or
+reversible-jump methods. THE FUTURE BECOMES A DISTRIBUTION: "60%
+continues forward, 25% changes direction, 15% stops" — probabilities
+that update as observations arrive.
+
+**THE TEMPORAL LAW** (foundational): NEVER CONFUSE REMEMBERED REALITY
+WITH IMAGINED POSSIBILITY. The past is the Ledger (what actually
+happened). The present is the current world (what the evidence
+currently supports — continually reconstructed). The future is the
+Monte Carlo simulation (what might happen — P(W_{t+1}|L_t), each
+trajectory a HYPOTHESIS, not a fact). The loop: Ledger records → world
+reconstructed → MC explores → new observations → predictions compared
+→ outcomes enter the Ledger → the world model evolves.
