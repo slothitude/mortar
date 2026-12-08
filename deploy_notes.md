@@ -220,3 +220,92 @@ domain pylib, `"audit"` present as an array of 60 entries (first:
 - The stale nohup'd wrapper bash (pid 143545) from the earlier deploy may
   linger on Lappy; harmless, the python3 child it owned is gone.
 
+
+## REFRESH 2026-12-09 (tev1 verifier wire — M3 to the gate)
+
+Full build refresh to /home/aaron/mortar/ (61 .py files, 26 agent seeds +
+sqlite, data/*.jsonl) plus two new pieces:
+
+- `verify_serve.py` (NEW, repo + Lappy): the tev1 verifier service —
+  Qwen2.5-0.5B-Instruct + the trained LoRA adapter (/opt/tev1-train/out/
+  tev1_lora, sha256 9d2646b7…), ssa-train-venv python (torch 2.15+cu132 /
+  transformers 5.24 / peft 0.22), port 8766 bound to 127.0.0.1. **CPU-only by
+  design**: fp32 on the CPU, ~2 GB RAM, 0.5-1.2 s per greedy 8-token call —
+  it never opens a CUDA context, so the GPU law is untouched (no contention
+  with the llama-swap residents; the card is not even read). Prompt is
+  byte-for-byte the training template (tev1_sft.jsonl system row + the
+  `ASK:/CANDIDATES:` user block); greedy 8-token decode, verdict
+  prefix-matched to the enum, no-prefix -> UNKNOWN with the raw text in the
+  note. evidence_class always "INFERENCE".
+- `serve.py` (WIRED): TEV1 VERIFIER WIRE in the /ask handler. Consults
+  http://127.0.0.1:8766/verify when the reply is an honest silence OR the
+  gate's decision is not clean — the winner's coverage in [0.5,
+  COVERAGE_GATE] (the bench known_bug coverages: splinter 0.50, tent 0.60,
+  toaster 0.50, mower 0.75). The consult verifies the gate's DECISION UNIT
+  (the winner as a single-candidate block — every training row verifies one
+  candidate; rank is never compared across walls). The verdict is APPENDED as
+  {"verifier": {"verdict": ..., "evidence_class": "INFERENCE"}} — never
+  applied; every existing shape unchanged; verifier down -> silent degrade
+  (no "verifier" key).
+
+Restart: serve.py 181027 -> 314386 (ps -o comm= filter, no self-match);
+verify_serve.py started under the venv (nohup, log /home/aaron/mortar/
+verify.log, pid 314673).
+
+### Verification outputs (from Rog)
+
+- `python client.py --agents` -> 26 domains (astroid-swe … workshop; 9 new
+  swe/tierc walls rode the refresh).
+- `GET /tense?q=will the drone battery survive the trip` -> {"tense":
+  "future", "via": "monte-carlo", "answer": "[SIMULATED] P(outcome) = 90.1%
+  (1803/2000 counterfactual worlds, seed 42) | path0: circuit.overload
+  -cuts-> battery.charging -trips-> battery.disconnecting …"}.
+- `GET /neurion` -> {"events": 5, "strengths": [], "state": "persisted"}
+  (events > 0; strengths empty — no pair has 3+ observations yet).
+- `POST /ask {"text":"the mower will not start"}` -> domain tierc-sqlfluff-swe
+  (the refreshed build's bm25 PASS: sqlfluff `__init__*edit` rank -12.55 /
+  coverage 0.75 — the mower-class cross-domain hit the old build refused via
+  the V5 anchor), `"verifier": {"verdict": "UNKNOWN", "evidence_class":
+  "INFERENCE"}` — the consult fired (boundary-band winner) and the trained
+  verifier REFUSED TO ENDORSE the hallucination.
+- Wire paths: "I stepped on a splinter" (floor-band 0.50, gate-admitted) ->
+  verifier VERIFIED; "xylophone quantum falafel" (refusal, zero candidates)
+  -> verifier UNKNOWN; "encode bytes to base64" (clean 1.0-coverage pass) ->
+  NO verifier key (no consult). Verifier down -> ask still answers, no
+  "verifier" key (degrade tested live).
+
+### Honest failure — the mower REJECTED is not reproducible
+
+The plan's expected mower verdict (REJECTED, per the bench anti-hallucination
+gate) does not reproduce on the deployed adapter under the canonical training
+prompt. Evidence, all measured on Lappy:
+
+- The adapter's own training eval already shows it: the staged
+  /opt/tev1-train/data/tev1_sft.jsonl has 8 bench rows and the canonical
+  mower row (`ASK: the mower will not start` + `[wall=pylib]
+  logging-config*start | rank=-7.29 | coverage=0.75` -> REJECTED) scores
+  FAIL VERIFIED at eval time — train.log's "bench gate: 7/4 (must be 4/4)"
+  is 7/8 with that row failing. The row that PASSES REJECTED uses a
+  DIFFERENT format: a truncated system row ("You are tev1, MORTAR's lookup
+  verifier.") — a staging artifact, not the line-1 template.
+- Service self-test (canonical format): 3/4 bench hard cases — splinter /
+  tent / toaster VERIFIED, mower VERIFIED (want REJECTED).
+- Variant probes: full-system + any mower/pylib candidate -> VERIFIED or
+  UNKNOWN, never REJECTED; REJECTED IS reachable on trained wrong_action
+  shapes ("the water filter needs handling" + water filter*rinse ->
+  REJECTED), so the REJECTED head is alive — the mower anti-hallucination
+  specifically was not learned under the canonical system prompt.
+- Consequence chosen: the wire reports the honest verdict. On the live
+  mower consult the verifier says UNKNOWN (non-endorsement) — a weaker but
+  truthful anti-hallucination signal than the gate's REJECTED target.
+  Payload design notes: sending all top-8 candidates is OOD (every training
+  row is single-candidate) and the model ENDORSES the wrong cross-domain hit
+  (VERIFIED) — hence the single-candidate decision-unit shape.
+
+### Caveats
+
+- Both services are nohup processes; they die on reboot (systemd is future
+  work, unchanged from the standing caveat).
+- The verifier consult adds ~0.5-1.2 s to refusal/ambiguous asks only.
+- /opt/tev1-train/ untouched (adapter stays where training left it;
+  verify_serve reads it via TEV1_ADAPTER env override if it moves).

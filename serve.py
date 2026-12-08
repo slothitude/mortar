@@ -15,6 +15,8 @@ Endpoints (port 8765):
                      "audit": bool (default false, bm25 lane only)}
             -> {"domain": ..., "reply": ..., "stitched": ...,
                 "stitch_seconds": ..., "audit": [...]}   # audit only when asked
+                plus "verifier": {"verdict": ..., "evidence_class":
+                                  "INFERENCE"}   # TEV1 VERIFIER WIRE, below
 
   With "audit": true the ask runs through audit.CognitiveLedger and the
   response carries "audit": a compact typed reasoning trail (max 60 entries;
@@ -76,6 +78,7 @@ import neurion_feed  # read-only import: the M10 NeurionFeed (ingest_ask + persi
 import stitcher
 import teacher  # read-only import: the M11 teacher (teach + admission law)
 import tense  # read-only import: the M10 tense router (route())
+import urllib.request  # the TEV1 verifier consult (localhost :8766)
 
 HOST = "0.0.0.0"
 PORT = 8765
@@ -94,6 +97,23 @@ TEACH_WINDOW_S = 3600     # the rolling hour (the one wall clock on the lane:
                           # a rate limit is inherently temporal; appetite's
                           # own refusal window stays positional, no clocks)
 AUTONOMY = "[autonomy] "  # log prefix for every auto-teach action
+
+# ---------------------------------------------------------------------------
+# TEV1 VERIFIER WIRE (M3): the trained lookup verifier — Qwen2.5-0.5B-Instruct
+# + the tev1 LoRA adapter, served by verify_serve.py on this same host under
+# the ssa-train-venv (CPU-only: it never touches the 3060, so the GPU law
+# stays clean). The lane consults it when the gate is NOT decisive: the reply
+# was an honest silence, or the winning candidate's coverage sits in the
+# ambiguity band [0.5, COVERAGE_GATE] — the exact coverages the bench
+# known_bug cases live in (splinter 0.50, tent 0.60, toaster 0.50, mower
+# 0.75). The consult verifies the gate's DECISION UNIT: the winner as a
+# single-candidate block, the trained row shape. The verdict is APPENDED to
+# the response, never applied: the reply and every existing shape stay
+# untouched, and a down service degrades silently (no "verifier" key).
+# ---------------------------------------------------------------------------
+VERIFY_URL = "http://127.0.0.1:8766/verify"
+VERIFY_TIMEOUT_S = 30  # CPU inference is 1-2 s/call; warm-up tolerated
+VERIFY_TOP_K = 8       # candidates shipped to the verifier (coverage-ranked)
 
 # Reply prefixes look like "[pylib·bm25 1.23] ...", "[pets] ...",
 # "[kitchen·closed world] ...", "[no wall·bm25] ...", "[no wall] ..."
@@ -126,6 +146,57 @@ def is_refusal(reply: str) -> bool:
 
 def log(msg: str):
     print(msg, flush=True)
+
+
+def retrieval_candidates(text):
+    """Every wall's best bm25 row as a verifier candidate, coverage-ranked
+    (the gate's own governance: coverage wins, rank breaks ties). This is the
+    same retrieval ask_bm25 runs — the verifier's honest view of what the
+    walls actually returned for the ask."""
+    cands = []
+    for ag in FLEET.agents:
+        r = mortar.bm25_search(ag.wall(), text)
+        if r:
+            cands.append({"wall": ag.domain,
+                          "pair": "{}*{}".format(r[0], r[1]),
+                          "rank": round(float(r[2]), 2),
+                          "coverage": round(float(r[3]), 2)})
+    cands.sort(key=lambda c: (-c["coverage"], c["rank"]))
+    return cands[:VERIFY_TOP_K]
+
+
+def gate_ambiguous(cands):
+    """True when the gate's own decision unit — the winning candidate — sits
+    in the ambiguity band: coverage in [0.5, COVERAGE_GATE]. Below the gate
+    the pass rests on the rank floor (the bench's recall known_bugs: splinter
+    0.50, tent 0.60, toaster 0.50); exactly at the gate the pass rides the
+    boundary edge (the mower known_bug: 0.75). Both are zones the constants
+    gate cannot decide alone — exactly what tev1 was trained to judge. A
+    clean pass (coverage above the gate) is not consulted, and rank is never
+    compared across walls (the gate's own law: rank is wall-size dependent)."""
+    if not cands:
+        return False
+    return 0.5 <= cands[0]["coverage"] <= mortar.COVERAGE_GATE
+
+
+def verifier_consult(text, cands):
+    """One POST to the verifier service — the gate's decision unit as a
+    single-candidate block (the trained row shape: every tev1_sft.jsonl row
+    verifies ONE candidate, the one the gate acted on; a refusal consults its
+    top-ranked candidate as the one the gate almost answered with). Returns
+    {"verdict", "evidence_class"} or None on any failure — the wire degrades
+    silently, never a crash."""
+    payload_cands = cands[:1]
+    payload = json.dumps({"ask": text, "candidates": payload_cands}).encode("utf-8")
+    req = urllib.request.Request(
+        VERIFY_URL, data=payload, headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=VERIFY_TIMEOUT_S) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    if isinstance(data, dict) and data.get("verdict") in (
+            "VERIFIED", "REJECTED", "UNKNOWN"):
+        return {"verdict": data["verdict"],
+                "evidence_class": data.get("evidence_class", "INFERENCE")}
+    return None
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -296,6 +367,26 @@ class Handler(BaseHTTPRequestHandler):
                 audit_entries = None
                 audit_error = f"audit failed: {e}"
 
+        # TEV1 VERIFIER WIRE: consult the trained verifier when the gate is
+        # not decisive — an honest-silence reply, or a candidate in the
+        # gate-strictness band. The verdict rides the response as an appended
+        # field; it never rewrites the reply. Any failure (service down,
+        # timeout, odd payload) degrades to no "verifier" key at all.
+        verifier = None
+        try:
+            cands = retrieval_candidates(text)
+            if is_refusal(reply) or gate_ambiguous(cands):
+                verifier = verifier_consult(text, cands)
+                if verifier is not None:
+                    unit = (f"{cands[0]['wall']} {cands[0]['pair']} "
+                            f"rank={cands[0]['rank']} "
+                            f"coverage={cands[0]['coverage']}") if cands else "no candidates"
+                    log("[verifier] {} on [{}] ({})".format(
+                        verifier["verdict"], unit, VERIFY_URL))
+        except Exception as e:
+            log(f"[verifier] consult degraded: {e}")
+            verifier = None
+
         domain, remainder = parse_reply(reply)
         autonomy = None
         if is_refusal(reply):
@@ -323,6 +414,8 @@ class Handler(BaseHTTPRequestHandler):
             out["audit"] = audit_entries
         if autonomy is not None:
             out["autonomy"] = autonomy
+        if verifier is not None:
+            out["verifier"] = verifier
         if stitch:
             try:
                 smooth, dt = stitcher.smooth(remainder)
