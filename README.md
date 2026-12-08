@@ -1,6 +1,6 @@
 # MORTAR
 
-> **The glue of the English language.**
+> **Mortar is really prepositions** — it owns everything language says *between* the things.
 > *"Attention is the semantic search."* — Mortar is that claim, built.
 
 A chatbot with **no AI in the answer path**. No tokens generated, no big model in the loop, no hallucinated confidence. Answers come from pre-built phrase walls, picked by plain BM25, gated by term coverage, and smoothed by an optional tiny model. Every reply lands in **under a millisecond** — or the system stays honestly silent.
