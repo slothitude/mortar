@@ -8,6 +8,8 @@ Endpoints (port 8765):
             -> {"tense": ..., "via": ..., "answer": ...}   # tense.route:
        past -> ledger | future -> monte-carlo | present -> walls/graph.
        The query param is parsed defensively: a missing/empty `q` is 400.
+  GET  /neurion -> {"events": <total>, "strengths": [...], "state":
+                    "persisted"}   # the time domain's learned pairs
   POST /ask    body {"text": str, "lane": "bm25"|"keyword" (default bm25),
                      "stitch": bool (default false),
                      "audit": bool (default false, bm25 lane only)}
@@ -28,6 +30,14 @@ Endpoints (port 8765):
   (data/appetite_work_orders.jsonl) so a work order stays visible after the
   ask that fired it. "status" carries the noted-not-built candidates under
   threshold.
+
+  NEURION WIRE: every real ask — POST /ask's text and GET /tense's q — is
+  fed to the NeurionFeed (neurion_feed.py) after its answer is produced: the
+  ask's content-word sequence becomes observed events and learned in-ask
+  transitions, persisted to data/neurion_state.json on every ingest. GET
+  /neurion reads the time domain back: total events plus the strongest
+  learned pairs (source word observed >= 3 times, strongest first). A feed
+  failure never kills the lane.
 
   M11 AUTONOMY WIRE: after feeding a refusal, /ask calls Appetite.emit()
   right there and the governor decides. A refusal_cluster order with
@@ -62,6 +72,7 @@ from urllib.parse import parse_qs, urlsplit
 import appetite
 import audit
 import mortar
+import neurion_feed  # read-only import: the M10 NeurionFeed (ingest_ask + persistence)
 import stitcher
 import teacher  # read-only import: the M11 teacher (teach + admission law)
 import tense  # read-only import: the M10 tense router (route())
@@ -181,11 +192,30 @@ class Handler(BaseHTTPRequestHandler):
                 log(f"GET /tense -> 500 route error "
                     f"({time.perf_counter() - t0:.3f}s)")
                 return
+            # every routed ask feeds the time domain too (answer produced,
+            # now the word sequence is observed); a feed failure never
+            # kills the lane
+            try:
+                NEURION_FEED.ingest_ask(question)
+            except Exception as e:
+                log(f"[neurion] ingest failed: {e}")
             self._send(200, {"tense": routed.get("tense"),
                              "via": routed.get("via"),
                              "answer": routed.get("answer")})
             log(f"GET /tense q={question!r} -> 200 tense={routed.get('tense')} "
                 f"via={routed.get('via')} ({time.perf_counter() - t0:.3f}s)")
+        elif path == "/neurion":
+            # The time domain's live read: the ask-fed ledger's total event
+            # count and its strongest learned pairs — source word observed
+            # >= 3 times (strengths' min_observations), strongest first, top
+            # 10. "persisted" names the state that survives restarts.
+            tops = NEURION_FEED.top(10)  # = strengths(min_observations=3)[:10]
+            self._send(200, {
+                "events": NEURION_FEED.neu.n,
+                "strengths": [{"pair": [a, b], "strength": w}
+                              for (a, b), w in tops],
+                "state": "persisted",
+            })
         else:
             self._send(404, {"error": "not found"})
         log(f"GET {path} -> {self.last_code} ({time.perf_counter() - t0:.3f}s)")
@@ -240,6 +270,14 @@ class Handler(BaseHTTPRequestHandler):
             self._send(500, {"error": f"fleet ask failed: {e}"})
             log(f"POST /ask -> 500 fleet error ({time.perf_counter() - t0:.3f}s)")
             return
+
+        # every real ask feeds the time domain (answer produced, now the
+        # ask's word sequence is observed + persisted); a feed failure
+        # never kills the lane
+        try:
+            NEURION_FEED.ingest_ask(text)
+        except Exception as e:
+            log(f"[neurion] ingest failed: {e}")
 
         audit_entries = None
         audit_error = None
@@ -313,6 +351,11 @@ LEDGER = audit.CognitiveLedger(FLEET)
 # /appetite emits its work orders. Walls are read-only on disk, so it shares
 # the fleet instead of building its own.
 APPETITE = appetite.Appetite(FLEET)
+# One NeurionFeed for the lane's whole life: every /ask text and /tense q
+# feeds the time domain after its answer is produced. It loads its persisted
+# state (data/neurion_state.json) at startup and saves on every ingest, so
+# the learned ledger survives restarts.
+NEURION_FEED = neurion_feed.NeurionFeed()
 # M11: one teacher for the lane's whole life (teacher.py's own flow, reused
 # programmatically — teach() stages the seed, admit() runs the bench gate)
 # plus the rate-limit bookkeeping: wall-clock stamps of COMPLETED teach()
