@@ -169,7 +169,18 @@ Language is the interface that navigates these four. Nothing more.
    knowledge woven into landscape is an architectural inspiration only —
    songline traditions carry cultural, spiritual and custodial dimensions
    no graph database reproduces.
-   **THE FORMAL STATEMENT** (external synthesis, owner-adopted 12-08):
+   **THE DYNAMIC ORGAN LAW** (owner, 12-08 — from their independent
+   five-part replication): the number of compartments k_n(t) is a
+   FUNCTION OF OBSERVATION TIME:
+   k_n(t) = argmin_k [prediction_error(k, t) + complexity_penalty(k)]
+   A fast observation period may reveal two organs; a longer one may
+   reveal a third. Measured: 3 hidden compartments (τ = 0.7/3.0/9.0)
+   correctly recovered at full coverage via BIC; at 70% coverage the
+   system honestly selected TWO — the slow compartment had not yet
+   earned discovery. "The system should not invent an organ just
+   because we know one exists." Consequence: organ birth/merge/retire
+   re-evaluates as evidence accumulates (appetite's trigger design,
+   applied inside nodes); the organ count is never permanent.
    We are building a SELF-ORGANISING MODEL OF REALITY that learns how to
    represent and navigate what it observes — provisionally a
    geometric-algebraic intelligence architecture. The working hypothesis:
