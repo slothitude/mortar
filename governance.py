@@ -200,10 +200,11 @@ class CarryGovernor:
 # The gold checks. expect: a domain tag, or "no wall" for honest silence.
 # ---------------------------------------------------------------------------
 DOM_RE = re.compile(r"\[([^·\]]+)")
+TURN_RE = re.compile(r"^\[t\d+\]\s*")
 
 
 def parse_domain(reply):
-    m = DOM_RE.search(reply)  # search: survive react's "[t4] " turn prefix
+    m = DOM_RE.match(TURN_RE.sub("", reply))  # survive react's "[t4] " prefix
     return m.group(1) if m else None
 
 
@@ -261,7 +262,9 @@ def run_baseline(fleet, checks):
     out = {}
     r = react.React(fleet)
     for i, c in enumerate(checks):
-        if c["kind"] == "full":
+        if c.get("dom") == "git":
+            out[i] = "n/a"  # a git carry cannot exist without the git wall
+        elif c["kind"] == "full":
             reply = fleet.ask_bm25(c["text"])
         elif "setup" in c:
             r.step(c["setup"])
@@ -327,8 +330,9 @@ def main():
     naive = run_naive_git(git_fleet, CHECKS)
     anchor = run_carry_anchor(gov, CHECKS)
 
-    shared = [i for i, c in enumerate(CHECKS) if c["kind"] in ("carry", "full", "switch", "git")]
-    git_only = lambda c: c["dom"] == "git" and c["kind"] in ("switch", "git")
+    fleet_only = [i for i, c in enumerate(CHECKS) if c.get("dom") != "git"]
+    shared = list(range(len(CHECKS)))
+    git_carry = lambda c: c.get("dom") == "git"  # needs the git wall: no baseline
 
     print("=== CARRY-ANCHOR GOVERNANCE — can git rejoin the fleet? ===")
     print(f"[fleet] {fleet.size()} mortar-agents (no git) + quarantined git wall "
@@ -336,20 +340,19 @@ def main():
     print(f"[gate]  carry-wall probe: anchor + coverage>=0.75; rank hybrid only under "
           f"{BIG_WALL_PATCH_CAP} patches")
     print()
-    print(f"{'#':>3} {'kind':6} {'ask':22} {'carry':12} {'want':11} "
+    print(f"{'#':>3} {'kind':6} {'ask':40} {'carry':12} {'want':11} "
           f"{'baseline':10} {'naive+git':10} {'carry-anchor':12}")
     for i, c in enumerate(CHECKS):
         want = c["expect"]
-        b = base[i] if not git_only(c) else "n/a"
-        print(f"{i + 1:>3} {c['kind']:6} {c['text']:22} {c.get('obj', '—'):12} {want:11} "
+        b = base[i] if i in fleet_only else "n/a"
+        print(f"{i + 1:>3} {c['kind']:6} {c['text']:40} {c.get('obj', '—'):12} {want:11} "
               f"{b:10} {naive[i]:10} {anchor[i]:12}"
               + ("  <- FAIL" if anchor[i] != want else ""))
 
-    base_shared = [i for i in shared if not git_only(CHECKS[i])]
-    b_pass = sum(base[i] == CHECKS[i]["expect"] for i in base_shared)
+    b_pass = sum(base[i] == CHECKS[i]["expect"] for i in fleet_only)
     n_pass = sum(naive[i] == CHECKS[i]["expect"] for i in shared)
     a_pass = sum(anchor[i] == CHECKS[i]["expect"] for i in shared)
-    reg = [i for i in shared
+    reg = [i for i in fleet_only
            if base[i] == CHECKS[i]["expect"] and anchor[i] != CHECKS[i]["expect"]]
 
     carried_a = [i for i, c in enumerate(CHECKS) if c["kind"] == "carry"]
@@ -359,21 +362,23 @@ def main():
     changed, total = bench_regression(fleet, gov)
 
     print("\n=== numbers ===")
-    print(f"baseline (fleet without git)      : {b_pass}/{len(base_shared)} shared checks")
+    print(f"baseline (fleet without git)      : {b_pass}/{len(fleet_only)} checks")
     print(f"naive (git as bystander wall)     : {n_pass}/{len(shared)} checks "
-          f"— carry damage {sum(naive[i] != CHECKS[i]['expect'] for i in carried_a)}/{len(carried_a)}, "
+          f"— carries {sum(naive[i] == CHECKS[i]['expect'] for i in carried_a)}/{len(carried_a)}, "
+          f"git probes {sum(naive[i] == CHECKS[i]['expect'] for i in git_probes)}/{len(git_probes)}, "
           f"full asks {sum(naive[i] == CHECKS[i]['expect'] for i, c in enumerate(CHECKS) if c['kind'] == 'full')}/6")
     print(f"carry-anchor + git re-admitted    : {a_pass}/{len(shared)} checks "
           f"(carries {sum(anchor[i] == CHECKS[i]['expect'] for i in carried_a)}/{len(carried_a)}, "
           f"git probes {sum(anchor[i] == CHECKS[i]['expect'] for i in git_probes)}/{len(git_probes)}, "
           f"never-git holds {all(anchor[i] == CHECKS[i]['expect'] for i in never_git)})")
-    print(f"regression on shared checks       : {len(reg)}")
-    print(f"bench gold cases (68) plain lane  : {changed}/{total} changed by carry-anchor")
+    reg_names = ", ".join("#{} {}".format(i + 1, CHECKS[i]["text"]) for i in reg) or "none"
+    print(f"regression vs baseline            : {len(reg)} ({reg_names})")
+    print(f"bench gold cases plain lane       : {changed}/{total} changed by carry-anchor")
 
     verdict = a_pass == len(shared) and not reg
     print(f"\nVERDICT: git is {'RE-ADMISSIBLE' if verdict else 'NOT re-admissible'} "
           f"under carry-anchor — "
-          f"baseline {b_pass}/{len(base_shared)} -> carry-anchor {a_pass}/{len(shared)} with "
+          f"baseline {b_pass}/{len(fleet_only)} -> carry-anchor {a_pass}/{len(shared)} with "
           f"{len(reg)} regressions; the git wall answers only through its own carry "
           f"({len(git_probes) - 1} probes routed git, 1 foreign action held silent).")
     return 0 if verdict else 1

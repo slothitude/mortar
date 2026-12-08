@@ -1,0 +1,93 @@
+{
+  "domain": "battery",
+  "patches": [
+    {
+      "object": "battery",
+      "object_keywords": ["battery", "charge current", "charging", "recharge"],
+      "action": "charging",
+      "action_keywords": ["charging", "charge", "recharge", "fill"],
+      "signposts": [
+        "a battery charges only while the charge current is greater than its own self-discharge",
+        "the charger has to push harder than the cells leak before the charge builds",
+        "current below that balance runs the battery down instead of filling it"
+      ]
+    },
+    {
+      "object": "battery",
+      "object_keywords": ["battery", "protection circuit", "cutout", "protection"],
+      "action": "disconnecting",
+      "action_keywords": ["disconnect", "cut out", "cuts off", "stops", "shut down"],
+      "signposts": [
+        "a battery stops charging when its protection circuit cuts the charge current",
+        "an overload on the charge path trips the cutout before the cells cook",
+        "the pack rests disconnected until the fault clears and the circuit resets"
+      ]
+    },
+    {
+      "object": "battery",
+      "object_keywords": ["battery", "capacity", "amp hours", "rating"],
+      "action": "capacity",
+      "action_keywords": ["capacity", "holds", "storage", "full"],
+      "signposts": [
+        "capacity sets how much charge a battery can hold",
+        "a bigger pack stores more amp hours but fills slower at the same current",
+        "an old or damaged pack holds less than the rating printed on it"
+      ]
+    },
+    {
+      "object": "battery",
+      "object_keywords": ["battery", "appliance", "load", "draw"],
+      "action": "appliance load",
+      "action_keywords": ["appliance", "load", "draw", "drawing"],
+      "signposts": [
+        "an appliance drawing current while the battery charges competes for the same supply",
+        "whatever the appliance takes is charge that never reaches the cells",
+        "a heavy enough load thins the charge to nothing and the battery stops filling"
+      ]
+    },
+    {
+      "object": "battery",
+      "object_keywords": ["battery", "sulfation", "plates", "lead acid"],
+      "action": "sulfation",
+      "action_keywords": ["sulfation", "crystals", "sulfate", "left flat"],
+      "signposts": [
+        "a battery left flat grows sulfate crystals on its plates",
+        "the crystals block the chemistry that stores charge",
+        "capacity drops for good unless the pack is charged soon after going flat"
+      ]
+    },
+    {
+      "object": "battery",
+      "object_keywords": ["battery", "voltage", "volts", "terminals"],
+      "action": "voltage",
+      "action_keywords": ["voltage", "volts", "reading", "level"],
+      "signposts": [
+        "the battery voltage falls as its stored charge is used up",
+        "every cell chemistry has a voltage that marks full and one that marks empty",
+        "charging past the full mark wastes power and stresses the cells"
+      ]
+    },
+    {
+      "object": "battery",
+      "object_keywords": ["battery", "temperature", "heat", "cold"],
+      "action": "temperature",
+      "action_keywords": ["temperature", "hot", "cold", "warm"],
+      "signposts": [
+        "battery chemistry works only inside a comfortable temperature window",
+        "cold slows the reactions and heat ages the cells faster",
+        "charging a frozen or cooked pack damages it and the protection steps in"
+      ]
+    },
+    {
+      "object": "battery",
+      "object_keywords": ["battery", "alternator", "engine", "vehicle"],
+      "action": "alternator",
+      "action_keywords": ["alternator", "engine", "running", "idle"],
+      "signposts": [
+        "an alternator tops the battery up only while its engine is running",
+        "engine off means no charge current no matter how long you wait",
+        "a weak alternator feeds less than the battery needs and the charge stalls"
+      ]
+    }
+  ]
+}

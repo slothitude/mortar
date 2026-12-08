@@ -110,6 +110,12 @@ Known limit (honest): everyday nouns that are also library object names
 (generator, thread, socket) can still collide — noun-collision corpus
 expansion before trusting 100%-class numbers.
 
+## M6 — Mortar for the languages (owner direction 12-08)
+"the mortar of python/c/java" — language docs as walls: pylib proved the
+pattern (real stdlib docstrings, rank −19 answers). C from Lappy man3 pages,
+Java from JDK javadoc (src.zip) — both lanes bench-gated (admission law:
+< 90% or route regressions → fixtures/ quarantine).
+
 ## M1+ (not started, need owner word)
 - tev1 verifier (M3 spec above) — now confirmed needed on REAL corpus too:
   fnmatch docs out-rank `re` (miner validation ask 5)

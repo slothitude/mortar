@@ -41,6 +41,19 @@ Mortar's gap = TIME and SEQUENCE OF EVENTS. Owner's fix: Godot's signal idea.
 - The time domain's candidate name: **LEDGER** (owner-asked 12-08; building
   ledger board = what everything attaches to + record ledger = the ordered
   history). Pending owner's word.
+- THE TRINITY (external review, owner-adopted 12-08): walls remember WHAT IS
+  KNOWN; the Ledger remembers WHAT HAPPENED; signals remember WHAT RELATES.
+  Operations: KNOW (walls) → UNDERSTAND (ledger+signals) → RESPOND (stitcher).
+  Responding is the last operation, not the central intelligence.
+- COGNITIVE LEDGER (review recommendation, adopted): the Ledger records the
+  system's own reasoning — question asked, walls searched, evidence selected,
+  gates passed/refused, conclusion reached, what remains unknown. Auditable
+  reasoning history, not an opaque answer.
+- ENTRY TYPES: observation / rule / inference / verified-fact — explicit and
+  separate.
+- SEQUENCE ≠ CAUSATION LAW: the Ledger establishes ORDER (observations);
+  RULES (gates) assert causation. A gate is a rule; the log is a record.
+  Never confuse the two — A before B is evidence, never proof.
 
 ## Naming law (owner, 12-08)
 - **MORTAR** — the wall system itself: decider + phrase wall + stitcher.

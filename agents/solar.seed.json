@@ -1,0 +1,93 @@
+{
+  "domain": "solar",
+  "patches": [
+    {
+      "object": "solar",
+      "object_keywords": ["solar", "panel", "panels", "watts"],
+      "action": "panel output",
+      "action_keywords": ["output", "rated", "watts", "full sun"],
+      "signposts": [
+        "a panel delivers only its rated watts at full sun",
+        "anything less than bright square-on light cuts the output below the rating",
+        "the panel never promises more than the sun and its rating allow"
+      ]
+    },
+    {
+      "object": "solar",
+      "object_keywords": ["solar", "charge controller", "controller", "charging"],
+      "action": "charge controller",
+      "action_keywords": ["charge controller", "controller", "manages", "regulates"],
+      "signposts": [
+        "the charge controller manages the current flowing into the battery",
+        "it throttles, holds and finishes the charge to match what the battery needs",
+        "everything the panels make reaches the battery only through the controller"
+      ]
+    },
+    {
+      "object": "solar",
+      "object_keywords": ["solar", "cloud", "clouds", "overcast"],
+      "action": "cloud cover",
+      "action_keywords": ["cloud cover", "clouds", "overcast", "grey sky"],
+      "signposts": [
+        "cloud cover thins the light reaching the panels",
+        "output falls with the sky, sometimes to a fraction of the rating",
+        "charging crawls or pauses entirely on a heavily overcast day"
+      ]
+    },
+    {
+      "object": "solar",
+      "object_keywords": ["solar", "shade", "shading", "shadow"],
+      "action": "partial shading",
+      "action_keywords": ["partial shading", "shade", "shadow", "blocked"],
+      "signposts": [
+        "shade on one panel section cuts output disproportionately",
+        "a shaded cell drags its whole string down with it",
+        "even a small shadow from a branch or mast can stall the charge"
+      ]
+    },
+    {
+      "object": "solar",
+      "object_keywords": ["solar", "appliance", "load", "controller output"],
+      "action": "appliance priority",
+      "action_keywords": ["appliance", "load", "priority", "connect", "charging"],
+      "signposts": [
+        "an appliance connected to the controller draws current before the battery charges",
+        "the controller feeds whatever is switched on first and charges the battery with what is left",
+        "connect another appliance and the charging may stop with the battery still empty"
+      ]
+    },
+    {
+      "object": "solar",
+      "object_keywords": ["solar", "battery bank", "bank", "batteries"],
+      "action": "battery bank",
+      "action_keywords": ["battery bank", "bank", "storage", "fills"],
+      "signposts": [
+        "a battery bank stores what the panels make for later use",
+        "the bank charges only as fast as the panels and controller allow",
+        "an oversized bank takes days of good sun to fill from empty"
+      ]
+    },
+    {
+      "object": "solar",
+      "object_keywords": ["solar", "inverter", "conversion", "ac power"],
+      "action": "inverter loss",
+      "action_keywords": ["inverter", "loss", "conversion", "waste"],
+      "signposts": [
+        "an inverter converting power to mains voltage wastes some of it as heat",
+        "every conversion step shaves a slice off the energy the panels made",
+        "charging through an inverter round trip delivers less than it drew"
+      ]
+    },
+    {
+      "object": "solar",
+      "object_keywords": ["solar", "dawn", "dusk", "daylight"],
+      "action": "dawn dusk",
+      "action_keywords": ["dawn", "dusk", "morning", "evening"],
+      "signposts": [
+        "panel output ramps up after dawn and fades toward dusk",
+        "the low morning and evening sun gives only a trickle of charge",
+        "the hours either side of noon are where the real charging happens"
+      ]
+    }
+  ]
+}

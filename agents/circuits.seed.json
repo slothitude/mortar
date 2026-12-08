@@ -1,0 +1,93 @@
+{
+  "domain": "circuits",
+  "patches": [
+    {
+      "object": "circuit",
+      "object_keywords": ["circuit", "supply", "wiring", "loop"],
+      "action": "load",
+      "action_keywords": ["load", "split", "divides", "share"],
+      "signposts": [
+        "a circuit splits its supply current across everything connected to it",
+        "each device takes its share the moment it joins the loop",
+        "adding another device shrinks the share the existing ones were getting"
+      ]
+    },
+    {
+      "object": "circuit",
+      "object_keywords": ["circuit", "overload", "rating", "breaker"],
+      "action": "overload",
+      "action_keywords": ["overload", "trip", "trips", "too much", "rating"],
+      "signposts": [
+        "total draw above the supply rating trips the protection",
+        "the breaker or fuse opens before the wiring can overheat",
+        "nothing downstream runs again until the excess load comes off"
+      ]
+    },
+    {
+      "object": "circuit",
+      "object_keywords": ["circuit", "series", "chain", "end to end"],
+      "action": "series",
+      "action_keywords": ["series", "in line", "chain", "one after another"],
+      "signposts": [
+        "devices wired in series sit one after another on the same current",
+        "every device in the chain passes the whole supply current through it",
+        "one device failing or unplugging breaks the run for all of them"
+      ]
+    },
+    {
+      "object": "circuit",
+      "object_keywords": ["circuit", "parallel", "branch", "side by side"],
+      "action": "parallel",
+      "action_keywords": ["parallel", "branch", "branches", "same source"],
+      "signposts": [
+        "devices in parallel share the same source current",
+        "each branch draws its own current straight from the supply",
+        "a new branch in parallel pulls its share on top of what was already flowing"
+      ]
+    },
+    {
+      "object": "circuit",
+      "object_keywords": ["circuit", "fuse", "protection", "breaker"],
+      "action": "fuse",
+      "action_keywords": ["fuse", "blow", "blown", "melt"],
+      "signposts": [
+        "a fuse sacrifices itself when the current through it runs too high",
+        "the thin link melts and opens the circuit in an instant",
+        "the blown fuse is replaced only after whatever overloaded the circuit is found"
+      ]
+    },
+    {
+      "object": "circuit",
+      "object_keywords": ["circuit", "resistance", "thin wire", "wire"],
+      "action": "resistance",
+      "action_keywords": ["resistance", "resistor", "ohms", "thin"],
+      "signposts": [
+        "resistance in a circuit limits how much current the supply can push",
+        "long thin wires add resistance and choke the flow",
+        "current falls as resistance rises even with the supply voltage unchanged"
+      ]
+    },
+    {
+      "object": "circuit",
+      "object_keywords": ["circuit", "short", "short circuit", "bare wire"],
+      "action": "short",
+      "action_keywords": ["short", "shorted", "touching", "fault"],
+      "signposts": [
+        "a short gives the current a path with almost no resistance",
+        "the supply dumps its whole output into that accidental path",
+        "protection opens immediately or the wiring burns"
+      ]
+    },
+    {
+      "object": "circuit",
+      "object_keywords": ["circuit", "voltage drop", "volts lost", "long run"],
+      "action": "voltage drop",
+      "action_keywords": ["voltage drop", "drop", "sag", "long run"],
+      "signposts": [
+        "current flowing through resistance loses volts along the way",
+        "the device at the far end sees less voltage than the supply gives",
+        "enough drop and a device browns out or refuses to run"
+      ]
+    }
+  ]
+}
