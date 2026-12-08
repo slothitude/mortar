@@ -1,0 +1,9197 @@
+{
+ "domain": "tierc-marshmallow-swe",
+ "patches": [
+  {
+   "object": "__init__",
+   "object_keywords": [
+    "__init__",
+    "__init__.py",
+    "src/marshmallow/__init__.py",
+    "src",
+    "init__"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "module src/marshmallow/__init__.py"
+   ]
+  },
+  {
+   "object": "base",
+   "object_keywords": [
+    "base",
+    "base.py",
+    "src/marshmallow/base.py",
+    "abstract",
+    "base",
+    "classes",
+    "these",
+    "are",
+    "necessary",
+    "avoid",
+    "circular",
+    "imports",
+    "between",
+    "core",
+    "and",
+    "fields",
+    "src"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "module src/marshmallow/base.py",
+    "summary: Abstract base classes.",
+    "summary: These are necessary to avoid circular imports between core.py and fields.py."
+   ]
+  },
+  {
+   "object": "FieldABC",
+   "object_keywords": [
+    "FieldABC",
+    "FieldABC",
+    "src/marshmallow/base.py",
+    "base",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class FieldABC in src/marshmallow/base.py",
+    "summary: Abstract base class from which all Field classes inherit."
+   ]
+  },
+  {
+   "object": "serialize",
+   "object_keywords": [
+    "serialize",
+    "FieldABC.serialize",
+    "src/marshmallow/base.py",
+    "base",
+    "FieldABC",
+    "attr",
+    "obj",
+    "accessor",
+    "attr",
+    "obj",
+    "accessor"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function FieldABC.serialize in src/marshmallow/base.py",
+    "args: (self, attr, obj, accessor)",
+    "method of class FieldABC"
+   ]
+  },
+  {
+   "object": "deserialize",
+   "object_keywords": [
+    "deserialize",
+    "FieldABC.deserialize",
+    "src/marshmallow/base.py",
+    "base",
+    "FieldABC",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function FieldABC.deserialize in src/marshmallow/base.py",
+    "args: (self, value)",
+    "method of class FieldABC"
+   ]
+  },
+  {
+   "object": "_serialize",
+   "object_keywords": [
+    "_serialize",
+    "FieldABC._serialize",
+    "src/marshmallow/base.py",
+    "base",
+    "FieldABC",
+    "value",
+    "attr",
+    "obj",
+    "value",
+    "attr",
+    "obj"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function FieldABC._serialize in src/marshmallow/base.py",
+    "args: (self, value, attr, obj)",
+    "method of class FieldABC"
+   ]
+  },
+  {
+   "object": "_deserialize",
+   "object_keywords": [
+    "_deserialize",
+    "FieldABC._deserialize",
+    "src/marshmallow/base.py",
+    "base",
+    "FieldABC",
+    "value",
+    "attr",
+    "ob",
+    "value",
+    "attr"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function FieldABC._deserialize in src/marshmallow/base.py",
+    "args: (self, value, attr, ob)",
+    "method of class FieldABC"
+   ]
+  },
+  {
+   "object": "__deepcopy__",
+   "object_keywords": [
+    "__deepcopy__",
+    "FieldABC.__deepcopy__",
+    "src/marshmallow/base.py",
+    "base",
+    "FieldABC",
+    "memo",
+    "memo"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function FieldABC.__deepcopy__ in src/marshmallow/base.py",
+    "args: (self, memo)",
+    "method of class FieldABC"
+   ]
+  },
+  {
+   "object": "SchemaABC",
+   "object_keywords": [
+    "SchemaABC",
+    "SchemaABC",
+    "src/marshmallow/base.py",
+    "base",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class SchemaABC in src/marshmallow/base.py",
+    "summary: Abstract base class from which all Schemas inherit."
+   ]
+  },
+  {
+   "object": "dump",
+   "object_keywords": [
+    "dump",
+    "SchemaABC.dump",
+    "src/marshmallow/base.py",
+    "base",
+    "SchemaABC",
+    "obj",
+    "obj"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function SchemaABC.dump in src/marshmallow/base.py",
+    "args: (self, obj)",
+    "method of class SchemaABC"
+   ]
+  },
+  {
+   "object": "dumps",
+   "object_keywords": [
+    "dumps",
+    "SchemaABC.dumps",
+    "src/marshmallow/base.py",
+    "base",
+    "SchemaABC",
+    "obj",
+    "obj"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function SchemaABC.dumps in src/marshmallow/base.py",
+    "args: (self, obj, *args, **kwargs)",
+    "method of class SchemaABC"
+   ]
+  },
+  {
+   "object": "load",
+   "object_keywords": [
+    "load",
+    "SchemaABC.load",
+    "src/marshmallow/base.py",
+    "base",
+    "SchemaABC",
+    "data",
+    "data"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function SchemaABC.load in src/marshmallow/base.py",
+    "args: (self, data)",
+    "method of class SchemaABC"
+   ]
+  },
+  {
+   "object": "loads",
+   "object_keywords": [
+    "loads",
+    "SchemaABC.loads",
+    "src/marshmallow/base.py",
+    "base",
+    "SchemaABC",
+    "data",
+    "data"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function SchemaABC.loads in src/marshmallow/base.py",
+    "args: (self, data)",
+    "method of class SchemaABC"
+   ]
+  },
+  {
+   "object": "class_registry",
+   "object_keywords": [
+    "class_registry",
+    "class_registry.py",
+    "src/marshmallow/class_registry.py",
+    "registry",
+    "class",
+    "schema",
+    "classes",
+    "this",
+    "allows",
+    "for",
+    "string",
+    "lookup",
+    "schemas",
+    "which",
+    "may",
+    "used",
+    "with",
+    "fields",
+    "nested",
+    "warning",
+    "module",
+    "treated",
+    "private"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "module src/marshmallow/class_registry.py",
+    "summary: A registry of :class:`Schema <marshmallow.Schema>` classes.",
+    "summary: This allows for string lookup of schemas, which may be used with class:`fields.Nested <marshmallow.fields.Nest",
+    "summary: .."
+   ]
+  },
+  {
+   "object": "register",
+   "object_keywords": [
+    "register",
+    "register",
+    "src/marshmallow/class_registry.py",
+    "class_registry",
+    "classname",
+    "cls",
+    "classname",
+    "cls"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function register in src/marshmallow/class_registry.py",
+    "args: (classname, cls)",
+    "doc: Add a class to the registry of serializer classes.",
+    "doc: When a class is registered, an entry for both its classname and its full, module-qualified path are added to t",
+    "doc: Example:"
+   ]
+  },
+  {
+   "object": "get_class",
+   "object_keywords": [
+    "get_class",
+    "get_class",
+    "src/marshmallow/class_registry.py",
+    "class_registry",
+    "classname",
+    "all",
+    "classname",
+    "all"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function get_class in src/marshmallow/class_registry.py",
+    "args: (classname, all)",
+    "doc: Retrieve a class from the registry.",
+    "doc: :raises:",
+    "doc: marshmallow.exceptions.RegistryError if the class cannot be found or if there are multiple entries for the giv"
+   ]
+  },
+  {
+   "object": "compat",
+   "object_keywords": [
+    "compat",
+    "compat.py",
+    "src/marshmallow/compat.py",
+    "src",
+    "compat"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "module src/marshmallow/compat.py"
+   ]
+  },
+  {
+   "object": "with_metaclass",
+   "object_keywords": [
+    "with_metaclass",
+    "with_metaclass",
+    "src/marshmallow/compat.py",
+    "compat",
+    "meta",
+    "meta"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function with_metaclass in src/marshmallow/compat.py",
+    "args: (meta, *bases)",
+    "doc: Create a base class with a metaclass."
+   ]
+  },
+  {
+   "object": "decorators",
+   "object_keywords": [
+    "decorators",
+    "decorators.py",
+    "src/marshmallow/decorators.py",
+    "decorators",
+    "for",
+    "registering",
+    "schema",
+    "pre",
+    "processing",
+    "and",
+    "post",
+    "methods",
+    "these",
+    "should",
+    "imported",
+    "from",
+    "the",
+    "top",
+    "level",
+    "module",
+    "example",
+    "import",
+    "pre_load"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "module src/marshmallow/decorators.py",
+    "summary: Decorators for registering schema pre-processing and post-processing methods.",
+    "summary: These should be imported from the top-level `marshmallow` module.",
+    "summary: Example:"
+   ]
+  },
+  {
+   "object": "validates",
+   "object_keywords": [
+    "validates",
+    "validates",
+    "src/marshmallow/decorators.py",
+    "decorators",
+    "field_name",
+    "field",
+    "name"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function validates in src/marshmallow/decorators.py",
+    "args: (field_name)",
+    "doc: Register a field validator.",
+    "doc: :param str field_name:",
+    "doc: Name of the field that the method validates."
+   ]
+  },
+  {
+   "object": "validates_schema",
+   "object_keywords": [
+    "validates_schema",
+    "validates_schema",
+    "src/marshmallow/decorators.py",
+    "decorators",
+    "fn",
+    "pass_many",
+    "pass_original",
+    "skip_on_field_errors",
+    "pass",
+    "many",
+    "pass",
+    "original",
+    "skip",
+    "field",
+    "errors"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function validates_schema in src/marshmallow/decorators.py",
+    "args: (fn, pass_many, pass_original, skip_on_field_errors)",
+    "doc: Register a schema-level validator.",
+    "doc: By default, receives a single object at a time, regardless of whether ``many=True`` is passed to the `Schema`.",
+    "doc: If ``pass_many=True``, the raw data (which may be a collection) and the value for ``many`` is passed."
+   ]
+  },
+  {
+   "object": "pre_dump",
+   "object_keywords": [
+    "pre_dump",
+    "pre_dump",
+    "src/marshmallow/decorators.py",
+    "decorators",
+    "fn",
+    "pass_many",
+    "pass",
+    "many"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function pre_dump in src/marshmallow/decorators.py",
+    "args: (fn, pass_many)",
+    "doc: Register a method to invoke before serializing an object.",
+    "doc: The method receives the object to be serialized and returns the processed object.",
+    "doc: By default, receives a single object at a time, regardless of whether ``many=True`` is passed to the `Schema`."
+   ]
+  },
+  {
+   "object": "post_dump",
+   "object_keywords": [
+    "post_dump",
+    "post_dump",
+    "src/marshmallow/decorators.py",
+    "decorators",
+    "fn",
+    "pass_many",
+    "pass_original",
+    "pass",
+    "many",
+    "pass",
+    "original"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function post_dump in src/marshmallow/decorators.py",
+    "args: (fn, pass_many, pass_original)",
+    "doc: Register a method to invoke after serializing an object.",
+    "doc: The method receives the serialized object and returns the processed object.",
+    "doc: By default, receives a single object at a time, transparently handling the ``many`` argument passed to the Sch"
+   ]
+  },
+  {
+   "object": "pre_load",
+   "object_keywords": [
+    "pre_load",
+    "pre_load",
+    "src/marshmallow/decorators.py",
+    "decorators",
+    "fn",
+    "pass_many",
+    "pass",
+    "many"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function pre_load in src/marshmallow/decorators.py",
+    "args: (fn, pass_many)",
+    "doc: Register a method to invoke before deserializing an object.",
+    "doc: The method receives the data to be deserialized and returns the processed data.",
+    "doc: By default, receives a single datum at a time, transparently handling the ``many`` argument passed to the Sche"
+   ]
+  },
+  {
+   "object": "post_load",
+   "object_keywords": [
+    "post_load",
+    "post_load",
+    "src/marshmallow/decorators.py",
+    "decorators",
+    "fn",
+    "pass_many",
+    "pass_original",
+    "pass",
+    "many",
+    "pass",
+    "original"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function post_load in src/marshmallow/decorators.py",
+    "args: (fn, pass_many, pass_original)",
+    "doc: Register a method to invoke after deserializing an object.",
+    "doc: The method receives the deserialized data and returns the processed data.",
+    "doc: By default, receives a single datum at a time, transparently handling the ``many`` argument passed to the Sche"
+   ]
+  },
+  {
+   "object": "tag_processor",
+   "object_keywords": [
+    "tag_processor",
+    "tag_processor",
+    "src/marshmallow/decorators.py",
+    "decorators",
+    "tag_name",
+    "fn",
+    "pass_many",
+    "tag",
+    "name",
+    "pass",
+    "many"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function tag_processor in src/marshmallow/decorators.py",
+    "args: (tag_name, fn, pass_many, **kwargs)",
+    "doc: Tags decorated processor function to be picked up later.",
+    "doc: ..",
+    "doc: note::"
+   ]
+  },
+  {
+   "object": "exceptions",
+   "object_keywords": [
+    "exceptions",
+    "exceptions.py",
+    "src/marshmallow/exceptions.py",
+    "exception",
+    "classes",
+    "for",
+    "related",
+    "errors",
+    "src",
+    "exceptions"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "module src/marshmallow/exceptions.py",
+    "summary: Exception classes for marshmallow-related errors."
+   ]
+  },
+  {
+   "object": "MarshmallowError",
+   "object_keywords": [
+    "MarshmallowError",
+    "MarshmallowError",
+    "src/marshmallow/exceptions.py",
+    "exceptions",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class MarshmallowError in src/marshmallow/exceptions.py",
+    "summary: Base class for all marshmallow-related errors."
+   ]
+  },
+  {
+   "object": "ValidationError",
+   "object_keywords": [
+    "ValidationError",
+    "ValidationError",
+    "src/marshmallow/exceptions.py",
+    "exceptions",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class ValidationError in src/marshmallow/exceptions.py",
+    "summary: Raised when validation fails on a field.",
+    "summary: Validators and custom fields should raise this exception."
+   ]
+  },
+  {
+   "object": "__init__",
+   "object_keywords": [
+    "__init__",
+    "ValidationError.__init__",
+    "src/marshmallow/exceptions.py",
+    "exceptions",
+    "ValidationError",
+    "message",
+    "field_names",
+    "fields",
+    "data",
+    "message",
+    "field",
+    "names",
+    "fields",
+    "data"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function ValidationError.__init__ in src/marshmallow/exceptions.py",
+    "args: (self, message, field_names, fields, data, **kwargs)",
+    "method of class ValidationError"
+   ]
+  },
+  {
+   "object": "normalized_messages",
+   "object_keywords": [
+    "normalized_messages",
+    "ValidationError.normalized_messages",
+    "src/marshmallow/exceptions.py",
+    "exceptions",
+    "ValidationError",
+    "no_field_name",
+    "field",
+    "name"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function ValidationError.normalized_messages in src/marshmallow/exceptions.py",
+    "args: (self, no_field_name)",
+    "method of class ValidationError"
+   ]
+  },
+  {
+   "object": "RegistryError",
+   "object_keywords": [
+    "RegistryError",
+    "RegistryError",
+    "src/marshmallow/exceptions.py",
+    "exceptions",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class RegistryError in src/marshmallow/exceptions.py",
+    "summary: Raised when an invalid operation is performed on the serializer class registry."
+   ]
+  },
+  {
+   "object": "fields",
+   "object_keywords": [
+    "fields",
+    "fields.py",
+    "src/marshmallow/fields.py",
+    "field",
+    "classes",
+    "for",
+    "various",
+    "types",
+    "data",
+    "src",
+    "fields"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "module src/marshmallow/fields.py",
+    "summary: Field classes for various types of data."
+   ]
+  },
+  {
+   "object": "Field",
+   "object_keywords": [
+    "Field",
+    "Field",
+    "src/marshmallow/fields.py",
+    "fields",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class Field in src/marshmallow/fields.py",
+    "summary: Basic field from which other fields should extend.",
+    "summary: It applies no formatting by default, and should only be used in cases where data does not need to be formatted"
+   ]
+  },
+  {
+   "object": "__init__",
+   "object_keywords": [
+    "__init__",
+    "Field.__init__",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Field",
+    "default",
+    "attribute",
+    "load_from",
+    "dump_to",
+    "error",
+    "validate",
+    "required",
+    "allow_none",
+    "load_only",
+    "dump_only",
+    "missing",
+    "error_messages",
+    "default",
+    "attribute",
+    "load",
+    "from",
+    "dump",
+    "error",
+    "validate",
+    "required",
+    "allow",
+    "none",
+    "load",
+    "only",
+    "dump",
+    "only",
+    "missing",
+    "error",
+    "messages"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Field.__init__ in src/marshmallow/fields.py",
+    "args: (self, default, attribute, load_from, dump_to, error, validate, required, allow_none, load_only, dump_only, missing, error_messages, **metadata)",
+    "method of class Field"
+   ]
+  },
+  {
+   "object": "__repr__",
+   "object_keywords": [
+    "__repr__",
+    "Field.__repr__",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Field"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Field.__repr__ in src/marshmallow/fields.py",
+    "args: (self)",
+    "method of class Field"
+   ]
+  },
+  {
+   "object": "get_value",
+   "object_keywords": [
+    "get_value",
+    "Field.get_value",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Field",
+    "attr",
+    "obj",
+    "accessor",
+    "default",
+    "attr",
+    "obj",
+    "accessor",
+    "default"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Field.get_value in src/marshmallow/fields.py",
+    "args: (self, attr, obj, accessor, default)",
+    "doc: Return the value for a given key from an object.",
+    "method of class Field"
+   ]
+  },
+  {
+   "object": "_validate",
+   "object_keywords": [
+    "_validate",
+    "Field._validate",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Field",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Field._validate in src/marshmallow/fields.py",
+    "args: (self, value)",
+    "doc: Perform validation on ``value``.",
+    "doc: Raise a :exc:`ValidationError` if validation does not succeed.",
+    "method of class Field"
+   ]
+  },
+  {
+   "object": "fail",
+   "object_keywords": [
+    "fail",
+    "Field.fail",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Field",
+    "key",
+    "key"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Field.fail in src/marshmallow/fields.py",
+    "args: (self, key, **kwargs)",
+    "doc: A helper method that simply raises a `ValidationError`.",
+    "method of class Field"
+   ]
+  },
+  {
+   "object": "_validate_missing",
+   "object_keywords": [
+    "_validate_missing",
+    "Field._validate_missing",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Field",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Field._validate_missing in src/marshmallow/fields.py",
+    "args: (self, value)",
+    "doc: Validate missing values.",
+    "doc: Raise a :exc:`ValidationError` if `value` should be considered missing.",
+    "method of class Field"
+   ]
+  },
+  {
+   "object": "serialize",
+   "object_keywords": [
+    "serialize",
+    "Field.serialize",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Field",
+    "attr",
+    "obj",
+    "accessor",
+    "attr",
+    "obj",
+    "accessor"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Field.serialize in src/marshmallow/fields.py",
+    "args: (self, attr, obj, accessor)",
+    "doc: Pulls the value for the given key from the object, applies the field's formatting and returns the result.",
+    "doc: :param str attr:",
+    "doc: The attibute or key to get from the object.",
+    "method of class Field"
+   ]
+  },
+  {
+   "object": "deserialize",
+   "object_keywords": [
+    "deserialize",
+    "Field.deserialize",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Field",
+    "value",
+    "attr",
+    "data",
+    "value",
+    "attr",
+    "data"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Field.deserialize in src/marshmallow/fields.py",
+    "args: (self, value, attr, data)",
+    "doc: Deserialize ``value``.",
+    "doc: :raise ValidationError:",
+    "doc: If an invalid value is passed or if a required value is missing.",
+    "method of class Field"
+   ]
+  },
+  {
+   "object": "_add_to_schema",
+   "object_keywords": [
+    "_add_to_schema",
+    "Field._add_to_schema",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Field",
+    "field_name",
+    "schema",
+    "field",
+    "name",
+    "schema"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Field._add_to_schema in src/marshmallow/fields.py",
+    "args: (self, field_name, schema)",
+    "doc: Update field with values from its parent schema.",
+    "doc: Called by :meth:`__set_field_attrs <marshmallow.Schema.__set_field_attrs>`.",
+    "doc: :param str field_name:",
+    "method of class Field"
+   ]
+  },
+  {
+   "object": "_serialize",
+   "object_keywords": [
+    "_serialize",
+    "Field._serialize",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Field",
+    "value",
+    "attr",
+    "obj",
+    "value",
+    "attr",
+    "obj"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Field._serialize in src/marshmallow/fields.py",
+    "args: (self, value, attr, obj)",
+    "doc: Serializes ``value`` to a basic Python datatype.",
+    "doc: Noop by default.",
+    "doc: Concrete :class:`Field` classes should implement this method.",
+    "method of class Field"
+   ]
+  },
+  {
+   "object": "_deserialize",
+   "object_keywords": [
+    "_deserialize",
+    "Field._deserialize",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Field",
+    "value",
+    "attr",
+    "data",
+    "value",
+    "attr",
+    "data"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Field._deserialize in src/marshmallow/fields.py",
+    "args: (self, value, attr, data)",
+    "doc: Deserialize value.",
+    "doc: Concrete :class:`Field` classes should implement this method.",
+    "doc: :param value:",
+    "method of class Field"
+   ]
+  },
+  {
+   "object": "context",
+   "object_keywords": [
+    "context",
+    "Field.context",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Field"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Field.context in src/marshmallow/fields.py",
+    "args: (self)",
+    "doc: The context dictionary for the parent :class:`Schema`.",
+    "method of class Field"
+   ]
+  },
+  {
+   "object": "root",
+   "object_keywords": [
+    "root",
+    "Field.root",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Field"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Field.root in src/marshmallow/fields.py",
+    "args: (self)",
+    "doc: Reference to the `Schema` that this field belongs to even if it is buried in a `List`.",
+    "doc: Return `None` for unbound fields.",
+    "method of class Field"
+   ]
+  },
+  {
+   "object": "Raw",
+   "object_keywords": [
+    "Raw",
+    "Raw",
+    "src/marshmallow/fields.py",
+    "fields",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class Raw in src/marshmallow/fields.py",
+    "summary: Field that applies no formatting or validation."
+   ]
+  },
+  {
+   "object": "Nested",
+   "object_keywords": [
+    "Nested",
+    "Nested",
+    "src/marshmallow/fields.py",
+    "fields",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class Nested in src/marshmallow/fields.py",
+    "summary: Allows you to nest a :class:`Schema <marshmallow.Schema>` inside a field.",
+    "summary: Examples:"
+   ]
+  },
+  {
+   "object": "__init__",
+   "object_keywords": [
+    "__init__",
+    "Nested.__init__",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Nested",
+    "nested",
+    "default",
+    "exclude",
+    "only",
+    "nested",
+    "default",
+    "exclude",
+    "only"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Nested.__init__ in src/marshmallow/fields.py",
+    "args: (self, nested, default, exclude, only, **kwargs)",
+    "method of class Nested"
+   ]
+  },
+  {
+   "object": "schema",
+   "object_keywords": [
+    "schema",
+    "Nested.schema",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Nested"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Nested.schema in src/marshmallow/fields.py",
+    "args: (self)",
+    "doc: The nested Schema object.",
+    "doc: ..",
+    "doc: versionchanged::",
+    "method of class Nested"
+   ]
+  },
+  {
+   "object": "_nested_normalized_option",
+   "object_keywords": [
+    "_nested_normalized_option",
+    "Nested._nested_normalized_option",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Nested",
+    "option_name",
+    "option",
+    "name"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Nested._nested_normalized_option in src/marshmallow/fields.py",
+    "args: (self, option_name)",
+    "method of class Nested"
+   ]
+  },
+  {
+   "object": "_serialize",
+   "object_keywords": [
+    "_serialize",
+    "Nested._serialize",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Nested",
+    "nested_obj",
+    "attr",
+    "obj",
+    "nested",
+    "obj",
+    "attr",
+    "obj"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Nested._serialize in src/marshmallow/fields.py",
+    "args: (self, nested_obj, attr, obj)",
+    "method of class Nested"
+   ]
+  },
+  {
+   "object": "_deserialize",
+   "object_keywords": [
+    "_deserialize",
+    "Nested._deserialize",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Nested",
+    "value",
+    "attr",
+    "data",
+    "value",
+    "attr",
+    "data"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Nested._deserialize in src/marshmallow/fields.py",
+    "args: (self, value, attr, data)",
+    "method of class Nested"
+   ]
+  },
+  {
+   "object": "_validate_missing",
+   "object_keywords": [
+    "_validate_missing",
+    "Nested._validate_missing",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Nested",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Nested._validate_missing in src/marshmallow/fields.py",
+    "args: (self, value)",
+    "doc: Validate missing values.",
+    "doc: Raise a :exc:`ValidationError` if `value` should be considered missing.",
+    "method of class Nested"
+   ]
+  },
+  {
+   "object": "_check_required",
+   "object_keywords": [
+    "_check_required",
+    "Nested._check_required",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Nested"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Nested._check_required in src/marshmallow/fields.py",
+    "args: (self)",
+    "method of class Nested"
+   ]
+  },
+  {
+   "object": "List",
+   "object_keywords": [
+    "List",
+    "List",
+    "src/marshmallow/fields.py",
+    "fields",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class List in src/marshmallow/fields.py",
+    "summary: A list field, composed with another `Field` class or instance.",
+    "summary: Example:"
+   ]
+  },
+  {
+   "object": "__init__",
+   "object_keywords": [
+    "__init__",
+    "List.__init__",
+    "src/marshmallow/fields.py",
+    "fields",
+    "List",
+    "cls_or_instance",
+    "cls",
+    "instance"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function List.__init__ in src/marshmallow/fields.py",
+    "args: (self, cls_or_instance, **kwargs)",
+    "method of class List"
+   ]
+  },
+  {
+   "object": "get_value",
+   "object_keywords": [
+    "get_value",
+    "List.get_value",
+    "src/marshmallow/fields.py",
+    "fields",
+    "List",
+    "attr",
+    "obj",
+    "accessor",
+    "attr",
+    "obj",
+    "accessor"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function List.get_value in src/marshmallow/fields.py",
+    "args: (self, attr, obj, accessor)",
+    "doc: Return the value for a given key from an object.",
+    "method of class List"
+   ]
+  },
+  {
+   "object": "_add_to_schema",
+   "object_keywords": [
+    "_add_to_schema",
+    "List._add_to_schema",
+    "src/marshmallow/fields.py",
+    "fields",
+    "List",
+    "field_name",
+    "schema",
+    "field",
+    "name",
+    "schema"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function List._add_to_schema in src/marshmallow/fields.py",
+    "args: (self, field_name, schema)",
+    "method of class List"
+   ]
+  },
+  {
+   "object": "_serialize",
+   "object_keywords": [
+    "_serialize",
+    "List._serialize",
+    "src/marshmallow/fields.py",
+    "fields",
+    "List",
+    "value",
+    "attr",
+    "obj",
+    "value",
+    "attr",
+    "obj"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function List._serialize in src/marshmallow/fields.py",
+    "args: (self, value, attr, obj)",
+    "method of class List"
+   ]
+  },
+  {
+   "object": "_deserialize",
+   "object_keywords": [
+    "_deserialize",
+    "List._deserialize",
+    "src/marshmallow/fields.py",
+    "fields",
+    "List",
+    "value",
+    "attr",
+    "data",
+    "value",
+    "attr",
+    "data"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function List._deserialize in src/marshmallow/fields.py",
+    "args: (self, value, attr, data)",
+    "method of class List"
+   ]
+  },
+  {
+   "object": "String",
+   "object_keywords": [
+    "String",
+    "String",
+    "src/marshmallow/fields.py",
+    "fields",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class String in src/marshmallow/fields.py",
+    "summary: A string field.",
+    "summary: :param kwargs:"
+   ]
+  },
+  {
+   "object": "_serialize",
+   "object_keywords": [
+    "_serialize",
+    "String._serialize",
+    "src/marshmallow/fields.py",
+    "fields",
+    "String",
+    "value",
+    "attr",
+    "obj",
+    "value",
+    "attr",
+    "obj"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function String._serialize in src/marshmallow/fields.py",
+    "args: (self, value, attr, obj)",
+    "method of class String"
+   ]
+  },
+  {
+   "object": "_deserialize",
+   "object_keywords": [
+    "_deserialize",
+    "String._deserialize",
+    "src/marshmallow/fields.py",
+    "fields",
+    "String",
+    "value",
+    "attr",
+    "data",
+    "value",
+    "attr",
+    "data"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function String._deserialize in src/marshmallow/fields.py",
+    "args: (self, value, attr, data)",
+    "method of class String"
+   ]
+  },
+  {
+   "object": "UUID",
+   "object_keywords": [
+    "UUID",
+    "UUID",
+    "src/marshmallow/fields.py",
+    "fields",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class UUID in src/marshmallow/fields.py",
+    "summary: A UUID field."
+   ]
+  },
+  {
+   "object": "_validated",
+   "object_keywords": [
+    "_validated",
+    "UUID._validated",
+    "src/marshmallow/fields.py",
+    "fields",
+    "UUID",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function UUID._validated in src/marshmallow/fields.py",
+    "args: (self, value)",
+    "doc: Format the value or raise a :exc:`ValidationError` if an error occurs.",
+    "method of class UUID"
+   ]
+  },
+  {
+   "object": "_serialize",
+   "object_keywords": [
+    "_serialize",
+    "UUID._serialize",
+    "src/marshmallow/fields.py",
+    "fields",
+    "UUID",
+    "value",
+    "attr",
+    "obj",
+    "value",
+    "attr",
+    "obj"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function UUID._serialize in src/marshmallow/fields.py",
+    "args: (self, value, attr, obj)",
+    "method of class UUID"
+   ]
+  },
+  {
+   "object": "_deserialize",
+   "object_keywords": [
+    "_deserialize",
+    "UUID._deserialize",
+    "src/marshmallow/fields.py",
+    "fields",
+    "UUID",
+    "value",
+    "attr",
+    "data",
+    "value",
+    "attr",
+    "data"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function UUID._deserialize in src/marshmallow/fields.py",
+    "args: (self, value, attr, data)",
+    "method of class UUID"
+   ]
+  },
+  {
+   "object": "Number",
+   "object_keywords": [
+    "Number",
+    "Number",
+    "src/marshmallow/fields.py",
+    "fields",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class Number in src/marshmallow/fields.py",
+    "summary: Base class for number fields.",
+    "summary: :param bool as_string:"
+   ]
+  },
+  {
+   "object": "__init__",
+   "object_keywords": [
+    "__init__",
+    "Number.__init__",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Number",
+    "as_string",
+    "string"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Number.__init__ in src/marshmallow/fields.py",
+    "args: (self, as_string, **kwargs)",
+    "method of class Number"
+   ]
+  },
+  {
+   "object": "_format_num",
+   "object_keywords": [
+    "_format_num",
+    "Number._format_num",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Number",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Number._format_num in src/marshmallow/fields.py",
+    "args: (self, value)",
+    "doc: Return the number value for value, given this field's `num_type`.",
+    "method of class Number"
+   ]
+  },
+  {
+   "object": "_validated",
+   "object_keywords": [
+    "_validated",
+    "Number._validated",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Number",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Number._validated in src/marshmallow/fields.py",
+    "args: (self, value)",
+    "doc: Format the value or raise a :exc:`ValidationError` if an error occurs.",
+    "method of class Number"
+   ]
+  },
+  {
+   "object": "_to_string",
+   "object_keywords": [
+    "_to_string",
+    "Number._to_string",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Number",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Number._to_string in src/marshmallow/fields.py",
+    "args: (self, value)",
+    "method of class Number"
+   ]
+  },
+  {
+   "object": "_serialize",
+   "object_keywords": [
+    "_serialize",
+    "Number._serialize",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Number",
+    "value",
+    "attr",
+    "obj",
+    "value",
+    "attr",
+    "obj"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Number._serialize in src/marshmallow/fields.py",
+    "args: (self, value, attr, obj)",
+    "doc: Return a string if `self.as_string=True`, otherwise return this field's `num_type`.",
+    "method of class Number"
+   ]
+  },
+  {
+   "object": "_deserialize",
+   "object_keywords": [
+    "_deserialize",
+    "Number._deserialize",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Number",
+    "value",
+    "attr",
+    "data",
+    "value",
+    "attr",
+    "data"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Number._deserialize in src/marshmallow/fields.py",
+    "args: (self, value, attr, data)",
+    "method of class Number"
+   ]
+  },
+  {
+   "object": "Integer",
+   "object_keywords": [
+    "Integer",
+    "Integer",
+    "src/marshmallow/fields.py",
+    "fields",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class Integer in src/marshmallow/fields.py",
+    "summary: An integer field.",
+    "summary: :param kwargs:"
+   ]
+  },
+  {
+   "object": "Decimal",
+   "object_keywords": [
+    "Decimal",
+    "Decimal",
+    "src/marshmallow/fields.py",
+    "fields",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class Decimal in src/marshmallow/fields.py",
+    "summary: A field that (de)serializes to the Python ``decimal.Decimal`` type.",
+    "summary: It's safe to use when dealing with money values, percentages, ratios or other numbers where precision is criti"
+   ]
+  },
+  {
+   "object": "__init__",
+   "object_keywords": [
+    "__init__",
+    "Decimal.__init__",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Decimal",
+    "places",
+    "rounding",
+    "allow_nan",
+    "as_string",
+    "places",
+    "rounding",
+    "allow",
+    "nan",
+    "string"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Decimal.__init__ in src/marshmallow/fields.py",
+    "args: (self, places, rounding, allow_nan, as_string, **kwargs)",
+    "method of class Decimal"
+   ]
+  },
+  {
+   "object": "_format_num",
+   "object_keywords": [
+    "_format_num",
+    "Decimal._format_num",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Decimal",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Decimal._format_num in src/marshmallow/fields.py",
+    "args: (self, value)",
+    "method of class Decimal"
+   ]
+  },
+  {
+   "object": "_validated",
+   "object_keywords": [
+    "_validated",
+    "Decimal._validated",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Decimal",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Decimal._validated in src/marshmallow/fields.py",
+    "args: (self, value)",
+    "method of class Decimal"
+   ]
+  },
+  {
+   "object": "_to_string",
+   "object_keywords": [
+    "_to_string",
+    "Decimal._to_string",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Decimal",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Decimal._to_string in src/marshmallow/fields.py",
+    "args: (self, value)",
+    "method of class Decimal"
+   ]
+  },
+  {
+   "object": "Boolean",
+   "object_keywords": [
+    "Boolean",
+    "Boolean",
+    "src/marshmallow/fields.py",
+    "fields",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class Boolean in src/marshmallow/fields.py",
+    "summary: A boolean field.",
+    "summary: :param kwargs:"
+   ]
+  },
+  {
+   "object": "_serialize",
+   "object_keywords": [
+    "_serialize",
+    "Boolean._serialize",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Boolean",
+    "value",
+    "attr",
+    "obj",
+    "value",
+    "attr",
+    "obj"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Boolean._serialize in src/marshmallow/fields.py",
+    "args: (self, value, attr, obj)",
+    "method of class Boolean"
+   ]
+  },
+  {
+   "object": "_deserialize",
+   "object_keywords": [
+    "_deserialize",
+    "Boolean._deserialize",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Boolean",
+    "value",
+    "attr",
+    "data",
+    "value",
+    "attr",
+    "data"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Boolean._deserialize in src/marshmallow/fields.py",
+    "args: (self, value, attr, data)",
+    "method of class Boolean"
+   ]
+  },
+  {
+   "object": "FormattedString",
+   "object_keywords": [
+    "FormattedString",
+    "FormattedString",
+    "src/marshmallow/fields.py",
+    "fields",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class FormattedString in src/marshmallow/fields.py",
+    "summary: Interpolate other values from the object into this field.",
+    "summary: The syntax for the source string is the same as the string `str.format` method from the python stdlib."
+   ]
+  },
+  {
+   "object": "__init__",
+   "object_keywords": [
+    "__init__",
+    "FormattedString.__init__",
+    "src/marshmallow/fields.py",
+    "fields",
+    "FormattedString",
+    "src_str",
+    "src",
+    "str"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function FormattedString.__init__ in src/marshmallow/fields.py",
+    "args: (self, src_str, *args, **kwargs)",
+    "method of class FormattedString"
+   ]
+  },
+  {
+   "object": "_serialize",
+   "object_keywords": [
+    "_serialize",
+    "FormattedString._serialize",
+    "src/marshmallow/fields.py",
+    "fields",
+    "FormattedString",
+    "value",
+    "attr",
+    "obj",
+    "value",
+    "attr",
+    "obj"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function FormattedString._serialize in src/marshmallow/fields.py",
+    "args: (self, value, attr, obj)",
+    "method of class FormattedString"
+   ]
+  },
+  {
+   "object": "Float",
+   "object_keywords": [
+    "Float",
+    "Float",
+    "src/marshmallow/fields.py",
+    "fields",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class Float in src/marshmallow/fields.py",
+    "summary: A double as IEEE-754 double precision string.",
+    "summary: :param bool as_string:"
+   ]
+  },
+  {
+   "object": "DateTime",
+   "object_keywords": [
+    "DateTime",
+    "DateTime",
+    "src/marshmallow/fields.py",
+    "fields",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class DateTime in src/marshmallow/fields.py",
+    "summary: A formatted datetime string in UTC.",
+    "summary: Example:"
+   ]
+  },
+  {
+   "object": "__init__",
+   "object_keywords": [
+    "__init__",
+    "DateTime.__init__",
+    "src/marshmallow/fields.py",
+    "fields",
+    "DateTime",
+    "format",
+    "format"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function DateTime.__init__ in src/marshmallow/fields.py",
+    "args: (self, format, **kwargs)",
+    "method of class DateTime"
+   ]
+  },
+  {
+   "object": "_add_to_schema",
+   "object_keywords": [
+    "_add_to_schema",
+    "DateTime._add_to_schema",
+    "src/marshmallow/fields.py",
+    "fields",
+    "DateTime",
+    "field_name",
+    "schema",
+    "field",
+    "name",
+    "schema"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function DateTime._add_to_schema in src/marshmallow/fields.py",
+    "args: (self, field_name, schema)",
+    "method of class DateTime"
+   ]
+  },
+  {
+   "object": "_serialize",
+   "object_keywords": [
+    "_serialize",
+    "DateTime._serialize",
+    "src/marshmallow/fields.py",
+    "fields",
+    "DateTime",
+    "value",
+    "attr",
+    "obj",
+    "value",
+    "attr",
+    "obj"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function DateTime._serialize in src/marshmallow/fields.py",
+    "args: (self, value, attr, obj)",
+    "method of class DateTime"
+   ]
+  },
+  {
+   "object": "_deserialize",
+   "object_keywords": [
+    "_deserialize",
+    "DateTime._deserialize",
+    "src/marshmallow/fields.py",
+    "fields",
+    "DateTime",
+    "value",
+    "attr",
+    "data",
+    "value",
+    "attr",
+    "data"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function DateTime._deserialize in src/marshmallow/fields.py",
+    "args: (self, value, attr, data)",
+    "method of class DateTime"
+   ]
+  },
+  {
+   "object": "LocalDateTime",
+   "object_keywords": [
+    "LocalDateTime",
+    "LocalDateTime",
+    "src/marshmallow/fields.py",
+    "fields",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class LocalDateTime in src/marshmallow/fields.py",
+    "summary: A formatted datetime string in localized time, relative to UTC.",
+    "summary: ex."
+   ]
+  },
+  {
+   "object": "Time",
+   "object_keywords": [
+    "Time",
+    "Time",
+    "src/marshmallow/fields.py",
+    "fields",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class Time in src/marshmallow/fields.py",
+    "summary: ISO8601-formatted time string.",
+    "summary: :param kwargs:"
+   ]
+  },
+  {
+   "object": "_serialize",
+   "object_keywords": [
+    "_serialize",
+    "Time._serialize",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Time",
+    "value",
+    "attr",
+    "obj",
+    "value",
+    "attr",
+    "obj"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Time._serialize in src/marshmallow/fields.py",
+    "args: (self, value, attr, obj)",
+    "method of class Time"
+   ]
+  },
+  {
+   "object": "_deserialize",
+   "object_keywords": [
+    "_deserialize",
+    "Time._deserialize",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Time",
+    "value",
+    "attr",
+    "data",
+    "value",
+    "attr",
+    "data"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Time._deserialize in src/marshmallow/fields.py",
+    "args: (self, value, attr, data)",
+    "doc: Deserialize an ISO8601-formatted time to a :class:`datetime.time` object.",
+    "method of class Time"
+   ]
+  },
+  {
+   "object": "Date",
+   "object_keywords": [
+    "Date",
+    "Date",
+    "src/marshmallow/fields.py",
+    "fields",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class Date in src/marshmallow/fields.py",
+    "summary: ISO8601-formatted date string.",
+    "summary: :param kwargs:"
+   ]
+  },
+  {
+   "object": "_serialize",
+   "object_keywords": [
+    "_serialize",
+    "Date._serialize",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Date",
+    "value",
+    "attr",
+    "obj",
+    "value",
+    "attr",
+    "obj"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Date._serialize in src/marshmallow/fields.py",
+    "args: (self, value, attr, obj)",
+    "method of class Date"
+   ]
+  },
+  {
+   "object": "_deserialize",
+   "object_keywords": [
+    "_deserialize",
+    "Date._deserialize",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Date",
+    "value",
+    "attr",
+    "data",
+    "value",
+    "attr",
+    "data"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Date._deserialize in src/marshmallow/fields.py",
+    "args: (self, value, attr, data)",
+    "doc: Deserialize an ISO8601-formatted date string to a :class:`datetime.date` object.",
+    "method of class Date"
+   ]
+  },
+  {
+   "object": "TimeDelta",
+   "object_keywords": [
+    "TimeDelta",
+    "TimeDelta",
+    "src/marshmallow/fields.py",
+    "fields",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class TimeDelta in src/marshmallow/fields.py",
+    "summary: A field that (de)serializes a :class:`datetime.timedelta` object to an integer and vice versa.",
+    "summary: The integer can represent the number of days, seconds or microseconds."
+   ]
+  },
+  {
+   "object": "__init__",
+   "object_keywords": [
+    "__init__",
+    "TimeDelta.__init__",
+    "src/marshmallow/fields.py",
+    "fields",
+    "TimeDelta",
+    "precision",
+    "error",
+    "precision",
+    "error"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function TimeDelta.__init__ in src/marshmallow/fields.py",
+    "args: (self, precision, error, **kwargs)",
+    "method of class TimeDelta"
+   ]
+  },
+  {
+   "object": "_serialize",
+   "object_keywords": [
+    "_serialize",
+    "TimeDelta._serialize",
+    "src/marshmallow/fields.py",
+    "fields",
+    "TimeDelta",
+    "value",
+    "attr",
+    "obj",
+    "value",
+    "attr",
+    "obj"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function TimeDelta._serialize in src/marshmallow/fields.py",
+    "args: (self, value, attr, obj)",
+    "method of class TimeDelta"
+   ]
+  },
+  {
+   "object": "_deserialize",
+   "object_keywords": [
+    "_deserialize",
+    "TimeDelta._deserialize",
+    "src/marshmallow/fields.py",
+    "fields",
+    "TimeDelta",
+    "value",
+    "attr",
+    "data",
+    "value",
+    "attr",
+    "data"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function TimeDelta._deserialize in src/marshmallow/fields.py",
+    "args: (self, value, attr, data)",
+    "method of class TimeDelta"
+   ]
+  },
+  {
+   "object": "Dict",
+   "object_keywords": [
+    "Dict",
+    "Dict",
+    "src/marshmallow/fields.py",
+    "fields",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class Dict in src/marshmallow/fields.py",
+    "summary: A dict field.",
+    "summary: Supports dicts and dict-like objects."
+   ]
+  },
+  {
+   "object": "_deserialize",
+   "object_keywords": [
+    "_deserialize",
+    "Dict._deserialize",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Dict",
+    "value",
+    "attr",
+    "data",
+    "value",
+    "attr",
+    "data"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Dict._deserialize in src/marshmallow/fields.py",
+    "args: (self, value, attr, data)",
+    "method of class Dict"
+   ]
+  },
+  {
+   "object": "ValidatedField",
+   "object_keywords": [
+    "ValidatedField",
+    "ValidatedField",
+    "src/marshmallow/fields.py",
+    "fields",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class ValidatedField in src/marshmallow/fields.py",
+    "summary: A field that validates input on serialization."
+   ]
+  },
+  {
+   "object": "_validated",
+   "object_keywords": [
+    "_validated",
+    "ValidatedField._validated",
+    "src/marshmallow/fields.py",
+    "fields",
+    "ValidatedField",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function ValidatedField._validated in src/marshmallow/fields.py",
+    "args: (self, value)",
+    "method of class ValidatedField"
+   ]
+  },
+  {
+   "object": "_serialize",
+   "object_keywords": [
+    "_serialize",
+    "ValidatedField._serialize",
+    "src/marshmallow/fields.py",
+    "fields",
+    "ValidatedField",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function ValidatedField._serialize in src/marshmallow/fields.py",
+    "args: (self, value, *args, **kwargs)",
+    "method of class ValidatedField"
+   ]
+  },
+  {
+   "object": "Url",
+   "object_keywords": [
+    "Url",
+    "Url",
+    "src/marshmallow/fields.py",
+    "fields",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class Url in src/marshmallow/fields.py",
+    "summary: A validated URL field.",
+    "summary: Validation occurs during both serialization and deserialization."
+   ]
+  },
+  {
+   "object": "__init__",
+   "object_keywords": [
+    "__init__",
+    "Url.__init__",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Url",
+    "relative",
+    "schemes",
+    "relative",
+    "schemes"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Url.__init__ in src/marshmallow/fields.py",
+    "args: (self, relative, schemes, **kwargs)",
+    "method of class Url"
+   ]
+  },
+  {
+   "object": "_validated",
+   "object_keywords": [
+    "_validated",
+    "Url._validated",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Url",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Url._validated in src/marshmallow/fields.py",
+    "args: (self, value)",
+    "method of class Url"
+   ]
+  },
+  {
+   "object": "Email",
+   "object_keywords": [
+    "Email",
+    "Email",
+    "src/marshmallow/fields.py",
+    "fields",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class Email in src/marshmallow/fields.py",
+    "summary: A validated email field.",
+    "summary: Validation occurs during both serialization and deserialization."
+   ]
+  },
+  {
+   "object": "__init__",
+   "object_keywords": [
+    "__init__",
+    "Email.__init__",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Email"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Email.__init__ in src/marshmallow/fields.py",
+    "args: (self, *args, **kwargs)",
+    "method of class Email"
+   ]
+  },
+  {
+   "object": "_validated",
+   "object_keywords": [
+    "_validated",
+    "Email._validated",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Email",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Email._validated in src/marshmallow/fields.py",
+    "args: (self, value)",
+    "method of class Email"
+   ]
+  },
+  {
+   "object": "Method",
+   "object_keywords": [
+    "Method",
+    "Method",
+    "src/marshmallow/fields.py",
+    "fields",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class Method in src/marshmallow/fields.py",
+    "summary: A field that takes the value returned by a `Schema` method.",
+    "summary: :param str method_name:"
+   ]
+  },
+  {
+   "object": "__init__",
+   "object_keywords": [
+    "__init__",
+    "Method.__init__",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Method",
+    "serialize",
+    "deserialize",
+    "method_name",
+    "serialize",
+    "deserialize",
+    "method",
+    "name"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Method.__init__ in src/marshmallow/fields.py",
+    "args: (self, serialize, deserialize, method_name, **kwargs)",
+    "method of class Method"
+   ]
+  },
+  {
+   "object": "_serialize",
+   "object_keywords": [
+    "_serialize",
+    "Method._serialize",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Method",
+    "value",
+    "attr",
+    "obj",
+    "value",
+    "attr",
+    "obj"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Method._serialize in src/marshmallow/fields.py",
+    "args: (self, value, attr, obj)",
+    "method of class Method"
+   ]
+  },
+  {
+   "object": "_deserialize",
+   "object_keywords": [
+    "_deserialize",
+    "Method._deserialize",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Method",
+    "value",
+    "attr",
+    "data",
+    "value",
+    "attr",
+    "data"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Method._deserialize in src/marshmallow/fields.py",
+    "args: (self, value, attr, data)",
+    "method of class Method"
+   ]
+  },
+  {
+   "object": "Function",
+   "object_keywords": [
+    "Function",
+    "Function",
+    "src/marshmallow/fields.py",
+    "fields",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class Function in src/marshmallow/fields.py",
+    "summary: A field that takes the value returned by a function.",
+    "summary: :param callable serialize:"
+   ]
+  },
+  {
+   "object": "__init__",
+   "object_keywords": [
+    "__init__",
+    "Function.__init__",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Function",
+    "serialize",
+    "deserialize",
+    "func",
+    "serialize",
+    "deserialize",
+    "func"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Function.__init__ in src/marshmallow/fields.py",
+    "args: (self, serialize, deserialize, func, **kwargs)",
+    "method of class Function"
+   ]
+  },
+  {
+   "object": "_serialize",
+   "object_keywords": [
+    "_serialize",
+    "Function._serialize",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Function",
+    "value",
+    "attr",
+    "obj",
+    "value",
+    "attr",
+    "obj"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Function._serialize in src/marshmallow/fields.py",
+    "args: (self, value, attr, obj)",
+    "method of class Function"
+   ]
+  },
+  {
+   "object": "_deserialize",
+   "object_keywords": [
+    "_deserialize",
+    "Function._deserialize",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Function",
+    "value",
+    "attr",
+    "data",
+    "value",
+    "attr",
+    "data"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Function._deserialize in src/marshmallow/fields.py",
+    "args: (self, value, attr, data)",
+    "method of class Function"
+   ]
+  },
+  {
+   "object": "_call_or_raise",
+   "object_keywords": [
+    "_call_or_raise",
+    "Function._call_or_raise",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Function",
+    "func",
+    "value",
+    "attr",
+    "func",
+    "value",
+    "attr"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Function._call_or_raise in src/marshmallow/fields.py",
+    "args: (self, func, value, attr)",
+    "method of class Function"
+   ]
+  },
+  {
+   "object": "Constant",
+   "object_keywords": [
+    "Constant",
+    "Constant",
+    "src/marshmallow/fields.py",
+    "fields",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class Constant in src/marshmallow/fields.py",
+    "summary: A field that (de)serializes to a preset constant.",
+    "summary: If you only want the constant added for serialization or deserialization, you should use ``dump_only=True`` or"
+   ]
+  },
+  {
+   "object": "__init__",
+   "object_keywords": [
+    "__init__",
+    "Constant.__init__",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Constant",
+    "constant",
+    "constant"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Constant.__init__ in src/marshmallow/fields.py",
+    "args: (self, constant, **kwargs)",
+    "method of class Constant"
+   ]
+  },
+  {
+   "object": "_serialize",
+   "object_keywords": [
+    "_serialize",
+    "Constant._serialize",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Constant",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Constant._serialize in src/marshmallow/fields.py",
+    "args: (self, value, *args, **kwargs)",
+    "method of class Constant"
+   ]
+  },
+  {
+   "object": "_deserialize",
+   "object_keywords": [
+    "_deserialize",
+    "Constant._deserialize",
+    "src/marshmallow/fields.py",
+    "fields",
+    "Constant",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Constant._deserialize in src/marshmallow/fields.py",
+    "args: (self, value, *args, **kwargs)",
+    "method of class Constant"
+   ]
+  },
+  {
+   "object": "marshalling",
+   "object_keywords": [
+    "marshalling",
+    "marshalling.py",
+    "src/marshmallow/marshalling.py",
+    "utility",
+    "classes",
+    "and",
+    "values",
+    "used",
+    "for",
+    "marshalling",
+    "unmarshalling",
+    "objects",
+    "from",
+    "primitive",
+    "types",
+    "warning",
+    "this",
+    "module",
+    "treated",
+    "private",
+    "api",
+    "users",
+    "should"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "module src/marshmallow/marshalling.py",
+    "summary: Utility classes and values used for marshalling and unmarshalling objects to and from primitive types.",
+    "summary: ..",
+    "summary: warning::"
+   ]
+  },
+  {
+   "object": "ErrorStore",
+   "object_keywords": [
+    "ErrorStore",
+    "ErrorStore",
+    "src/marshmallow/marshalling.py",
+    "marshalling",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class ErrorStore in src/marshmallow/marshalling.py"
+   ]
+  },
+  {
+   "object": "__init__",
+   "object_keywords": [
+    "__init__",
+    "ErrorStore.__init__",
+    "src/marshmallow/marshalling.py",
+    "marshalling",
+    "ErrorStore"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function ErrorStore.__init__ in src/marshmallow/marshalling.py",
+    "args: (self)",
+    "method of class ErrorStore"
+   ]
+  },
+  {
+   "object": "get_errors",
+   "object_keywords": [
+    "get_errors",
+    "ErrorStore.get_errors",
+    "src/marshmallow/marshalling.py",
+    "marshalling",
+    "ErrorStore",
+    "index",
+    "index"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function ErrorStore.get_errors in src/marshmallow/marshalling.py",
+    "args: (self, index)",
+    "method of class ErrorStore"
+   ]
+  },
+  {
+   "object": "call_and_store",
+   "object_keywords": [
+    "call_and_store",
+    "ErrorStore.call_and_store",
+    "src/marshmallow/marshalling.py",
+    "marshalling",
+    "ErrorStore",
+    "getter_func",
+    "data",
+    "field_name",
+    "field_obj",
+    "index",
+    "getter",
+    "func",
+    "data",
+    "field",
+    "name",
+    "field",
+    "obj",
+    "index"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function ErrorStore.call_and_store in src/marshmallow/marshalling.py",
+    "args: (self, getter_func, data, field_name, field_obj, index)",
+    "doc: Call ``getter_func`` with ``data`` as its argument, and store any `ValidationErrors`.",
+    "doc: :param callable getter_func:",
+    "doc: Function for getting the serialized/deserialized value from ``data``.",
+    "method of class ErrorStore"
+   ]
+  },
+  {
+   "object": "Marshaller",
+   "object_keywords": [
+    "Marshaller",
+    "Marshaller",
+    "src/marshmallow/marshalling.py",
+    "marshalling",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class Marshaller in src/marshmallow/marshalling.py",
+    "summary: Callable class responsible for serializing data and storing errors.",
+    "summary: :param str prefix:"
+   ]
+  },
+  {
+   "object": "__init__",
+   "object_keywords": [
+    "__init__",
+    "Marshaller.__init__",
+    "src/marshmallow/marshalling.py",
+    "marshalling",
+    "Marshaller",
+    "prefix",
+    "prefix"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Marshaller.__init__ in src/marshmallow/marshalling.py",
+    "args: (self, prefix)",
+    "method of class Marshaller"
+   ]
+  },
+  {
+   "object": "serialize",
+   "object_keywords": [
+    "serialize",
+    "Marshaller.serialize",
+    "src/marshmallow/marshalling.py",
+    "marshalling",
+    "Marshaller",
+    "obj",
+    "fields_dict",
+    "many",
+    "accessor",
+    "dict_class",
+    "index_errors",
+    "index",
+    "obj",
+    "fields",
+    "dict",
+    "many",
+    "accessor",
+    "dict",
+    "class",
+    "index",
+    "errors",
+    "index"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Marshaller.serialize in src/marshmallow/marshalling.py",
+    "args: (self, obj, fields_dict, many, accessor, dict_class, index_errors, index)",
+    "doc: Takes raw data (a dict, list, or other object) and a dict of fields to output and serializes the data based on",
+    "doc: :param obj:",
+    "doc: The actual object(s) from which the fields are taken from :param dict fields_dict:",
+    "method of class Marshaller"
+   ]
+  },
+  {
+   "object": "Unmarshaller",
+   "object_keywords": [
+    "Unmarshaller",
+    "Unmarshaller",
+    "src/marshmallow/marshalling.py",
+    "marshalling",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class Unmarshaller in src/marshmallow/marshalling.py",
+    "summary: Callable class responsible for deserializing data and storing errors.",
+    "summary: .."
+   ]
+  },
+  {
+   "object": "run_validator",
+   "object_keywords": [
+    "run_validator",
+    "Unmarshaller.run_validator",
+    "src/marshmallow/marshalling.py",
+    "marshalling",
+    "Unmarshaller",
+    "validator_func",
+    "output",
+    "original_data",
+    "fields_dict",
+    "index",
+    "many",
+    "pass_original",
+    "validator",
+    "func",
+    "output",
+    "original",
+    "data",
+    "fields",
+    "dict",
+    "index",
+    "many",
+    "pass",
+    "original"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Unmarshaller.run_validator in src/marshmallow/marshalling.py",
+    "args: (self, validator_func, output, original_data, fields_dict, index, many, pass_original)",
+    "method of class Unmarshaller"
+   ]
+  },
+  {
+   "object": "deserialize",
+   "object_keywords": [
+    "deserialize",
+    "Unmarshaller.deserialize",
+    "src/marshmallow/marshalling.py",
+    "marshalling",
+    "Unmarshaller",
+    "data",
+    "fields_dict",
+    "many",
+    "partial",
+    "dict_class",
+    "index_errors",
+    "index",
+    "data",
+    "fields",
+    "dict",
+    "many",
+    "partial",
+    "dict",
+    "class",
+    "index",
+    "errors",
+    "index"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Unmarshaller.deserialize in src/marshmallow/marshalling.py",
+    "args: (self, data, fields_dict, many, partial, dict_class, index_errors, index)",
+    "doc: Deserialize ``data`` based on the schema defined by ``fields_dict``.",
+    "doc: :param dict data:",
+    "doc: The data to deserialize.",
+    "method of class Unmarshaller"
+   ]
+  },
+  {
+   "object": "ordereddict",
+   "object_keywords": [
+    "ordereddict",
+    "ordereddict.py",
+    "src/marshmallow/ordereddict.py",
+    "python",
+    "compatible",
+    "ordered",
+    "dictionary",
+    "src",
+    "ordereddict"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "module src/marshmallow/ordereddict.py",
+    "summary: A Python 2.6-compatible ordered dictionary."
+   ]
+  },
+  {
+   "object": "OrderedDict",
+   "object_keywords": [
+    "OrderedDict",
+    "OrderedDict",
+    "src/marshmallow/ordereddict.py",
+    "ordereddict",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class OrderedDict in src/marshmallow/ordereddict.py"
+   ]
+  },
+  {
+   "object": "__init__",
+   "object_keywords": [
+    "__init__",
+    "OrderedDict.__init__",
+    "src/marshmallow/ordereddict.py",
+    "ordereddict",
+    "OrderedDict"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function OrderedDict.__init__ in src/marshmallow/ordereddict.py",
+    "args: (self, *args, **kwds)",
+    "method of class OrderedDict"
+   ]
+  },
+  {
+   "object": "clear",
+   "object_keywords": [
+    "clear",
+    "OrderedDict.clear",
+    "src/marshmallow/ordereddict.py",
+    "ordereddict",
+    "OrderedDict"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function OrderedDict.clear in src/marshmallow/ordereddict.py",
+    "args: (self)",
+    "method of class OrderedDict"
+   ]
+  },
+  {
+   "object": "__setitem__",
+   "object_keywords": [
+    "__setitem__",
+    "OrderedDict.__setitem__",
+    "src/marshmallow/ordereddict.py",
+    "ordereddict",
+    "OrderedDict",
+    "key",
+    "value",
+    "key",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function OrderedDict.__setitem__ in src/marshmallow/ordereddict.py",
+    "args: (self, key, value)",
+    "method of class OrderedDict"
+   ]
+  },
+  {
+   "object": "__delitem__",
+   "object_keywords": [
+    "__delitem__",
+    "OrderedDict.__delitem__",
+    "src/marshmallow/ordereddict.py",
+    "ordereddict",
+    "OrderedDict",
+    "key",
+    "key"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function OrderedDict.__delitem__ in src/marshmallow/ordereddict.py",
+    "args: (self, key)",
+    "method of class OrderedDict"
+   ]
+  },
+  {
+   "object": "__iter__",
+   "object_keywords": [
+    "__iter__",
+    "OrderedDict.__iter__",
+    "src/marshmallow/ordereddict.py",
+    "ordereddict",
+    "OrderedDict"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function OrderedDict.__iter__ in src/marshmallow/ordereddict.py",
+    "args: (self)",
+    "method of class OrderedDict"
+   ]
+  },
+  {
+   "object": "__reversed__",
+   "object_keywords": [
+    "__reversed__",
+    "OrderedDict.__reversed__",
+    "src/marshmallow/ordereddict.py",
+    "ordereddict",
+    "OrderedDict"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function OrderedDict.__reversed__ in src/marshmallow/ordereddict.py",
+    "args: (self)",
+    "method of class OrderedDict"
+   ]
+  },
+  {
+   "object": "popitem",
+   "object_keywords": [
+    "popitem",
+    "OrderedDict.popitem",
+    "src/marshmallow/ordereddict.py",
+    "ordereddict",
+    "OrderedDict",
+    "last",
+    "last"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function OrderedDict.popitem in src/marshmallow/ordereddict.py",
+    "args: (self, last)",
+    "method of class OrderedDict"
+   ]
+  },
+  {
+   "object": "__reduce__",
+   "object_keywords": [
+    "__reduce__",
+    "OrderedDict.__reduce__",
+    "src/marshmallow/ordereddict.py",
+    "ordereddict",
+    "OrderedDict"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function OrderedDict.__reduce__ in src/marshmallow/ordereddict.py",
+    "args: (self)",
+    "method of class OrderedDict"
+   ]
+  },
+  {
+   "object": "keys",
+   "object_keywords": [
+    "keys",
+    "OrderedDict.keys",
+    "src/marshmallow/ordereddict.py",
+    "ordereddict",
+    "OrderedDict"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function OrderedDict.keys in src/marshmallow/ordereddict.py",
+    "args: (self)",
+    "method of class OrderedDict"
+   ]
+  },
+  {
+   "object": "__repr__",
+   "object_keywords": [
+    "__repr__",
+    "OrderedDict.__repr__",
+    "src/marshmallow/ordereddict.py",
+    "ordereddict",
+    "OrderedDict"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function OrderedDict.__repr__ in src/marshmallow/ordereddict.py",
+    "args: (self)",
+    "method of class OrderedDict"
+   ]
+  },
+  {
+   "object": "copy",
+   "object_keywords": [
+    "copy",
+    "OrderedDict.copy",
+    "src/marshmallow/ordereddict.py",
+    "ordereddict",
+    "OrderedDict"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function OrderedDict.copy in src/marshmallow/ordereddict.py",
+    "args: (self)",
+    "method of class OrderedDict"
+   ]
+  },
+  {
+   "object": "fromkeys",
+   "object_keywords": [
+    "fromkeys",
+    "OrderedDict.fromkeys",
+    "src/marshmallow/ordereddict.py",
+    "ordereddict",
+    "OrderedDict",
+    "cls",
+    "iterable",
+    "value",
+    "cls",
+    "iterable",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function OrderedDict.fromkeys in src/marshmallow/ordereddict.py",
+    "args: (cls, iterable, value)",
+    "method of class OrderedDict"
+   ]
+  },
+  {
+   "object": "__eq__",
+   "object_keywords": [
+    "__eq__",
+    "OrderedDict.__eq__",
+    "src/marshmallow/ordereddict.py",
+    "ordereddict",
+    "OrderedDict",
+    "other",
+    "other"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function OrderedDict.__eq__ in src/marshmallow/ordereddict.py",
+    "args: (self, other)",
+    "method of class OrderedDict"
+   ]
+  },
+  {
+   "object": "__ne__",
+   "object_keywords": [
+    "__ne__",
+    "OrderedDict.__ne__",
+    "src/marshmallow/ordereddict.py",
+    "ordereddict",
+    "OrderedDict",
+    "other",
+    "other"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function OrderedDict.__ne__ in src/marshmallow/ordereddict.py",
+    "args: (self, other)",
+    "method of class OrderedDict"
+   ]
+  },
+  {
+   "object": "orderedset",
+   "object_keywords": [
+    "orderedset",
+    "orderedset.py",
+    "src/marshmallow/orderedset.py",
+    "src",
+    "orderedset"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "module src/marshmallow/orderedset.py"
+   ]
+  },
+  {
+   "object": "OrderedSet",
+   "object_keywords": [
+    "OrderedSet",
+    "OrderedSet",
+    "src/marshmallow/orderedset.py",
+    "orderedset",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class OrderedSet in src/marshmallow/orderedset.py"
+   ]
+  },
+  {
+   "object": "__init__",
+   "object_keywords": [
+    "__init__",
+    "OrderedSet.__init__",
+    "src/marshmallow/orderedset.py",
+    "orderedset",
+    "OrderedSet",
+    "iterable",
+    "iterable"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function OrderedSet.__init__ in src/marshmallow/orderedset.py",
+    "args: (self, iterable)",
+    "method of class OrderedSet"
+   ]
+  },
+  {
+   "object": "__len__",
+   "object_keywords": [
+    "__len__",
+    "OrderedSet.__len__",
+    "src/marshmallow/orderedset.py",
+    "orderedset",
+    "OrderedSet"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function OrderedSet.__len__ in src/marshmallow/orderedset.py",
+    "args: (self)",
+    "method of class OrderedSet"
+   ]
+  },
+  {
+   "object": "__contains__",
+   "object_keywords": [
+    "__contains__",
+    "OrderedSet.__contains__",
+    "src/marshmallow/orderedset.py",
+    "orderedset",
+    "OrderedSet",
+    "key",
+    "key"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function OrderedSet.__contains__ in src/marshmallow/orderedset.py",
+    "args: (self, key)",
+    "method of class OrderedSet"
+   ]
+  },
+  {
+   "object": "add",
+   "object_keywords": [
+    "add",
+    "OrderedSet.add",
+    "src/marshmallow/orderedset.py",
+    "orderedset",
+    "OrderedSet",
+    "key",
+    "key"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function OrderedSet.add in src/marshmallow/orderedset.py",
+    "args: (self, key)",
+    "method of class OrderedSet"
+   ]
+  },
+  {
+   "object": "discard",
+   "object_keywords": [
+    "discard",
+    "OrderedSet.discard",
+    "src/marshmallow/orderedset.py",
+    "orderedset",
+    "OrderedSet",
+    "key",
+    "key"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function OrderedSet.discard in src/marshmallow/orderedset.py",
+    "args: (self, key)",
+    "method of class OrderedSet"
+   ]
+  },
+  {
+   "object": "__iter__",
+   "object_keywords": [
+    "__iter__",
+    "OrderedSet.__iter__",
+    "src/marshmallow/orderedset.py",
+    "orderedset",
+    "OrderedSet"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function OrderedSet.__iter__ in src/marshmallow/orderedset.py",
+    "args: (self)",
+    "method of class OrderedSet"
+   ]
+  },
+  {
+   "object": "__reversed__",
+   "object_keywords": [
+    "__reversed__",
+    "OrderedSet.__reversed__",
+    "src/marshmallow/orderedset.py",
+    "orderedset",
+    "OrderedSet"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function OrderedSet.__reversed__ in src/marshmallow/orderedset.py",
+    "args: (self)",
+    "method of class OrderedSet"
+   ]
+  },
+  {
+   "object": "pop",
+   "object_keywords": [
+    "pop",
+    "OrderedSet.pop",
+    "src/marshmallow/orderedset.py",
+    "orderedset",
+    "OrderedSet",
+    "last",
+    "last"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function OrderedSet.pop in src/marshmallow/orderedset.py",
+    "args: (self, last)",
+    "method of class OrderedSet"
+   ]
+  },
+  {
+   "object": "__repr__",
+   "object_keywords": [
+    "__repr__",
+    "OrderedSet.__repr__",
+    "src/marshmallow/orderedset.py",
+    "orderedset",
+    "OrderedSet"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function OrderedSet.__repr__ in src/marshmallow/orderedset.py",
+    "args: (self)",
+    "method of class OrderedSet"
+   ]
+  },
+  {
+   "object": "__eq__",
+   "object_keywords": [
+    "__eq__",
+    "OrderedSet.__eq__",
+    "src/marshmallow/orderedset.py",
+    "orderedset",
+    "OrderedSet",
+    "other",
+    "other"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function OrderedSet.__eq__ in src/marshmallow/orderedset.py",
+    "args: (self, other)",
+    "method of class OrderedSet"
+   ]
+  },
+  {
+   "object": "schema",
+   "object_keywords": [
+    "schema",
+    "schema.py",
+    "src/marshmallow/schema.py",
+    "the",
+    "class",
+    "schema",
+    "including",
+    "its",
+    "metaclass",
+    "and",
+    "options",
+    "meta",
+    "src"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "module src/marshmallow/schema.py",
+    "summary: The :class:`Schema` class, including its metaclass and options (class Meta)."
+   ]
+  },
+  {
+   "object": "_get_fields",
+   "object_keywords": [
+    "_get_fields",
+    "_get_fields",
+    "src/marshmallow/schema.py",
+    "schema",
+    "attrs",
+    "field_class",
+    "pop",
+    "ordered",
+    "attrs",
+    "field",
+    "class",
+    "pop",
+    "ordered"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function _get_fields in src/marshmallow/schema.py",
+    "args: (attrs, field_class, pop, ordered)",
+    "doc: Get fields from a class.",
+    "doc: If ordered=True, fields will sorted by creation index.",
+    "doc: :param attrs:"
+   ]
+  },
+  {
+   "object": "_get_fields_by_mro",
+   "object_keywords": [
+    "_get_fields_by_mro",
+    "_get_fields_by_mro",
+    "src/marshmallow/schema.py",
+    "schema",
+    "klass",
+    "field_class",
+    "ordered",
+    "klass",
+    "field",
+    "class",
+    "ordered"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function _get_fields_by_mro in src/marshmallow/schema.py",
+    "args: (klass, field_class, ordered)",
+    "doc: Collect fields from a class, following its method resolution order.",
+    "doc: The class itself is excluded from the search;",
+    "doc: only its parents are checked."
+   ]
+  },
+  {
+   "object": "SchemaMeta",
+   "object_keywords": [
+    "SchemaMeta",
+    "SchemaMeta",
+    "src/marshmallow/schema.py",
+    "schema",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class SchemaMeta in src/marshmallow/schema.py",
+    "summary: Metaclass for the Schema class.",
+    "summary: Binds the declared fields to a ``_declared_fields`` attribute, which is a dictionary mapping attribute names t"
+   ]
+  },
+  {
+   "object": "__new__",
+   "object_keywords": [
+    "__new__",
+    "SchemaMeta.__new__",
+    "src/marshmallow/schema.py",
+    "schema",
+    "SchemaMeta",
+    "mcs",
+    "name",
+    "bases",
+    "attrs",
+    "mcs",
+    "name",
+    "bases",
+    "attrs"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function SchemaMeta.__new__ in src/marshmallow/schema.py",
+    "args: (mcs, name, bases, attrs)",
+    "method of class SchemaMeta"
+   ]
+  },
+  {
+   "object": "get_declared_fields",
+   "object_keywords": [
+    "get_declared_fields",
+    "SchemaMeta.get_declared_fields",
+    "src/marshmallow/schema.py",
+    "schema",
+    "SchemaMeta",
+    "mcs",
+    "klass",
+    "cls_fields",
+    "inherited_fields",
+    "dict_cls",
+    "mcs",
+    "klass",
+    "cls",
+    "fields",
+    "inherited",
+    "fields",
+    "dict",
+    "cls"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function SchemaMeta.get_declared_fields in src/marshmallow/schema.py",
+    "args: (mcs, klass, cls_fields, inherited_fields, dict_cls)",
+    "doc: Returns a dictionary of field_name => `Field` pairs declard on the class.",
+    "doc: This is exposed mainly so that plugins can add additional fields, e.g.",
+    "doc: fields computed from class Meta options.",
+    "method of class SchemaMeta"
+   ]
+  },
+  {
+   "object": "__init__",
+   "object_keywords": [
+    "__init__",
+    "SchemaMeta.__init__",
+    "src/marshmallow/schema.py",
+    "schema",
+    "SchemaMeta",
+    "name",
+    "bases",
+    "attrs",
+    "name",
+    "bases",
+    "attrs"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function SchemaMeta.__init__ in src/marshmallow/schema.py",
+    "args: (self, name, bases, attrs)",
+    "method of class SchemaMeta"
+   ]
+  },
+  {
+   "object": "_resolve_processors",
+   "object_keywords": [
+    "_resolve_processors",
+    "SchemaMeta._resolve_processors",
+    "src/marshmallow/schema.py",
+    "schema",
+    "SchemaMeta"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function SchemaMeta._resolve_processors in src/marshmallow/schema.py",
+    "args: (self)",
+    "doc: Add in the decorated processors By doing this after constructing the class, we let standard inheritance do all",
+    "method of class SchemaMeta"
+   ]
+  },
+  {
+   "object": "SchemaOpts",
+   "object_keywords": [
+    "SchemaOpts",
+    "SchemaOpts",
+    "src/marshmallow/schema.py",
+    "schema",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class SchemaOpts in src/marshmallow/schema.py",
+    "summary: class Meta options for the :class:`Schema`.",
+    "summary: Defines defaults."
+   ]
+  },
+  {
+   "object": "__init__",
+   "object_keywords": [
+    "__init__",
+    "SchemaOpts.__init__",
+    "src/marshmallow/schema.py",
+    "schema",
+    "SchemaOpts",
+    "meta",
+    "meta"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function SchemaOpts.__init__ in src/marshmallow/schema.py",
+    "args: (self, meta)",
+    "method of class SchemaOpts"
+   ]
+  },
+  {
+   "object": "BaseSchema",
+   "object_keywords": [
+    "BaseSchema",
+    "BaseSchema",
+    "src/marshmallow/schema.py",
+    "schema",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class BaseSchema in src/marshmallow/schema.py",
+    "summary: Base schema class with which to define custom schemas.",
+    "summary: Example usage:"
+   ]
+  },
+  {
+   "object": "Meta",
+   "object_keywords": [
+    "Meta",
+    "BaseSchema.Meta",
+    "src/marshmallow/schema.py",
+    "schema",
+    "BaseSchema"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class BaseSchema.Meta in src/marshmallow/schema.py",
+    "summary: Options object for a Schema.",
+    "summary: Example usage:"
+   ]
+  },
+  {
+   "object": "__init__",
+   "object_keywords": [
+    "__init__",
+    "BaseSchema.__init__",
+    "src/marshmallow/schema.py",
+    "schema",
+    "BaseSchema",
+    "extra",
+    "only",
+    "exclude",
+    "prefix",
+    "strict",
+    "many",
+    "context",
+    "load_only",
+    "dump_only",
+    "partial",
+    "extra",
+    "only",
+    "exclude",
+    "prefix",
+    "strict",
+    "many",
+    "context",
+    "load",
+    "only",
+    "dump",
+    "only",
+    "partial"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function BaseSchema.__init__ in src/marshmallow/schema.py",
+    "args: (self, extra, only, exclude, prefix, strict, many, context, load_only, dump_only, partial)",
+    "method of class BaseSchema"
+   ]
+  },
+  {
+   "object": "__repr__",
+   "object_keywords": [
+    "__repr__",
+    "BaseSchema.__repr__",
+    "src/marshmallow/schema.py",
+    "schema",
+    "BaseSchema"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function BaseSchema.__repr__ in src/marshmallow/schema.py",
+    "args: (self)",
+    "method of class BaseSchema"
+   ]
+  },
+  {
+   "object": "_postprocess",
+   "object_keywords": [
+    "_postprocess",
+    "BaseSchema._postprocess",
+    "src/marshmallow/schema.py",
+    "schema",
+    "BaseSchema",
+    "data",
+    "many",
+    "obj",
+    "data",
+    "many",
+    "obj"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function BaseSchema._postprocess in src/marshmallow/schema.py",
+    "args: (self, data, many, obj)",
+    "method of class BaseSchema"
+   ]
+  },
+  {
+   "object": "dict_class",
+   "object_keywords": [
+    "dict_class",
+    "BaseSchema.dict_class",
+    "src/marshmallow/schema.py",
+    "schema",
+    "BaseSchema"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function BaseSchema.dict_class in src/marshmallow/schema.py",
+    "args: (self)",
+    "method of class BaseSchema"
+   ]
+  },
+  {
+   "object": "set_class",
+   "object_keywords": [
+    "set_class",
+    "BaseSchema.set_class",
+    "src/marshmallow/schema.py",
+    "schema",
+    "BaseSchema"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function BaseSchema.set_class in src/marshmallow/schema.py",
+    "args: (self)",
+    "method of class BaseSchema"
+   ]
+  },
+  {
+   "object": "handle_error",
+   "object_keywords": [
+    "handle_error",
+    "BaseSchema.handle_error",
+    "src/marshmallow/schema.py",
+    "schema",
+    "BaseSchema",
+    "error",
+    "data",
+    "error",
+    "data"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function BaseSchema.handle_error in src/marshmallow/schema.py",
+    "args: (self, error, data)",
+    "doc: Custom error handler function for the schema.",
+    "doc: :param ValidationError error:",
+    "doc: The `ValidationError` raised during (de)serialization.",
+    "method of class BaseSchema"
+   ]
+  },
+  {
+   "object": "get_attribute",
+   "object_keywords": [
+    "get_attribute",
+    "BaseSchema.get_attribute",
+    "src/marshmallow/schema.py",
+    "schema",
+    "BaseSchema",
+    "attr",
+    "obj",
+    "default",
+    "attr",
+    "obj",
+    "default"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function BaseSchema.get_attribute in src/marshmallow/schema.py",
+    "args: (self, attr, obj, default)",
+    "doc: Defines how to pull values from an object to serialize.",
+    "doc: ..",
+    "doc: versionadded::",
+    "method of class BaseSchema"
+   ]
+  },
+  {
+   "object": "error_handler",
+   "object_keywords": [
+    "error_handler",
+    "BaseSchema.error_handler",
+    "src/marshmallow/schema.py",
+    "schema",
+    "BaseSchema",
+    "cls",
+    "func",
+    "cls",
+    "func"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function BaseSchema.error_handler in src/marshmallow/schema.py",
+    "args: (cls, func)",
+    "doc: Decorator that registers an error handler function for the schema.",
+    "doc: The function receives the :class:`Schema` instance, a dictionary of errors, and the serialized object (if seri",
+    "doc: Example:",
+    "method of class BaseSchema"
+   ]
+  },
+  {
+   "object": "accessor",
+   "object_keywords": [
+    "accessor",
+    "BaseSchema.accessor",
+    "src/marshmallow/schema.py",
+    "schema",
+    "BaseSchema",
+    "cls",
+    "func",
+    "cls",
+    "func"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function BaseSchema.accessor in src/marshmallow/schema.py",
+    "args: (cls, func)",
+    "doc: Decorator that registers a function for pulling values from an object to serialize.",
+    "doc: The function receives the :class:`Schema` instance, the ``key`` of the value to get, the ``obj`` to serialize,",
+    "doc: ..",
+    "method of class BaseSchema"
+   ]
+  },
+  {
+   "object": "dump",
+   "object_keywords": [
+    "dump",
+    "BaseSchema.dump",
+    "src/marshmallow/schema.py",
+    "schema",
+    "BaseSchema",
+    "obj",
+    "many",
+    "update_fields",
+    "obj",
+    "many",
+    "update",
+    "fields"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function BaseSchema.dump in src/marshmallow/schema.py",
+    "args: (self, obj, many, update_fields, **kwargs)",
+    "doc: Serialize an object to native Python data types according to this Schema's fields.",
+    "doc: :param obj:",
+    "doc: The object to serialize.",
+    "method of class BaseSchema"
+   ]
+  },
+  {
+   "object": "dumps",
+   "object_keywords": [
+    "dumps",
+    "BaseSchema.dumps",
+    "src/marshmallow/schema.py",
+    "schema",
+    "BaseSchema",
+    "obj",
+    "many",
+    "update_fields",
+    "obj",
+    "many",
+    "update",
+    "fields"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function BaseSchema.dumps in src/marshmallow/schema.py",
+    "args: (self, obj, many, update_fields, *args, **kwargs)",
+    "doc: Same as :meth:`dump`, except return a JSON-encoded string.",
+    "doc: :param obj:",
+    "doc: The object to serialize.",
+    "method of class BaseSchema"
+   ]
+  },
+  {
+   "object": "load",
+   "object_keywords": [
+    "load",
+    "BaseSchema.load",
+    "src/marshmallow/schema.py",
+    "schema",
+    "BaseSchema",
+    "data",
+    "many",
+    "partial",
+    "data",
+    "many",
+    "partial"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function BaseSchema.load in src/marshmallow/schema.py",
+    "args: (self, data, many, partial)",
+    "doc: Deserialize a data structure to an object defined by this Schema's fields and :meth:`make_object`.",
+    "doc: :param dict data:",
+    "doc: The data to deserialize.",
+    "method of class BaseSchema"
+   ]
+  },
+  {
+   "object": "loads",
+   "object_keywords": [
+    "loads",
+    "BaseSchema.loads",
+    "src/marshmallow/schema.py",
+    "schema",
+    "BaseSchema",
+    "json_data",
+    "many",
+    "json",
+    "data",
+    "many"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function BaseSchema.loads in src/marshmallow/schema.py",
+    "args: (self, json_data, many, *args, **kwargs)",
+    "doc: Same as :meth:`load`, except it takes a JSON string as input.",
+    "doc: :param str json_data:",
+    "doc: A JSON string of the data to deserialize.",
+    "method of class BaseSchema"
+   ]
+  },
+  {
+   "object": "validate",
+   "object_keywords": [
+    "validate",
+    "BaseSchema.validate",
+    "src/marshmallow/schema.py",
+    "schema",
+    "BaseSchema",
+    "data",
+    "many",
+    "partial",
+    "data",
+    "many",
+    "partial"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function BaseSchema.validate in src/marshmallow/schema.py",
+    "args: (self, data, many, partial)",
+    "doc: Validate `data` against the schema, returning a dictionary of validation errors.",
+    "doc: :param dict data:",
+    "doc: The data to validate.",
+    "method of class BaseSchema"
+   ]
+  },
+  {
+   "object": "_do_load",
+   "object_keywords": [
+    "_do_load",
+    "BaseSchema._do_load",
+    "src/marshmallow/schema.py",
+    "schema",
+    "BaseSchema",
+    "data",
+    "many",
+    "partial",
+    "postprocess",
+    "data",
+    "many",
+    "partial",
+    "postprocess"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function BaseSchema._do_load in src/marshmallow/schema.py",
+    "args: (self, data, many, partial, postprocess)",
+    "doc: Deserialize `data`, returning the deserialized result and a dictonary of validation errors.",
+    "doc: :param data:",
+    "doc: The data to deserialize.",
+    "method of class BaseSchema"
+   ]
+  },
+  {
+   "object": "_normalize_nested_options",
+   "object_keywords": [
+    "_normalize_nested_options",
+    "BaseSchema._normalize_nested_options",
+    "src/marshmallow/schema.py",
+    "schema",
+    "BaseSchema"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function BaseSchema._normalize_nested_options in src/marshmallow/schema.py",
+    "args: (self)",
+    "doc: Apply then flatten nested schema options",
+    "method of class BaseSchema"
+   ]
+  },
+  {
+   "object": "__apply_nested_option",
+   "object_keywords": [
+    "__apply_nested_option",
+    "BaseSchema.__apply_nested_option",
+    "src/marshmallow/schema.py",
+    "schema",
+    "BaseSchema",
+    "option_name",
+    "field_names",
+    "set_operation",
+    "option",
+    "name",
+    "field",
+    "names",
+    "set",
+    "operation"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function BaseSchema.__apply_nested_option in src/marshmallow/schema.py",
+    "args: (self, option_name, field_names, set_operation)",
+    "doc: Apply nested options to nested fields",
+    "method of class BaseSchema"
+   ]
+  },
+  {
+   "object": "_update_fields",
+   "object_keywords": [
+    "_update_fields",
+    "BaseSchema._update_fields",
+    "src/marshmallow/schema.py",
+    "schema",
+    "BaseSchema",
+    "obj",
+    "many",
+    "obj",
+    "many"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function BaseSchema._update_fields in src/marshmallow/schema.py",
+    "args: (self, obj, many)",
+    "doc: Update fields based on the passed in object.",
+    "method of class BaseSchema"
+   ]
+  },
+  {
+   "object": "on_bind_field",
+   "object_keywords": [
+    "on_bind_field",
+    "BaseSchema.on_bind_field",
+    "src/marshmallow/schema.py",
+    "schema",
+    "BaseSchema",
+    "field_name",
+    "field_obj",
+    "field",
+    "name",
+    "field",
+    "obj"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function BaseSchema.on_bind_field in src/marshmallow/schema.py",
+    "args: (self, field_name, field_obj)",
+    "doc: Hook to modify a field when it is bound to the `Schema`.",
+    "doc: No-op by default.",
+    "method of class BaseSchema"
+   ]
+  },
+  {
+   "object": "__set_field_attrs",
+   "object_keywords": [
+    "__set_field_attrs",
+    "BaseSchema.__set_field_attrs",
+    "src/marshmallow/schema.py",
+    "schema",
+    "BaseSchema",
+    "fields_dict",
+    "fields",
+    "dict"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function BaseSchema.__set_field_attrs in src/marshmallow/schema.py",
+    "args: (self, fields_dict)",
+    "doc: Bind fields to the schema, setting any necessary attributes on the fields (e.g.",
+    "doc: parent and name).",
+    "doc: Also set field load_only and dump_only values if field_name was specified in ``class Meta``.",
+    "method of class BaseSchema"
+   ]
+  },
+  {
+   "object": "__filter_fields",
+   "object_keywords": [
+    "__filter_fields",
+    "BaseSchema.__filter_fields",
+    "src/marshmallow/schema.py",
+    "schema",
+    "BaseSchema",
+    "field_names",
+    "obj",
+    "many",
+    "field",
+    "names",
+    "obj",
+    "many"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function BaseSchema.__filter_fields in src/marshmallow/schema.py",
+    "args: (self, field_names, obj, many)",
+    "doc: Return only those field_name:field_obj pairs specified by ``field_names``.",
+    "doc: :param set field_names:",
+    "doc: Field names to include in the final return dictionary.",
+    "method of class BaseSchema"
+   ]
+  },
+  {
+   "object": "_invoke_dump_processors",
+   "object_keywords": [
+    "_invoke_dump_processors",
+    "BaseSchema._invoke_dump_processors",
+    "src/marshmallow/schema.py",
+    "schema",
+    "BaseSchema",
+    "tag_name",
+    "data",
+    "many",
+    "original_data",
+    "tag",
+    "name",
+    "data",
+    "many",
+    "original",
+    "data"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function BaseSchema._invoke_dump_processors in src/marshmallow/schema.py",
+    "args: (self, tag_name, data, many, original_data)",
+    "method of class BaseSchema"
+   ]
+  },
+  {
+   "object": "_invoke_load_processors",
+   "object_keywords": [
+    "_invoke_load_processors",
+    "BaseSchema._invoke_load_processors",
+    "src/marshmallow/schema.py",
+    "schema",
+    "BaseSchema",
+    "tag_name",
+    "data",
+    "many",
+    "original_data",
+    "tag",
+    "name",
+    "data",
+    "many",
+    "original",
+    "data"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function BaseSchema._invoke_load_processors in src/marshmallow/schema.py",
+    "args: (self, tag_name, data, many, original_data)",
+    "method of class BaseSchema"
+   ]
+  },
+  {
+   "object": "_invoke_field_validators",
+   "object_keywords": [
+    "_invoke_field_validators",
+    "BaseSchema._invoke_field_validators",
+    "src/marshmallow/schema.py",
+    "schema",
+    "BaseSchema",
+    "unmarshal",
+    "data",
+    "many",
+    "unmarshal",
+    "data",
+    "many"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function BaseSchema._invoke_field_validators in src/marshmallow/schema.py",
+    "args: (self, unmarshal, data, many)",
+    "method of class BaseSchema"
+   ]
+  },
+  {
+   "object": "_invoke_validators",
+   "object_keywords": [
+    "_invoke_validators",
+    "BaseSchema._invoke_validators",
+    "src/marshmallow/schema.py",
+    "schema",
+    "BaseSchema",
+    "unmarshal",
+    "pass_many",
+    "data",
+    "original_data",
+    "many",
+    "field_errors",
+    "unmarshal",
+    "pass",
+    "many",
+    "data",
+    "original",
+    "data",
+    "many",
+    "field",
+    "errors"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function BaseSchema._invoke_validators in src/marshmallow/schema.py",
+    "args: (self, unmarshal, pass_many, data, original_data, many, field_errors)",
+    "method of class BaseSchema"
+   ]
+  },
+  {
+   "object": "_invoke_processors",
+   "object_keywords": [
+    "_invoke_processors",
+    "BaseSchema._invoke_processors",
+    "src/marshmallow/schema.py",
+    "schema",
+    "BaseSchema",
+    "tag_name",
+    "pass_many",
+    "data",
+    "many",
+    "original_data",
+    "tag",
+    "name",
+    "pass",
+    "many",
+    "data",
+    "many",
+    "original",
+    "data"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function BaseSchema._invoke_processors in src/marshmallow/schema.py",
+    "args: (self, tag_name, pass_many, data, many, original_data)",
+    "method of class BaseSchema"
+   ]
+  },
+  {
+   "object": "Schema",
+   "object_keywords": [
+    "Schema",
+    "Schema",
+    "src/marshmallow/schema.py",
+    "schema",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class Schema in src/marshmallow/schema.py"
+   ]
+  },
+  {
+   "object": "utils",
+   "object_keywords": [
+    "utils",
+    "utils.py",
+    "src/marshmallow/utils.py",
+    "utility",
+    "methods",
+    "for",
+    "src",
+    "utils"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "module src/marshmallow/utils.py",
+    "summary: Utility methods for marshmallow."
+   ]
+  },
+  {
+   "object": "_Missing",
+   "object_keywords": [
+    "_Missing",
+    "_Missing",
+    "src/marshmallow/utils.py",
+    "utils",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class _Missing in src/marshmallow/utils.py"
+   ]
+  },
+  {
+   "object": "__bool__",
+   "object_keywords": [
+    "__bool__",
+    "_Missing.__bool__",
+    "src/marshmallow/utils.py",
+    "utils",
+    "_Missing"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function _Missing.__bool__ in src/marshmallow/utils.py",
+    "args: (self)",
+    "method of class _Missing"
+   ]
+  },
+  {
+   "object": "__copy__",
+   "object_keywords": [
+    "__copy__",
+    "_Missing.__copy__",
+    "src/marshmallow/utils.py",
+    "utils",
+    "_Missing"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function _Missing.__copy__ in src/marshmallow/utils.py",
+    "args: (self)",
+    "method of class _Missing"
+   ]
+  },
+  {
+   "object": "__deepcopy__",
+   "object_keywords": [
+    "__deepcopy__",
+    "_Missing.__deepcopy__",
+    "src/marshmallow/utils.py",
+    "utils",
+    "_Missing",
+    "_"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function _Missing.__deepcopy__ in src/marshmallow/utils.py",
+    "args: (self, _)",
+    "method of class _Missing"
+   ]
+  },
+  {
+   "object": "__repr__",
+   "object_keywords": [
+    "__repr__",
+    "_Missing.__repr__",
+    "src/marshmallow/utils.py",
+    "utils",
+    "_Missing"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function _Missing.__repr__ in src/marshmallow/utils.py",
+    "args: (self)",
+    "method of class _Missing"
+   ]
+  },
+  {
+   "object": "is_generator",
+   "object_keywords": [
+    "is_generator",
+    "is_generator",
+    "src/marshmallow/utils.py",
+    "utils",
+    "obj",
+    "obj"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function is_generator in src/marshmallow/utils.py",
+    "args: (obj)",
+    "doc: Return True if ``obj`` is a generator"
+   ]
+  },
+  {
+   "object": "is_iterable_but_not_string",
+   "object_keywords": [
+    "is_iterable_but_not_string",
+    "is_iterable_but_not_string",
+    "src/marshmallow/utils.py",
+    "utils",
+    "obj",
+    "obj"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function is_iterable_but_not_string in src/marshmallow/utils.py",
+    "args: (obj)",
+    "doc: Return True if ``obj`` is an iterable object that isn't a string."
+   ]
+  },
+  {
+   "object": "is_indexable_but_not_string",
+   "object_keywords": [
+    "is_indexable_but_not_string",
+    "is_indexable_but_not_string",
+    "src/marshmallow/utils.py",
+    "utils",
+    "obj",
+    "obj"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function is_indexable_but_not_string in src/marshmallow/utils.py",
+    "args: (obj)",
+    "doc: Return True if ``obj`` is indexable but isn't a string."
+   ]
+  },
+  {
+   "object": "is_collection",
+   "object_keywords": [
+    "is_collection",
+    "is_collection",
+    "src/marshmallow/utils.py",
+    "utils",
+    "obj",
+    "obj"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function is_collection in src/marshmallow/utils.py",
+    "args: (obj)",
+    "doc: Return True if ``obj`` is a collection type, e.g list, tuple, queryset."
+   ]
+  },
+  {
+   "object": "is_instance_or_subclass",
+   "object_keywords": [
+    "is_instance_or_subclass",
+    "is_instance_or_subclass",
+    "src/marshmallow/utils.py",
+    "utils",
+    "val",
+    "class_",
+    "val",
+    "class"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function is_instance_or_subclass in src/marshmallow/utils.py",
+    "args: (val, class_)",
+    "doc: Return True if ``val`` is either a subclass or instance of ``class_``."
+   ]
+  },
+  {
+   "object": "is_keyed_tuple",
+   "object_keywords": [
+    "is_keyed_tuple",
+    "is_keyed_tuple",
+    "src/marshmallow/utils.py",
+    "utils",
+    "obj",
+    "obj"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function is_keyed_tuple in src/marshmallow/utils.py",
+    "args: (obj)",
+    "doc: Return True if ``obj`` has keyed tuple behavior, such as namedtuples or SQLAlchemy's KeyedTuples."
+   ]
+  },
+  {
+   "object": "float_to_decimal",
+   "object_keywords": [
+    "float_to_decimal",
+    "float_to_decimal",
+    "src/marshmallow/utils.py",
+    "utils",
+    "f"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function float_to_decimal in src/marshmallow/utils.py",
+    "args: (f)",
+    "doc: Convert a floating point number to a Decimal with no loss of information.",
+    "doc: See:",
+    "doc: http://docs.python.org/release/2.6.7/library/decimal.html#decimal-faq"
+   ]
+  },
+  {
+   "object": "decimal_to_fixed",
+   "object_keywords": [
+    "decimal_to_fixed",
+    "decimal_to_fixed",
+    "src/marshmallow/utils.py",
+    "utils",
+    "value",
+    "precision",
+    "value",
+    "precision"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function decimal_to_fixed in src/marshmallow/utils.py",
+    "args: (value, precision)",
+    "doc: Convert a `Decimal` to a fixed-precision number as a string."
+   ]
+  },
+  {
+   "object": "to_marshallable_type",
+   "object_keywords": [
+    "to_marshallable_type",
+    "to_marshallable_type",
+    "src/marshmallow/utils.py",
+    "utils",
+    "obj",
+    "field_names",
+    "obj",
+    "field",
+    "names"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function to_marshallable_type in src/marshmallow/utils.py",
+    "args: (obj, field_names)",
+    "doc: Helper for converting an object to a dictionary only if it is not dictionary already or an indexable object no"
+   ]
+  },
+  {
+   "object": "pprint",
+   "object_keywords": [
+    "pprint",
+    "pprint",
+    "src/marshmallow/utils.py",
+    "utils",
+    "obj",
+    "obj"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function pprint in src/marshmallow/utils.py",
+    "args: (obj, *args, **kwargs)",
+    "doc: Pretty-printing function that can pretty-print OrderedDicts like regular dictionaries.",
+    "doc: Useful for printing the output of :meth:`marshmallow.Schema.dump`."
+   ]
+  },
+  {
+   "object": "UTC",
+   "object_keywords": [
+    "UTC",
+    "UTC",
+    "src/marshmallow/utils.py",
+    "utils",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class UTC in src/marshmallow/utils.py",
+    "summary: UTC Optimized UTC implementation.",
+    "summary: It unpickles using the single module global instance defined beneath this class declaration."
+   ]
+  },
+  {
+   "object": "fromutc",
+   "object_keywords": [
+    "fromutc",
+    "UTC.fromutc",
+    "src/marshmallow/utils.py",
+    "utils",
+    "UTC",
+    "dt"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function UTC.fromutc in src/marshmallow/utils.py",
+    "args: (self, dt)",
+    "method of class UTC"
+   ]
+  },
+  {
+   "object": "utcoffset",
+   "object_keywords": [
+    "utcoffset",
+    "UTC.utcoffset",
+    "src/marshmallow/utils.py",
+    "utils",
+    "UTC",
+    "dt"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function UTC.utcoffset in src/marshmallow/utils.py",
+    "args: (self, dt)",
+    "method of class UTC"
+   ]
+  },
+  {
+   "object": "tzname",
+   "object_keywords": [
+    "tzname",
+    "UTC.tzname",
+    "src/marshmallow/utils.py",
+    "utils",
+    "UTC",
+    "dt"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function UTC.tzname in src/marshmallow/utils.py",
+    "args: (self, dt)",
+    "method of class UTC"
+   ]
+  },
+  {
+   "object": "dst",
+   "object_keywords": [
+    "dst",
+    "UTC.dst",
+    "src/marshmallow/utils.py",
+    "utils",
+    "UTC",
+    "dt"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function UTC.dst in src/marshmallow/utils.py",
+    "args: (self, dt)",
+    "method of class UTC"
+   ]
+  },
+  {
+   "object": "localize",
+   "object_keywords": [
+    "localize",
+    "UTC.localize",
+    "src/marshmallow/utils.py",
+    "utils",
+    "UTC",
+    "dt",
+    "is_dst",
+    "dst"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function UTC.localize in src/marshmallow/utils.py",
+    "args: (self, dt, is_dst)",
+    "doc: Convert naive time to local time",
+    "method of class UTC"
+   ]
+  },
+  {
+   "object": "normalize",
+   "object_keywords": [
+    "normalize",
+    "UTC.normalize",
+    "src/marshmallow/utils.py",
+    "utils",
+    "UTC",
+    "dt",
+    "is_dst",
+    "dst"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function UTC.normalize in src/marshmallow/utils.py",
+    "args: (self, dt, is_dst)",
+    "doc: Correct the timezone information on the given datetime",
+    "method of class UTC"
+   ]
+  },
+  {
+   "object": "__repr__",
+   "object_keywords": [
+    "__repr__",
+    "UTC.__repr__",
+    "src/marshmallow/utils.py",
+    "utils",
+    "UTC"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function UTC.__repr__ in src/marshmallow/utils.py",
+    "args: (self)",
+    "method of class UTC"
+   ]
+  },
+  {
+   "object": "__str__",
+   "object_keywords": [
+    "__str__",
+    "UTC.__str__",
+    "src/marshmallow/utils.py",
+    "utils",
+    "UTC"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function UTC.__str__ in src/marshmallow/utils.py",
+    "args: (self)",
+    "method of class UTC"
+   ]
+  },
+  {
+   "object": "local_rfcformat",
+   "object_keywords": [
+    "local_rfcformat",
+    "local_rfcformat",
+    "src/marshmallow/utils.py",
+    "utils",
+    "dt"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function local_rfcformat in src/marshmallow/utils.py",
+    "args: (dt)",
+    "doc: Return the RFC822-formatted representation of a timezone-aware datetime with the UTC offset."
+   ]
+  },
+  {
+   "object": "rfcformat",
+   "object_keywords": [
+    "rfcformat",
+    "rfcformat",
+    "src/marshmallow/utils.py",
+    "utils",
+    "dt",
+    "localtime",
+    "localtime"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function rfcformat in src/marshmallow/utils.py",
+    "args: (dt, localtime)",
+    "doc: Return the RFC822-formatted representation of a datetime object.",
+    "doc: :param datetime dt:",
+    "doc: The datetime."
+   ]
+  },
+  {
+   "object": "isoformat",
+   "object_keywords": [
+    "isoformat",
+    "isoformat",
+    "src/marshmallow/utils.py",
+    "utils",
+    "dt",
+    "localtime",
+    "localtime"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function isoformat in src/marshmallow/utils.py",
+    "args: (dt, localtime, *args, **kwargs)",
+    "doc: Return the ISO8601-formatted UTC representation of a datetime object."
+   ]
+  },
+  {
+   "object": "from_datestring",
+   "object_keywords": [
+    "from_datestring",
+    "from_datestring",
+    "src/marshmallow/utils.py",
+    "utils",
+    "datestring",
+    "datestring"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function from_datestring in src/marshmallow/utils.py",
+    "args: (datestring)",
+    "doc: Parse an arbitrary datestring and return a datetime object using dateutils' parser."
+   ]
+  },
+  {
+   "object": "from_rfc",
+   "object_keywords": [
+    "from_rfc",
+    "from_rfc",
+    "src/marshmallow/utils.py",
+    "utils",
+    "datestring",
+    "use_dateutil",
+    "datestring",
+    "use",
+    "dateutil"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function from_rfc in src/marshmallow/utils.py",
+    "args: (datestring, use_dateutil)",
+    "doc: Parse a RFC822-formatted datetime string and return a datetime object.",
+    "doc: Use dateutil's parser if possible.",
+    "doc: https://stackoverflow.com/questions/885015/how-to-parse-a-rfc-2822-date-time-into-a-python-datetime"
+   ]
+  },
+  {
+   "object": "from_iso",
+   "object_keywords": [
+    "from_iso",
+    "from_iso",
+    "src/marshmallow/utils.py",
+    "utils",
+    "datestring",
+    "use_dateutil",
+    "datestring",
+    "use",
+    "dateutil"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function from_iso in src/marshmallow/utils.py",
+    "args: (datestring, use_dateutil)",
+    "doc: Parse an ISO8601-formatted datetime string and return a datetime object.",
+    "doc: Use dateutil's parser if possible and return a timezone-aware datetime."
+   ]
+  },
+  {
+   "object": "from_iso_time",
+   "object_keywords": [
+    "from_iso_time",
+    "from_iso_time",
+    "src/marshmallow/utils.py",
+    "utils",
+    "timestring",
+    "use_dateutil",
+    "timestring",
+    "use",
+    "dateutil"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function from_iso_time in src/marshmallow/utils.py",
+    "args: (timestring, use_dateutil)",
+    "doc: Parse an ISO8601-formatted datetime string and return a datetime.time object."
+   ]
+  },
+  {
+   "object": "from_iso_date",
+   "object_keywords": [
+    "from_iso_date",
+    "from_iso_date",
+    "src/marshmallow/utils.py",
+    "utils",
+    "datestring",
+    "use_dateutil",
+    "datestring",
+    "use",
+    "dateutil"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function from_iso_date in src/marshmallow/utils.py",
+    "args: (datestring, use_dateutil)"
+   ]
+  },
+  {
+   "object": "ensure_text_type",
+   "object_keywords": [
+    "ensure_text_type",
+    "ensure_text_type",
+    "src/marshmallow/utils.py",
+    "utils",
+    "val",
+    "val"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function ensure_text_type in src/marshmallow/utils.py",
+    "args: (val)"
+   ]
+  },
+  {
+   "object": "pluck",
+   "object_keywords": [
+    "pluck",
+    "pluck",
+    "src/marshmallow/utils.py",
+    "utils",
+    "dictlist",
+    "key",
+    "dictlist",
+    "key"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function pluck in src/marshmallow/utils.py",
+    "args: (dictlist, key)",
+    "doc: Extracts a list of dictionary values from a list of dictionaries.",
+    "doc: ::",
+    "doc: >>> dlist = [{'id':"
+   ]
+  },
+  {
+   "object": "get_value",
+   "object_keywords": [
+    "get_value",
+    "get_value",
+    "src/marshmallow/utils.py",
+    "utils",
+    "key",
+    "obj",
+    "default",
+    "key",
+    "obj",
+    "default"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function get_value in src/marshmallow/utils.py",
+    "args: (key, obj, default)",
+    "doc: Helper for pulling a keyed value off various types of objects"
+   ]
+  },
+  {
+   "object": "_get_value_for_keys",
+   "object_keywords": [
+    "_get_value_for_keys",
+    "_get_value_for_keys",
+    "src/marshmallow/utils.py",
+    "utils",
+    "keys",
+    "obj",
+    "default",
+    "keys",
+    "obj",
+    "default"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function _get_value_for_keys in src/marshmallow/utils.py",
+    "args: (keys, obj, default)"
+   ]
+  },
+  {
+   "object": "_get_value_for_key",
+   "object_keywords": [
+    "_get_value_for_key",
+    "_get_value_for_key",
+    "src/marshmallow/utils.py",
+    "utils",
+    "key",
+    "obj",
+    "default",
+    "key",
+    "obj",
+    "default"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function _get_value_for_key in src/marshmallow/utils.py",
+    "args: (key, obj, default)"
+   ]
+  },
+  {
+   "object": "set_value",
+   "object_keywords": [
+    "set_value",
+    "set_value",
+    "src/marshmallow/utils.py",
+    "utils",
+    "dct",
+    "key",
+    "value",
+    "dct",
+    "key",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function set_value in src/marshmallow/utils.py",
+    "args: (dct, key, value)",
+    "doc: Set a value in a dict.",
+    "doc: If `key` contains a '.', it is assumed be a path (i.e.",
+    "doc: dot-delimited string) to the value's location."
+   ]
+  },
+  {
+   "object": "callable_or_raise",
+   "object_keywords": [
+    "callable_or_raise",
+    "callable_or_raise",
+    "src/marshmallow/utils.py",
+    "utils",
+    "obj",
+    "obj"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function callable_or_raise in src/marshmallow/utils.py",
+    "args: (obj)",
+    "doc: Check that an object is callable, else raise a :exc:`ValueError`."
+   ]
+  },
+  {
+   "object": "if_none",
+   "object_keywords": [
+    "if_none",
+    "if_none",
+    "src/marshmallow/utils.py",
+    "utils",
+    "value",
+    "default",
+    "value",
+    "default"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function if_none in src/marshmallow/utils.py",
+    "args: (value, default)"
+   ]
+  },
+  {
+   "object": "validate",
+   "object_keywords": [
+    "validate",
+    "validate.py",
+    "src/marshmallow/validate.py",
+    "validation",
+    "classes",
+    "for",
+    "various",
+    "types",
+    "data",
+    "src",
+    "validate"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "module src/marshmallow/validate.py",
+    "summary: Validation classes for various types of data."
+   ]
+  },
+  {
+   "object": "Validator",
+   "object_keywords": [
+    "Validator",
+    "Validator",
+    "src/marshmallow/validate.py",
+    "validate",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class Validator in src/marshmallow/validate.py",
+    "summary: Base abstract class for validators.",
+    "summary: .."
+   ]
+  },
+  {
+   "object": "__repr__",
+   "object_keywords": [
+    "__repr__",
+    "Validator.__repr__",
+    "src/marshmallow/validate.py",
+    "validate",
+    "Validator"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Validator.__repr__ in src/marshmallow/validate.py",
+    "args: (self)",
+    "method of class Validator"
+   ]
+  },
+  {
+   "object": "_repr_args",
+   "object_keywords": [
+    "_repr_args",
+    "Validator._repr_args",
+    "src/marshmallow/validate.py",
+    "validate",
+    "Validator"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Validator._repr_args in src/marshmallow/validate.py",
+    "args: (self)",
+    "doc: A string representation of the args passed to this validator.",
+    "doc: Used by `__repr__`.",
+    "method of class Validator"
+   ]
+  },
+  {
+   "object": "URL",
+   "object_keywords": [
+    "URL",
+    "URL",
+    "src/marshmallow/validate.py",
+    "validate",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class URL in src/marshmallow/validate.py",
+    "summary: Validate a URL.",
+    "summary: :param bool relative:"
+   ]
+  },
+  {
+   "object": "RegexMemoizer",
+   "object_keywords": [
+    "RegexMemoizer",
+    "URL.RegexMemoizer",
+    "src/marshmallow/validate.py",
+    "validate",
+    "URL"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class URL.RegexMemoizer in src/marshmallow/validate.py"
+   ]
+  },
+  {
+   "object": "__init__",
+   "object_keywords": [
+    "__init__",
+    "URL.RegexMemoizer.__init__",
+    "src/marshmallow/validate.py",
+    "validate",
+    "URL.RegexMemoizer"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function URL.RegexMemoizer.__init__ in src/marshmallow/validate.py",
+    "args: (self)",
+    "method of class URL.RegexMemoizer"
+   ]
+  },
+  {
+   "object": "_regex_generator",
+   "object_keywords": [
+    "_regex_generator",
+    "URL.RegexMemoizer._regex_generator",
+    "src/marshmallow/validate.py",
+    "validate",
+    "URL.RegexMemoizer",
+    "relative",
+    "require_tld",
+    "relative",
+    "require",
+    "tld"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function URL.RegexMemoizer._regex_generator in src/marshmallow/validate.py",
+    "args: (self, relative, require_tld)",
+    "method of class URL.RegexMemoizer"
+   ]
+  },
+  {
+   "object": "__call__",
+   "object_keywords": [
+    "__call__",
+    "URL.RegexMemoizer.__call__",
+    "src/marshmallow/validate.py",
+    "validate",
+    "URL.RegexMemoizer",
+    "relative",
+    "require_tld",
+    "relative",
+    "require",
+    "tld"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function URL.RegexMemoizer.__call__ in src/marshmallow/validate.py",
+    "args: (self, relative, require_tld)",
+    "method of class URL.RegexMemoizer"
+   ]
+  },
+  {
+   "object": "__init__",
+   "object_keywords": [
+    "__init__",
+    "URL.__init__",
+    "src/marshmallow/validate.py",
+    "validate",
+    "URL",
+    "relative",
+    "error",
+    "schemes",
+    "require_tld",
+    "relative",
+    "error",
+    "schemes",
+    "require",
+    "tld"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function URL.__init__ in src/marshmallow/validate.py",
+    "args: (self, relative, error, schemes, require_tld)",
+    "method of class URL"
+   ]
+  },
+  {
+   "object": "_repr_args",
+   "object_keywords": [
+    "_repr_args",
+    "URL._repr_args",
+    "src/marshmallow/validate.py",
+    "validate",
+    "URL"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function URL._repr_args in src/marshmallow/validate.py",
+    "args: (self)",
+    "method of class URL"
+   ]
+  },
+  {
+   "object": "_format_error",
+   "object_keywords": [
+    "_format_error",
+    "URL._format_error",
+    "src/marshmallow/validate.py",
+    "validate",
+    "URL",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function URL._format_error in src/marshmallow/validate.py",
+    "args: (self, value)",
+    "method of class URL"
+   ]
+  },
+  {
+   "object": "__call__",
+   "object_keywords": [
+    "__call__",
+    "URL.__call__",
+    "src/marshmallow/validate.py",
+    "validate",
+    "URL",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function URL.__call__ in src/marshmallow/validate.py",
+    "args: (self, value)",
+    "method of class URL"
+   ]
+  },
+  {
+   "object": "Email",
+   "object_keywords": [
+    "Email",
+    "Email",
+    "src/marshmallow/validate.py",
+    "validate",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class Email in src/marshmallow/validate.py",
+    "summary: Validate an email address.",
+    "summary: :param str error:"
+   ]
+  },
+  {
+   "object": "__init__",
+   "object_keywords": [
+    "__init__",
+    "Email.__init__",
+    "src/marshmallow/validate.py",
+    "validate",
+    "Email",
+    "error",
+    "error"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Email.__init__ in src/marshmallow/validate.py",
+    "args: (self, error)",
+    "method of class Email"
+   ]
+  },
+  {
+   "object": "_format_error",
+   "object_keywords": [
+    "_format_error",
+    "Email._format_error",
+    "src/marshmallow/validate.py",
+    "validate",
+    "Email",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Email._format_error in src/marshmallow/validate.py",
+    "args: (self, value)",
+    "method of class Email"
+   ]
+  },
+  {
+   "object": "__call__",
+   "object_keywords": [
+    "__call__",
+    "Email.__call__",
+    "src/marshmallow/validate.py",
+    "validate",
+    "Email",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Email.__call__ in src/marshmallow/validate.py",
+    "args: (self, value)",
+    "method of class Email"
+   ]
+  },
+  {
+   "object": "Range",
+   "object_keywords": [
+    "Range",
+    "Range",
+    "src/marshmallow/validate.py",
+    "validate",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class Range in src/marshmallow/validate.py",
+    "summary: Validator which succeeds if the value it is passed is greater or equal to ``min`` and less than or equal to ``",
+    "summary: If ``min`` is not specified, or is specified as `None`, no lower bound exists."
+   ]
+  },
+  {
+   "object": "__init__",
+   "object_keywords": [
+    "__init__",
+    "Range.__init__",
+    "src/marshmallow/validate.py",
+    "validate",
+    "Range",
+    "min",
+    "max",
+    "error",
+    "min",
+    "max",
+    "error"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Range.__init__ in src/marshmallow/validate.py",
+    "args: (self, min, max, error)",
+    "method of class Range"
+   ]
+  },
+  {
+   "object": "_repr_args",
+   "object_keywords": [
+    "_repr_args",
+    "Range._repr_args",
+    "src/marshmallow/validate.py",
+    "validate",
+    "Range"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Range._repr_args in src/marshmallow/validate.py",
+    "args: (self)",
+    "method of class Range"
+   ]
+  },
+  {
+   "object": "_format_error",
+   "object_keywords": [
+    "_format_error",
+    "Range._format_error",
+    "src/marshmallow/validate.py",
+    "validate",
+    "Range",
+    "value",
+    "message",
+    "value",
+    "message"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Range._format_error in src/marshmallow/validate.py",
+    "args: (self, value, message)",
+    "method of class Range"
+   ]
+  },
+  {
+   "object": "__call__",
+   "object_keywords": [
+    "__call__",
+    "Range.__call__",
+    "src/marshmallow/validate.py",
+    "validate",
+    "Range",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Range.__call__ in src/marshmallow/validate.py",
+    "args: (self, value)",
+    "method of class Range"
+   ]
+  },
+  {
+   "object": "Length",
+   "object_keywords": [
+    "Length",
+    "Length",
+    "src/marshmallow/validate.py",
+    "validate",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class Length in src/marshmallow/validate.py",
+    "summary: Validator which succeeds if the value passed to it has a length between a minimum and maximum.",
+    "summary: Uses len(), so it can work for strings, lists, or anything with length."
+   ]
+  },
+  {
+   "object": "__init__",
+   "object_keywords": [
+    "__init__",
+    "Length.__init__",
+    "src/marshmallow/validate.py",
+    "validate",
+    "Length",
+    "min",
+    "max",
+    "error",
+    "equal",
+    "min",
+    "max",
+    "error",
+    "equal"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Length.__init__ in src/marshmallow/validate.py",
+    "args: (self, min, max, error, equal)",
+    "method of class Length"
+   ]
+  },
+  {
+   "object": "_repr_args",
+   "object_keywords": [
+    "_repr_args",
+    "Length._repr_args",
+    "src/marshmallow/validate.py",
+    "validate",
+    "Length"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Length._repr_args in src/marshmallow/validate.py",
+    "args: (self)",
+    "method of class Length"
+   ]
+  },
+  {
+   "object": "_format_error",
+   "object_keywords": [
+    "_format_error",
+    "Length._format_error",
+    "src/marshmallow/validate.py",
+    "validate",
+    "Length",
+    "value",
+    "message",
+    "value",
+    "message"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Length._format_error in src/marshmallow/validate.py",
+    "args: (self, value, message)",
+    "method of class Length"
+   ]
+  },
+  {
+   "object": "__call__",
+   "object_keywords": [
+    "__call__",
+    "Length.__call__",
+    "src/marshmallow/validate.py",
+    "validate",
+    "Length",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Length.__call__ in src/marshmallow/validate.py",
+    "args: (self, value)",
+    "method of class Length"
+   ]
+  },
+  {
+   "object": "Equal",
+   "object_keywords": [
+    "Equal",
+    "Equal",
+    "src/marshmallow/validate.py",
+    "validate",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class Equal in src/marshmallow/validate.py",
+    "summary: Validator which succeeds if the ``value`` passed to it is equal to ``comparable``.",
+    "summary: :param comparable:"
+   ]
+  },
+  {
+   "object": "__init__",
+   "object_keywords": [
+    "__init__",
+    "Equal.__init__",
+    "src/marshmallow/validate.py",
+    "validate",
+    "Equal",
+    "comparable",
+    "error",
+    "comparable",
+    "error"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Equal.__init__ in src/marshmallow/validate.py",
+    "args: (self, comparable, error)",
+    "method of class Equal"
+   ]
+  },
+  {
+   "object": "_repr_args",
+   "object_keywords": [
+    "_repr_args",
+    "Equal._repr_args",
+    "src/marshmallow/validate.py",
+    "validate",
+    "Equal"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Equal._repr_args in src/marshmallow/validate.py",
+    "args: (self)",
+    "method of class Equal"
+   ]
+  },
+  {
+   "object": "_format_error",
+   "object_keywords": [
+    "_format_error",
+    "Equal._format_error",
+    "src/marshmallow/validate.py",
+    "validate",
+    "Equal",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Equal._format_error in src/marshmallow/validate.py",
+    "args: (self, value)",
+    "method of class Equal"
+   ]
+  },
+  {
+   "object": "__call__",
+   "object_keywords": [
+    "__call__",
+    "Equal.__call__",
+    "src/marshmallow/validate.py",
+    "validate",
+    "Equal",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Equal.__call__ in src/marshmallow/validate.py",
+    "args: (self, value)",
+    "method of class Equal"
+   ]
+  },
+  {
+   "object": "Regexp",
+   "object_keywords": [
+    "Regexp",
+    "Regexp",
+    "src/marshmallow/validate.py",
+    "validate",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class Regexp in src/marshmallow/validate.py",
+    "summary: Validate ``value`` against the provided regex.",
+    "summary: :param regex:"
+   ]
+  },
+  {
+   "object": "__init__",
+   "object_keywords": [
+    "__init__",
+    "Regexp.__init__",
+    "src/marshmallow/validate.py",
+    "validate",
+    "Regexp",
+    "regex",
+    "flags",
+    "error",
+    "regex",
+    "flags",
+    "error"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Regexp.__init__ in src/marshmallow/validate.py",
+    "args: (self, regex, flags, error)",
+    "method of class Regexp"
+   ]
+  },
+  {
+   "object": "_repr_args",
+   "object_keywords": [
+    "_repr_args",
+    "Regexp._repr_args",
+    "src/marshmallow/validate.py",
+    "validate",
+    "Regexp"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Regexp._repr_args in src/marshmallow/validate.py",
+    "args: (self)",
+    "method of class Regexp"
+   ]
+  },
+  {
+   "object": "_format_error",
+   "object_keywords": [
+    "_format_error",
+    "Regexp._format_error",
+    "src/marshmallow/validate.py",
+    "validate",
+    "Regexp",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Regexp._format_error in src/marshmallow/validate.py",
+    "args: (self, value)",
+    "method of class Regexp"
+   ]
+  },
+  {
+   "object": "__call__",
+   "object_keywords": [
+    "__call__",
+    "Regexp.__call__",
+    "src/marshmallow/validate.py",
+    "validate",
+    "Regexp",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Regexp.__call__ in src/marshmallow/validate.py",
+    "args: (self, value)",
+    "method of class Regexp"
+   ]
+  },
+  {
+   "object": "Predicate",
+   "object_keywords": [
+    "Predicate",
+    "Predicate",
+    "src/marshmallow/validate.py",
+    "validate",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class Predicate in src/marshmallow/validate.py",
+    "summary: Call the specified ``method`` of the ``value`` object.",
+    "summary: The validator succeeds if the invoked method returns an object that evaluates to True in a Boolean context."
+   ]
+  },
+  {
+   "object": "__init__",
+   "object_keywords": [
+    "__init__",
+    "Predicate.__init__",
+    "src/marshmallow/validate.py",
+    "validate",
+    "Predicate",
+    "method",
+    "error",
+    "method",
+    "error"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Predicate.__init__ in src/marshmallow/validate.py",
+    "args: (self, method, error, **kwargs)",
+    "method of class Predicate"
+   ]
+  },
+  {
+   "object": "_repr_args",
+   "object_keywords": [
+    "_repr_args",
+    "Predicate._repr_args",
+    "src/marshmallow/validate.py",
+    "validate",
+    "Predicate"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Predicate._repr_args in src/marshmallow/validate.py",
+    "args: (self)",
+    "method of class Predicate"
+   ]
+  },
+  {
+   "object": "_format_error",
+   "object_keywords": [
+    "_format_error",
+    "Predicate._format_error",
+    "src/marshmallow/validate.py",
+    "validate",
+    "Predicate",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Predicate._format_error in src/marshmallow/validate.py",
+    "args: (self, value)",
+    "method of class Predicate"
+   ]
+  },
+  {
+   "object": "__call__",
+   "object_keywords": [
+    "__call__",
+    "Predicate.__call__",
+    "src/marshmallow/validate.py",
+    "validate",
+    "Predicate",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function Predicate.__call__ in src/marshmallow/validate.py",
+    "args: (self, value)",
+    "method of class Predicate"
+   ]
+  },
+  {
+   "object": "NoneOf",
+   "object_keywords": [
+    "NoneOf",
+    "NoneOf",
+    "src/marshmallow/validate.py",
+    "validate",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class NoneOf in src/marshmallow/validate.py",
+    "summary: Validator which fails if ``value`` is a member of ``iterable``.",
+    "summary: :param iterable iterable:"
+   ]
+  },
+  {
+   "object": "__init__",
+   "object_keywords": [
+    "__init__",
+    "NoneOf.__init__",
+    "src/marshmallow/validate.py",
+    "validate",
+    "NoneOf",
+    "iterable",
+    "error",
+    "iterable",
+    "error"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function NoneOf.__init__ in src/marshmallow/validate.py",
+    "args: (self, iterable, error)",
+    "method of class NoneOf"
+   ]
+  },
+  {
+   "object": "_repr_args",
+   "object_keywords": [
+    "_repr_args",
+    "NoneOf._repr_args",
+    "src/marshmallow/validate.py",
+    "validate",
+    "NoneOf"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function NoneOf._repr_args in src/marshmallow/validate.py",
+    "args: (self)",
+    "method of class NoneOf"
+   ]
+  },
+  {
+   "object": "_format_error",
+   "object_keywords": [
+    "_format_error",
+    "NoneOf._format_error",
+    "src/marshmallow/validate.py",
+    "validate",
+    "NoneOf",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function NoneOf._format_error in src/marshmallow/validate.py",
+    "args: (self, value)",
+    "method of class NoneOf"
+   ]
+  },
+  {
+   "object": "__call__",
+   "object_keywords": [
+    "__call__",
+    "NoneOf.__call__",
+    "src/marshmallow/validate.py",
+    "validate",
+    "NoneOf",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function NoneOf.__call__ in src/marshmallow/validate.py",
+    "args: (self, value)",
+    "method of class NoneOf"
+   ]
+  },
+  {
+   "object": "OneOf",
+   "object_keywords": [
+    "OneOf",
+    "OneOf",
+    "src/marshmallow/validate.py",
+    "validate",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class OneOf in src/marshmallow/validate.py",
+    "summary: Validator which succeeds if ``value`` is a member of ``choices``.",
+    "summary: :param iterable choices:"
+   ]
+  },
+  {
+   "object": "__init__",
+   "object_keywords": [
+    "__init__",
+    "OneOf.__init__",
+    "src/marshmallow/validate.py",
+    "validate",
+    "OneOf",
+    "choices",
+    "labels",
+    "error",
+    "choices",
+    "labels",
+    "error"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function OneOf.__init__ in src/marshmallow/validate.py",
+    "args: (self, choices, labels, error)",
+    "method of class OneOf"
+   ]
+  },
+  {
+   "object": "_repr_args",
+   "object_keywords": [
+    "_repr_args",
+    "OneOf._repr_args",
+    "src/marshmallow/validate.py",
+    "validate",
+    "OneOf"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function OneOf._repr_args in src/marshmallow/validate.py",
+    "args: (self)",
+    "method of class OneOf"
+   ]
+  },
+  {
+   "object": "_format_error",
+   "object_keywords": [
+    "_format_error",
+    "OneOf._format_error",
+    "src/marshmallow/validate.py",
+    "validate",
+    "OneOf",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function OneOf._format_error in src/marshmallow/validate.py",
+    "args: (self, value)",
+    "method of class OneOf"
+   ]
+  },
+  {
+   "object": "__call__",
+   "object_keywords": [
+    "__call__",
+    "OneOf.__call__",
+    "src/marshmallow/validate.py",
+    "validate",
+    "OneOf",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function OneOf.__call__ in src/marshmallow/validate.py",
+    "args: (self, value)",
+    "method of class OneOf"
+   ]
+  },
+  {
+   "object": "options",
+   "object_keywords": [
+    "options",
+    "OneOf.options",
+    "src/marshmallow/validate.py",
+    "validate",
+    "OneOf",
+    "valuegetter",
+    "valuegetter"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function OneOf.options in src/marshmallow/validate.py",
+    "args: (self, valuegetter)",
+    "doc: Return a generator over the (value, label) pairs, where value is a string associated with each choice.",
+    "doc: This convenience method is useful to populate, for instance, a form select field.",
+    "doc: :param valuegetter:",
+    "method of class OneOf"
+   ]
+  },
+  {
+   "object": "ContainsOnly",
+   "object_keywords": [
+    "ContainsOnly",
+    "ContainsOnly",
+    "src/marshmallow/validate.py",
+    "validate",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class ContainsOnly in src/marshmallow/validate.py",
+    "summary: Validator which succeeds if ``value`` is a sequence and each element in the sequence is also in the sequence p",
+    "summary: :param iterable choices:"
+   ]
+  },
+  {
+   "object": "_format_error",
+   "object_keywords": [
+    "_format_error",
+    "ContainsOnly._format_error",
+    "src/marshmallow/validate.py",
+    "validate",
+    "ContainsOnly",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function ContainsOnly._format_error in src/marshmallow/validate.py",
+    "args: (self, value)",
+    "method of class ContainsOnly"
+   ]
+  },
+  {
+   "object": "__call__",
+   "object_keywords": [
+    "__call__",
+    "ContainsOnly.__call__",
+    "src/marshmallow/validate.py",
+    "validate",
+    "ContainsOnly",
+    "value",
+    "value"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function ContainsOnly.__call__ in src/marshmallow/validate.py",
+    "args: (self, value)",
+    "method of class ContainsOnly"
+   ]
+  },
+  {
+   "object": "warnings",
+   "object_keywords": [
+    "warnings",
+    "warnings.py",
+    "src/marshmallow/warnings.py",
+    "src",
+    "warnings"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "module src/marshmallow/warnings.py"
+   ]
+  },
+  {
+   "object": "RemovedInMarshmallow3Warning",
+   "object_keywords": [
+    "RemovedInMarshmallow3Warning",
+    "RemovedInMarshmallow3Warning",
+    "src/marshmallow/warnings.py",
+    "warnings",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class RemovedInMarshmallow3Warning in src/marshmallow/warnings.py"
+   ]
+  },
+  {
+   "object": "ChangedInMarshmallow3Warning",
+   "object_keywords": [
+    "ChangedInMarshmallow3Warning",
+    "ChangedInMarshmallow3Warning",
+    "src/marshmallow/warnings.py",
+    "warnings",
+    ""
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update"
+   ],
+   "signposts": [
+    "class ChangedInMarshmallow3Warning in src/marshmallow/warnings.py"
+   ]
+  },
+  {
+   "object": "unused_and_removed_in_ma3",
+   "object_keywords": [
+    "unused_and_removed_in_ma3",
+    "unused_and_removed_in_ma3",
+    "src/marshmallow/warnings.py",
+    "warnings",
+    "f"
+   ],
+   "action": "edit",
+   "action_keywords": [
+    "edit",
+    "fix",
+    "change",
+    "add",
+    "update",
+    "modify",
+    "implement",
+    "repair",
+    "patch"
+   ],
+   "signposts": [
+    "function unused_and_removed_in_ma3 in src/marshmallow/warnings.py",
+    "args: (f)"
+   ]
+  }
+ ]
+}
