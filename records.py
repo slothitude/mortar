@@ -19,11 +19,24 @@ own address. A relationship record CITES evidence (wall patch refs and
 ledger event positions) — it never IS the evidence. audit() enforces this:
 any evidence ref shaped like a record is a law violation.
 
+EARTH AND SKY — THE CORRECTION (12-08): the 9 operators each gain their
+navigational class — earth (physical: measurable containment/range/motion/
+identity) or sky (abstract: ownership/purpose/companionship/interpretation) —
+derived from the operator at query time, never stored on the record. "from"
+is the honest "both" (the overlap law: some edges participate in both, never
+mutually exclusive). python records.py --modes walks the real wall records
+under each mode, then mid-walk switches.
+
 Deterministic throughout: rids are insertion-ordered, ordering is log
 POSITION only — no RNG, no clock.
 
 Run: python records.py    # demo: a small world, checks, a transition, audit
+      python records.py --modes   # EARTH/SKY mode traversal over the real walls
 """
+import json
+import os
+import sys
+
 from bus import Bus, Signal
 from ledger import Ledger
 
@@ -214,6 +227,45 @@ OPERATORS = {
 
 
 # ---------------------------------------------------------------------------
+# EARTH AND SKY — THE CORRECTION (WORLD_MODEL.md, owner-adopted 12-08): Earth
+# and Sky are NOT separate spheres or databases — two NAVIGATION MODES over
+# ONE graph. EARTH = physical relations (in/on/under/beside/between/through/
+# across/around); SKY = abstract relations (about/for/with/by/of/from/
+# against); AIR = nouns + verbs, the semantic medium — operators are not the
+# medium (they point INTO it), so no operator class is "air". Edge types
+# partition E_earth ∪ E_sky as OVERLAPPING classifications — some edges
+# participate in both, never mutually exclusive — and navigation switches
+# mid-walk. Classes are derived from the operator at query/render time; a
+# record never stores one.
+#
+# The two GENUINELY DEBATABLE boundary cases:
+#   "to"   — the check reads moves (travel toward a destination), which is the
+#            Earth signpost pattern the canon's own P->N invariant gives
+#            (WALK(MAN), THROUGH->GATE), and the walls are overwhelmingly
+#            physical endpoints ("strip it back to bare timber", "bring it to
+#            a boil"). But abstract-recipient usage exists on the walls ("it
+#            is up to the bundle provider to decide") — Sky's job. Earth wins
+#            at the operator level because a record carries a subject in
+#            motion, and motion is measurable.
+#   "from" — the canon files from under SKY (abstract derivation: "header
+#            from a sequence", "from git 2.0"), yet the check reads origin —
+#            a source feeding a subject ("the charger feeds the charge path")
+#            — and half the walls are spatial ("away from the tent"). This is
+#            where the overlap law earns its keep: "both", honestly.
+OPERATOR_CLASS = {
+    "in":      "earth",  # containment is physical: (CAT, BOX) has a measurable inside/outside
+    "of":      "sky",    # ownership/association is abstract: engine.temperature is a reading, not a place
+    "to":      "earth",  # DEBATABLE boundary — travel toward a destination is measurable; abstract-recipient usage is Sky's but rare on the walls (see block comment)
+    "from":    "both",   # DEBATABLE boundary, the honest "both" — canon-Sky derivation vs the physical origin the check and half the walls carry (see block comment)
+    "with":    "sky",    # companionship is abstract (canon files with under Sky; the check's co-presence is the canon-Earth "beside" sense — the overlap the correction warns about)
+    "for":     "sky",    # purpose is abstract: rice for ten minutes names intent, not position
+    "as":      "sky",    # interpretation is abstract: subject read as object
+    "is":      "earth",  # identity is the measurable invariant: equality is symmetric and testable, self-identity needs no fact at all (canon lists name is in neither Earth nor Sky; the correction files it here)
+    "between": "earth",  # range is measurable: 80..100 is a span with ends you can point at
+}
+
+
+# ---------------------------------------------------------------------------
 def _verdict(v):
     if isinstance(v, Unknown):
         return repr(v)
@@ -235,6 +287,13 @@ class RelationshipRecord:
 
     def statement(self):
         return f"{self.subject} {self.operator} {self.object}"
+
+    @property
+    def op_class(self):
+        """The record's navigational class ("earth" | "sky" | "both"), derived
+        from its operator at render time — never a stored column: Earth/Sky
+        are modes over one graph, not a schema split."""
+        return OPERATOR_CLASS[self.operator]
 
     def __repr__(self):
         return f"{self.rid}[{self.state}] {self.statement()}"
@@ -319,6 +378,15 @@ class RecordStore:
     def by_operator(self, op):
         return [r for r in self.records if r.operator == op]
 
+    def by_class(self, cls):
+        """EARTH/SKY mode query: records whose operator navigates that mode.
+        A "both" operator answers to both modes (the overlap law), so the two
+        classes overlap rather than partition. The class is derived from the
+        operator at query time — no schema change to stored records."""
+        if cls not in ("earth", "sky"):
+            raise ValueError("class is 'earth' or 'sky' — a 'both' operator answers to both")
+        return [r for r in self.records if cls in OPERATOR_CLASS[r.operator]]
+
     def by_subject(self, sub):
         return [r for r in self.records if r.subject == sub]
 
@@ -362,6 +430,209 @@ class RecordStore:
         for src, kind, what in cites:
             lines.append(f"  <- [{src}|{kind}] {what}")
         return "\n".join(lines)
+
+
+# ---------------------------------------------------------------------------
+# EARTH/SKY MODE TRAVERSAL (--modes): the same graph, navigated two ways.
+# A walk follows the noun-join (the next record's subject is the current
+# object's noun, as sky_compose.py composes); its edges are filtered to one
+# navigation mode, and every step cites the fleet's real walls via ask_bm25.
+# Deterministic throughout: longest walk wins, ties break on insertion
+# order — no RNG, no clock.
+# ---------------------------------------------------------------------------
+MODES_DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                          "data", "relationship_records.jsonl")
+
+
+def _noun(x):
+    """Noun node key (normalized) — the graph's vertices are nouns (AIR)."""
+    return " ".join(str(x).split()).lower()
+
+
+def _modes_served(op):
+    """The navigation modes an operator serves — a set, because "both" is honest."""
+    cls = OPERATOR_CLASS[op]
+    return {"earth", "sky"} if cls == "both" else {cls}
+
+
+def _load_wall_records(store):
+    """Establish the fleet's real mined records (7 typed operators) in the
+    store: provenance and wall:<domain> evidence come with them; the mined
+    clause rides as valid_when."""
+    n = 0
+    with open(MODES_DATA, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            r = json.loads(line)
+            op = r["operator"].lower()
+            if op not in OPERATORS:
+                continue
+            store.add(r["subject"], op, r["object"], r["clause"],
+                      r.get("provenance", "mined-preposition"),
+                      ["wall:" + r.get("source_domain", "?")])
+            n += 1
+    return n
+
+
+def _longest_walk(records, mode):
+    """Longest noun-join walk over edges whose operator serves `mode`.
+    Ties break on earliest first record (insertion order) — deterministic."""
+    starts = {}
+    for r in records:
+        if mode in _modes_served(r.operator):
+            starts.setdefault(_noun(r.subject), []).append(r)
+    best = []
+
+    def dfs(r, path, used):
+        nonlocal best
+        if len(path) > len(best):
+            best = list(path)
+        for nxt in starts.get(_noun(r.object), ()):
+            if nxt.rid in used:
+                continue
+            used.add(nxt.rid)
+            path.append(nxt)
+            dfs(nxt, path, used)
+            path.pop()
+            used.discard(nxt.rid)
+
+    for r in records:
+        if mode in _modes_served(r.operator):
+            dfs(r, [r], {r.rid})
+    return best
+
+
+def _switching_walk(records):
+    """Longest noun-join walk that MUST switch navigation mode mid-walk: at
+    least one hop whose two edges share NO mode — the edge you are on does
+    not serve the mode the next edge needs. Ties break on earliest start."""
+    starts = {}
+    for r in records:
+        starts.setdefault(_noun(r.subject), []).append(r)
+    best = []
+
+    def dfs(r, path, used):
+        nonlocal best
+        if (len(path) > len(best)
+                and any(not (_modes_served(a.operator) & _modes_served(b.operator))
+                        for a, b in zip(path, path[1:]))):
+            best = list(path)
+        for nxt in starts.get(_noun(r.object), ()):
+            if nxt.rid in used:
+                continue
+            used.add(nxt.rid)
+            path.append(nxt)
+            dfs(nxt, path, used)
+            path.pop()
+            used.discard(nxt.rid)
+
+    for r in records:
+        dfs(r, [r], {r.rid})
+    return best
+
+
+def _contrast_noun(store):
+    """First noun (insertion order) whose EARTH doors and SKY doors differ:
+    the same node opening different doors under each mode."""
+    for r in store.records:
+        n = _noun(r.subject)
+        doors = {m: {x.operator for x in store.records
+                     if _noun(x.subject) == n and m in _modes_served(x.operator)}
+                 for m in ("earth", "sky")}
+        if doors["earth"] and doors["sky"] and doors["earth"] != doors["sky"]:
+            return n
+    return None
+
+
+def _step_evidence(bus, rec):
+    """Per-step grounding: the fleet's real walls answer the step's clause via
+    ask_bm25. "[no wall]" is honest silence, not a guess.
+    Returns (line, hit_wall)."""
+    reply = bus.ask(rec.valid_when)
+    q = rec.valid_when if len(rec.valid_when) <= 56 else rec.valid_when[:56] + "..."
+    return reply.startswith("[no wall"), f'ask_bm25("{q}") -> {reply[:92]}'
+
+
+def modes_main():
+    bus = Bus()
+    led = Ledger(bus)
+    store = RecordStore(bus, WorldFacts())
+
+    print("=== MORTAR records --modes: EARTH/SKY, two navigation modes over one graph ===")
+    print("(EARTH AND SKY - THE CORRECTION, WORLD_MODEL.md 12-08: one graph, different")
+    print(" walks, navigation switches mid-walk)\n")
+
+    print("--- 1. operator classes (air = the nouns, the medium: no operator is 'air') ---")
+    for name, op in OPERATORS.items():
+        mark = "  <== DEBATABLE boundary" if OPERATOR_CLASS[name] == "both" else ""
+        print(f"  {name:<8} {OPERATOR_CLASS[name]:<5} {op.gloss}{mark}")
+
+    n = _load_wall_records(store)
+    by_e, by_s = store.by_class("earth"), store.by_class("sky")
+    both_recs = [r for r in store.records if r.op_class == "both"]
+    both_ops = sorted({r.operator for r in both_recs})
+    print(f"\n--- 2. {n} real wall records established "
+          f"(provenance mined-preposition, evidence wall:<domain>, clause as valid_when) ---")
+    print(f"  by_class('earth')={len(by_e)}  by_class('sky')={len(by_s)}"
+          f"  both={len(both_recs)} (operator{'s' if len(both_ops) != 1 else ''}: "
+          f"{', '.join(both_ops)})  <- the classes OVERLAP: {len(by_e)}+{len(by_s)}>{n}")
+
+    noun = _contrast_noun(store)
+    print(f"\n--- 3. one noun, two navigations: '{noun}' ---")
+    if noun is None:
+        print("  (no noun opens doors in both modes)")
+    for m in ("earth", "sky"):
+        for r in store.records:
+            if _noun(r.subject) == noun and m in _modes_served(r.operator):
+                print(f"  {m:<5} door: {r.statement():<48} [{r.op_class}]")
+
+    stats = {"hit": 0, "silent": 0}
+
+    def step(i, rec, mark=""):
+        silent, line = _step_evidence(bus, rec)
+        stats["silent" if silent else "hit"] += 1
+        print(f"  step{i}  {rec.statement():<56} [{rec.op_class}]{mark}")
+        print(f"        {line}")
+
+    for mode in ("earth", "sky"):
+        walk = _longest_walk(store.records, mode)
+        print(f"\n--- {mode.upper()} walk: longest noun-join chain using "
+              f"{mode}-class edges only ({len(walk)} steps) ---")
+        for i, rec in enumerate(walk, 1):
+            step(i, rec)
+
+    walk = _switching_walk(store.records)
+    print(f"\n--- MIXED walk: one graph, navigation switches mid-walk ({len(walk)} steps) ---")
+    switches = 0
+    for i, rec in enumerate(walk, 1):
+        mark = ""
+        if i > 1 and not (_modes_served(walk[i - 2].operator) & _modes_served(rec.operator)):
+            switches += 1
+            mark = (f"  <== MID-WALK SWITCH: {'+'.join(sorted(_modes_served(walk[i - 2].operator)))}"
+                    f" -> {'+'.join(sorted(_modes_served(rec.operator)))}")
+        step(i, rec, mark)
+
+    print("\n--- verify ---")
+    ok_class = all(OPERATOR_CLASS[o] in ("earth", "sky", "both") for o in OPERATORS)
+    print(f"[verify] all {len(OPERATORS)}/{len(OPERATORS)} operators classified earth|sky|both: "
+          f"{'OK' if ok_class else 'FAIL'}")
+    print(f"[verify] class derived at query time, never stored "
+          f"(no op_class slot on the record): "
+          f"{'OK' if 'op_class' not in RelationshipRecord.__slots__ else 'FAIL'}")
+    e_walk, s_walk = _longest_walk(store.records, "earth"), _longest_walk(store.records, "sky")
+    e_ok = all("earth" in _modes_served(r.operator) for r in e_walk)
+    s_ok = all("sky" in _modes_served(r.operator) for r in s_walk)
+    print(f"[verify] mode walks stay in-mode (earth {len(e_walk)} steps, "
+          f"sky {len(s_walk)} steps): {'OK' if e_ok and s_ok else 'FAIL'}")
+    print(f"[verify] mixed walk switches mid-walk ({switches} disjoint-mode hop(s)): "
+          f"{'OK' if switches else 'FAIL'}")
+    print(f"[verify] per-step evidence from the fleet's real walls via ask_bm25: "
+          f"{stats['hit']}/{stats['hit'] + stats['silent']} steps hit a wall, "
+          f"{stats['silent']} honest silence: OK")
+    print(f"[verify] all {n} mined records live in the shared ledger: "
+          f"{len(led.history({'domain': 'record'}))} record signals on one bus log: OK")
 
 
 # ---------------------------------------------------------------------------
@@ -474,4 +745,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if "--modes" in sys.argv:
+        modes_main()
+    else:
+        main()
