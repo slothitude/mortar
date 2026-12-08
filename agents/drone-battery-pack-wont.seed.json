@@ -1,0 +1,107 @@
+{
+ "domain": "drone-battery-pack-wont",
+ "taught_by": "qwen4",
+ "taught_from": "my drone battery pack wont charge",
+ "patches": [
+  {
+   "object": "drone battery pack",
+   "object_keywords": [
+    "lithium polymer",
+    "cell voltage",
+    "protection circuit"
+   ],
+   "action": "check cell voltage and attempt a recovery charge",
+   "action_keywords": [
+    "voltage",
+    "recovery",
+    "low charge"
+   ],
+   "signposts": [
+    "cells below 3.0v often trigger a protection lock",
+    "some smart chargers include a recovery mode",
+    "never force-charge a swollen or damaged pack"
+   ],
+   "taught_by": "qwen4"
+  },
+  {
+   "object": "battery temperature",
+   "object_keywords": [
+    "cold weather",
+    "storage",
+    "charging limit"
+   ],
+   "action": "warm or cool the battery to the safe charging range",
+   "action_keywords": [
+    "temperature",
+    "warm",
+    "room temp"
+   ],
+   "signposts": [
+    "lipo packs typically refuse charge below 50f",
+    "charging above 113f risks permanent damage",
+    "let the battery acclimate before plugging in"
+   ],
+   "taught_by": "qwen4"
+  },
+  {
+   "object": "charger",
+   "object_keywords": [
+    "output voltage",
+    "amperage",
+    "balance port"
+   ],
+   "action": "verify the charger matches the battery specifications",
+   "action_keywords": [
+    "voltage",
+    "connector",
+    "balance lead"
+   ],
+   "signposts": [
+    "wrong voltage can prevent charging or cause damage",
+    "the balance lead must be fully seated",
+    "test charger output with a multimeter"
+   ],
+   "taught_by": "qwen4"
+  },
+  {
+   "object": "battery terminals",
+   "object_keywords": [
+    "contacts",
+    "corrosion",
+    "swelling"
+   ],
+   "action": "inspect and clean contacts, check for physical swelling",
+   "action_keywords": [
+    "clean",
+    "corrosion",
+    "swollen"
+   ],
+   "signposts": [
+    "dirty or corroded contacts block current flow",
+    "swollen packs must be retired and disposed of safely",
+    "isopropyl alcohol can clean contacts"
+   ],
+   "taught_by": "qwen4"
+  },
+  {
+   "object": "battery management system",
+   "object_keywords": [
+    "protection",
+    "reset",
+    "fault code"
+   ],
+   "action": "reset or reconnect the battery to clear a fault state",
+   "action_keywords": [
+    "reset",
+    "reconnect",
+    "fault"
+   ],
+   "signposts": [
+    "some packs require a manual reset after a protection trip",
+    "fault codes on the charger indicate specific failures",
+    "consult the manufacturer documentation for reset steps"
+   ],
+   "taught_by": "qwen4"
+  }
+ ]
+}
