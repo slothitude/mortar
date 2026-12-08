@@ -181,6 +181,27 @@ Language is the interface that navigates these four. Nothing more.
    because we know one exists." Consequence: organ birth/merge/retire
    re-evaluates as evidence accumulates (appetite's trigger design,
    applied inside nodes); the organ count is never permanent.
+   **UNSUPERVISED ACTION DISCOVERY** (owner experiment, 12-08): 1,600
+   observations of interacting entities (position/velocity/energy),
+   NO action names given. The learner discovered 8 recurring patterns
+   from 4 hidden processes: transfer and stop near-perfectly separated,
+   approach split into directional subtypes, orbit partially recovered.
+   ARI 0.657 · distance-trend 77.2% · prediction RMSE 0.122 vs
+   baseline 1.928 (16x better than constant-transition). THE
+   ARCHITECTURAL QUESTION IT RAISES: are 8 discovered clusters 8 verbs,
+   or 4 verbs with directional parameter compartments? ANSWER PER THE
+   DYNAMIC ORGAN LAW: model selection decides — 8 clusters merge into
+   4 verbs when 4-verb-with-parameters predicts equally at lower
+   complexity; the split/merge is discovered from evidence, never
+   assumed from English.
+   **THE TEMPORAL EXPERIMENT** (next, owner-specified): continuous
+   sequences, not isolated before/after pairs. Discover: which
+   entities persist through time, which compartments change, which
+   transformations recur, which relationships explain them, which new
+   outcomes are predictable, when evidence is insufficient. NEVER
+   force the learner toward the verbs English happens to use. The
+   Ledger's trajectory logging + the sensor stream are the substrate;
+   entity-persistence tracking is the new organ.
    **SKY VERDICT — DIRECTED RELATION ALGEBRA** (owner experiment,
    12-08, provisional): modelled as binary relations between nouns
    (directed sets, not coordinates). Closure PASS · associativity PASS
