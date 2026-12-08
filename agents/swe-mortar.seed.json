@@ -1,0 +1,1576 @@
+{
+ "domain": "swe-mortar",
+ "patches": [
+  {
+   "object": "appetite",
+   "object_keywords": [
+    "appetite",
+    "order",
+    "orders"
+   ],
+   "action": "apply",
+   "action_keywords": [
+    "apply"
+   ],
+   "signposts": [
+    "apply the thresholds in priority order",
+    "append the work orders to the jsonl ledger (pass path=none to compute without writing)",
+    "returns the orders in emission order"
+   ]
+  },
+  {
+   "object": "appetite",
+   "object_keywords": [
+    "appetite",
+    "ledger"
+   ],
+   "action": "record",
+   "action_keywords": [
+    "record"
+   ],
+   "signposts": [
+    "feeds record (refusals, ledger signals, thin traversals, miner offers)",
+    "emit() applies the thresholds in priority order and appends work orders to the jsonl ledger",
+    "confirmed events drain out of the pending pool — a built candidate is never re-emitted",
+    "a new corpus means walls are offerable",
+    "informational only — records the status entry and returns the status line",
+    "emit() never turns it into a work order",
+    "the miner offers boxes, the refusals and traversals must still ask"
+   ]
+  },
+  {
+   "object": "appetite",
+   "object_keywords": [
+    "appetite",
+    "wall",
+    "thin",
+    "every"
+   ],
+   "action": "return",
+   "action_keywords": [
+    "return",
+    "returns"
+   ],
+   "signposts": [
+    "every node on the chosen path is resolved the wall-less way (_node_state)",
+    "thin when its wall pair is missing from every agent's pairs (completely wall-less — confirms on one hit, like a ledger event) or when the pair is held but the",
+    "retrieval reply refuses (near-miss hole — same 3-hit window as refusals)",
+    "returns (thin nodes, path label)",
+    "a feed with no thin node never enters the window",
+    "pressure only accumulates where a traversal actually rubbed against a gap"
+   ]
+  },
+  {
+   "object": "appetite",
+   "object_keywords": [
+    "appetite",
+    "work",
+    "order",
+    "triggers",
+    "traversal"
+   ],
+   "action": "trigger",
+   "action_keywords": [
+    "trigger",
+    "triggers"
+   ],
+   "signposts": [
+    "the appetite trigger daemon green",
+    "refusal clusters (drone x5 -> work order), ledger events on wall-less",
+    "objects (ladder inspected -> work order), under-threshold noted not built",
+    "deterministic, sha256-identical triggers 3-4 (traversal pressure, miner",
+    "opportunity) declared as lanes",
+    "appetite triggers 3-4",
+    "traversal pressure + miner opportunity",
+    "path nodes resolved (missing = 1-hit, near-miss = 3-hit",
+    "window) real solar path honest-zero (all nodes complete) feed_miner",
+    "an offer is not a demand"
+   ]
+  },
+  {
+   "object": "audit",
+   "object_keywords": [
+    "audit",
+    "ledger",
+    "cognitive",
+    "system"
+   ],
+   "action": "log",
+   "action_keywords": [
+    "log"
+   ],
+   "signposts": [
+    "mortar audit — the cognitive ledger m6 v0",
+    "the system's own reasoning, recorded",
+    "walls remember what is known",
+    "the ledger remembers what happened",
+    "this file adds the review recommendation the owner adopted",
+    "the ledger also records the system's cognitive operations — question asked, walls probed, gates fired or refused, conclusion reached, what remains unknown"
+   ]
+  },
+  {
+   "object": "bench",
+   "object_keywords": [
+    "bench",
+    "fleet",
+    "case",
+    "fixed",
+    "every"
+   ],
+   "action": "route",
+   "action_keywords": [
+    "route"
+   ],
+   "signposts": [
+    "mortar gold-case bench — the fixed gate for every future engine change",
+    "no external case files deterministic",
+    "fixed case order, no randomness, one fleet build",
+    "cases run through the retrieval lane fleet.ask_bm25",
+    "the keyword lane ( fleet.ask ) is excluded from gating — as of 12-08 it is known-buggy by fleet governance (plan.md m1+)",
+    "pylib's turtle t navigator object carries the single-letter keyword t, which substring-matches nearly every ask, so"
+   ]
+  },
+  {
+   "object": "bench collision",
+   "object_keywords": [
+    "bench",
+    "collision",
+    "noun",
+    "anchor"
+   ],
+   "action": "run",
+   "action_keywords": [
+    "run",
+    "runs"
+   ],
+   "signposts": [
+    "noun-collision bench for the v5 object-anchor gate (mortar, 12-08)",
+    "every collision noun gets two ask classes",
+    "everyday — realistic household sense (\"the watch strap is worn\") library — true pylib sense (\"how do i thread a function in python\")",
+    "each ask runs through fleet.ask_bm25 (bm25 + coverage gate + v5 object-anchor) and is classified",
+    "run python bench_collision.py"
+   ]
+  },
+  {
+   "object": "bus",
+   "object_keywords": [
+    "bus"
+   ],
+   "action": "signal",
+   "action_keywords": [
+    "signal",
+    "signals"
+   ],
+   "signposts": [
+    "mortar signal layer — m5 v0",
+    "godot semantics on the wall engine",
+    "signal = typed event from a turn",
+    "connect = agents/rules subscribe to emitter patterns (cross-domain reflexes)",
+    "step n+1 awaits signal n",
+    "chains sharing no signals run concurrently — the bus is the only sync point, and per-agent walls already isolate state"
+   ]
+  },
+  {
+   "object": "c miner",
+   "object_keywords": [
+    "c",
+    "miner",
+    "corpus",
+    "pages",
+    "mortar"
+   ],
+   "action": "mine",
+   "action_keywords": [
+    "mine",
+    "miner"
+   ],
+   "signposts": [
+    "mortar third-corpus miner — the c standard library as a mortar-agent",
+    "corpus + transport choice (documented per the brief)",
+    "the corpus lives on lappy (192.168.0.33, ubuntu)",
+    "/usr/share/man/man3/*.gz, ~2600 pages",
+    "roff markup (.sh/.b/.i/ b/ p/.tp/.pp and escapes) into clean sections",
+    "50 pages per ssh call, hard bound of 600 pages"
+   ]
+  },
+  {
+   "object": "calibration",
+   "object_keywords": [
+    "calibration",
+    "scenarios",
+    "self"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "tier-2 bank 30 scenarios, brier 0.0 (self-consistent)",
+    "battery/circuits/solar mechanism coverage, deterministic p in {0,1}",
+    "fail-closed on unknown chain links",
+    "honest caveat scenarios authored by",
+    "the same process as the evaluator - 0.0 is self-consistency, not external"
+   ]
+  },
+  {
+   "object": "calibration",
+   "object_keywords": [
+    "calibration",
+    "evaluator",
+    "facts"
+   ],
+   "action": "write",
+   "action_keywords": [
+    "write",
+    "writes"
+   ],
+   "signposts": [
+    "scenario builder writes data/calibration_scenarios.jsonl from compact dicts in code",
+    "the evaluator resolves each chain link's validity conditions against the facts (numbers from facts, draws vs ratings, sun vs no-sun) -> predicted p in {0,1} -> brier score vs expected deterministic",
+    "disagreements (evaluator vs the seed-signpost truth) are printed as the valuable failures"
+   ]
+  },
+  {
+   "object": "carry governor",
+   "object_keywords": [
+    "carry",
+    "governor",
+    "wall",
+    "git",
+    "never"
+   ],
+   "action": "route",
+   "action_keywords": [
+    "route",
+    "routing"
+   ],
+   "signposts": [
+    "carry-anchor routing over the 12-agent fleet plus the quarantined wall",
+    "the carried object is trusted session state, never re-derived from wall keywords, so git's generic keyword bags cannot steal it",
+    "git is never a bystander wall here",
+    "the only lane into the git wall is being its carry"
+   ]
+  },
+  {
+   "object": "client",
+   "object_keywords": [
+    "client",
+    "python",
+    "ask",
+    "wall"
+   ],
+   "action": "import",
+   "action_keywords": [
+    "import"
+   ],
+   "signposts": [
+    "mortar client — ask the phrase-wall fleet over http",
+    "from client import ask out = ask(\"encode bytes to base64\") # {\"domain\" \"pylib\", \"reply\"",
+    "python client.py \"encode bytes to base64\" python client.py --stitch \"encode bytes to base64\" python client.py --agents python client.py --host 127.0.0.1 --lane keyword \"question\"",
+    "a reply starting \"[no wall\" (domain is none) means no wall answered",
+    "that is a valid answer (\"unanswered\"), never an error"
+   ]
+  },
+  {
+   "object": "client",
+   "object_keywords": [
+    "client",
+    "ask",
+    "wall"
+   ],
+   "action": "return",
+   "action_keywords": [
+    "return",
+    "returns"
+   ],
+   "signposts": [
+    "ask the fleet one question",
+    "returns serve.py's parsed json dict",
+    "float|none} domain is none when no wall answered (reply starts with \"[no wall\")",
+    "raises mortarerror (a runtimeerror) if the lane is down or errors"
+   ]
+  },
+  {
+   "object": "cognitive ledger",
+   "object_keywords": [
+    "cognitive",
+    "ledger",
+    "identity",
+    "position",
+    "entry",
+    "entries"
+   ],
+   "action": "log",
+   "action_keywords": [
+    "log"
+   ],
+   "signposts": [
+    "log position of an entry (identity) — its place in the history",
+    "ledger._pos would fall back to pattern-matching for non-signal entries (first entry with the same domain/obj/act), which would misplace audit entries that share a candidate's identity",
+    "identity scan here is the honest position"
+   ]
+  },
+  {
+   "object": "compose",
+   "object_keywords": [
+    "compose",
+    "measured"
+   ],
+   "action": "measure",
+   "action_keywords": [
+    "measure",
+    "measured"
+   ],
+   "signposts": [
+    "compositional answerer v0",
+    "honest insufficiency measured",
+    "target question verdict",
+    "insufficient (1 wall reached, battery 0.20 cov",
+    "circuits 0.10 - lexical boundary of bm25 composition measured precisely)"
+   ]
+  },
+  {
+   "object": "compose",
+   "object_keywords": [
+    "compose",
+    "wall",
+    "solar",
+    "battery"
+   ],
+   "action": "route",
+   "action_keywords": [
+    "route",
+    "routing"
+   ],
+   "signposts": [
+    "the compositional answerer v0 (honest, retrieval-only)",
+    "some questions need more than one wall",
+    "\"why does my solar battery stop charging when i connect another appliance?\" lives across solar (appliance priority), circuits (parallel share) and battery (charge current)",
+    "the routing lane fleet.ask_bm25 returns one patch from one wall — the composition gap",
+    "compose() assembles evidence from every wall that honestly clears a bar",
+    "v0 rules (no fake reasoning, no generation beyond the shared stitcher)"
+   ]
+  },
+  {
+   "object": "coverage",
+   "object_keywords": [
+    "coverage",
+    "rank",
+    "wall",
+    "raw",
+    "term"
+   ],
+   "action": "signal",
+   "action_keywords": [
+    "signal"
+   ],
+   "signposts": [
+    "mortar coverage experiment — can term coverage fix rank saturation",
+    "today's gate is the raw bm25 floor (-3.0)",
+    "on the 20k-patch scale wall rank saturates",
+    "out-of-wall asks score better than in-wall and the floor caught 0/400",
+    "term coverage (fraction of the query's content words present in the top-hit doc) separates real lookups from near-wall lookups better than raw rank",
+    "raw bm25 rank stays the ranking signal"
+   ]
+  },
+  {
+   "object": "edge miner",
+   "object_keywords": [
+    "edge",
+    "miner",
+    "teacher",
+    "wall"
+   ],
+   "action": "join",
+   "action_keywords": [
+    "join",
+    "joined"
+   ],
+   "signposts": [
+    "appetite live-wired, tense router, edge miner, teacher's first wall",
+    "200 edges mined, 4/14 hand pairs rediscovered (27% in-world)",
+    "teacher's first taught wall joined (drone battery, provenance qwen4)"
+   ]
+  },
+  {
+   "object": "edge miner",
+   "object_keywords": [
+    "edge",
+    "miner",
+    "relationships",
+    "signposts"
+   ],
+   "action": "mine",
+   "action_keywords": [
+    "mine",
+    "miner"
+   ],
+   "signposts": [
+    "mortar edge miner — auto-mine relationships from the walls own signposts",
+    "relationships.py's 15 edges were hand-authored over one world (battery / circuits / solar)",
+    "this miner asks whether the wall text alone already carries the graph",
+    "every seed's signposts are scanned for causal verbs, and every clause that names two distinct wall objects proposes an edge",
+    "(src -> dst, verb as relation, clause as condition)",
+    "cross-patch mentions without a causal verb fall back to weaker \"relates\" edges"
+   ]
+  },
+  {
+   "object": "fleet",
+   "object_keywords": [
+    "fleet",
+    "coverage"
+   ],
+   "action": "kill",
+   "action_keywords": [
+    "kill",
+    "kills"
+   ],
+   "signposts": [
+    "bm25 ranks, coverage gates per agent, then the v5 object-anchor",
+    "a candidate is only trusted if a query content word anchors its object region",
+    "kills cross-domain lookups whose rank and coverage pass but whose object the ask never mentions (the constants-",
+    "proof mower hallucination — gate_prototype.py v5, bench 100%)"
+   ]
+  },
+  {
+   "object": "gate prototype",
+   "object_keywords": [
+    "gate",
+    "prototype",
+    "mortar",
+    "structural"
+   ],
+   "action": "accept",
+   "action_keywords": [
+    "accept"
+   ],
+   "signposts": [
+    "structural-gate prototype for mortar (read-only experiment, 12-08)",
+    "the 15-config constants sweep proved no threshold closes the mower hallucination (\"the mower will not start\" -> gate-passing candidates across git/pylib)",
+    "can a structural gate close it without paying recall",
+    "mortar.py / bench.py imported read-only",
+    "one fleet build via bench.load_fleet()",
+    "because mortar.bm25_search returns top-1 only, this file has its own candidate gatherer"
+   ]
+  },
+  {
+   "object": "godot miner",
+   "object_keywords": [
+    "godot",
+    "miner"
+   ],
+   "action": "build",
+   "action_keywords": [
+    "build"
+   ],
+   "signposts": [
+    "mortar second-corpus miner — real git docs text -> seed json (wall #2)",
+    "godot hunt first (c:/godot, c:/users/aaron/godot)",
+    "the shipped .html twins are the",
+    "same content and are skipped so nothing is mined twice)",
+    "pattern is miner.py's, adapted to asciidoc (no ast)",
+    "python godot_miner.py # mine (bound"
+   ]
+  },
+  {
+   "object": "governance",
+   "object_keywords": [
+    "governance",
+    "wall",
+    "carry",
+    "git",
+    "sharpen"
+   ],
+   "action": "quarantine",
+   "action_keywords": [
+    "quarantine",
+    "quarantined"
+   ],
+   "signposts": [
+    "carry-anchor governance prototype — can the quarantined git wall rejoin",
+    "bare-action asks (\"sharpen it\", carried object = knife) route fine while only the toy walls are loaded, but a big wall out-ranks them",
+    "two mechanisms, both measured live",
+    "the react loop re-derives its carry every turn by scanning every loaded wall's object_keywords (react.mentioned_object)",
+    "a fish-tank carry dies to [no wall]",
+    "\"sharpen it\" hallucinates a git dircache patch at rank -16.18.) 2"
+   ]
+  },
+  {
+   "object": "governance",
+   "object_keywords": [
+    "governance",
+    "carry",
+    "probe",
+    "rank"
+   ],
+   "action": "return",
+   "action_keywords": [
+    "return",
+    "returns"
+   ],
+   "signposts": [
+    "bm25 top-1 + v5 object anchor + coverage gate",
+    "the rank-floor hybrid branch is allowed only on small walls (see big_wall_patch_cap)",
+    "returns the (object, action, rank, cov) tuple or none"
+   ]
+  },
+  {
+   "object": "governance",
+   "object_keywords": [
+    "governance",
+    "language"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "the glue of the english language",
+    "wave 5-6 cognitive ledger, carry-anchor governance, language walls, compositional baseline"
+   ]
+  },
+  {
+   "object": "intervention",
+   "object_keywords": [
+    "intervention",
+    "gen",
+    "world",
+    "gen_world"
+   ],
+   "action": "occur",
+   "action_keywords": [
+    "occur",
+    "occurs"
+   ],
+   "signposts": [
+    "interventional twin of neurion.gen_world",
+    "same world, same truth values (imported from gen_world's own return), one addition",
+    "every step begins with do_event forced — the button is pressed, a occurs with probability 1",
+    "do_event's own downstream mechanism fires as usual (a forced valve still raises pressure 90% of",
+    "everything else — the supervisor confounder, the decoy pair, the random tail — runs at exactly its natural rates"
+   ]
+  },
+  {
+   "object": "intervention",
+   "object_keywords": [
+    "intervention",
+    "target"
+   ],
+   "action": "raise",
+   "action_keywords": [
+    "raise",
+    "raises"
+   ],
+   "signposts": [
+    "the do-operator causation earned, not assumed",
+    "p(target|do(a)) - p(target natural)",
+    "decoy bell->gull collapses to +0.024",
+    "(weight 0.260 -> 0.024, truth 0.00)",
+    "true cause valve->pressure raises to",
+    "the observational tier (neurion.py) scores the decoy pair bell -> gull at w ~= 0.26",
+    "bell and gull co-fire in random order, so p(gull | bell-adjacent) beats gull's base rate and the plastic sheath lifts",
+    "only a do-operator separates causation from",
+    "force a to happen — do(a) — independent of the world's natural causes, and ask whether b's distribution shifts",
+    "the rest of the world — its confounders, its other mechanisms — runs exactly as before"
+   ]
+  },
+  {
+   "object": "intervention",
+   "object_keywords": [
+    "intervention",
+    "intervene",
+    "world",
+    "stream"
+   ],
+   "action": "run",
+   "action_keywords": [
+    "run"
+   ],
+   "signposts": [
+    "run the do-operator on a world and return one intervention entry",
+    "callable (rng, n) -> (stream, truth), like neurion.gen_world — the observational world",
+    "callable (rng, n, do_event) -> (stream, truth), the interventional twin (gen_world_intervention for this world)",
+    "a plain stream generator cannot be do-ified from outside, so it is required (or supplied as a do_variant attribute)",
+    "the interventional pass uses it, the natural-world pass uses the fixed seed_obs (one canonical observational world",
+    "its first n_do events are a prefix of the seed-7 stream the demo learns on)"
+   ]
+  },
+  {
+   "object": "interventional neurion",
+   "object_keywords": [
+    "interventional",
+    "neurion",
+    "sheath",
+    "intervention",
+    "observe"
+   ],
+   "action": "update",
+   "action_keywords": [
+    "update"
+   ],
+   "signposts": [
+    "neurion whose plastic sheath prefers intervention over observation",
+    "same exact core (observe/stats) and same bounded sheath update as the parent one change",
+    "_target() aims at the ate from interventional evidence when it exists for the pair (a, b)",
+    "pairs without evidence keep the parent's observational lift — the tier is additive, not a",
+    "the observational ledger (occ/trans, fed only by observe()) is never touched by interventions",
+    "they live in self.interventions and are logged as typed intervention entries in self.entry_log"
+   ]
+  },
+  {
+   "object": "java miner",
+   "object_keywords": [
+    "java",
+    "miner",
+    "block",
+    "prose"
+   ],
+   "action": "drop",
+   "action_keywords": [
+    "drop",
+    "dropped"
+   ],
+   "signposts": [
+    "a javadoc block -> prose text",
+    "head prose plus the prose of every kept tag section",
+    "@param/@throws lose their name/type token, @-tags themselves are always dropped (mining contract)"
+   ]
+  },
+  {
+   "object": "java miner",
+   "object_keywords": [
+    "java",
+    "miner",
+    "jdk",
+    "src",
+    "corpus"
+   ],
+   "action": "mine",
+   "action_keywords": [
+    "mine",
+    "miner",
+    "mines"
+   ],
+   "signposts": [
+    "mortar corpus miner — the jdk's own javadoc -> java seed json (m3 wall growth)",
+    "corpus is the local jdk source zip (src.zip shipped inside every jdk install)",
+    "c:/program files/java/jdk-25.0.2/lib/src.zip",
+    "nothing is downloaded — if no src.zip exists on this box the miner stops and says so honestly",
+    "<= 1200 .java files, java.base priority lanes first — java/lang (string...), java/util, java/io, java/nio/file, java/text, java/math, java/time",
+    "module-info / package-info skipped), mines the javadoc blocks (/"
+   ]
+  },
+  {
+   "object": "ledger",
+   "object_keywords": [
+    "ledger",
+    "chain",
+    "sequence"
+   ],
+   "action": "return",
+   "action_keywords": [
+    "return",
+    "returns"
+   ],
+   "signposts": [
+    "what this object's chain is waiting for, per the sequence table",
+    "returns (done_acts, next_act_or_none)",
+    "next is none => chain complete (or no known sequence for this object)"
+   ]
+  },
+  {
+   "object": "ledger",
+   "object_keywords": [
+    "ledger",
+    "bus",
+    "prove"
+   ],
+   "action": "signal",
+   "action_keywords": [
+    "signal"
+   ],
+   "signposts": [
+    "sequence queries over the signal bus",
+    "signal order is the logic",
+    "before/after = position in bus.log",
+    "the log is the history — positions prove the answers, timestamps prove nothing",
+    "python ledger.py (runs the bus demo chains, then asks causal questions)"
+   ]
+  },
+  {
+   "object": "mc",
+   "object_keywords": [
+    "mc",
+    "projector",
+    "prior",
+    "neurion",
+    "temporal"
+   ],
+   "action": "split",
+   "action_keywords": [
+    "split"
+   ],
+   "signposts": [
+    "m8 v0 the monte carlo projector + the temporal split law",
+    "p(outcome) over n counterfactual ledgers, failure attribution per",
+    "condition, prior-sensitivity analysis",
+    "solar question p=69.4%, prior-robust (69.4->68.7 at priors 0.90)",
+    "temporal split law",
+    "mc projector neurion-earned strengths wired in",
+    "_p_of checks the lazy neurion singleton first (occ>=3 + strength>0 ->",
+    "'neurion-earned'), falls through to evidence-anchored/prior honestly",
+    "p unchanged with unlearned state (69.4%) - the projector never invents",
+    "learning that hasn't happened"
+   ]
+  },
+  {
+   "object": "mc",
+   "object_keywords": [
+    "mc",
+    "question",
+    "mortar",
+    "graph"
+   ],
+   "action": "walk",
+   "action_keywords": [
+    "walk",
+    "walked"
+   ],
+   "signposts": [
+    "mortar monte carlo projector — m8 v0",
+    "the world graph's edges carry validity conditions mortar cannot verify",
+    "each condition gets a probability (evidence-boosted when the question anchors the edge, honest prior otherwise), the causal graph is walked n times, and every walk is a counterfactual ledger",
+    "the outcome reports as a distribution with its failure attribution — which",
+    "simulated worlds are labeled simulated and never blend with the observed ledger (observation != projection)",
+    "python mc.py # the solar-appliance projection python mc.py \"question\" [n] # project any question"
+   ]
+  },
+  {
+   "object": "mc bench",
+   "object_keywords": [
+    "mc",
+    "bench",
+    "fired",
+    "trial",
+    "audit",
+    "roll",
+    "path",
+    "held"
+   ],
+   "action": "connect",
+   "action_keywords": [
+    "connect"
+   ],
+   "signposts": [
+    "audit need fired trials against the real graph and the sampled rolls",
+    "mc.projection.run semantics being verified per fired trial",
+    "* the fired path is the first fully-held one",
+    "its roll sequence is exactly one roll per edge, and every roll held (u < p)",
+    "* every path attempted earlier failed at exactly one edge - the last roll of that path - with all rolls before it held",
+    "* every edge appearing in any roll of the trial (fired or attempted) is a real relationships.edges tuple"
+   ]
+  },
+  {
+   "object": "mc bench",
+   "object_keywords": [
+    "mc",
+    "bench",
+    "replay",
+    "rolls",
+    "path",
+    "projection",
+    "trial"
+   ],
+   "action": "record",
+   "action_keywords": [
+    "record",
+    "recording"
+   ],
+   "signposts": [
+    "verbatim replay of projection.run's trial loop, recording every roll",
+    "draw order (and therefore the rng stream) is identical to mc.projection.run",
+    "per trial, per path, per edge - one _p_of call then one rng.random() - breaking on first failure inside a path and on first fully-held path"
+   ]
+  },
+  {
+   "object": "mc bench",
+   "object_keywords": [
+    "mc",
+    "bench",
+    "machinery",
+    "benchmark",
+    "projection"
+   ],
+   "action": "return",
+   "action_keywords": [
+    "return",
+    "returns"
+   ],
+   "signposts": [
+    "mortar monte carlo projector - tier-1 machinery benchmark (mc_bench.py)",
+    "the benchmark audits the machinery of mc.projection, not its truth",
+    "method notes (all substitutions are done without editing mc.py)",
+    "* monotonicity - a projection subclass overrides _p_of and returns the override for exactly one edge (matched by src/dst/rel), delegating to mc's own rule for every other condition",
+    "the chosen edge, solar.charge controller -supplies-> solar.appliance priority, sits on",
+    "the winning path (and the runner-up), so it gates both worlds"
+   ]
+  },
+  {
+   "object": "mc bench",
+   "object_keywords": [
+    "mc",
+    "bench",
+    "tier",
+    "machinery"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "tier-1 machinery benchmark 5/5 pass",
+    "determinism, monotonicity (0.28->0.72 curve), path soundness (0 violations",
+    "across 5000+ checks), degenerate collapse (exact 1.0/0.0), honest silence",
+    "the projector is machinery-grade",
+    "tier-2 calibration scenario bank is next"
+   ]
+  },
+  {
+   "object": "miner",
+   "object_keywords": [
+    "miner",
+    "seed",
+    "python",
+    "mortar",
+    "stdlib",
+    "json"
+   ],
+   "action": "walk",
+   "action_keywords": [
+    "walk",
+    "walks"
+   ],
+   "signposts": [
+    "mortar corpus miner — real stdlib text -> seed json (m3 wall growth)",
+    "walks the python 3.13 stdlib at c:/python313/lib (bounded",
+    "<= 1500 files, depth <= 3, noise lanes skipped), pulls module/class/function docstrings with ast, and folds them into mortar seed patches",
+    "clause-split, trailing periods stripped, junk filtered out",
+    "python miner.py # mine (default limit 800) -> agents/pylib.seed.json python miner.py --limit 300",
+    "the default run then validates end-to-end"
+   ]
+  },
+  {
+   "object": "mortar",
+   "object_keywords": [
+    "mortar",
+    "domain",
+    "python",
+    "wall"
+   ],
+   "action": "route",
+   "action_keywords": [
+    "route",
+    "routed"
+   ],
+   "signposts": [
+    "mortar — the wall engine domain-agnostic",
+    "a mortar-agent = one wall (agents/<domain>.seed.json -> agents/<domain>.sqlite) + a data-driven decider + the shared stitcher",
+    "asks route across the fleet",
+    "full (object, action) hit wins",
+    "python mortar.py # build walls + fleet demo python mortar.py ask \"text\" # one routed ask python mortar.py rebuild # rebuild all walls from seeds"
+   ]
+  },
+  {
+   "object": "mortar scale",
+   "object_keywords": [
+    "mortar",
+    "scale",
+    "real",
+    "floor"
+   ],
+   "action": "build",
+   "action_keywords": [
+    "build",
+    "build_agent_wall"
+   ],
+   "signposts": [
+    "mortar scale test — the engram claim under load",
+    "generates n synthetic-but-real-ish patches (adjective x noun x action, neutral workshop vocabulary), pushes them through the real engine path (seed json -> build_agent_wall -> mortaragent fts5 + floor + stitcher), and reports",
+    "build time, wall size on disk, query latency (p50/p95), floor separation",
+    "python mortar_scale.py [n_patches]"
+   ]
+  },
+  {
+   "object": "neurion",
+   "object_keywords": [
+    "neurion",
+    "learning",
+    "unit"
+   ],
+   "action": "merge",
+   "action_keywords": [
+    "merge",
+    "merges"
+   ],
+   "signposts": [
+    "mortar neurion — the time domain's learning unit (m10 v0)",
+    "a neurion is a unit that is a square root as well as a learning mechanism",
+    "w() is labeled inference and never merges into observed history",
+    "- every substrate passes the same learning contract",
+    "validation is against a synthetic world with known causal structure (held-out ground truth, never self-graded) — including a confounder discrimination test",
+    "a pair that co-occurs heavily without causation must stay near zero"
+   ]
+  },
+  {
+   "object": "neurion",
+   "object_keywords": [
+    "neurion",
+    "transitions",
+    "every"
+   ],
+   "action": "read",
+   "action_keywords": [
+    "read"
+   ],
+   "signposts": [
+    "one ledger event, in order",
+    "occurrences and transitions are counted separately — p(b|a) needs p(a) from every a, not just a-then-b transitions (v0's bug",
+    "that conflation made every conditional read 1.0 and the sheath saturate)"
+   ]
+  },
+  {
+   "object": "neurion",
+   "object_keywords": [
+    "neurion"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "where the strength wants to go",
+    "how much more likely b is after a than b's own base rate (normalized lift), clipped to [0,1]",
+    "pure co-occurrence without order-preference lifts to ~zero here — the confounder discrimination is built into the arithmetic"
+   ]
+  },
+  {
+   "object": "neurion",
+   "object_keywords": [
+    "neurion",
+    "exact"
+   ],
+   "action": "validate",
+   "action_keywords": [
+    "validate",
+    "validated"
+   ],
+   "signposts": [
+    "the time domain's learning unit v0 validated",
+    "exact core (temporal counts, bit-exact) + plastic sheath (bounded local",
+    "causal-strength rule) first run failed the contract (0.640 error, all",
+    "pairs saturated) - root cause",
+    "occurrence/transition counting conflation"
+   ]
+  },
+  {
+   "object": "neurion feed",
+   "object_keywords": [
+    "neurion",
+    "feed",
+    "ask"
+   ],
+   "action": "return",
+   "action_keywords": [
+    "return",
+    "returns"
+   ],
+   "signposts": [
+    "eat one serve.py request line",
+    "the ask rides on get /tense lines (post /ask logs domain only)",
+    "returns the events added (0 if none)"
+   ]
+  },
+  {
+   "object": "neurion feed",
+   "object_keywords": [
+    "neurion",
+    "feed",
+    "real",
+    "time"
+   ],
+   "action": "run",
+   "action_keywords": [
+    "run"
+   ],
+   "signposts": [
+    "mortar neurionfeed — real traffic into the time domain (m10 v0)",
+    "a thin, persistent wrapper that turns the house's actual asks into a neurion ledger",
+    "every ask is split into event-ish tokens (audit's extraction law",
+    "transitions never bridge asks — the ask boundary",
+    "resets the ledger's prev, so w() learns co-follow inside a question, not the accident of one question ending and the next beginning",
+    "this is the first real data the time domain has ever eaten"
+   ]
+  },
+  {
+   "object": "neurion feed",
+   "object_keywords": [
+    "neurion",
+    "feed",
+    "real"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "the neurion eats real traffic persistence proven",
+    "0 -> 43 -> 86 events across restarts, atomic state survival, strengths",
+    "earned by repetition only (first-seen pairs honestly at zero)",
+    "the time domain's first real data, fed from server asks"
+   ]
+  },
+  {
+   "object": "operator miner",
+   "object_keywords": [
+    "operator",
+    "miner"
+   ],
+   "action": "record",
+   "action_keywords": [
+    "record",
+    "records"
+   ],
+   "signposts": [
+    "150 typed preposition records mined",
+    "seven operator classes from 23,565 clauses across 17 walls",
+    "69% endpoint-anchored complementary to verb mining (0 pair overlap - the two",
+    "miners see different structure)",
+    "name collisions flagged for governance",
+    "mortar operator miner — relationship records from the walls own prepositions",
+    "\"prepositions are the edge labels\" and \"programming languages canonicalized prepositions as operators (of->., to->->, in->in)\"",
+    "edge_miner.py mines the causal verbs",
+    "this miner mines the other glue — the seven typed operators the relationship record schema names",
+    "in / from / to / with / for / between / of"
+   ]
+  },
+  {
+   "object": "operator miner",
+   "object_keywords": [
+    "operator",
+    "miner",
+    "subject",
+    "clause",
+    "wall"
+   ],
+   "action": "return",
+   "action_keywords": [
+    "return",
+    "returns"
+   ],
+   "signposts": [
+    "who the clause is about, left of preposition i priority",
+    "the wall's own object named in the clause (its name tokens), 2",
+    "a subject pronoun at the clause head speaking for the wall's box, 3",
+    "the trailing noun phrase of the segment before i — tried at widths 3/2/1 — anchored to a fleet object of the same wall-world",
+    "returns (name, how) or none",
+    "the subject side is only ever a real fleet object"
+   ]
+  },
+  {
+   "object": "react",
+   "object_keywords": [
+    "react",
+    "carry",
+    "turn",
+    "action"
+   ],
+   "action": "clean",
+   "action_keywords": [
+    "clean"
+   ],
+   "signposts": [
+    "true when the line's object slot is the carried object",
+    "a chained action (\"and clean it too\" — bound to the carry by definition), a bare action (\"clean it\"), or a pronoun action (\"walk it\", \"sharpen it\")",
+    "such a line never names a fresh object of its own, so it probes the carrying wall and no other"
+   ]
+  },
+  {
+   "object": "react",
+   "object_keywords": [
+    "react",
+    "mentioned",
+    "wall",
+    "bare",
+    "word"
+   ],
+   "action": "match",
+   "action_keywords": [
+    "match",
+    "matched"
+   ],
+   "signposts": [
+    "the wall object the line names, if any — or none for a bare action",
+    "word-boundary match on seed object_keywords of length >= 3",
+    "stricter than the engine's raw-substring scorer, so filler words and bare actions (\"clean it\") never count as naming an object even when a dense wall owns the same words",
+    "score is (keywords matched, longest keyword) so a specific",
+    "name beats a passing word, and fleet order breaks exact ties",
+    "this is the naive lane, kept as the read-only reference governance.py imports"
+   ]
+  },
+  {
+   "object": "react",
+   "object_keywords": [
+    "react",
+    "carry",
+    "git",
+    "mortar"
+   ],
+   "action": "pack",
+   "action_keywords": [
+    "pack"
+   ],
+   "signposts": [
+    "mortar-instruct-react — the driven form of a mortar-agent",
+    "a multi-turn repl on top of the fleet, now running under carry-anchor governance (validated in governance.py, applied 2026-12-08 so the quarantined git wall could rejoin the fleet as agent 13)",
+    "the law this enforces (measured, not guessed)",
+    "- the carry is trusted session state",
+    "it is never re-derived by scanning wall object_keywords — git's 686 objects carry generic-english keyword bags (\"the\", \"is\", \"clean\", \"walk\", \"keep\") and out-score every real mention (measured",
+    "a bare \"walk it\" scores 13 hits on git's \"my first"
+   ]
+  },
+  {
+   "object": "react",
+   "object_keywords": [
+    "react",
+    "denoise"
+   ],
+   "action": "patch",
+   "action_keywords": [
+    "patch"
+   ],
+   "signposts": [
+    "the plain-lane query for a full sentence",
+    "denoised, git's own commit patch",
+    "passes the v5 anchor at coverage 1.0)",
+    "falls back to the raw text when nothing content-bearing remains"
+   ]
+  },
+  {
+   "object": "react",
+   "object_keywords": [
+    "react",
+    "carry",
+    "probe",
+    "rank"
+   ],
+   "action": "return",
+   "action_keywords": [
+    "return",
+    "returns"
+   ],
+   "signposts": [
+    "bm25 top-1 + v5 object anchor + coverage gate",
+    "the rank-floor hybrid branch is allowed only on small walls (see big_wall_patch_cap)",
+    "returns the (object, action, rank, cov) tuple or none"
+   ]
+  },
+  {
+   "object": "react",
+   "object_keywords": [
+    "react",
+    "language"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "the glue of the english language",
+    "wave 5-6 cognitive ledger, carry-anchor governance, language walls, compositional baseline"
+   ]
+  },
+  {
+   "object": "records",
+   "object_keywords": [
+    "records",
+    "relationship"
+   ],
+   "action": "record",
+   "action_keywords": [
+    "record",
+    "records"
+   ],
+   "signposts": [
+    "mortar records — the relationship record layer",
+    "world_model.md step 3 (relationship operators and records)",
+    "relationships, and state transitions are record updates (cat was in box -> cat on mat)",
+    "nine typed prepositions are the operator vocabulary, each with a small deterministic check(record, world_facts) evaluator returning true, false, or unknown",
+    "unknown is a first-class answer (honest silence)",
+    "a record may be established and still unconfirmed"
+   ]
+  },
+  {
+   "object": "records",
+   "object_keywords": [
+    "records",
+    "never",
+    "facts",
+    "checks",
+    "hold"
+   ],
+   "action": "write",
+   "action_keywords": [
+    "write"
+   ],
+   "signposts": [
+    "relationships as addressable facts",
+    "the record store",
+    "9 typed preposition operators with computable checks (unknown first-class",
+    "never guessed) records hold claims, facts hold observations, checks never",
+    "write transitions supersede never delete"
+   ]
+  },
+  {
+   "object": "relationships",
+   "object_keywords": [
+    "relationships",
+    "mortar",
+    "edges",
+    "conditions"
+   ],
+   "action": "check",
+   "action_keywords": [
+    "check"
+   ],
+   "signposts": [
+    "mortar relationships tier — the world model's edges",
+    "relationships carry validity conditions — \"first-class edges = edge + direction + condition\"",
+    "this file is the edge layer only",
+    "a declarative relationship table over the fleet's phrase walls, a queryable worldgraph (edges_from / edges_to / traverse), and explain() —",
+    "question nouns in, ordered traversal out, plus the honesty field conditions_unverified (mortar cannot check physical state",
+    "it states which conditions would need to hold)"
+   ]
+  },
+  {
+   "object": "relationships",
+   "object_keywords": [
+    "relationships",
+    "composition"
+   ],
+   "action": "walk",
+   "action_keywords": [
+    "walk",
+    "walks"
+   ],
+   "signposts": [
+    "the graph walks where words don't reach",
+    "m7 composition passed",
+    "15 edges over the battery/circuits/solar world",
+    "traversal assembles the",
+    "5-step causal chain across 3 independent walls that bm25 composition"
+   ]
+  },
+  {
+   "object": "serve",
+   "object_keywords": [
+    "serve",
+    "maybe",
+    "autonomy",
+    "field",
+    "never"
+   ],
+   "action": "call",
+   "action_keywords": [
+    "call",
+    "called"
+   ],
+   "signposts": [
+    "called right after a refusal feed",
+    "returns the response's \"autonomy\" field, or none when this ask produced nothing teachable never raises",
+    "every failure degrades into an honest field so the lane keeps answering",
+    "ledger_event orders are never auto-fired"
+   ]
+  },
+  {
+   "object": "serve",
+   "object_keywords": [
+    "serve",
+    "tense"
+   ],
+   "action": "get",
+   "action_keywords": [
+    "get"
+   ],
+   "signposts": [
+    "mortar fleet http lane — stdlib-only server exposing the phrase walls",
+    "get /health -> {\"ok\" true, \"agents\" <n>, \"domains\"",
+    "<n pairs>}, ...] get /appetite -> {\"work_orders\" [...], \"status\" {word",
+    "hits, ...}} get /tense?q=<question> -> {\"tense\" \"via\" \"answer\"",
+    "the query param is parsed defensively",
+    "a missing/empty q is 400"
+   ]
+  },
+  {
+   "object": "serve",
+   "object_keywords": [
+    "serve",
+    "wall",
+    "appetite",
+    "trails",
+    "live"
+   ],
+   "action": "refresh",
+   "action_keywords": [
+    "refresh",
+    "refreshed"
+   ],
+   "signposts": [
+    "the glue of the english language",
+    "/ask audit=true the cognitive ledger over http",
+    "typed reasoning trails (question/observation/rule/inference/unknown) with",
+    "based_on citations no-wall trails name the wall that would be needed",
+    "appetite live-wired, tense router, edge miner, teacher's first wall",
+    "refusals feed the appetite live",
+    "/appetite endpoint with drain",
+    "readme to full truth + /tense front door on the server",
+    "lappy deployment refreshed",
+    "the readme now carries the complete stack"
+   ]
+  },
+  {
+   "object": "stitcher",
+   "object_keywords": [
+    "stitcher",
+    "reply",
+    "smooth",
+    "facts"
+   ],
+   "action": "patch",
+   "action_keywords": [
+    "patch",
+    "patching"
+   ],
+   "signposts": [
+    "mortar stitcher tier — fluency patching via the fleet's resident 4b",
+    "takes a raw stitched wall reply, asks the small model to smooth joints only",
+    "same facts, no new facts, better flow",
+    "the speed law holds — the stitcher only runs on replies that need it, and never regenerates content",
+    "python stitcher.py # experiment set python stitcher.py \"text\" # smooth one reply"
+   ]
+  },
+  {
+   "object": "swebench prep",
+   "object_keywords": [
+    "swebench",
+    "prep",
+    "repo",
+    "swe",
+    "bench",
+    "lite",
+    "sample"
+   ],
+   "action": "fetch",
+   "action_keywords": [
+    "fetch"
+   ],
+   "signposts": [
+    "mortar tier-b swe-bench lite sample download plan (one repo)",
+    "fetch swe-bench lite dev-split task metadata from the hf datasets-server (rows api",
+    "the full dev_lite.jsonl.gz is never downloaded)",
+    "group by repo, keep repos with >= min_tasks tasks in the sample",
+    "measure each candidate repo's working-tree size at its base commits (github trees api, blob bytes only) and pick the smallest",
+    "shallow + blobless clone the winner into swe_repos/<name>/, then fetch + checkout each chosen task's base_commit"
+   ]
+  },
+  {
+   "object": "swebench prep",
+   "object_keywords": [
+    "swebench",
+    "prep"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "swe tier-b prep",
+    "5 real astroid tasks staged, clone verified",
+    "full lite sample at 367mb ~ 2.4 min (shallow blobless) - the thin-line",
+    "ceiling was wrong",
+    "task files carry problem_statement, test_patch"
+   ]
+  },
+  {
+   "object": "sweep",
+   "object_keywords": [
+    "sweep",
+    "bench",
+    "mortar",
+    "gate"
+   ],
+   "action": "route",
+   "action_keywords": [
+    "route"
+   ],
+   "signposts": [
+    "gate-constant sweep for mortar (read-only experiment, 12-08)",
+    "can different gate constants recover the bench's recall misses (3 route cases, rank -2.48..-2.94, coverage 0.50-0.60) without opening hallucinations (the honest \"the mower will not start\" -> pylib leak)",
+    "mortar.py and bench.py are imported read-only",
+    "the suite comes straight from bench.cases and the fleet is built once via bench.load_fleet() (same call bench.py uses)",
+    "per configuration, sweep.py monkeypatches the module globals mortar.bm25_floor / mortar.coverage_gate — ask_bm25 reads",
+    "them at call time, so no file edits are needed"
+   ]
+  },
+  {
+   "object": "teacher",
+   "object_keywords": [
+    "teacher",
+    "taught",
+    "qwen4",
+    "patches",
+    "admission"
+   ],
+   "action": "run",
+   "action_keywords": [
+    "run",
+    "runtime"
+   ],
+   "signposts": [
+    "when mortar doesn't know, it asks qwen4, converts the answer into wall patches the same way docs are mined, and (after admission) never has to ask again",
+    "refusal -> teaching prompt -> qwen4 (:8201, openai-compatible /v1/chat/completions) -> parse json patches -> stage as a pending seed (taught\\, provenance-tagged) -> admission law (the bench) -> join agents\\ or quarantine -> re-ask the original question",
+    "teacher proposes, runtime authorizes — nothing reaches the live fleet without passing bench.py's recorded suite",
+    "provenance field mandatory on taught patches \"taught_by\" \"qwen4\"",
+    "taught facts never masquerade as verified (simulated/taught stays marked)",
+    "admission procedure (documented exactly as performed)"
+   ]
+  },
+  {
+   "object": "teacher",
+   "object_keywords": [
+    "teacher",
+    "qwen4",
+    "patches"
+   ],
+   "action": "wire",
+   "action_keywords": [
+    "wire"
+   ],
+   "signposts": [
+    "the learning wire",
+    "mortar asks qwen4 and remembers",
+    "refusal -> teaching prompt -> qwen4 -> provenance-tagged patches ->",
+    "admission gate -> join",
+    "first lesson drone battery packs (5 patches"
+   ]
+  },
+  {
+   "object": "tense",
+   "object_keywords": [
+    "tense",
+    "router",
+    "compose",
+    "graph",
+    "edge"
+   ],
+   "action": "route",
+   "action_keywords": [
+    "route",
+    "router"
+   ],
+   "signposts": [
+    "appetite live-wired, tense router, edge miner, teacher's first wall",
+    "the tense router - past->ledger, future->monte-carlo, present->walls/compose (6/6 law check)",
+    "tense router causal questions route to the graph traversal",
+    "readme to full truth",
+    "the solar question now returns the 5-edge causal chain via graph traversal",
+    "(compose stays as fallback when the graph cannot thread the walls)",
+    "the taught wall serves asks through the compose net - the teacher's first lesson",
+    "mortar tense router — m10 v0",
+    "the tense picks the component",
+    "the routing law (notes.md, temporal split)"
+   ]
+  },
+  {
+   "object": "tev1 data",
+   "object_keywords": [
+    "tev1",
+    "data",
+    "random",
+    "text",
+    "jsonl"
+   ],
+   "action": "read",
+   "action_keywords": [
+    "read",
+    "reads",
+    "read-only"
+   ],
+   "signposts": [
+    "tev1_data.py — generate the tev1 verifier decider's training corpus",
+    "reads the fleet read-only (import mortar), writes only",
+    "data/tev1_train.jsonl (~6000 lines, random.random(1234)) data/tev1_val.jsonl (~1200 lines, random.random(5678))",
+    "{\"text\", \"domain\", \"object\", \"action\", \"label\"} labels",
+    "splits share one global used-text set, so no exact text string can appear in both train and val",
+    "the overlap is asserted again after write-back"
+   ]
+  },
+  {
+   "object": "vocab",
+   "object_keywords": [
+    "vocab",
+    "node",
+    "charge"
+   ],
+   "action": "match",
+   "action_keywords": [
+    "match"
+   ],
+   "signposts": [
+    "multiword keywords match as windows, skipping stopwords so \"charge current\" survives \"charge the current\"",
+    "one keyword entry per node per stem — a node owning manage/manages/ manager earns one hit for the clause token, not three",
+    "a match at skip_pos (the clause's main verb) is ignored",
+    "the verb is not an object mention, and \"the controller manages...\" must not match a",
+    "node just because it owns the word \"manage\""
+   ]
+  },
+  {
+   "object": "vocab",
+   "object_keywords": [
+    "vocab",
+    "noun",
+    "phrase"
+   ],
+   "action": "run",
+   "action_keywords": [
+    "run"
+   ],
+   "signposts": [
+    "noun-phrase content tokens -> (fleet object name, tier) or none",
+    "the phrase's stems equal a name's stems (\"car battery\"), or — for a multiword phrase — sit inside one as a contiguous run (\"battery pack\" inside \"drone battery pack\")",
+    "the phrase's head noun is a name's head noun (\"the battery\")",
+    "the head noun is a non-head token of a longer name (\"clean water\" -> water filter)",
+    "an inner token of the phrase is a name's head noun (\"tent walls\" -> tent) — the loosest reading of \"noun phrases anchored to them\""
+   ]
+  },
+  {
+   "object": "vocab",
+   "object_keywords": [
+    "vocab",
+    "wall",
+    "nodes",
+    "word",
+    "carries"
+   ],
+   "action": "use",
+   "action_keywords": [
+    "use"
+   ],
+   "signposts": [
+    "keyword index over wall nodes",
+    "multiword phrases carry their token count",
+    "a single word rare across the whole fleet (<= rare_df owner nodes) carries 3 and pins its box",
+    "a word every wall shares carries 1 and needs company to pass min_score"
+   ]
+  }
+ ]
+}
