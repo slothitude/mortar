@@ -94,6 +94,22 @@ Language is the interface that navigates these four. Nothing more.
    which descriptions can be generated — not an encyclopaedia containing
    descriptions. (the_book is its own project; this is the shared
    destination.)
+   **M12 — REALITY ENTERS THE GRAPH** (external review, owner-adopted
+   12-08): one physical system, one stream of REAL observations, one
+   reconstructable history — questions answered entirely from the Ledger
+   and traversal. NO synthetic facts. NO language-model guesses. First
+   physical system: Lappy itself (CPU, memory, disk, temperature — real,
+   instrumented, streaming now, honestly messy: out-of-order, gapped,
+   continuously changing).
+   THREE ACCEPTANCE TESTS: (1) historical reconstruction — what was true
+   at time T, from ledger positions only; (2) causal investigation — what
+   changed and what evidence supports the explanation; (3) prediction
+   against observation — anticipate a change, verify it later.
+   **THE FIVE EVIDENCE CLASSES** (the guardrail — never blend): direct
+   observations · recorded facts · derived conclusions · predictions ·
+   unknown/unverified. The LLM must never quietly become the source of
+   truth: every generated explanation is labeled by which class produced
+   it.
 4. **Time emerges from doings** — charger connected → charging begins → load
    connected → voltage falls. The Ledger records ordering and relationship.
    Time is structural (event order + causality), not prose.
