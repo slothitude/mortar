@@ -219,7 +219,8 @@ def mine_seed(repo, sha, cfg):
                                     "modify", "implement", "repair", "patch"],
                 "signposts": signposts[:14],
             })
-    return {"domain": f"tierc-{cfg['dir']}-swe", "patches": patches}
+    return {"domain": f"tierc-{cfg['dir']}-swe", "mined_by": "tier_c_run",
+            "patches": patches}
 
 
 def build_wall(seed, cfg):

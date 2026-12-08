@@ -1,5 +1,6 @@
 {
   "domain": "music",
+  "provenance": {"source": "seed", "confidence": "curated"},
   "patches": [
     {
       "object": "guitar",
@@ -91,3 +92,4 @@
     }
   ]
 }
+

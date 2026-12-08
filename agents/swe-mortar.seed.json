@@ -1,5 +1,6 @@
 {
  "domain": "swe-mortar",
+ "mined_by": "git_ledger",
  "patches": [
   {
    "object": "appetite",

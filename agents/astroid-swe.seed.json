@@ -1,5 +1,6 @@
 {
  "domain": "astroid-swe",
+ "mined_by": "swe_astroid",
  "patches": [
   {
    "object": "__init__",

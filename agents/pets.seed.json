@@ -1,5 +1,6 @@
 {
   "domain": "pets",
+  "provenance": {"source": "seed", "confidence": "curated"},
   "patches": [
     {
       "object": "dog",
@@ -91,3 +92,4 @@
     }
   ]
 }
+

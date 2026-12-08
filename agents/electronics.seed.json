@@ -1,5 +1,6 @@
 {
   "domain": "electronics",
+  "provenance": {"source": "seed", "confidence": "curated"},
   "patches": [
     {
       "object": "solder iron",
@@ -91,3 +92,4 @@
     }
   ]
 }
+

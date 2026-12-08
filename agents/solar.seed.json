@@ -1,5 +1,6 @@
 {
   "domain": "solar",
+  "provenance": {"source": "seed", "confidence": "curated"},
   "patches": [
     {
       "object": "solar",
@@ -91,3 +92,4 @@
     }
   ]
 }
+

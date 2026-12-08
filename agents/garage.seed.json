@@ -1,5 +1,6 @@
 {
   "domain": "garage",
+  "provenance": {"source": "seed", "confidence": "curated"},
   "patches": [
     {
       "object": "car battery",
@@ -91,3 +92,4 @@
     }
   ]
 }
+

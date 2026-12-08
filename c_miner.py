@@ -589,7 +589,7 @@ def build_seed(buckets):
             "action_keywords": action_keywords_for(act, clauses),
             "signposts": clauses,
         })
-    return {"domain": DOMAIN, "patches": patches}
+    return {"domain": DOMAIN, "mined_by": "c_miner", "patches": patches}
 
 
 # --- validation ------------------------------------------------------------

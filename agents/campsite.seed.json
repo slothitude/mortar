@@ -1,5 +1,6 @@
 {
   "domain": "campsite",
+  "provenance": {"source": "seed", "confidence": "curated"},
   "patches": [
     {
       "object": "tent",
@@ -91,3 +92,4 @@
     }
   ]
 }
+

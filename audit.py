@@ -13,7 +13,8 @@ ENTRY TYPES (explicit and separate):
   RULE         which law fired (coverage >= 0.75 gate, rank-floor hybrid,
                V5 object-anchor) and whether it PASSED or FAILED, per candidate
   INFERENCE    the conclusion drawn (candidate accepted / coverage-first
-               winner / honest silence)
+               winner / honest silence); an accepted winner's record also
+               carries the winning patch's provenance (source + confidence)
   UNKNOWN      what remains unknown (residual: synonym-only ask, no wall
                holds this, admitted-but-unchosen candidate)
 
@@ -199,6 +200,7 @@ class CognitiveLedger:
         if admitted:
             win = max(admitted, key=lambda c: (c["cov"], -c["rank"]))
             c["winner"] = True
+            prov = win["ag"].provenance(win["obj"], win["act"])
             phrase = mortar.stitch(win["ag"].wall(), win["obj"], win["act"])
             reply = (f"[{win['ag'].domain}·bm25 {win['rank']:.2f}] "
                      + (phrase or "[empty patch]"))
@@ -211,7 +213,12 @@ class CognitiveLedger:
                      f"{len(admitted)} admitted, coverage wins, rank breaks "
                      f"ties)",
                 data={"outcome": "hit", "winner": True,
-                     "engine_reply_match": reply == self.fleet.ask_bm25(text)},
+                     "engine_reply_match": reply == self.fleet.ask_bm25(text),
+                     # provenance of the winning signposts: stored vs true
+                     # stays distinct — what the wall says vs where it
+                     # learned it (teacher/mined/curated/unknown).
+                     "source": prov["source"],
+                     "confidence": prov["confidence"]},
                 based_on=[c["obs"] for c in admitted])
             unchosen = [c for c in admitted if c is not win]
             if unchosen:
@@ -297,8 +304,14 @@ class CognitiveLedger:
         lines = [f"=== audit trail — ask at #{self.pos(trail[0])}: "
                  f"{trail[0].data['text']!r} ==="]
         for e in trail:
+            # Additive provenance line on any record that carries it (the
+            # winning patch's source + confidence) — existing fields unchanged.
+            prov = ""
+            if e.data.get("source"):
+                prov = (f"  [provenance: source={e.data['source']} "
+                        f"confidence={e.data.get('confidence', 'unknown')}]")
             lines.append(f"  #{self.pos(e):<3} {e.etype.upper():<11} "
-                         f"{e.note}{self._cite(e.based_on)}")
+                         f"{e.note}{prov}{self._cite(e.based_on)}")
         return "\n".join(lines)
 
     def why(self):

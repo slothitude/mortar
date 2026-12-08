@@ -1,5 +1,6 @@
 {
   "domain": "firstaid",
+  "provenance": {"source": "seed", "confidence": "curated"},
   "patches": [
     {
       "object": "burn",
@@ -91,3 +92,4 @@
     }
   ]
 }
+

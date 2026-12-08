@@ -1,5 +1,6 @@
 {
   "domain": "workshop",
+  "provenance": {"source": "seed", "confidence": "curated"},
   "patches": [
     {
       "object": "cat",
@@ -103,3 +104,4 @@
     }
   ]
 }
+

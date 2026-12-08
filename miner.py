@@ -388,7 +388,7 @@ def mine(limit):
         "unparseable": bad, "docstring_nodes": nodes, "wall_patches_nodes": used,
         "patches": len(seed_patches),
     }
-    return {"domain": "pylib", "patches": seed_patches}, stats
+    return {"domain": "pylib", "mined_by": "miner", "patches": seed_patches}, stats
 
 
 # ---------------------------------------------------------------------------

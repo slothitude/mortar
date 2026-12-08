@@ -1,5 +1,6 @@
 {
  "domain": "tierc-pvlib-python-swe",
+ "mined_by": "tier_c_run",
  "patches": [
   {
    "object": "__init__",

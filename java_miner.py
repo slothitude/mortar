@@ -383,7 +383,7 @@ def mine(zf, limit):
             "action_keywords": action_keywords_for(act, clauses),
             "signposts": clauses,
         })
-    seed = {"domain": DOMAIN, "patches": seed_patches}
+    seed = {"domain": DOMAIN, "mined_by": "java_miner", "patches": seed_patches}
     stats["patches"] = len(seed_patches)
     return seed, stats
 

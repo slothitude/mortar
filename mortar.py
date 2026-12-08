@@ -4,6 +4,11 @@ A mortar-agent = one wall (agents/<domain>.seed.json -> agents/<domain>.sqlite)
 + a data-driven decider + the shared stitcher. Asks route across the fleet:
 full (object, action) hit wins; object-only hit answers closed-world.
 
+Patch schema: {"object", "object_keywords", "action", "action_keywords",
+"signposts", provenance?} — provenance is optional {"source", "confidence"}
+(per patch, or seed-level and inherited); a patch without it loads as
+{"source": "unknown", "confidence": "unknown"} (see provenance_for).
+
 Run:
   python mortar.py                # build walls + fleet demo
   python mortar.py ask "text"     # one routed ask
@@ -29,6 +34,51 @@ FINAL = "."
 # recall misses with zero new failures (bench 98.5%); gate stays 0.75.
 # The mower hallucination is constants-proof (hybrid rank branch) — M3 tier.
 BM25_FLOOR = -2.2
+
+
+# ---------------------------------------------------------------------------
+# Signpost provenance — the roadmap item "every signpost carries its source
+# and confidence, so 'stored' and 'true' stay distinct". A patch MAY carry
+#   {"provenance": {"source": ..., "confidence": "teacher"|"mined"|"curated"}}
+# Legacy shapes normalize into the same two fields: the teacher's
+# "taught_by": "qwen4" -> teacher, miner seeds' "mined_by": "<miner>" -> mined.
+# The fallback is unknown/unknown: a patch without provenance never crashes a
+# load and never changes answer behavior.
+PROVENANCE_UNKNOWN = {"source": "unknown", "confidence": "unknown"}
+
+
+def normalize_provenance(prov):
+    """Coerce a provenance-ish value into {"source", "confidence"}. Anything
+    unreadable (None, wrong type, missing keys) degrades field-wise to
+    "unknown" — loading stays total."""
+    out = dict(PROVENANCE_UNKNOWN)
+    if isinstance(prov, dict):
+        src = prov.get("source")
+        conf = prov.get("confidence")
+        if isinstance(src, str) and src.strip():
+            out["source"] = src.strip()
+        if isinstance(conf, str) and conf.strip():
+            out["confidence"] = conf.strip()
+    return out
+
+
+def provenance_for(patch, seed=None):
+    """Resolve one patch's provenance. Explicit per-patch provenance wins;
+    then seed-level provenance (inherited by every patch in that seed); then
+    the legacy markers: taught_by -> teacher, mined_by -> mined. Everything
+    else lands on unknown/unknown."""
+    if isinstance(patch, dict) and patch.get("provenance") is not None:
+        return normalize_provenance(patch["provenance"])
+    if isinstance(seed, dict) and seed.get("provenance") is not None:
+        return normalize_provenance(seed["provenance"])
+    taught = patch.get("taught_by") if isinstance(patch, dict) else None
+    if not taught and isinstance(seed, dict):
+        taught = seed.get("taught_by")
+    if taught:
+        return {"source": str(taught), "confidence": "teacher"}
+    if isinstance(seed, dict) and seed.get("mined_by"):
+        return {"source": str(seed["mined_by"]), "confidence": "mined"}
+    return dict(PROVENANCE_UNKNOWN)
 
 
 # ---------------------------------------------------------------------------
@@ -139,6 +189,20 @@ class MortarAgent:
             self.action_keywords.setdefault(p["action"], []).extend(p["action_keywords"])
             self.pairs.add((p["object"], p["action"]))
         self.wall_path = os.path.splitext(seed_path)[0] + ".sqlite"
+        # Provenance per wall entry: every signpost knows where it came from.
+        # First patch wins for a repeated (object, action) — stitch reads its
+        # clauses first, so the provenance matches the first clause heard.
+        self.prov = {}
+        for p in self.seed["patches"]:
+            key = (p["object"], p["action"])
+            if key not in self.prov:
+                self.prov[key] = provenance_for(p, self.seed)
+
+    def provenance(self, obj, act):
+        """{"source", "confidence"} for one wall entry; unknown/unknown when
+        this (object, action) is not a seeded patch (or the wall predates the
+        schema) — provenance is never invented."""
+        return self.prov.get((obj, act), dict(PROVENANCE_UNKNOWN))
 
     def wall(self):
         con = getattr(self._local, "con", None)

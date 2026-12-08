@@ -201,7 +201,7 @@ def mine_seed(sha):
                                     "modify", "implement", "repair", "patch"],
                 "signposts": signposts[:14],
             })
-    return {"domain": "astroid-swe", "patches": patches}
+    return {"domain": "astroid-swe", "mined_by": "swe_astroid", "patches": patches}
 
 
 def build_wall(seed):

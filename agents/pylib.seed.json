@@ -1,5 +1,6 @@
 {
  "domain": "pylib",
+ "mined_by": "miner",
  "patches": [
   {
    "object": "abc",

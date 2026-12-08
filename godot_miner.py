@@ -515,7 +515,7 @@ def mine():
         "total_files": len(files), "parsed": parsed, "docs_with_prose": docs,
         "prose_blocks": blocks, "blocks_pinned": used, "patches": len(seed_patches),
     }
-    return {"domain": "git", "patches": seed_patches}, stats
+    return {"domain": "git", "mined_by": "godot_miner", "patches": seed_patches}, stats
 
 
 # ---------------------------------------------------------------------------

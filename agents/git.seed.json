@@ -1,5 +1,6 @@
 {
  "domain": "git",
+ "mined_by": "godot_miner",
  "patches": [
   {
    "object": "a contributor or a lieutenant",

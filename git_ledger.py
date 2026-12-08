@@ -406,7 +406,7 @@ def mine(commits):
         "dropped_1clause": dropped,
         "sources": Counter(p["_source"] for p in patches.values()),
     }
-    return {"domain": "swe-mortar", "patches": seed_patches}, stats
+    return {"domain": "swe-mortar", "mined_by": "git_ledger", "patches": seed_patches}, stats
 
 
 # ---------------------------------------------------------------------------

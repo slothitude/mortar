@@ -1,5 +1,6 @@
 {
   "domain": "laundry",
+  "provenance": {"source": "seed", "confidence": "curated"},
   "patches": [
     {
       "object": "jeans",
@@ -91,3 +92,4 @@
     }
   ]
 }
+
