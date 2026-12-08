@@ -1,0 +1,2 @@
+{"type": "refusal_cluster", "object_candidate": "drone", "needed_signposts": ["arm", "battery", "charge", "charger", "cracked", "drone", "flight", "pack", "rotor", "short", "swollen", "time", "wont"], "evidence": ["[chat] drone battery pack wont charge", "[chat] drone battery swollen", "[field] drone rotor arm cracked", "[field] drone flight time short", "[workshop] drone pack charger"], "count": 5}
+{"type": "ledger_event", "object_candidate": "ladder", "needed_signposts": ["inspected", "ladder"], "evidence": ["(garage, ladder, inspected)"], "count": 1}
