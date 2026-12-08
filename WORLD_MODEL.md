@@ -75,6 +75,23 @@ Language is the interface that navigates these four. Nothing more.
    at a star = the uncertainty at that object. Real navigation's dual:
    the globe (observed) read against the celestial sphere (projected),
    the fix held against the permanent stars.
+   **EARTH AND SKY — THE CORRECTION** (owner-adopted, 12-08): Earth/Sky
+   are NOT separate spheres or databases — they are two NAVIGATION MODES
+   over ONE graph. EARTH = physical relations (in/on/under/beside/
+   between/through/across/around). SKY = abstract relations (about/for/
+   with/by/of/from/against/according-to). AIR = nouns + verbs, the
+   semantic medium permeating both. Math: one graph G=(V,E); edge types
+   partition E_earth ∪ E_sky as OVERLAPPING classifications (some edges
+   participate in both — never mutually exclusive); both traversable;
+   navigation switches mid-walk ("John built a boat for fishing beside
+   the river" = BUILT→BOAT, FOR→FISHING in Sky, BESIDE→RIVER in Earth —
+   one sentence, two navigations, one graph). THE PRINCIPLE: the graph
+   is the territory; Earth and Sky are ways of navigating the territory.
+   ORTHOGONALITY with the temporal split: Earth/Sky (abstractness axis)
+   × past/future (time axis) = four quadrants of navigation —
+   physical-past (the tyre reconstruction), abstract-future (Monte
+   Carlo), and the mixed modes the router must learn. records.py's 9
+   operators each gain their Earth/Sky class.
    **RELATIONSHIP OPERATORS AND RECORDS** (12-08): programming languages
    canonicalized prepositions as operators (of→., to→->, in→in, is→==;
    `car.engine.temperature` is three "of"s in dot notation). Mortar's edge
