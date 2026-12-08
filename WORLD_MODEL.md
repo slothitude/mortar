@@ -46,6 +46,14 @@ Language is the interface that navigates these four. Nothing more.
    across the road, into the shop" is a 4-edge walk read aloud. The edge
    miner scans causal verbs AND preposition patterns; conjunctions are
    meta-edges between statements, verbs are what nodes do.
+   **THE SPACE ITSELF IS PREPOSITION SPACE** (owner, 12-08): the world
+   model's geometry is a space whose AXES are the prepositions — named
+   dimensions, not learned ones. Objects are points located by
+   prepositional coordinates; traversal is motion; the Ledger is the
+   trajectory log; Monte Carlo samples possible regions. Contrast: an
+   LLM's embedding space is learned and opaque (unnamed axes); Mortar's
+   preposition space is explicit and walkable — every coordinate has a
+   word, every word has a check.
 4. **Time emerges from doings** — charger connected → charging begins → load
    connected → voltage falls. The Ledger records ordering and relationship.
    Time is structural (event order + causality), not prose.
