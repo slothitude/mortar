@@ -1,0 +1,111 @@
+# MORTAR
+
+> **The glue of the English language.**
+> *"Attention is the semantic search."* — Mortar is that claim, built.
+
+A chatbot with **no AI in the answer path**. No tokens generated, no big model in the loop, no hallucinated confidence. Answers come from pre-built phrase walls, picked by plain BM25, gated by term coverage, and smoothed by an optional tiny model. Every reply lands in **under a millisecond** — or the system stays honestly silent.
+
+```text
+ask:    the kettle is slow to boil and tastes off
+mortar: The kettle is furred up inside — a citric acid soak fixes it in an
+        hour; rinse twice before the next cup.          [0.4 ms, no GPU]
+
+ask:    my drone needs a new battery
+mortar: [no wall] I have no signposts for that yet.     ← honest silence
+```
+
+## The thesis
+
+A transformer's attention is a soft semantic lookup: query·key scores a memory, weights pick what matters. Mortar runs the **same computation with discrete parts** — softmax swapped for retrieval:
+
+| Transformer | Mortar |
+|---|---|
+| query | your ask |
+| Q·K score | BM25 rank |
+| attention weight gate | term-coverage check |
+| key-value memory | the phrase wall |
+| output projection | the stitcher |
+
+And in graph terms: content words are **nodes**, glue words are **edges**, a phrase is a **pre-verified motif**, the wall is a **motif library**, and answering is a **graph walk** that refuses to traverse edges that don't exist. LLM attention is the same walk — learned and softened. Mortar keeps the graph explicit, on disk, and refuses to walk edges that don't exist.
+
+## The tiers — each does exactly one job
+
+```text
+  the WALL      recalls      SQLite FTS5 walls of pre-written signposts,
+                             keyed by object — mmap'd, SSD-resident
+  BM25          routes       1994's finest: term matching, zero training
+  COVERAGE      gates        "did the wall cover your words?" — if weak,
+                             honest silence instead of a guess
+  the STITCHER  smooths      one small model (4B), joins fragments only —
+                             optional, 0.7 s, facts preserved exactly
+  LEDGER        sequences    Godot-style signals + gates: events, order,
+                             happens-before. The log IS the history.
+  tev1          verifies     (M3, dataset banked) a 0.8B decider that
+                             judges lookups where thresholds saturate
+```
+
+## The numbers
+
+| Claim | Measured |
+|---|---|
+| Full reply, no stitch | **< 1 ms** (decider µs + keyed read 33.9 µs + stitch µs) |
+| Wall reads at fleet scale | **33.9 µs** keyed, hot-set skewed 9:1 |
+| Untrained routing on the gate | **93.8%** — 80-case bench (route/honest/carry/big-wall), exit-gated |
+| Coverage gate vs rank floor | **96.7%** vs 50% balanced at scale |
+| V5 object-anchor | closed the constants-proof hallucination class (bench-proven, adversarially spot-checked) |
+| Wall build | **265k patches/s**; 0.21 KB/patch → 10M patches ≈ **2 GB on SSD** |
+| Qwen4-scale parallel | a 20B-param n-gram engram ships this pattern at production scale (`--ple`, mmap) |
+| tev1 dataset | **7,200 lines** banked, zero train/val leakage, three label kinds |
+
+## The laws
+
+1. **Speed law** — Mortar pays at wall-build time, never at answer time. A reply already exists on the wall before you ask. Upgrades may add latency only to parts that actually run; never regress to generating every word.
+2. **Coverage law** — rank saturates on dense walls; query-relative coverage separates real lookups from near-wall noise. Rank ranks, coverage accepts.
+3. **Honest silence** — a weak lookup is a *no answer*, never a guessed one.
+4. **Time law** — wall-clock is irrelevant; signal order is the logic. *"The ball fell before it hit the floor"* is one causal link: before = position in the ledger.
+
+## Quick start
+
+```bash
+pip install nothing        # stdlib only
+python mortar.py           # fleet demo across 12 mortar-agents
+python mortar.py bm25 "the dog needs a walk"
+python react.py demo       # MORTAR-INSTRUCT-REACT: multi-turn, object carry-over
+python bench.py            # the gated suite — exit 0 or the engine doesn't ship
+python serve.py            # HTTP API :8765 → ask / agents / health
+python client.py "how do I parse json"   # from any lane, any machine
+```
+
+Fleet: `workshop kitchen campsite garage music firstaid laundry pets photo cooking electronics` + **pylib** (1,419 patches mined from real CPython docstrings). Grow it by mining: `miner.py`, `godot_miner.py` — any corpus becomes an agent.
+
+## Architecture
+
+```text
+ask ──▶ BM25 per-wall top-K ──▶ coverage ≥ 0.75 ──▶ object-anchor ──▶ stitch ──▶ reply
+                                     │                                   (optional,
+                                     ▼                                    0.7 s)
+                              weak? → honest silence
+```
+
+- `mortar.py` — engine: walls, BM25, coverage gate, fleet routing (coverage-first)
+- `bus.py` / `ledger.py` — signals, gate chains, parallel chains, happens-before
+- `react.py` — the instruct-react loop (object carry-over, action chains)
+- `serve.py` / `client.py` / `godot/mortar_client.gd` — fleet-facing HTTP + Godot bridge
+- `miner.py`, `godot_miner.py` — corpus → wall (Python docstrings, Git docs proven)
+- `bench.py`, `sweep.py`, `coverage.py`, `bench_collision.py`, `gate_prototype.py` — the gate and its lab
+- `data/tev1_*.jsonl` — the verifier's training set, shelf-stable
+
+## Roadmap
+
+- **tev1 verifier** — dataset banked; trains when walls go dense
+- **stitcher-LM v1** — fluency only at the joints, never per-word
+- **fleet governance** — carry-anchor governance validated 24/24 (git re-admission)
+- **language walls** — *the mortar of Python / C / Java*
+
+## Honest limits
+
+Mortar can only say what its walls hold — by design. Its recall inside a world is bounded by wall coverage; its fluency by the stitcher; its certainty by a threshold that a tiny trained verifier will eventually own. It does not pretend otherwise — that's the point.
+
+---
+
+*Built in one day. Python stdlib only. Author: slothitude. Mortar pays at wall-build time, never at answer time.*
