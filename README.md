@@ -28,6 +28,8 @@ A transformer's attention is a soft semantic lookup: query·key scores a memory,
 
 And in graph terms: content words are **nodes**, glue words are **edges**, a phrase is a **pre-verified motif**, the wall is a **motif library**, and answering is a **graph walk** that refuses to traverse edges that don't exist. LLM attention is the same walk — learned and softened. Mortar keeps the graph explicit, on disk, and refuses to walk edges that don't exist.
 
+**The space itself is preposition space** — named axes, not learned ones. Objects are points located by prepositional coordinates; traversal is motion; the Ledger is the trajectory log; Monte Carlo samples possible regions. Earth (physical relations) and Sky (abstract relations) are two navigation modes over one graph; **Air** — nouns and verbs — is the medium throughout. And the invariant: **P → N** — every preposition is a directional retrieval instruction whose destination is a noun node. Records are executable: resolving one walks from the subject, follows the operator, arrives at the destination's wall evidence — or fails honestly.
+
 ## The tiers — each does exactly one job
 
 ```text
@@ -102,7 +104,11 @@ The ledger records the system's own cognitive operations too: question asked, wa
 | Temporal entity discovery | **6/6 entities, 0 labels** — births and deaths discovered (E born at tick 100, F died at 120); prediction beats noise floor |
 | Organ system (Phases 1–4) | synthetic **7/7** + real data honest: confidence withheld, variation refused, 0 invented |
 | SWE navigation | Tier A **file-hit 12/12 delta** on home repo; Tier B fn-hit **Δ+1** on external astroid (file-level saturated by Qwen4 training knowledge — honest ceiling) |
-| Fleet deployment | **live on the network** — Lappy :8765, 17 walls, tense-dispatched, audit trails, appetite growing |
+| M12 reality acceptance | **all three PASS** — reconstruction 5/5 position-cited; do-effect **−1.000** measured on real interventions (sequence≠causation visible in the audit); Brier 0.000 (honest plateau caveat) |
+| Rule discovery (M13) | the composition RULES hidden — the rule **DISCOVERED** from raw edges alone; **12/12** predictions true, FDR 6.9% |
+| Temporal entity discovery | **6/6 entities, 0 labels** — births and deaths discovered; prediction beats the noise floor |
+| SWE ladder (A→B→C) | fn-hit **61% vs 35%** at Tier C scale (23 tasks, 6 repos); file-level saturated by Qwen4 training knowledge — the honest ceiling |
+| Fleet deployment | **live on the network** — Lappy :8765, 26 domains, tense-dispatched, audit trails, the trained verifier in the gate, appetite growing |
 
 ## The laws
 
@@ -110,6 +116,9 @@ The ledger records the system's own cognitive operations too: question asked, wa
 2. **Coverage law** — rank saturates on dense walls; query-relative coverage separates real lookups from near-wall noise. Rank ranks, coverage accepts.
 3. **Honest silence** — a weak lookup is a *no answer*, never a guessed one.
 4. **Time law** — wall-clock is irrelevant; signal order is the logic. *"The ball fell before it hit the floor"* is one causal link: before = position in the ledger.
+5. **Temporal law** — never confuse remembered reality with imagined possibility. The past is the Ledger (what did happen); the present is what the evidence supports (continually reconstructed); the future is the Monte Carlo (what might happen — each trajectory a hypothesis, never a fact).
+6. **Fixation law** — density is not truth. Attention and evidence are different currencies: a self-feeding loop may grow forever as a speculation cloud, but promotion to fact requires the do-operator or the admission law — never intensity.
+7. **The bottom-up law** — World → Observations → Organs → Bodies → Language. Observations produce distinctions; distinctions reveal regularities; regularities give birth to organs; relationships between organs give rise to bodies. The air is a continually growing population of discovered possibilities.
 
 ## Quick start
 
