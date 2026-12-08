@@ -1,0 +1,1099 @@
+{
+ "min_observations_for_discovery": 24,
+ "model_version": "organs-v0",
+ "organisms": {
+  "garage.tyre_change": {
+   "compartment_count": 2,
+   "compartments": [
+    {
+     "candidate_function": null,
+     "compartment_id": "verb:garage.tyre_change:c1",
+     "confidence": 0.9983,
+     "couplings": [],
+     "evidence": [
+      "selected tau 0.53 (k=2 of 8 candidates)",
+      "refined tau 0.53 over N=900 obs (seq 1..900)",
+      "subsample tau agreement 3/3 (even/odd/first80 refits)",
+      "active in 773/900 samples, amplitude 1.8",
+      "basis corr row [1.0, 0.9109] (merge backstop 0.99)",
+      "canon passed 5/5; held-out R2 0.9983"
+     ],
+     "latent_dimension": 1,
+     "node_id": "garage.tyre_change",
+     "response_time": 0.529964,
+     "state": null,
+     "status": "confirmed"
+    },
+    {
+     "candidate_function": null,
+     "compartment_id": "verb:garage.tyre_change:c2",
+     "confidence": 0.9983,
+     "couplings": [],
+     "evidence": [
+      "selected tau 5.308 (k=2 of 8 candidates)",
+      "refined tau 5.308 over N=900 obs (seq 1..900)",
+      "subsample tau agreement 3/3 (even/odd/first80 refits)",
+      "active in 796/900 samples, amplitude 1.8",
+      "basis corr row [0.9109, 1.0] (merge backstop 0.99)",
+      "canon passed 5/5; held-out R2 0.9983"
+     ],
+     "latent_dimension": 1,
+     "node_id": "garage.tyre_change",
+     "response_time": 5.307747,
+     "state": null,
+     "status": "confirmed"
+    }
+   ],
+   "discovery_status": "discovered",
+   "last_updated_seq": 900,
+   "model_confidence": 0.9983,
+   "model_version": "organs-v0",
+   "node_id": "garage.tyre_change",
+   "node_kind": "verb",
+   "observation_count": 900
+  },
+  "workshop.cell1": {
+   "compartment_count": 1,
+   "compartments": [
+    {
+     "candidate_function": null,
+     "compartment_id": "noun:workshop.cell1:c1",
+     "confidence": 0.9947,
+     "couplings": [],
+     "evidence": [
+      "selected tau 1.872 (k=1 of 8 candidates)",
+      "refined tau 1.872 over N=900 obs (seq 1..900)",
+      "subsample tau agreement 3/3 (even/odd/first80 refits)",
+      "active in 777/900 samples, amplitude 1.8",
+      "basis corr row [1.0] (merge backstop 0.99)",
+      "canon passed 5/5; held-out R2 0.9947"
+     ],
+     "latent_dimension": 1,
+     "node_id": "workshop.cell1",
+     "response_time": 1.872411,
+     "state": null,
+     "status": "confirmed"
+    }
+   ],
+   "discovery_status": "discovered",
+   "last_updated_seq": 900,
+   "model_confidence": 0.9947,
+   "model_version": "organs-v0",
+   "node_id": "workshop.cell1",
+   "node_kind": "noun",
+   "observation_count": 900
+  },
+  "workshop.cell3": {
+   "compartment_count": 3,
+   "compartments": [
+    {
+     "candidate_function": null,
+     "compartment_id": "noun:workshop.cell3:c1",
+     "confidence": 0.9989,
+     "couplings": [],
+     "evidence": [
+      "selected tau 0.4962 (k=3 of 8 candidates)",
+      "refined tau 0.4962 over N=900 obs (seq 1..900)",
+      "subsample tau agreement 3/3 (even/odd/first80 refits)",
+      "active in 776/900 samples, amplitude 1.8",
+      "basis corr row [1.0, 0.9152, 0.5495] (merge backstop 0.99)",
+      "canon passed 5/5; held-out R2 0.9989"
+     ],
+     "latent_dimension": 1,
+     "node_id": "workshop.cell3",
+     "response_time": 0.496237,
+     "state": null,
+     "status": "confirmed"
+    },
+    {
+     "candidate_function": null,
+     "compartment_id": "noun:workshop.cell3:c2",
+     "confidence": 0.9989,
+     "couplings": [],
+     "evidence": [
+      "selected tau 4.922 (k=3 of 8 candidates)",
+      "refined tau 4.922 over N=900 obs (seq 1..900)",
+      "subsample tau agreement 3/3 (even/odd/first80 refits)",
+      "active in 795/900 samples, amplitude 1.8",
+      "basis corr row [0.9152, 1.0, 0.6885] (merge backstop 0.99)",
+      "canon passed 5/5; held-out R2 0.9989"
+     ],
+     "latent_dimension": 1,
+     "node_id": "workshop.cell3",
+     "response_time": 4.921729,
+     "state": null,
+     "status": "confirmed"
+    },
+    {
+     "candidate_function": null,
+     "compartment_id": "noun:workshop.cell3:c3",
+     "confidence": 0.9989,
+     "couplings": [],
+     "evidence": [
+      "selected tau 52.1 (k=3 of 8 candidates)",
+      "refined tau 52.1 over N=900 obs (seq 1..900)",
+      "subsample tau agreement 3/3 (even/odd/first80 refits)",
+      "active in 797/900 samples, amplitude 1.7",
+      "basis corr row [0.5495, 0.6885, 1.0] (merge backstop 0.99)",
+      "canon passed 5/5; held-out R2 0.9989"
+     ],
+     "latent_dimension": 1,
+     "node_id": "workshop.cell3",
+     "response_time": 52.095498,
+     "state": null,
+     "status": "confirmed"
+    }
+   ],
+   "discovery_status": "discovered",
+   "last_updated_seq": 900,
+   "model_confidence": 0.9989,
+   "model_version": "organs-v0",
+   "node_id": "workshop.cell3",
+   "node_kind": "noun",
+   "observation_count": 900
+  },
+  "workshop.cell3_s00": {
+   "compartment_count": 8,
+   "compartments": [
+    {
+     "candidate_function": null,
+     "compartment_id": "noun:workshop.cell3_s00:c1",
+     "confidence": 1.0,
+     "couplings": [],
+     "evidence": [
+      "selected tau 0.5195 (k=8 of 8 candidates)",
+      "refined tau 0.5195 over N=900 obs (seq 1..900)",
+      "subsample tau agreement 3/3 (even/odd/first80 refits)",
+      "active in 773/900 samples, amplitude 1.8",
+      "basis corr row [1.0, 0.915, 0.5627, 0.557, 1.0, 0.9122, 0.5767, 0.9047] (merge backstop 0.99)",
+      "absorbed noun:workshop.cell3_s00:c5 (redundant dimension): redundant dimension: tau ratio 1.04 < TAU_RES 3 (corr 1.000)",
+      "canon passed 5/5; held-out R2 1.0000"
+     ],
+     "latent_dimension": 1,
+     "node_id": "workshop.cell3_s00",
+     "response_time": 0.519515,
+     "state": null,
+     "status": "confirmed"
+    },
+    {
+     "candidate_function": null,
+     "compartment_id": "noun:workshop.cell3_s00:c2",
+     "confidence": 1.0,
+     "couplings": [],
+     "evidence": [
+      "selected tau 5.02 (k=8 of 8 candidates)",
+      "refined tau 5.02 over N=900 obs (seq 1..900)",
+      "subsample tau agreement 3/3 (even/odd/first80 refits)",
+      "active in 794/900 samples, amplitude 1.8",
+      "basis corr row [0.915, 1.0, 0.7049, 0.6983, 0.9138, 1.0, 0.721, 0.9994] (merge backstop 0.99)",
+      "absorbed noun:workshop.cell3_s00:c6 (redundant dimension): redundant dimension: tau ratio 1.03 < TAU_RES 3 (corr 1.000)",
+      "absorbed noun:workshop.cell3_s00:c8 (redundant dimension): redundant dimension: tau ratio 1.13 < TAU_RES 3 (corr 0.999)",
+      "canon passed 5/5; held-out R2 1.0000"
+     ],
+     "latent_dimension": 1,
+     "node_id": "workshop.cell3_s00",
+     "response_time": 5.020163,
+     "state": null,
+     "status": "confirmed"
+    },
+    {
+     "candidate_function": null,
+     "compartment_id": "noun:workshop.cell3_s00:c3",
+     "confidence": 1.0,
+     "couplings": [],
+     "evidence": [
+      "selected tau 49.27 (k=8 of 8 candidates)",
+      "refined tau 49.27 over N=900 obs (seq 1..900)",
+      "subsample tau agreement 0/3 (even/odd/first80 refits)",
+      "active in 795/900 samples, amplitude 1.71",
+      "basis corr row [0.5627, 0.7049, 1.0, 0.9999, 0.5618, 0.7088, 0.9995, 0.7194] (merge backstop 0.99)",
+      "merged into noun:workshop.cell3_s00:c7: redundant dimension: tau ratio 1.07 < TAU_RES 3 (corr 1.000)"
+     ],
+     "latent_dimension": 1,
+     "node_id": "workshop.cell3_s00",
+     "response_time": 49.272869,
+     "state": null,
+     "status": "retired"
+    },
+    {
+     "candidate_function": null,
+     "compartment_id": "noun:workshop.cell3_s00:c4",
+     "confidence": 1.0,
+     "couplings": [],
+     "evidence": [
+      "selected tau 50.58 (k=8 of 8 candidates)",
+      "refined tau 50.58 over N=900 obs (seq 1..900)",
+      "subsample tau agreement 0/3 (even/odd/first80 refits)",
+      "active in 797/900 samples, amplitude 1.7",
+      "basis corr row [0.557, 0.6983, 0.9999, 1.0, 0.5561, 0.7021, 0.9989, 0.7128] (merge backstop 0.99)",
+      "merged into noun:workshop.cell3_s00:c7: redundant dimension: tau ratio 1.10 < TAU_RES 3 (corr 0.999)"
+     ],
+     "latent_dimension": 1,
+     "node_id": "workshop.cell3_s00",
+     "response_time": 50.584406,
+     "state": null,
+     "status": "retired"
+    },
+    {
+     "candidate_function": null,
+     "compartment_id": "noun:workshop.cell3_s00:c5",
+     "confidence": 1.0,
+     "couplings": [],
+     "evidence": [
+      "selected tau 0.4999 (k=8 of 8 candidates)",
+      "refined tau 0.4999 over N=900 obs (seq 1..900)",
+      "subsample tau agreement 0/3 (even/odd/first80 refits)",
+      "active in 774/900 samples, amplitude 1.8",
+      "basis corr row [1.0, 0.9138, 0.5618, 0.5561, 1.0, 0.911, 0.5758, 0.9035] (merge backstop 0.99)",
+      "merged into noun:workshop.cell3_s00:c1: redundant dimension: tau ratio 1.04 < TAU_RES 3 (corr 1.000)"
+     ],
+     "latent_dimension": 1,
+     "node_id": "workshop.cell3_s00",
+     "response_time": 0.499851,
+     "state": null,
+     "status": "retired"
+    },
+    {
+     "candidate_function": null,
+     "compartment_id": "noun:workshop.cell3_s00:c6",
+     "confidence": 1.0,
+     "couplings": [],
+     "evidence": [
+      "selected tau 5.186 (k=8 of 8 candidates)",
+      "refined tau 5.186 over N=900 obs (seq 1..900)",
+      "subsample tau agreement 0/3 (even/odd/first80 refits)",
+      "active in 796/900 samples, amplitude 1.8",
+      "basis corr row [0.9122, 1.0, 0.7088, 0.7021, 0.911, 1.0, 0.7249, 0.9997] (merge backstop 0.99)",
+      "merged into noun:workshop.cell3_s00:c2: redundant dimension: tau ratio 1.03 < TAU_RES 3 (corr 1.000)"
+     ],
+     "latent_dimension": 1,
+     "node_id": "workshop.cell3_s00",
+     "response_time": 5.186475,
+     "state": null,
+     "status": "retired"
+    },
+    {
+     "candidate_function": null,
+     "compartment_id": "noun:workshop.cell3_s00:c7",
+     "confidence": 1.0,
+     "couplings": [],
+     "evidence": [
+      "selected tau 46.19 (k=8 of 8 candidates)",
+      "refined tau 46.19 over N=900 obs (seq 1..900)",
+      "subsample tau agreement 3/3 (even/odd/first80 refits)",
+      "active in 796/900 samples, amplitude 1.72",
+      "basis corr row [0.5767, 0.721, 0.9995, 0.9989, 0.5758, 0.7249, 1.0, 0.7356] (merge backstop 0.99)",
+      "absorbed noun:workshop.cell3_s00:c3 (redundant dimension): redundant dimension: tau ratio 1.07 < TAU_RES 3 (corr 1.000)",
+      "absorbed noun:workshop.cell3_s00:c4 (redundant dimension): redundant dimension: tau ratio 1.10 < TAU_RES 3 (corr 0.999)",
+      "canon passed 5/5; held-out R2 1.0000"
+     ],
+     "latent_dimension": 1,
+     "node_id": "workshop.cell3_s00",
+     "response_time": 46.191829,
+     "state": null,
+     "status": "confirmed"
+    },
+    {
+     "candidate_function": null,
+     "compartment_id": "noun:workshop.cell3_s00:c8",
+     "confidence": 1.0,
+     "couplings": [],
+     "evidence": [
+      "selected tau 5.656 (k=8 of 8 candidates)",
+      "refined tau 5.656 over N=900 obs (seq 1..900)",
+      "subsample tau agreement 0/3 (even/odd/first80 refits)",
+      "active in 795/900 samples, amplitude 1.8",
+      "basis corr row [0.9047, 0.9994, 0.7194, 0.7128, 0.9035, 0.9997, 0.7356, 1.0] (merge backstop 0.99)",
+      "merged into noun:workshop.cell3_s00:c2: redundant dimension: tau ratio 1.13 < TAU_RES 3 (corr 0.999)"
+     ],
+     "latent_dimension": 1,
+     "node_id": "workshop.cell3_s00",
+     "response_time": 5.656169,
+     "state": null,
+     "status": "retired"
+    }
+   ],
+   "discovery_status": "discovered",
+   "last_updated_seq": 900,
+   "model_confidence": 1.0,
+   "model_version": "organs-v0",
+   "node_id": "workshop.cell3_s00",
+   "node_kind": "noun",
+   "observation_count": 900
+  },
+  "workshop.cell3_s005": {
+   "compartment_count": 3,
+   "compartments": [
+    {
+     "candidate_function": null,
+     "compartment_id": "noun:workshop.cell3_s005:c1",
+     "confidence": 0.9989,
+     "couplings": [],
+     "evidence": [
+      "selected tau 0.5008 (k=3 of 8 candidates)",
+      "refined tau 0.5008 over N=900 obs (seq 1..900)",
+      "subsample tau agreement 3/3 (even/odd/first80 refits)",
+      "active in 774/900 samples, amplitude 1.8",
+      "basis corr row [1.0, 0.9155, 0.5661] (merge backstop 0.99)",
+      "canon passed 5/5; held-out R2 0.9989"
+     ],
+     "latent_dimension": 1,
+     "node_id": "workshop.cell3_s005",
+     "response_time": 0.500816,
+     "state": null,
+     "status": "confirmed"
+    },
+    {
+     "candidate_function": null,
+     "compartment_id": "noun:workshop.cell3_s005:c2",
+     "confidence": 0.9989,
+     "couplings": [],
+     "evidence": [
+      "selected tau 4.922 (k=3 of 8 candidates)",
+      "refined tau 4.922 over N=900 obs (seq 1..900)",
+      "subsample tau agreement 3/3 (even/odd/first80 refits)",
+      "active in 795/900 samples, amplitude 1.8",
+      "basis corr row [0.9155, 1.0, 0.7074] (merge backstop 0.99)",
+      "canon passed 5/5; held-out R2 0.9989"
+     ],
+     "latent_dimension": 1,
+     "node_id": "workshop.cell3_s005",
+     "response_time": 4.921729,
+     "state": null,
+     "status": "confirmed"
+    },
+    {
+     "candidate_function": null,
+     "compartment_id": "noun:workshop.cell3_s005:c3",
+     "confidence": 0.9989,
+     "couplings": [],
+     "evidence": [
+      "selected tau 48.33 (k=3 of 8 candidates)",
+      "refined tau 48.33 over N=900 obs (seq 1..900)",
+      "subsample tau agreement 3/3 (even/odd/first80 refits)",
+      "active in 794/900 samples, amplitude 1.71",
+      "basis corr row [0.5661, 0.7074, 1.0] (merge backstop 0.99)",
+      "canon passed 5/5; held-out R2 0.9989"
+     ],
+     "latent_dimension": 1,
+     "node_id": "workshop.cell3_s005",
+     "response_time": 48.326065,
+     "state": null,
+     "status": "confirmed"
+    }
+   ],
+   "discovery_status": "discovered",
+   "last_updated_seq": 900,
+   "model_confidence": 0.9989,
+   "model_version": "organs-v0",
+   "node_id": "workshop.cell3_s005",
+   "node_kind": "noun",
+   "observation_count": 900
+  },
+  "workshop.cell3_s02": {
+   "compartment_count": 3,
+   "compartments": [
+    {
+     "candidate_function": null,
+     "compartment_id": "noun:workshop.cell3_s02:c1",
+     "confidence": 0.982,
+     "couplings": [],
+     "evidence": [
+      "selected tau 0.3866 (k=3 of 8 candidates)",
+      "refined tau 0.3866 over N=900 obs (seq 1..900)",
+      "subsample tau agreement 3/3 (even/odd/first80 refits)",
+      "active in 778/900 samples, amplitude 1.8",
+      "basis corr row [1.0, 0.9103, 0.5612] (merge backstop 0.99)",
+      "canon passed 5/5; held-out R2 0.9820"
+     ],
+     "latent_dimension": 1,
+     "node_id": "workshop.cell3_s02",
+     "response_time": 0.386552,
+     "state": null,
+     "status": "confirmed"
+    },
+    {
+     "candidate_function": null,
+     "compartment_id": "noun:workshop.cell3_s02:c2",
+     "confidence": 0.982,
+     "couplings": [],
+     "evidence": [
+      "selected tau 4.825 (k=3 of 8 candidates)",
+      "refined tau 4.825 over N=900 obs (seq 1..900)",
+      "subsample tau agreement 3/3 (even/odd/first80 refits)",
+      "active in 795/900 samples, amplitude 1.8",
+      "basis corr row [0.9103, 1.0, 0.7051] (merge backstop 0.99)",
+      "canon passed 5/5; held-out R2 0.9820"
+     ],
+     "latent_dimension": 1,
+     "node_id": "workshop.cell3_s02",
+     "response_time": 4.825224,
+     "state": null,
+     "status": "confirmed"
+    },
+    {
+     "candidate_function": null,
+     "compartment_id": "noun:workshop.cell3_s02:c3",
+     "confidence": 0.982,
+     "couplings": [],
+     "evidence": [
+      "selected tau 48.33 (k=3 of 8 candidates)",
+      "refined tau 48.33 over N=900 obs (seq 1..900)",
+      "subsample tau agreement 3/3 (even/odd/first80 refits)",
+      "active in 794/900 samples, amplitude 1.71",
+      "basis corr row [0.5612, 0.7051, 1.0] (merge backstop 0.99)",
+      "canon passed 5/5; held-out R2 0.9820"
+     ],
+     "latent_dimension": 1,
+     "node_id": "workshop.cell3_s02",
+     "response_time": 48.326065,
+     "state": null,
+     "status": "confirmed"
+    }
+   ],
+   "discovery_status": "discovered",
+   "last_updated_seq": 900,
+   "model_confidence": 0.982,
+   "model_version": "organs-v0",
+   "node_id": "workshop.cell3_s02",
+   "node_kind": "noun",
+   "observation_count": 900
+  },
+  "workshop.cell5": {
+   "compartment_count": 5,
+   "compartments": [
+    {
+     "candidate_function": null,
+     "compartment_id": "noun:workshop.cell5:c1",
+     "confidence": 0.9995,
+     "couplings": [],
+     "evidence": [
+      "selected tau 0.2887 (k=5 of 8 candidates)",
+      "refined tau 0.2887 over N=900 obs (seq 1..900)",
+      "subsample tau agreement 3/3 (even/odd/first80 refits)",
+      "active in 774/900 samples, amplitude 1.8",
+      "basis corr row [1.0, 0.9362, 0.7839, 0.5058, 0.1695] (merge backstop 0.99)",
+      "canon passed 5/5; held-out R2 0.9995"
+     ],
+     "latent_dimension": 1,
+     "node_id": "workshop.cell5",
+     "response_time": 0.288743,
+     "state": null,
+     "status": "confirmed"
+    },
+    {
+     "candidate_function": null,
+     "compartment_id": "noun:workshop.cell5:c2",
+     "confidence": 0.9995,
+     "couplings": [],
+     "evidence": [
+      "selected tau 3.176 (k=5 of 8 candidates)",
+      "refined tau 3.176 over N=900 obs (seq 1..900)",
+      "subsample tau agreement 3/3 (even/odd/first80 refits)",
+      "active in 783/900 samples, amplitude 1.8",
+      "basis corr row [0.9362, 1.0, 0.9045, 0.6026, 0.2051] (merge backstop 0.99)",
+      "canon passed 5/5; held-out R2 0.9995"
+     ],
+     "latent_dimension": 1,
+     "node_id": "workshop.cell5",
+     "response_time": 3.176333,
+     "state": null,
+     "status": "confirmed"
+    },
+    {
+     "candidate_function": null,
+     "compartment_id": "noun:workshop.cell5:c3",
+     "confidence": 0.9995,
+     "couplings": [],
+     "evidence": [
+      "selected tau 14.28 (k=5 of 8 candidates)",
+      "refined tau 14.28 over N=900 obs (seq 1..900)",
+      "subsample tau agreement 3/3 (even/odd/first80 refits)",
+      "active in 784/900 samples, amplitude 1.8",
+      "basis corr row [0.7839, 0.9045, 1.0, 0.8068, 0.3073] (merge backstop 0.99)",
+      "canon passed 5/5; held-out R2 0.9995"
+     ],
+     "latent_dimension": 1,
+     "node_id": "workshop.cell5",
+     "response_time": 14.284488,
+     "state": null,
+     "status": "confirmed"
+    },
+    {
+     "candidate_function": null,
+     "compartment_id": "noun:workshop.cell5:c4",
+     "confidence": 0.9995,
+     "couplings": [],
+     "evidence": [
+      "selected tau 61.44 (k=5 of 8 candidates)",
+      "refined tau 61.44 over N=900 obs (seq 1..900)",
+      "subsample tau agreement 3/3 (even/odd/first80 refits)",
+      "active in 803/900 samples, amplitude 1.66",
+      "basis corr row [0.5058, 0.6026, 0.8068, 1.0, 0.6317] (merge backstop 0.99)",
+      "canon passed 5/5; held-out R2 0.9995"
+     ],
+     "latent_dimension": 1,
+     "node_id": "workshop.cell5",
+     "response_time": 61.43667,
+     "state": null,
+     "status": "confirmed"
+    },
+    {
+     "candidate_function": null,
+     "compartment_id": "noun:workshop.cell5:c5",
+     "confidence": 0.9995,
+     "couplings": [],
+     "evidence": [
+      "selected tau 400 (k=5 of 8 candidates)",
+      "refined tau 400 over N=900 obs (seq 1..900)",
+      "subsample tau agreement 2/3 (even/odd/first80 refits)",
+      "active in 762/900 samples, amplitude 0.958",
+      "basis corr row [0.1695, 0.2051, 0.3073, 0.6317, 1.0] (merge backstop 0.99)",
+      "canon passed 5/5; held-out R2 0.9995"
+     ],
+     "latent_dimension": 1,
+     "node_id": "workshop.cell5",
+     "response_time": 400.0,
+     "state": null,
+     "status": "confirmed"
+    }
+   ],
+   "discovery_status": "discovered",
+   "last_updated_seq": 900,
+   "model_confidence": 0.9995,
+   "model_version": "organs-v0",
+   "node_id": "workshop.cell5",
+   "node_kind": "noun",
+   "observation_count": 900
+  },
+  "workshop.growth": {
+   "compartment_count": 3,
+   "compartments": [
+    {
+     "candidate_function": null,
+     "compartment_id": "noun:workshop.growth:c1",
+     "confidence": 0.9943,
+     "couplings": [],
+     "evidence": [
+      "selected tau 0.4984 (k=3 of 8 candidates)",
+      "refined tau 0.4984 over N=240 obs (seq 1..240)",
+      "subsample tau agreement 3/3 (even/odd/first80 refits)",
+      "active in 80/240 samples, amplitude 1",
+      "basis corr row [1.0, 0.8253, 0.3935] (merge backstop 0.99)",
+      "canon passed 5/5; held-out R2 0.9943"
+     ],
+     "latent_dimension": 1,
+     "node_id": "workshop.growth",
+     "response_time": 0.498431,
+     "state": null,
+     "status": "confirmed"
+    },
+    {
+     "candidate_function": null,
+     "compartment_id": "noun:workshop.growth:c2",
+     "confidence": 0.9943,
+     "couplings": [],
+     "evidence": [
+      "selected tau 5.434 (k=3 of 8 candidates)",
+      "refined tau 5.434 over N=240 obs (seq 1..240)",
+      "subsample tau agreement 2/3 (even/odd/first80 refits)",
+      "active in 90/240 samples, amplitude 0.999",
+      "basis corr row [0.8253, 1.0, 0.6167] (merge backstop 0.99)",
+      "canon passed 5/5; held-out R2 0.9943"
+     ],
+     "latent_dimension": 1,
+     "node_id": "workshop.growth",
+     "response_time": 5.43367,
+     "state": null,
+     "status": "confirmed"
+    },
+    {
+     "candidate_function": null,
+     "compartment_id": "noun:workshop.growth:c3",
+     "confidence": 0.9943,
+     "couplings": [],
+     "evidence": [
+      "selected tau 105.3 (k=3 of 8 candidates)",
+      "refined tau 105.3 over N=240 obs (seq 1..240)",
+      "subsample tau agreement 3/3 (even/odd/first80 refits)",
+      "active in 108/240 samples, amplitude 0.488",
+      "basis corr row [0.3935, 0.6167, 1.0] (merge backstop 0.99)",
+      "canon passed 5/5; held-out R2 0.9943"
+     ],
+     "latent_dimension": 1,
+     "node_id": "workshop.growth",
+     "response_time": 105.3,
+     "state": null,
+     "status": "confirmed"
+    }
+   ],
+   "discovery_status": "discovered",
+   "last_updated_seq": 240,
+   "model_confidence": 0.9943,
+   "model_version": "organs-v0",
+   "node_id": "workshop.growth",
+   "node_kind": "noun",
+   "observation_count": 240
+  },
+  "workshop.redundant": {
+   "compartment_count": 2,
+   "compartments": [
+    {
+     "candidate_function": null,
+     "compartment_id": "noun:workshop.redundant:c1",
+     "confidence": 0.9909,
+     "couplings": [],
+     "evidence": [
+      "selected tau 1.502 (k=2 of 8 candidates)",
+      "refined tau 1.502 over N=240 obs (seq 1..240)",
+      "subsample tau agreement 3/3 (even/odd/first80 refits)",
+      "active in 119/240 samples, amplitude 1",
+      "basis corr row [1.0, 0.9658] (merge backstop 0.99)",
+      "absorbed noun:workshop.redundant:c2 (redundant dimension): redundant dimension: tau ratio 2.34 < TAU_RES 3 (corr 0.966)",
+      "canon passed 5/5; held-out R2 0.9909"
+     ],
+     "latent_dimension": 1,
+     "node_id": "workshop.redundant",
+     "response_time": 1.502295,
+     "state": null,
+     "status": "confirmed"
+    },
+    {
+     "candidate_function": null,
+     "compartment_id": "noun:workshop.redundant:c2",
+     "confidence": 0.9909,
+     "couplings": [],
+     "evidence": [
+      "selected tau 3.519 (k=2 of 8 candidates)",
+      "refined tau 3.519 over N=240 obs (seq 1..240)",
+      "subsample tau agreement 0/3 (even/odd/first80 refits)",
+      "active in 135/240 samples, amplitude 1",
+      "basis corr row [0.9658, 1.0] (merge backstop 0.99)",
+      "merged into noun:workshop.redundant:c1: redundant dimension: tau ratio 2.34 < TAU_RES 3 (corr 0.966)"
+     ],
+     "latent_dimension": 1,
+     "node_id": "workshop.redundant",
+     "response_time": 3.519482,
+     "state": null,
+     "status": "retired"
+    }
+   ],
+   "discovery_status": "discovered",
+   "last_updated_seq": 240,
+   "model_confidence": 0.9909,
+   "model_version": "organs-v0",
+   "node_id": "workshop.redundant",
+   "node_kind": "noun",
+   "observation_count": 240
+  },
+  "workshop.thin": {
+   "compartment_count": 0,
+   "compartments": [],
+   "discovery_status": "insufficient_evidence",
+   "last_updated_seq": 10,
+   "model_confidence": null,
+   "model_version": "organs-v0",
+   "node_id": "workshop.thin",
+   "node_kind": "noun",
+   "observation_count": 10
+  }
+ },
+ "signals": [
+  {
+   "act": "compartment born",
+   "domain": "organs",
+   "obj": "workshop.cell1",
+   "payload": {
+    "compartment_id": "noun:workshop.cell1:c1",
+    "note": "discovery N=900",
+    "response_time": 1.872411
+   },
+   "seq": 0
+  },
+  {
+   "act": "compartment born",
+   "domain": "organs",
+   "obj": "garage.tyre_change",
+   "payload": {
+    "compartment_id": "verb:garage.tyre_change:c1",
+    "note": "discovery N=900",
+    "response_time": 0.529964
+   },
+   "seq": 1
+  },
+  {
+   "act": "compartment born",
+   "domain": "organs",
+   "obj": "garage.tyre_change",
+   "payload": {
+    "compartment_id": "verb:garage.tyre_change:c2",
+    "note": "discovery N=900",
+    "response_time": 5.307747
+   },
+   "seq": 2
+  },
+  {
+   "act": "compartment born",
+   "domain": "organs",
+   "obj": "workshop.cell3",
+   "payload": {
+    "compartment_id": "noun:workshop.cell3:c1",
+    "note": "discovery N=900",
+    "response_time": 0.496237
+   },
+   "seq": 3
+  },
+  {
+   "act": "compartment born",
+   "domain": "organs",
+   "obj": "workshop.cell3",
+   "payload": {
+    "compartment_id": "noun:workshop.cell3:c2",
+    "note": "discovery N=900",
+    "response_time": 4.921729
+   },
+   "seq": 4
+  },
+  {
+   "act": "compartment born",
+   "domain": "organs",
+   "obj": "workshop.cell3",
+   "payload": {
+    "compartment_id": "noun:workshop.cell3:c3",
+    "note": "discovery N=900",
+    "response_time": 52.095498
+   },
+   "seq": 5
+  },
+  {
+   "act": "compartment born",
+   "domain": "organs",
+   "obj": "workshop.cell5",
+   "payload": {
+    "compartment_id": "noun:workshop.cell5:c1",
+    "note": "discovery N=900",
+    "response_time": 0.288743
+   },
+   "seq": 6
+  },
+  {
+   "act": "compartment born",
+   "domain": "organs",
+   "obj": "workshop.cell5",
+   "payload": {
+    "compartment_id": "noun:workshop.cell5:c2",
+    "note": "discovery N=900",
+    "response_time": 3.176333
+   },
+   "seq": 7
+  },
+  {
+   "act": "compartment born",
+   "domain": "organs",
+   "obj": "workshop.cell5",
+   "payload": {
+    "compartment_id": "noun:workshop.cell5:c3",
+    "note": "discovery N=900",
+    "response_time": 14.284488
+   },
+   "seq": 8
+  },
+  {
+   "act": "compartment born",
+   "domain": "organs",
+   "obj": "workshop.cell5",
+   "payload": {
+    "compartment_id": "noun:workshop.cell5:c4",
+    "note": "discovery N=900",
+    "response_time": 61.43667
+   },
+   "seq": 9
+  },
+  {
+   "act": "compartment born",
+   "domain": "organs",
+   "obj": "workshop.cell5",
+   "payload": {
+    "compartment_id": "noun:workshop.cell5:c5",
+    "note": "discovery N=900",
+    "response_time": 400.0
+   },
+   "seq": 10
+  },
+  {
+   "act": "compartment born",
+   "domain": "organs",
+   "obj": "workshop.cell3_s00",
+   "payload": {
+    "compartment_id": "noun:workshop.cell3_s00:c1",
+    "note": "discovery N=900",
+    "response_time": 0.519515
+   },
+   "seq": 11
+  },
+  {
+   "act": "compartment born",
+   "domain": "organs",
+   "obj": "workshop.cell3_s00",
+   "payload": {
+    "compartment_id": "noun:workshop.cell3_s00:c2",
+    "note": "discovery N=900",
+    "response_time": 5.020163
+   },
+   "seq": 12
+  },
+  {
+   "act": "compartment born",
+   "domain": "organs",
+   "obj": "workshop.cell3_s00",
+   "payload": {
+    "compartment_id": "noun:workshop.cell3_s00:c3",
+    "note": "discovery N=900",
+    "response_time": 49.272869
+   },
+   "seq": 13
+  },
+  {
+   "act": "compartment born",
+   "domain": "organs",
+   "obj": "workshop.cell3_s00",
+   "payload": {
+    "compartment_id": "noun:workshop.cell3_s00:c4",
+    "note": "discovery N=900",
+    "response_time": 50.584406
+   },
+   "seq": 14
+  },
+  {
+   "act": "compartment born",
+   "domain": "organs",
+   "obj": "workshop.cell3_s00",
+   "payload": {
+    "compartment_id": "noun:workshop.cell3_s00:c5",
+    "note": "discovery N=900",
+    "response_time": 0.499851
+   },
+   "seq": 15
+  },
+  {
+   "act": "compartment born",
+   "domain": "organs",
+   "obj": "workshop.cell3_s00",
+   "payload": {
+    "compartment_id": "noun:workshop.cell3_s00:c6",
+    "note": "discovery N=900",
+    "response_time": 5.186475
+   },
+   "seq": 16
+  },
+  {
+   "act": "compartment born",
+   "domain": "organs",
+   "obj": "workshop.cell3_s00",
+   "payload": {
+    "compartment_id": "noun:workshop.cell3_s00:c7",
+    "note": "discovery N=900",
+    "response_time": 46.191829
+   },
+   "seq": 17
+  },
+  {
+   "act": "compartment born",
+   "domain": "organs",
+   "obj": "workshop.cell3_s00",
+   "payload": {
+    "compartment_id": "noun:workshop.cell3_s00:c8",
+    "note": "discovery N=900",
+    "response_time": 5.656169
+   },
+   "seq": 18
+  },
+  {
+   "act": "merged",
+   "domain": "organs",
+   "obj": "workshop.cell3_s00",
+   "payload": {
+    "dropped": "noun:workshop.cell3_s00:c3",
+    "kept": "noun:workshop.cell3_s00:c7",
+    "note": "redundant dimension: tau ratio 1.07 < TAU_RES 3 (corr 1.000)"
+   },
+   "seq": 19
+  },
+  {
+   "act": "merged",
+   "domain": "organs",
+   "obj": "workshop.cell3_s00",
+   "payload": {
+    "dropped": "noun:workshop.cell3_s00:c4",
+    "kept": "noun:workshop.cell3_s00:c7",
+    "note": "redundant dimension: tau ratio 1.10 < TAU_RES 3 (corr 0.999)"
+   },
+   "seq": 20
+  },
+  {
+   "act": "merged",
+   "domain": "organs",
+   "obj": "workshop.cell3_s00",
+   "payload": {
+    "dropped": "noun:workshop.cell3_s00:c5",
+    "kept": "noun:workshop.cell3_s00:c1",
+    "note": "redundant dimension: tau ratio 1.04 < TAU_RES 3 (corr 1.000)"
+   },
+   "seq": 21
+  },
+  {
+   "act": "merged",
+   "domain": "organs",
+   "obj": "workshop.cell3_s00",
+   "payload": {
+    "dropped": "noun:workshop.cell3_s00:c6",
+    "kept": "noun:workshop.cell3_s00:c2",
+    "note": "redundant dimension: tau ratio 1.03 < TAU_RES 3 (corr 1.000)"
+   },
+   "seq": 22
+  },
+  {
+   "act": "merged",
+   "domain": "organs",
+   "obj": "workshop.cell3_s00",
+   "payload": {
+    "dropped": "noun:workshop.cell3_s00:c8",
+    "kept": "noun:workshop.cell3_s00:c2",
+    "note": "redundant dimension: tau ratio 1.13 < TAU_RES 3 (corr 0.999)"
+   },
+   "seq": 23
+  },
+  {
+   "act": "compartment born",
+   "domain": "organs",
+   "obj": "workshop.cell3_s005",
+   "payload": {
+    "compartment_id": "noun:workshop.cell3_s005:c1",
+    "note": "discovery N=900",
+    "response_time": 0.500816
+   },
+   "seq": 24
+  },
+  {
+   "act": "compartment born",
+   "domain": "organs",
+   "obj": "workshop.cell3_s005",
+   "payload": {
+    "compartment_id": "noun:workshop.cell3_s005:c2",
+    "note": "discovery N=900",
+    "response_time": 4.921729
+   },
+   "seq": 25
+  },
+  {
+   "act": "compartment born",
+   "domain": "organs",
+   "obj": "workshop.cell3_s005",
+   "payload": {
+    "compartment_id": "noun:workshop.cell3_s005:c3",
+    "note": "discovery N=900",
+    "response_time": 48.326065
+   },
+   "seq": 26
+  },
+  {
+   "act": "compartment born",
+   "domain": "organs",
+   "obj": "workshop.cell3_s02",
+   "payload": {
+    "compartment_id": "noun:workshop.cell3_s02:c1",
+    "note": "discovery N=900",
+    "response_time": 0.386552
+   },
+   "seq": 27
+  },
+  {
+   "act": "compartment born",
+   "domain": "organs",
+   "obj": "workshop.cell3_s02",
+   "payload": {
+    "compartment_id": "noun:workshop.cell3_s02:c2",
+    "note": "discovery N=900",
+    "response_time": 4.825224
+   },
+   "seq": 28
+  },
+  {
+   "act": "compartment born",
+   "domain": "organs",
+   "obj": "workshop.cell3_s02",
+   "payload": {
+    "compartment_id": "noun:workshop.cell3_s02:c3",
+    "note": "discovery N=900",
+    "response_time": 48.326065
+   },
+   "seq": 29
+  },
+  {
+   "act": "compartment born",
+   "domain": "organs",
+   "obj": "workshop.growth",
+   "payload": {
+    "compartment_id": "noun:workshop.growth:c1",
+    "note": "discovery N=120",
+    "response_time": 0.653924
+   },
+   "seq": 30
+  },
+  {
+   "act": "compartment born",
+   "domain": "organs",
+   "obj": "workshop.growth",
+   "payload": {
+    "compartment_id": "noun:workshop.growth:c2",
+    "note": "discovery N=120",
+    "response_time": 20.828757
+   },
+   "seq": 31
+  },
+  {
+   "act": "compartment born",
+   "domain": "organs",
+   "obj": "workshop.growth",
+   "payload": {
+    "compartment_id": "noun:workshop.growth:c3",
+    "note": "discovery N=240",
+    "response_time": 105.3
+   },
+   "seq": 32
+  },
+  {
+   "act": "compartment born",
+   "domain": "organs",
+   "obj": "workshop.redundant",
+   "payload": {
+    "compartment_id": "noun:workshop.redundant:c1",
+    "note": "discovery N=240",
+    "response_time": 1.502295
+   },
+   "seq": 33
+  },
+  {
+   "act": "compartment born",
+   "domain": "organs",
+   "obj": "workshop.redundant",
+   "payload": {
+    "compartment_id": "noun:workshop.redundant:c2",
+    "note": "discovery N=240",
+    "response_time": 3.519482
+   },
+   "seq": 34
+  },
+  {
+   "act": "merged",
+   "domain": "organs",
+   "obj": "workshop.redundant",
+   "payload": {
+    "dropped": "noun:workshop.redundant:c2",
+    "kept": "noun:workshop.redundant:c1",
+    "note": "redundant dimension: tau ratio 2.34 < TAU_RES 3 (corr 0.966)"
+   },
+   "seq": 35
+  }
+ ]
+}
