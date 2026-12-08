@@ -38,9 +38,10 @@ Mortar's gap = TIME and SEQUENCE OF EVENTS. Owner's fix: Godot's signal idea.
   logic. "The ball fell before it hit the floor" = one causal link, not two
   timestamps. Before/after = position in the signal log (happens-before).
   Gates enforce causality; the log IS the history.
-- The time domain's candidate name: **LEDGER** (owner-asked 12-08; building
-  ledger board = what everything attaches to + record ledger = the ordered
-  history). Pending owner's word.
+- THE TIME DOMAIN'S NAME: **LEDGER** — christened by the owner (12-08).
+  Building ledger board = the structural member everything attaches to;
+  record ledger = the ordered history. The log IS the history; the bus IS
+  the member everything hangs on. Canon.
 - THE TRINITY (external review, owner-adopted 12-08): walls remember WHAT IS
   KNOWN; the Ledger remembers WHAT HAPPENED; signals remember WHAT RELATES.
   Operations: KNOW (walls) → UNDERSTAND (ledger+signals) → RESPOND (stitcher).
