@@ -152,3 +152,24 @@ gen ceiling ~14.9 tok/s — KV+attention fill the 6GB card at 94k ctx
 ## Reference
 - Qwen4 engram bench (Lappy, 2026-12-08) proves SSD-resident tables at scale.
 - NOTES.md holds the design seed and naming law.
+
+## M12 TEST PLAN — the three acceptance tests (written 12-08, fires on owner go)
+
+Phase 0 — ACCUMULATE: sensors.py --stream 120 (30s intervals, ~1h real
+history into data/observations.jsonl). Gate: >=100 clean samples, honest
+gaps, restart-persistence at history scale.
+
+Phase 1 — HISTORICAL RECONSTRUCTION: 5 random positions; disk/mem/load at
+sample N answered from ledger positions ONLY (no LLM, no interpolation).
+Gate: 5/5 correct, position-cited, OBSERVATION-labeled; restart mid-test.
+
+Phase 2 — CAUSAL INVESTIGATION: inject a real incident (2-core CPU load,
+90s — the do-operator for real, ground truth by construction). Gate:
+Neurion ranks the injected cause #1, answer labeled INFERENCE, sequence !=
+causation visible in the audit.
+
+Phase 3 — PREDICTION VS OBSERVATION: MC projects load/memory N+k ahead;
+reality arrives; Brier-scored. Gate: >=10 predictions, Brier reported,
+>=0.8 predictions verify >=70% (small-sample error bars stated).
+
+Phase 4 — REPORT: three tests + five-class labeling audit + failure ledger.
