@@ -1,0 +1,2 @@
+{"seq": 1, "readings": {"cpu_load": 7.85, "memory_pct": 15, "disk_pct": 99, "cpu_temp_c": 20.0}, "provenance": "observation"}
+{"seq": 2, "readings": {"cpu_load": 8.01, "memory_pct": 15, "disk_pct": 99, "cpu_temp_c": 20.0}, "provenance": "observation"}
