@@ -55,6 +55,14 @@ Mortar's gap = TIME and SEQUENCE OF EVENTS. Owner's fix: Godot's signal idea.
 - SEQUENCE ≠ CAUSATION LAW: the Ledger establishes ORDER (observations);
   RULES (gates) assert causation. A gate is a rule; the log is a record.
   Never confuse the two — A before B is evidence, never proof.
+- M8 SEED (owner, 12-08): "ledger could become a monte carlo" — the Ledger
+  grows a projector: validity conditions become sampled variables (rates
+  from wall numbers when held, honest priors when not); walk the causal
+  graph N times; each walk = a counterfactual ledger; outcomes report as
+  distributions with their causal paths attached. What-if questions become
+  forecasts. LAW EXTENSION: simulated worlds are labeled SIMULATED and
+  never blend with the observed ledger (observation ≠ projection). Each
+  walk is µs-class — 10,000 futures cost less than one LLM word.
 
 ## Naming law (owner, 12-08)
 - **MORTAR** — the wall system itself: decider + phrase wall + stitcher.
