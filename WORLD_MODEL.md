@@ -64,6 +64,36 @@ Language is the interface that navigates these four. Nothing more.
    state transitions are record updates (CAT WAS IN BOX → CAT ON MAT), and
    the four record types (word/object/relationship/event) each get their
    own address — the don't-confuse principle, enforced by schema.
+   **THE SIX LAYERS** (external review, owner-adopted 12-08): 01 PERCEPTION
+   (language/images/observations) → 02 OBJECTS (entities, states,
+   identities) → 03 RELATIONSHIPS (typed preposition edges — BUILT:
+   records.py) → 04 PATHWAYS (traversal/navigation — BUILT:
+   relationships.py/compose.py) → 05 TIME & EVENTS (history, change,
+   causality — BUILT: ledger.py/bus.py, partial: event-NODES as first-class
+   objects are the next deepening) → 06 INTELLIGENCE (inference,
+   prediction, planning — BUILT: mc.py/neurion.py/teacher.py). Direction:
+   perception creates observations; observations identify objects;
+   relationships connect; pathways expose history; intelligence operates
+   over the structure.
+   **LANGUAGE IS THE TRANSLATOR** (12-08): a language model's demoted role
+   is to translate ambiguous human language into structured graph
+   operations — not to hold the world's knowledge in its weights. The
+   kangaroo test: "where did the kangaroo drink yesterday?" = identify
+   object → identify event → restrict time (ledger positions) → follow
+   LOCATION → retrieve the waterhole. Reconstructed from the graph, never
+   word-searched.
+   **EVENT-NODES** (next deepening): each event becomes a first-class node
+   with its own edges (GROWTH_EVENT: CHANGES→tree, OCCURS_AT→time,
+   PRODUCES→state) — citable, traversable, connected. Today events are
+   ledger positions; this makes them objects.
+   **SONGLINE RESONANCE** (12-08, handled with respect): navigational
+   knowledge woven into landscape is an architectural inspiration only —
+   songline traditions carry cultural, spiritual and custodial dimensions
+   no graph database reproduces.
+   **THE_BOOK CONNECTION**: build a navigable model of the world from
+   which descriptions can be generated — not an encyclopaedia containing
+   descriptions. (the_book is its own project; this is the shared
+   destination.)
 4. **Time emerges from doings** — charger connected → charging begins → load
    connected → voltage falls. The Ledger records ordering and relationship.
    Time is structural (event order + causality), not prose.
