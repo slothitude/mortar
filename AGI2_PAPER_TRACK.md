@@ -4,8 +4,8 @@
 is the single narrative the M6 writeup (COMPETITION_PLAN.md: the Grand Prize is
 writeup-scored — the honesty gate IS a paper-grade story) draws from. Every number
 below is sourced to a committed findings file + commit hash. Nothing is invented;
-where a section waits on the r5 lane (still running), the slot is written and the
-section moves on. 0 LLM calls in any measurement cited.
+r5 has since landed (829e898) and its section is filled; the declared r6 space
+stands open. 0 LLM calls in any measurement cited.
 
 ---
 
@@ -28,8 +28,9 @@ anywhere on ARC's grid axes — one machinery, two consumers, a two-sided verdic
 is itself the method contribution: ARC's time is ORDER (the chain an object sits on),
 not POSITION (the row it sits in). Every abstention is measured, named, and carried
 forward as the next round's declared target, including the two order-grammar limits
-this grammar cannot express (branching ink, conditional pairwise swaps) that the
-running r5 lane is now attacking. Nothing was tuned after peeking; the pricing-free
+(branching ink, conditional pairwise swaps) r5 then attacked: the tree bound as a
+RELATIONAL junction frame (99caaf76 solved), the 6/1 swap condition honestly stayed
+closed after eliminating six condition classes. Nothing was tuned after peeking; the pricing-free
 and pricing-free-of-LLM properties hold everywhere; and the day's seven trading
 hypotheses were all killed by the same replayable benchmark (KingCoin, 7.15%/yr,
 maxDD −25.6%) — the honest-negative ledger is presented as part of the contribution,
@@ -39,7 +40,7 @@ not as its absence.
 
 ## 2. THE MEASURED CONTRIBUTIONS
 
-### (a) The world-loop climb: 0/20 → 1/20 → 1/20 → 2/20
+### (a) The world-loop climb: 0/20 → 1/20 → 1/20 → 2/20 → 3/20
 
 The owner's thesis under test: the game loop IS the ARC solver — train pairs become
 ledger episodes, the transformation rule becomes a BODY (a bound assembly of
@@ -52,6 +53,7 @@ cohorts throughout (ARC-1 seed-44 x10 + AGI-2 seed-45 x10, identical IDs every r
 | r2 | **1/20** (aabf363d) | **Object-scoped acts are the right grain.** Organ = (object-signature scope, act form, measured parameters); relational scopes (single-cell, dominant-unique) imported from the selector lane. The first bound body is a relational rule with no constant parameter — "the dominant object BECAME the single-cell marker's color; the marker was REMOVED" — projected exactly. 18/20 tasks yield consistent per-object acts (r1: 0/20 had ANY organ ground ANY episode). 0.2 s wall (r1: 829 s). Failure taxonomy measured: 13 added-ink-no-source, 3 partial bindings, 2 canvas-law-unavailable. | ARC_WORLDLOOP_FINDINGS.md §6-8 · 23ecc9f |
 | r3 | **1/20** (identical, regression clean, improvements: none) | **ARC position-clocks are ABSENT.** Grid row/column axes are NOT calendar-like: 19/20 tasks carry change events but the best axis clock per task is weak in 16 (survival 0.53–0.90 vs chance 0.50–0.67 — a boundary artifact, not a schedule); only 3/20 carry a REAL cell-clock and in all three the clock had nothing to scope (added-ink tasks). Clock-scoped bodies bound in 0 of 19 attempts; periodic-translation destinations genuinely exercised (53–98 wrap destinations proposed per attempt), none survived M13. The wall's verdict: "the time domain of an ARC pattern lives in ORDER (the chain, the path, the episode sequence), not in a row/column modulus." | TEMPORAL_BINDING_FINDINGS.md §4 · 6a9b1ed |
 | r4 | **2/20** (aabf363d + 5792cb4d) | **Chain-order is REAL; episode-order is ABSENT.** Pre-registered grammar (5 rules, 3 order axes, attempt order, refusals — all declared before the run). The chain layer produced exactly ONE bind in 19 attempts: 5792cb4d, chainpath axis, mirror map — the task is a chain REVERSAL (pair 0: one 8-cell chainpath reading 4,7,1,6,5,6,1,2 forward, 2,1,6,5,6,1,7,4 mirrored; pair 1: the same on 12 cells; ONE rule, every chain, every episode; the test input's 28-cell chainpath mirrored hit the held-out output exactly). The episode layer produced ZERO binds in 19 attempts (in-episode signature ambiguity + holes refuse every R3/R4/R5 attempt). The declared controls (rowmajor/colmajor) never bound; the rotations and slides never bound. 0.8 s wall. | ARC_WORLDLOOP_R4_FINDINGS.md · f6a13ae |
+| r5 | **3/20** (aabf363d + 5792cb4d + 99caaf76) | **The tree's binding structure is RELATIONAL, not temporal.** Pre-registered two layers (tree TA-TD/TE, pairwise PA-PD). Exactly one delta: 99caaf76 abstained -> SOLVED (slot 1, exact) — every tree slides toward its short side until the short arm's tip lands on the grid edge, and the junction's opposite arms swap colors (U<->D, L<->R); TD/TE alone refused M13; traversal mirrors and degree recolors bound nothing. f341894c honestly refused: exactly 7/18 dominoes swap, all four condition classes + 7-alignment + distance-to-7 eliminated — the discriminator remains unnamed and names r6. 0.9 s wall, deterministic, reproduced 3x. | ARC_WORLDLOOP_R5_FINDINGS.md · 829e898 |
 
 **The sharpened law (the paper's sentence):** ARC's binding order is the chain an
 object sits ON, not the episode it sits IN.
