@@ -77,6 +77,32 @@ writes); the k-of-n control-node machinery stays dormant in
 The honest trade, stated: a single keeper can alter the ledger — the chain
 makes it evident, not impossible.
 
+## THE BANK ARCHITECTURE — never hold AUD (owner, 2026-12-10)
+
+*"its just never have aussy dollars"* — **Aussie dollars are a pipe, not a
+store.** The pool was born never holding cash (deposits mint 50/50 instantly,
+redemptions pay shares in kind, distributions via DRP, reserves are always
+both legs). This law extends it to the household: income swept same/next-day
+to the pool (only a minimal operating float of weeks of bills rests in AUD),
+spending pays from the float, the float refills by in-kind redemption within
+the 20% cap — **sell-to-pay, never sell-to-hold**. Windfalls go straight to
+the pool. The price this stops paying is measured: holding AUD decays
+~9.34%/yr against gold and ~4.62%/yr against the index (`dollar_theta.py`).
+The one-time setup acts (bank sweep transfer, broker recurring investments,
+DRP election) are human; everything after mirrors itself.
+
+### The spending rail — the coin has a credit card (owner, 2026-12-10)
+
+*"i think the king coin just has a crditcard"* — the card is the coin's
+spending interface: **all daily spending on the card**, income straight to
+the pool, and the card bill **direct-debited in full**, funded by a
+redemption sized to the bill (in-kind, within the 20%/day cap). The
+interest-free float (~44–55 days) means the pool stays fully invested while
+spending is outstanding. Guardrails, mechanical: pay in full always (card
+interest ~20% would eat the coin's entire return); the 20% cap bounds any
+bill the card can force; the card is unsecured debt against a fully-backed
+reserve — never the reverse.
+
 ## AMENDMENT II — the Redemption Protocol (owner, 2026-12-10)
 
 *"so make an easer protical to allow the automatic selling of up to 20% of
