@@ -87,6 +87,21 @@ Language is the interface that navigates these four. Nothing more.
    the river" = BUILT→BOAT, FOR→FISHING in Sky, BESIDE→RIVER in Earth —
    one sentence, two navigations, one graph). THE PRINCIPLE: the graph
    is the territory; Earth and Sky are ways of navigating the territory.
+   **AIR — THE CORRECTION** (owner-adopted, 12-09): the earlier line
+   ("AIR = nouns + verbs") named Air too shallowly. AIR is the
+   POPULATION OF FREE ORGANS — distinctions discovered from observations
+   that exist independently, not yet bound into bodies. The full
+   layering: WORLD (observations produce evidence) → AIR (free organs,
+   each identified by its evidence signature, floating in the pool) →
+   BODIES (organs bound into coherent assemblies by recurring
+   interaction, proven by prediction and by the do-operator's
+   common-cause control) → LANGUAGE (names and navigational signals
+   pointing into the world). Nouns and verbs are therefore LINGUISTIC
+   ROLES — words grounded in discovered organs and bodies — not the
+   definition of Air. A noun names a body (or an organ); a verb names a
+   binding (or a transformation). Language is the last layer, not the
+   medium. Implementation: organ_pool.py (Air), organ_binding.py +
+   bodies.py (bodies), body_discovery.py (the emergence experiment).
    ORTHOGONALITY with the temporal split: Earth/Sky (abstractness axis)
    × past/future (time axis) = four quadrants of navigation —
    physical-past (the tyre reconstruction), abstract-future (Monte
