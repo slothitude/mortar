@@ -67,6 +67,38 @@ measured paper-first.
 **Deposits still mint 50/50** (new money, no disposal, no CGT). Withdrawals
 burn units FIFO.
 
+## AMENDMENT II — the Redemption Protocol (owner, 2026-12-10)
+
+*"so make an easer protical to allow the automatic selling of up to 20% of
+there depossit in one day"*
+
+A depositor may sell **up to 20% of their deposit per calendar day,
+automatically** — one signature (their own), no quorum, no broker step at the
+ledger level. Engine: `kingcoin_protocol.py`; journal:
+`data/house_bank/redemptions.jsonl`.
+
+**The mechanism (why "automatic" is safe):**
+- Redemption is an **LP exit, not a sale**: units burn, reserves leave
+  **pro-rata in kind** — the redeemer receives VAS + PMGOLD shares. The pool
+  never sells anything, so **Amendment I stays intact** and the pool's CGT
+  journal stays empty by law.
+- The pool's price is mathematically unchanged by any redemption: pro-rata
+  exit keeps y/x constant; the invariant shrinks exactly as
+  **k′ = k·(1−f)²** (verified k_check = 1.000000000 on the founding pool).
+- **The cap is the safety**: 20% of deposit per day bounds the drain — worst
+  case a depositor is fully out in 5 days, never in one. The 20% cap is
+  precisely what makes one-signature (automatic) redemption safe to stand.
+- **Floor**: the standing $500 minimum move applies. **Rollover**: unused
+  allowance does not carry to the next day.
+- The redeemer's CGT event is on **their units at their cost basis** — the
+  pool's books are untouched by any exit.
+
+**Worked example on the founding pool** ($10,000 deposit, 32.8127 units):
+a full daily redemption of $2,000 burns 6.562541 units at NAV 304.76 and pays
+8.8778 VAS + 17.5840 PMGOLD shares in kind; reserves fall to 35.5114 VAS +
+70.3358 PMGOLD; 26.2502 units remain outstanding; k: 3902.69 → 2497.72,
+exactly (1−f)² of before; pool price 1.9807 before and after.
+
 ## The founding (measured, not assumed)
 
 Genesis 2011-01-05 at NAV 100 AUD; 4,034 sessions of real closes to

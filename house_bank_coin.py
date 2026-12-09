@@ -280,8 +280,16 @@ def main():
         "note": "founding mint of the house bank coin (backfilled constitution "
                 "unit, 1 KingCoin = a 100 AUD slice of the 50/50 pool at genesis)",
     }
-    with open(ledger_path, "w", encoding="utf-8") as f:
-        f.write(json.dumps(genesis) + "\n")
+    # THE LEDGER IS APPEND-ONLY: a replay never rewrites history. The genesis
+    # event is written only when the ledger does not already carry it.
+    existing = ""
+    if os.path.isfile(ledger_path):
+        with open(ledger_path, encoding="utf-8") as f:
+            existing = f.read()
+    if '"event": "genesis"' not in existing and '"event":"genesis"' not in existing:
+        mode = "a" if existing else "w"
+        with open(ledger_path, mode, encoding="utf-8") as f:
+            f.write(json.dumps(genesis) + "\n")
 
     print("\n--- THE COIN (KingCoin, law: never re-equalise) ---")
     final_nav = float(nav.iloc[-1] / nav.iloc[0] * NAV_AT_GENESIS)
