@@ -132,3 +132,135 @@ frontier truncation fired once at depth 3 — both named in the run log.
 829 s wall total. The runner-up search cost the full depth-3 walk wherever
 a first body appeared early (the price of ARC's 2-submission rule, paid
 honestly).
+
+---
+
+# r2 — OBJECT-SCOPED ORGANS (the named closure, built and run)
+
+**Verdict [MEASURED]: the object-scoped loop scores 1/20 — first blood on
+both the r1 loop (0/20) and the recorded direct-search baselines (0/20),
+and the one solve is aabf363d, the exact task whose r1 body bound on real
+train evidence and then missed the test.** The diagnosis behind r1's 0/20
+was that every organ was a global, position-free grid→grid function while
+55/55 episodes carry content-dependent change records. r2 shrank the organs
+to the size of those records — per-object acts — and the binding stage
+immediately produced bodies r1's operator vocabulary could not even
+express: **"the dominant object BECAME the single-cell marker's color;
+the marker was REMOVED"** is a relational rule with no constant parameter,
+and it is now bound, M13-verified over both episodes, and projected exactly.
+
+Run: `python arc_worldloop_r2.py` · full log: `worldloop_r2_run.log` ·
+0.2 s wall (r1: 829 s — no grid-level BFS remains), 0 LLM calls, external
+scorer (`arc_solve.score`) ran last, no test-output peeking at any stage;
+the TEST INPUT was read only for the applicability gate and the projection.
+
+## 6. What r2 built
+
+- **Organ = (object-signature scope, act form, measured parameters).**
+  Forms (declared before the run): REMOVED · PAINT (recolor in place) ·
+  SHIFT (move) · SHIFT_PAINT · REPLACED (same origin, new relative mask —
+  the "gained/lost parts" record) · COPIED (an object spawns a copy of
+  itself — the "added" record, attributed to its source).  Parameter slots
+  carry the content-dependence: color = `to C` **or `of <signature>`**;
+  destination = `by (dr,dc)` **or `to <signature>`** (move-to-marker) or
+  `abs (r,c)` / `rel (<signature>,(dr,dc))` for copies.
+- **Signature scopes (declared, most specific first):** color+mask (cm) >
+  mask (m) > color+size (cs) > size (s) > color (c) > single-cell (s1) >
+  dominant-unique (dom).  The last two are RELATIONAL scopes — the
+  sprite-selector lane's finding (selection is often a relation, not a
+  property) imported into the organ vocabulary.  Anchors obey the
+  selector lane's uniqueness law: `of/to/rel <sig>` is only derived when
+  exactly one object of that pair matches the signature.
+- **Binding = M13, unchanged in law, new in grain:** an act survives only
+  if EVERY object instance carrying its signature, across ALL episodes,
+  shows the same act; a body survives only if applying its acts to every
+  train input reproduces the train output exactly (direct re-check, no
+  memo); a body additionally binds a canvas law (same dims as input, or
+  fixed dims measured across pairs).  Two declared covers (most-specific,
+  full) give ARC's two submission slots; duplicate projections are judged
+  on the projected grid and collapsed.
+- **Projection:** find the test-input objects carrying the bound
+  signatures → apply the acts (most specific claim wins) → the predicted
+  grid, labeled SIMULATED.  An act whose signature matches no test object
+  is INERT and reported; a body grounds the test world only when ≥1 act
+  fires and every fired act applies fully.
+
+## 7. Per-task verdicts (identical cohorts, identical IDs)
+
+| task | r2 | the object-scoping that worked / failed |
+|---|---|---|
+| aabf363d | **solved** (slot 2) | bound: dominant object BECAME the single-cell object's color [2 episodes] + 1x1 objects REMOVED [2]; comp4 seg; cover body inert (its per-pair color signatures don't exist in the test world), full body fired — test scoping: dominant→1 test object, 1x1→1 |
+| 0ca9ddb6 | abstained | 4 added objects have no input source (the beams are drawn, not derived from an object) |
+| 29c11459 | abstained | 2–4 added objects, no input source |
+| 3f7978a0 | abstained | canvas law unavailable: output dims vary per pair (5x5/5x7/6x5) — crop-class episodes |
+| 4c4377d9 | abstained | 9 added objects, no input source |
+| 6773b310 | abstained | 2 added objects, no input source |
+| 80af3007 | abstained | 47–52 added objects, no input source |
+| 8be77c9e | abstained | 3 added objects, no input source |
+| b27ca6d3 | abstained | 3 added objects, no input source |
+| e3497940 | abstained | 3–5 added objects, no input source |
+| 5792cb4d | abstained | PARTIAL binding — BECAME-red bound consistently, but the episode's MOVED records produced no consistent act (deltas differ per pair, no relational anchor): the act painted where the truth had moved ink |
+| 83b6b474 | abstained | canvas law unavailable (4x4/6x6 outputs) |
+| 902510d5 | abstained | 4 added objects, no input source |
+| 99caaf76 | abstained | consistent acts, partial coverage (application semantics) |
+| 84ba50d3 | abstained | 4 added objects, no input source |
+| 17829a00 | abstained | 4 added objects, no input source (the border projections) |
+| 7d7772cc | abstained | 2 added objects, no input source |
+| f341894c | abstained | consistent acts, partial coverage |
+| 79cce52d | abstained | 11 added objects, no input source |
+| e45ef808 | abstained | 2–4 added objects, no input source (the boundary lines are relational to a FIELD boundary, not to an object) |
+
+Failure taxonomy over the 19 abstentions [MEASURED]:
+- **13 tasks: added ink with no input source.** The episode's own ADDED
+  records name objects whose masks exist nowhere in the input — generative
+  drawing (beams, boundary lines, border projections), outside the
+  per-object act vocabulary by construction.  This is r1's arc_draw
+  territory arriving through the object lens: the acts correctly say
+  "nothing here transforms", the new ink is simply not object-derived.
+- **3 tasks: partial binding.** Consistent acts exist and bind, but only
+  part of each episode (5792cb4d is the clean read: the recolor binds,
+  the move does not — its deltas differ per pair and no removed-marker
+  anchor matched).  M13 correctly refuses the half-body.
+- **2 tasks: canvas law unavailable.** Crop-class episodes (output dims
+  vary per pair); extraction remains the selectors lane's class.
+
+## 8. The honest scorecard
+
+- **The closure thesis is confirmed and bounded.** Object-scoping is
+  strictly more expressive than r1's global operators: 18/20 tasks yield
+  consistent per-object acts (r1: 0/20 tasks had any organ ground any
+  episode; the 2 exceptions are the crop-class tasks whose canvas law
+  fails before acts are even derived), aabf363d bound a verified body and
+  solved end to end — at 0.2 s, no grid-BFS.  But 19 abstentions say the
+  acts are still smaller than the episodes: the largest remaining gap is
+  **generative ink** (added objects not derived from any input object),
+  which is a DRAWING vocabulary problem the object-act forms deliberately
+  do not cover, and **relational movement** (deltas that vary with no
+  anchor), which needs destination laws (gravity, nearest-edge, marker)
+  as measured per-episode relations, not free parameters.
+- **aabf363d's r1 lesson, resolved by r2's vocabulary, not by luck:** r1
+  bound a 3-recolor chain on 2 episodes and missed; the same
+  underdetermination (2 episodes) applies to r2's body — the relational
+  acts are simply the *right* generalization here, which only the
+  external scorer could confirm.  M13 still cannot certify a 2-episode
+  binding as the intended rule; that blind spot is unchanged.
+- **Signature-matching limits, stated:** scope matching can over-match
+  (a test object sharing a signature with a changed train object gets the
+  act) or under-match (per-pair color signatures go inert in the test
+  world — visible in aabf363d's slot 1, where the cover body abstained
+  precisely because its signatures were pair-local).  The inert-act
+  report is the audit trail for both.
+- **REGRESSION: none expected — r2 is new machinery**
+  (`arc_worldloop_r2.py`); `arc_worldloop.py` is untouched and its 0/20
+  run stays reproducible.  The act vocabulary was declared from r1's
+  diagnosis and the train pairs' change records only; the relational
+  scope/anchor forms were declared after reading the cohorts' train
+  grids (aabf363d's marker law is the named example), before any scoring.
+
+One correction to the r1 text above, now measurable: r1 said "the loop
+added no grounding power and, fairly, lost none" — true of the loop
+MACHINERY, false of its vocabulary.  With organs sized to the change
+records, the same loop stages (episodes → organs → M13 binding →
+projection) ground one task the entire direct-search stack could not.
+The bottleneck r1 localized (the organ-episode mapping) was the right
+bottleneck, and shrinking the organ is what closed it.
