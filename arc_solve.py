@@ -240,6 +240,9 @@ if __name__ == "__main__":
         run_wave2()
     elif "--draw" in sys.argv:
         run_draw()
+    elif "--predicates" in sys.argv:
+        import arc_predicates          # AGI-2 contextual axis: M13 qualified
+        arc_predicates.main()          # by relation records (probe + fresh 10)
     else:
         seed = 42
         for a in sys.argv[1:]:
