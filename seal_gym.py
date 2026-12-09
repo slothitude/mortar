@@ -1174,9 +1174,398 @@ def cmd_run():
     return loaded, organs_by_sym, clocks, tide, eoy, vas_out
 
 
+# ---------------------------------------------------------------------------
+# 7. CALENDAR TRADES - the gym's first traded hypothesis (lane CAL-TRADE).
+#
+# THE TRADEABLE HYPOTHESIS (the gym's own discovery, findings 2b): the
+# calendar clocks are ex-dividend cycles, and ASX large-caps often RALLY INTO
+# the ex-div window (pre-dividend accumulation) before the mechanical drop.
+# THE TRADE: LONG from 10 sessions before each predicted ex-div date, OUT 2
+# sessions before it - walk-forward, no lookahead, no parameter shopping.
+#
+# CLOCK PREDICTION (no lookahead): year Y's predicted ex-div date for clock
+# month m = the MEDIAN day-of-year of month-m ledger occurrences in years < Y
+# (expanding window), mapped into year Y; tolerance +/-CAL_TOL_DAYS (the
+# declared H4 window).  The ledger stands in for the public dividend calendar
+# a trader holds; year Y's prediction never sees year Y's (or later) dates -
+# the earliest years trade on whatever history exists, honestly weaker.
+#
+# GATES (all declared before the run): win-rate vs the ~50-55% equity-drift
+# chance band; mean trade vs the ticker's unconditional same-length
+# (8-session) window drift mean; ex-drop avoidance (strategy flat at every
+# ex-div vs what the always-in holder eats around it); strategy CAGR vs VAS
+# CAGR over the same 2011 -> tape-end span.
+#
+# HONEST COSTS (unmodelled, stated): fills at session closes, no slippage /
+# brokerage / CGT, cash earns 0% outside windows, distributions uncollected
+# while in cash; the ticker leg exits BEFORE ex-div so it never collects the
+# dividend - it harvests the price rally only.  VAS is the price line (V1),
+# so the benchmark comparison is price-vs-price.
+# ---------------------------------------------------------------------------
+CAL_CLOCKS = {                       # the gym's discovered clocks (findings 2b)
+    "CBA": (2, 8),                   # Feb/Aug   survival 1.00 (39/39)
+    "WBC": (5, 11),                  # May/Nov   survival 1.00 (39/39)
+    "CHC": (6, 12),                  # Jun/Dec   survival 1.00 (39/39)
+    "JBH": (2, 8),                   # Feb/Aug   survival 0.97 (39/40)
+    "BHP": (3, 9),                   # Mar/Sep   survival 0.82 (33/40)
+    "NST": (3, 9),                   # Mar/Sep   survival 0.83 (25/30)
+    "CSL": (3, 9),                   # Mar/Sep - MEASURED semi-annual (ledger
+}                                    # holds both months every year; the
+                                     # briefed "every-2nd" is not in the data)
+CAL_TOL_DAYS = 14         # the predicted window (the declared H4 tolerance)
+CAL_ENTRY_LAG = 10        # sessions before the predicted ex-div date -> LONG
+CAL_EXIT_LAG = 2          # sessions before it -> OUT (before the drop)
+CAL_HOLD = CAL_ENTRY_LAG - CAL_EXIT_LAG          # 8 sessions held
+CAL_BENCH_START = "2011-01-01"                   # the benchmark gate span
+CAL_MI_DIR = os.path.join(DATA, "marketindex")   # the RAW analysis lane feed
+
+
+def cal_load(sym):
+    """RAW Market Index tape (the analysis lane's feed: Date as YYYYMMDD int,
+    OHLCV, raw unadjusted - findings 1: the dividend steps are intact)."""
+    rows = []
+    with open(os.path.join(CAL_MI_DIR, "%s.csv" % sym)) as f:
+        for r in csv.DictReader(f):
+            d = (r.get("Date") or "").strip()
+            if not d or not r.get("Close") or not r.get("Open"):
+                continue
+            if "-" not in d:
+                d = "%s-%s-%s" % (d[:4], d[4:6], d[6:])
+            rows.append({"date": d, "c": float(r["Close"])})
+    return rows
+
+
+def cal_ledger_dates(sym):
+    """The Yahoo-lane ex-div ledger (the gym's own hygiene file) stands in for
+    the PUBLIC dividend calendar a trader holds; only PAST dates ever feed the
+    predictor."""
+    path = os.path.join(DATA, "%s.AX_divledger.csv" % sym)
+    if not os.path.exists(path):
+        return []
+    with open(path) as f:
+        return [r["Date"] for r in csv.DictReader(f) if r["Date"]]
+
+
+def cal_predictions(led, months, years):
+    """Expanding-window clock, no lookahead: for each tape year Y and clock
+    month m, the predicted ex-div date = median day-of-year of month-m
+    occurrences in years < Y mapped into Y.  Empty history -> an honest skip."""
+    import datetime
+    occ = {m: [] for m in months}
+    for d in led:
+        m = int(d[5:7])
+        if m in occ:
+            y = int(d[:4])
+            occ[m].append((y, datetime.date(y, m, int(d[8:10])).toordinal()
+                           - datetime.date(y, 1, 1).toordinal()))
+    out = []
+    for y in years:
+        for m in months:
+            hist = [doy for yy, doy in occ[m] if yy < y]
+            if not hist:
+                out.append({"year": y, "month": m, "hist": 0, "pred": None})
+                continue
+            po = (datetime.date(y, 1, 1).toordinal()
+                  + int(round(statistics.median(hist))))
+            out.append({"year": y, "month": m, "hist": len(hist),
+                        "pred": datetime.date.fromordinal(po).isoformat()})
+    return out
+
+
+def cal_drift(rows):
+    """THE DRIFT CONTROL: the ticker's unconditional same-length (8-session)
+    window mean and positive-rate - what just-holding earns on any window."""
+    rs = [rows[i + CAL_HOLD]["c"] / rows[i]["c"] - 1.0
+          for i in range(len(rows) - CAL_HOLD) if rows[i]["c"] > 0]
+    return {"n": len(rs), "mean": statistics.fmean(rs),
+            "pos": sum(1 for r in rs if r > 0) / len(rs)}
+
+
+def cal_trades_for(sym, rows, dates, led, vas_map):
+    """Resolve every predicted window into a walk-forward trade on the ticker's
+    own session calendar.  Skips are honest absences (no history / no sessions)."""
+    import bisect
+    months = CAL_CLOCKS[sym]
+    preds = cal_predictions(led, months,
+                            sorted({int(r["date"][:4]) for r in rows}))
+    out = []
+    for p in preds:
+        t = dict(p)
+        if p["pred"] is None:
+            t.update({"fired": False, "why": "no history"})
+            out.append(t)
+            continue
+        i = bisect.bisect_left(dates, p["pred"])
+        if i >= len(dates):
+            t.update({"fired": False, "why": "predicted beyond tape end"})
+            out.append(t)
+            continue
+        e, x = i - CAL_ENTRY_LAG, i - CAL_EXIT_LAG
+        if e < 0:
+            t.update({"fired": False,
+                      "why": "window predates the tape (no entry sessions)"})
+            out.append(t)
+            continue
+        v0, v1 = vas_map.get(dates[e]), vas_map.get(dates[x])
+        act = next((d for d in led if int(d[:4]) == p["year"]
+                    and int(d[5:7]) == p["month"]), None)
+        j = bisect.bisect_left(dates, act) if act else None
+        t.update({"fired": True, "why": "",
+                  "e": e, "x": x, "entry": dates[e], "exit": dates[x],
+                  "ret": rows[x]["c"] / rows[e]["c"] - 1.0,
+                  "vret": (v1 / v0 - 1.0) if (v0 and v1) else None,
+                  "act": act, "j": j,
+                  "ate": bool(j is not None and e <= j <= x)})
+        out.append(t)
+    return out
+
+
+def cal_avoidance(rows, dates, led, fired):
+    """EX-DROP AVOIDANCE control, measured span-for-span: around every
+    in-range ex-div date (span j-3 -> j+2, the step sits inside it) compare
+    the ALWAYS-IN holder's span return against the calendar strategy's actual
+    span return (in the market only where a position was open, else cash 0%)."""
+    import bisect
+    held = set()
+    for t in fired:
+        held.update(range(t["e"], t["x"] + 1))
+    spans, strat = [], []
+    for d in led:
+        if not (rows[0]["date"] <= d <= rows[-1]["date"]):
+            continue
+        j = bisect.bisect_left(dates, d)
+        if j < 4 or j + 2 >= len(dates):
+            continue
+        spans.append(rows[j + 2]["c"] / rows[j - 3]["c"] - 1.0)
+        s = 1.0
+        for k in range(j - 3, j + 3):
+            if k in held:
+                s *= rows[k]["c"] / rows[k - 1]["c"]
+        strat.append(s - 1.0)
+    return {"n": len(spans),
+            "mean": statistics.fmean(spans) if spans else 0.0,
+            "strat": statistics.fmean(strat) if strat else 0.0,
+            "held_n": sum(1 for x in strat if x != 0.0)}
+
+
+def cmd_calendar():
+    import datetime
+    vas = load_owner_feed(VAS_CSV)
+    vas_map = {r["date"]: r["c"] for r in vas}
+    vas_years = calendar_years(vas)
+    vret, vbuy, vsell = bh_return(vas, CAL_BENCH_START, vas[-1]["date"])
+    vyears = ((datetime.date.fromisoformat(vsell)
+               - datetime.date.fromisoformat(vbuy)).days) / 365.25
+    vcagr = (1.0 + vret) ** (1.0 / vyears) - 1.0
+
+    print("=" * 100)
+    print("7. CALENDAR TRADES - the gym's first traded hypothesis "
+          "(walk-forward, no lookahead)")
+    print("=" * 100)
+    print("HYPOTHESIS (the gym's own discovery, findings 2b): the clocks are "
+          "ex-dividend cycles and ASX large-caps RALLY INTO the ex-div window "
+          "before the mechanical drop.")
+    print("RULE (one rule, declared): LONG entry = %d sessions before the "
+          "predicted ex-div date, EXIT = %d sessions before it (out before "
+          "the drop); %d sessions held, 100%% of the ticker, cash earns 0%% "
+          "outside windows."
+          % (CAL_ENTRY_LAG, CAL_EXIT_LAG, CAL_HOLD))
+    print("CLOCK (no lookahead): year Y's predicted ex-div = MEDIAN day-of-"
+          "year of that month's occurrences in years < Y (expanding window), "
+          "tolerance +/-%dd (H4).  Year Y never sees year Y's dates."
+          % CAL_TOL_DAYS)
+    print("GATES (declared before running):")
+    print("  (1) WIN-RATE: % of calendar trades positive across the "
+          "universe (chance ~50-55% for equity drift)")
+    print("  (2) MEAN TRADE vs the ticker's unconditional %d-session window "
+          "drift mean (must beat just-holding)" % CAL_HOLD)
+    print("  (3) EX-DROP AVOIDANCE: strategy flat at every ex-div vs the "
+          "always-in span around it")
+    print("  (4) BENCHMARK: strategy CAGR vs VAS CAGR over %s -> %s "
+          "(%.2f years; VAS b&h %+.1f%%, CAGR %+.2f%%/yr, price line)"
+          % (CAL_BENCH_START, vsell, vyears, 100 * vret, 100 * vcagr))
+
+    per = {}
+    all_trades = []
+    for sym in CAL_CLOCKS:
+        rows = cal_load(sym)
+        dates = [r["date"] for r in rows]
+        led = cal_ledger_dates(sym)
+        dr = cal_drift(rows)
+        ts = cal_trades_for(sym, rows, dates, led, vas_map)
+        fired = [t for t in ts if t["fired"]]
+        all_trades.extend(fired)
+        av = cal_avoidance(rows, dates, led, fired)
+        wins = sum(1 for t in fired if t["ret"] > 0)
+        mean = (statistics.fmean([t["ret"] for t in fired]) if fired else 0.0)
+        in_b = [t for t in fired if t["entry"] >= CAL_BENCH_START]
+        eq_full = 1.0
+        for t in fired:
+            eq_full *= 1.0 + t["ret"]
+        eq_b = 1.0
+        for t in in_b:
+            eq_b *= 1.0 + t["ret"]
+        cagr_b = eq_b ** (1.0 / vyears) - 1.0 if in_b else None
+        yearly = {}
+        for t in fired:
+            yearly[t["year"]] = yearly.get(t["year"], 1.0) * (1.0 + t["ret"])
+        gaps = [abs((datetime.date.fromisoformat(t["pred"])
+                     - datetime.date.fromisoformat(t["act"])).days)
+                for t in fired if t.get("act")]
+        overlaps = sum(1 for a, b in zip(fired, fired[1:])
+                       if b["entry"] <= a["exit"])
+        ate_n = sum(1 for t in fired if t["ate"])
+        per[sym] = {"fired": len(fired), "skips": len(ts) - len(fired),
+                    "wins": wins, "mean": mean, "drift": dr, "avoid": av,
+                    "eq_full": eq_full, "eq_b": eq_b, "cagr_b": cagr_b,
+                    "n_b": len(in_b), "yearly": yearly, "ate": ate_n,
+                    "overlaps": overlaps,
+                    "gap_med": statistics.median(gaps) if gaps else None}
+        print("-" * 100)
+        print("%-4s clock %s | windows %d (fired %d, skipped %d: %s) | "
+              "pred-actual median gap %s days"
+              % (sym, month_name(list(CAL_CLOCKS[sym])), len(ts), len(fired),
+                 len(ts) - len(fired),
+                 "; ".join(sorted({t["why"] for t in ts if not t["fired"]}))
+                 or "-",
+                 ("%.0f" % per[sym]["gap_med"])
+                 if per[sym]["gap_med"] is not None else "-"))
+        print("     trades: win %d/%d = %.1f%% | mean trade %+.2f%% | "
+              "drift %d-session windows: mean %+.2f%%, positive %.1f%% "
+              "(n=%d) | EDGE %+.2fpp/trade | ate the drop %d/%d"
+              % (wins, len(fired), 100.0 * wins / max(1, len(fired)),
+                 100 * mean, CAL_HOLD, 100 * dr["mean"], 100 * dr["pos"],
+                 dr["n"], 100 * (mean - dr["mean"]), ate_n, len(fired)))
+        print("     equity: full-history x%.2f (%d trades) | %s+ window "
+              "x%.2f (%d trades) -> CAGR %s vs VAS %+.2f%%/yr -> %s"
+              % (eq_full, len(fired), CAL_BENCH_START, eq_b, len(in_b),
+                 ("%+.2f%%/yr" % (100 * cagr_b)) if cagr_b is not None
+                 else "no trades in window", 100 * vcagr,
+                 ("BEAT" if cagr_b and cagr_b > vcagr else "LOST")
+                 if cagr_b is not None else "-"))
+        print("     ex-div spans (j-3->j+2, n=%d): always-in mean %+.2f%% | "
+              "strategy actual mean %+.2f%% (in the market on %d/%d spans; "
+              "strategy minus always-in %+.2fpp/span) | overlapping "
+              "windows: %d"
+              % (av["n"], 100 * av["mean"], 100 * av["strat"],
+                 av["held_n"], av["n"],
+                 100 * (av["strat"] - av["mean"]), overlaps))
+
+    # ---- the declared gates, pooled across the universe ----
+    print("=" * 100)
+    n = len(all_trades)
+    wins = sum(1 for t in all_trades if t["ret"] > 0)
+    mean = statistics.fmean([t["ret"] for t in all_trades]) if n else 0.0
+    drift_edges = [per[s]["mean"] - per[s]["drift"]["mean"] for s in per]
+    vw = [t for t in all_trades if t["vret"] is not None]
+    print("GATE 1 WIN-RATE: %d/%d = %.1f%% of calendar trades positive "
+          "(chance ~50-55%%) -> %s"
+          % (wins, n, 100.0 * wins / max(1, n),
+             "ABOVE the band" if wins / max(1, n) > 0.55 else
+             "inside the drift band" if wins / max(1, n) >= 0.50
+             else "BELOW chance"))
+    print("GATE 2 MEAN TRADE vs DRIFT: mean %+.2f%%/trade vs unconditional "
+          "%d-session drift %+.2f%% (mean edge %+.2fpp; per-ticker edges %s)"
+          % (100 * mean, CAL_HOLD,
+             100 * statistics.fmean([per[s]["drift"]["mean"] for s in per]),
+             100 * statistics.fmean(drift_edges),
+             "  ".join("%s %+.2fpp" % (s, 100 * (per[s]["mean"]
+                                                 - per[s]["drift"]["mean"]))
+                       for s in per)))
+    print("GATE 2b VS THE FUND over the same trade dates: mean trade %+.2f%% "
+          "vs VAS same-window %+.2f%% on %d matched trades (edge %+.2fpp)"
+          % (100 * mean,
+             100 * statistics.fmean([t["vret"] for t in vw]) if vw else 0.0,
+             len(vw),
+             100 * (mean - statistics.fmean([t["vret"] for t in vw]))
+             if vw else 0.0))
+    print("GATE 3 EX-DROP AVOIDANCE: around each of %d ex-div dates the "
+          "always-in holder eats %+.2f%% mean (span j-3->j+2) while the "
+          "strategy's actual span mean is %+.2f%% - %+.2fpp/span better - "
+          "but it was still holding at the actual ex-div session on "
+          "%d/%d trades (%.1f%%: the median day-of-year clock misses by "
+          "2-6 days and T-2 is only a 2-session margin), so that part of "
+          "the drop is already inside the trade returns"
+          % (sum(per[s]["avoid"]["n"] for s in per),
+             100 * statistics.fmean([per[s]["avoid"]["mean"] for s in per
+                                     if per[s]["avoid"]["n"]]),
+             100 * statistics.fmean([per[s]["avoid"]["strat"] for s in per
+                                     if per[s]["avoid"]["n"]]),
+             100 * statistics.fmean([per[s]["avoid"]["strat"]
+                                     - per[s]["avoid"]["mean"]
+                                     for s in per
+                                     if per[s]["avoid"]["n"]]),
+             sum(per[s]["ate"] for s in per), n,
+             100.0 * sum(per[s]["ate"] for s in per) / max(1, n)))
+
+    # ---- composite (equal-weight across the universe) vs VAS, yearly ----
+    print("-" * 100)
+    print("YEARLY: strategy annual (per ticker, compounded trades) vs VAS "
+          "buy-and-hold over the same calendar years | EW = equal-weight "
+          "universe")
+    years = sorted({y for s in per for y in per[s]["yearly"]})
+    ew_chain = 1.0
+    for y in years:
+        cells = []
+        for s in per:
+            r = per[s]["yearly"].get(y)
+            cells.append("%s %s" % (s[:2], (" %+5.1f%%" % (100 * (r - 1.0)))
+                                    if r else "    -  "))
+        ew = (statistics.fmean([per[s]["yearly"][y] - 1.0 for s in per
+                                if y in per[s]["yearly"]])
+              if any(y in per[s]["yearly"] for s in per) else None)
+        vy = vas_years.get(str(y), {}).get("ret")
+        if y >= int(CAL_BENCH_START[:4]) and ew is not None:
+            ew_chain *= 1.0 + ew
+        print("  %d  %s | EW %+6.2f%%  VAS %s  %s"
+              % (y, " ".join(cells),
+                 100 * ew if ew is not None else 0.0,
+                 ("%+6.2f%%" % (100 * vy)) if vy is not None else "   n/a ",
+                 ("EW %s VAS" % ("BEAT" if ew > vy else "LOST"))
+                 if ew is not None and vy is not None else "-"))
+    ew_cagr = ew_chain ** (1.0 / vyears) - 1.0
+    print("-" * 100)
+    print("GATE 4 BENCHMARK (the fund to beat, %s -> %s, %.2f years): "
+          "COMPOSITE (equal-weight universe, chained yearly) x%.2f = CAGR "
+          "%+.2f%%/yr vs VAS b&h x%.2f = %+.2f%%/yr -> %s by %+.2fpp/yr"
+          % (CAL_BENCH_START, vsell, vyears, ew_chain, 100 * ew_cagr,
+             1.0 + vret, 100 * vcagr,
+             "BEAT" if ew_cagr > vcagr else "LOST",
+             abs(100 * (ew_cagr - vcagr))))
+    print("     per-ticker CAGRs over the same span: %s"
+          % "  ".join("%s %s" % (s, ("%+.2f%%" % (100 * per[s]["cagr_b"]))
+                                 if per[s]["cagr_b"] is not None else "-")
+                      for s in per))
+    print("-" * 100)
+    print("HONESTY:")
+    print("  * The rally-into-ex-div is a KNOWN anomaly (pre-dividend "
+          "accumulation).  This test asks only: is it tradable on THIS data "
+          "with THESE clocks, walk-forward, no lookahead?  A negative "
+          "verdict is a legitimate finding.")
+    print("  * COSTS NOT MODELLED: overnight-gap fills assumed at session "
+          "closes, zero brokerage/slippage, no CGT, cash earns 0% outside "
+          "windows, distributions uncollected while in cash.  The ticker leg "
+          "exits BEFORE ex-div so it never collects the dividend - it "
+          "harvests the price rally only.  VAS is the price line (findings "
+          "V1), so the benchmark is price-vs-price and conservatively LOW "
+          "for the fund by its ~4-5%/yr stated distribution yield.")
+    print("  * CSL: the briefed 'every-2nd Mar/Sep' clock is NOT what the "
+          "ledger measures - CSL pays BOTH Mar and Sep every year (e.g. "
+          "2026-03-09 + 2026-09-09), so the measured semi-annual clock "
+          "trades both windows.")
+    print("  * NST is a hindsight-selected survivor tape (findings V5); its "
+          "trades inherit that tilt.  Clock months were fixed by the gym's "
+          "discovery (findings 2b) before this backtest; no threshold was "
+          "tuned after peeking.")
+    return {"per": per, "n": n, "wins": wins, "mean": mean,
+            "vas_cagr": vcagr, "vas_ret": vret, "years": vyears}
+
+
 if __name__ == "__main__":
     arg = sys.argv[1] if len(sys.argv) > 1 else "all"
     if arg in ("fetch", "all"):
         cmd_fetch()
     if arg in ("run", "all"):
         cmd_run()
+    if arg in ("calendar", "all"):
+        cmd_calendar()

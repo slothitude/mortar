@@ -234,3 +234,98 @@ enrichment, NST/BHP r=0.166).
    starts 2011-01-05, so its verdict window starts there and 2009-05-08 → 2011-01-05 of
    the VAS window is reported as an honest absence.
 
+---
+
+# CALENDAR TRADES — the gym's first traded hypothesis (lane CAL-TRADE, added 2026-12-10)
+
+**VERDICT: NEGATIVE — LOST to VAS.** The gym's discovered ex-div clocks are real as
+CALENDARS (findings 2b), but the rally-into-ex-div is NOT tradable on this data with
+these clocks, walk-forward: win-rate 50.6% (inside the drift band), mean trade +0.13%
+vs +0.55% unconditional drift, composite CAGR **+0.42%/yr vs VAS +3.95%/yr → LOST by
+3.53pp/yr**. A negative verdict is a legitimate finding — it is the headline.
+`python seal_gym.py calendar` (section 7, appended to `seal_gym.py`; pure stdlib,
+deterministic, gates printed before results) reproduces everything below.
+
+## THE RULE (one rule, declared before running — no parameter shopping)
+
+- CLOCK (no lookahead): year Y's predicted ex-div date for clock month m = **median
+  day-of-year of month-m ledger occurrences in years < Y** (expanding window), mapped
+  into year Y, tolerance ±14d (the declared H4 window). Year Y never sees year Y's
+  dates; the earliest years trade on whatever history exists — honestly weaker (NST's
+  ledger starts late → first trade 2014; CSL/BHP's pre-tape ledger history fires 2007
+  trades). The ledger stands in for the public dividend calendar a trader holds.
+- TRADE: **LONG entry = 10 sessions before the predicted ex-div date, EXIT = 2
+  sessions before it** (out before the drop); 8 sessions held, 100% of the ticker,
+  cash earns 0% outside windows; honest skips where no history or no tape sessions.
+- CLOCKS traded (findings 2b, fixed before the backtest): CBA Feb/Aug · WBC May/Nov ·
+  CHC Jun/Dec · JBH Feb/Aug · BHP Mar/Sep · NST Mar/Sep · CSL Mar/Sep.
+
+## THE GATES (declared before running; the script prints them first)
+
+| gate | declared | measured | verdict |
+|---|---|---|---|
+| 1 WIN-RATE | % positive vs the ~50-55% drift chance band | **128/253 = 50.6%** | inside the drift band |
+| 2 MEAN vs DRIFT | mean trade vs the ticker's unconditional 8-session window mean | **+0.13% vs +0.55%** (edge −0.35pp/trade; vs VAS over the same dates +0.15% → −0.02pp, n=233 matched) | does NOT beat just-holding |
+| 3 EX-DROP AVOIDANCE | strategy vs always-in around each ex-div | always-in **−1.73%** mean per ex-div span (j−3→j+2, n=266) vs strategy **−0.24%** → **+1.49pp/span better** | the drop is partially dodged — not enough |
+| 4 BENCHMARK | strategy CAGR vs VAS CAGR, 2011-01-01 → 2026-12-09 (15.93y) | **+0.42%/yr vs +3.95%/yr** | **LOST by 3.53pp/yr** |
+
+## PER TICKER (253 trades fired of 280 predicted windows; 27 honest skips)
+
+| ticker | clock | fired | win | mean trade | drift | edge | ate the drop | CAGR 2011+ | vs VAS |
+|---|---|---|---|---|---|---|---|---|---|
+| CBA | Feb/Aug | 39 | 53.8% | +0.50% | +0.28% | +0.22pp | 11/39 | +0.36%/yr | LOST |
+| WBC | May/Nov | 39 | **20.5%** | **−3.34%** | +0.15% | **−3.50pp** | 23/39 | **−5.32%/yr** | LOST |
+| CHC | Jun/Dec | 38 | 63.2% | +0.85% | +0.87% | −0.02pp | 0/38 | +2.77%/yr | LOST |
+| JBH | Feb/Aug | 37 | 75.7% | +3.89% | +0.53% | **+3.36pp** | 7/37 | **+6.68%/yr** | **BEAT** |
+| BHP | Mar/Sep | 35 | 51.4% | −0.50% | +0.25% | −0.75pp | 8/35 | −1.89%/yr | LOST |
+| NST | Mar/Sep | 25 | 52.0% | +1.07% | +1.49% | −0.42pp | 12/25 | +1.33%/yr | LOST |
+| CSL | Mar/Sep | 40 | 40.0% | −1.03% | +0.31% | −1.34pp | 31/40 | −2.37%/yr | LOST |
+
+Equity curves compound each year's trades per ticker (full-history final equity: CBA
+x1.16, WBC x0.25, CHC x1.32, JBH x3.71, BHP x0.81, NST x1.23, CSL x0.65). The yearly
+table (per-ticker annual vs VAS over the same calendar years) prints in the script;
+the equal-weight composite beats VAS in only 4 of 16 benchmark-span years — 2011,
+2015, 2018, 2022, exactly the four VAS-down years: the strategy's only win mode is
+being in cash while the market falls.
+
+## WHY IT LOST (measured)
+
+1. **The pre-dividend rally is absent on 6 of 7 tapes.** The trade holds [T−10 → T−2]
+   — entirely BEFORE the drop — so any rally-into-ex-div must show up as a positive
+   mean. Measured: +0.13%/trade vs +0.55% drift. WBC is the cleanest kill: 20.5%
+   win-rate, −3.34%/trade — the May/Nov windows RIDE DOWN into the ex-div.
+2. **The clock is too coarse to dodge the drop.** The median day-of-year prediction
+   misses the actual ex-div by 2-6 days (median, per ticker) against a 2-session exit
+   margin, so **92/253 trades (36.4%) were still holding at the actual ex-div
+   session** — CSL worst (31/40; its ex-div day-of-year drifts across years and the
+   median lags it). That is why WBC/CSL eat full dividend drops inside "pre-div"
+   trades.
+3. **The drop is real and the strategy does dodge part of it** — the one genuine
+   positive: always-in loses −1.73% around each ex-div, the strategy's same spans
+   only −0.24% (+1.49pp/span). But dodging a ~−1.7% event twice a year cannot fund a
+   strategy that gives up 3.5pp/yr of market drift.
+4. **The only winner is the confound.** JBH (+3.36pp/trade, +6.68%/yr, the single
+   BEAT) wins on Feb/Aug — but JBH's Feb/Aug is REPORTING SEASON (results-day
+   moves), not a dividend clock. The honest reading is "buy 10 sessions before
+   results dates", a different hypothesis than the one traded.
+
+## HONESTY
+
+- Expected-dividend caveat: rally-into-ex-div is a known anomaly. This test asked
+  only whether it is tradable on THIS data with THESE clocks, walk-forward, no
+  lookahead. It is not.
+- Costs NOT modelled (stated): fills assumed at session closes (no overnight-gap
+  fill risk), zero brokerage/slippage, no CGT, cash earns 0% outside windows,
+  distributions uncollected while in cash. The ticker leg exits BEFORE ex-div so it
+  never collects the dividend — it harvests the price rally only. VAS is the price
+  line (V1), so the benchmark is price-vs-price and conservatively LOW for the fund
+  by its ~4-5%/yr stated yield — the true gap is WIDER than 3.53pp/yr.
+- CSL's briefed "every-2nd Mar/Sep" clock is NOT what the ledger measures — CSL pays
+  BOTH Mar and Sep every year (e.g. 2026-03-09 + 2026-09-09); the measured
+  semi-annual clock traded both windows.
+- NST is a hindsight-selected survivor tape (V5); its trades inherit that tilt. Its
+  ex-div spans are POSITIVE (+1.08% always-in) — gold rallies through its ex-dates,
+  so "avoiding" them cost it.
+- Nothing was tuned after peeking: clock months (findings 2b), the ±14d tolerance
+  (H4), T−10/T−2, and the four gates were declared before the run.
+
