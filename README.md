@@ -116,6 +116,12 @@ The ledger records the system's own cognitive operations too: question asked, wa
 | SWE ladder (A→B→C) | fn-hit **61% vs 35%** at Tier C scale (23 tasks, 6 repos); file-level saturated by Qwen4 training knowledge — the honest ceiling |
 | **Body emergence — replicated** | 30 worlds, gates pre-frozen (manifest committed before any run): Mortar **100% true-body recovery, 60/60 decoys refused, 0 false bodies**, lift **parity with object-centric clustering** (paired diff +0.017 z, CI straddles 0) vs slot-attention 0% recovery / 0% refusal. Decision rule pre-committed, verdict **SUPPORTED** (2a620bd). The trade-off seen at benchmark scale was sampling noise: the causal gate costs nothing measurable |
 | **Organ emergence + lifecycle (exp 3)** | counts EMERGE, never supplied: noun 9 vs 8 true, verb **6 vs 6 exact** (ARI 0.758/0.687 on natural-language sentences from the walls' own vocabulary); 368 ledger lifecycle events (born 45, merged 209, dissolved 4; bodies born 19, grown 9, dissolved 12); hidden associations recovered (battery*charge 12.85 lift, dog*walk 10.24); the planted storm-decoy REFUSED (delta +0.000) while a true pair confirmed on the same verb organ (957e6b5) |
+| **Preposition stars navigate** | stars as explicit graph nodes: Earth multi-step route recovered (Reservoir→FROM→Pump→THROUGH→Filter→…→INTO→Tank), Sky multi-step (Observation→INTO→Evidence→FOR→Hypothesis→ABOUT→Theory), ambiguous destinations BOTH retained. Then grounding: star meanings LEARNED from journey statistics alone — definitions never shown; Earth stars grounded by geometry (87.9%), Sky by journey distribution; the THROUGH/PAST cell 26.5% on geometry → **96.9% with learned noun-community features**; FROM/INTO discovered as inverses (cd4faea) |
+| **The learning loop, exercised** | observe → discover → assemble → **predict → test → REVISE** → remember: a world whose rules change midstream — shift detected via its own prediction error (lag 0–3 episodes), the dead body dissolved only after the shift, the new body bound fresh (do-effect +0.99), the persistent body preserved, the decoy refused in both phases, and the no-shift control produced ZERO revisions (e56c8ab) |
+| **Error-driven self-restructure** | learn → freeze → contradict → restructure: the stale binding's break-record names the exact failing episodes (r +0.94…+0.98 held, then −0.38/−0.29/−0.13), the body split + dissolved, the new pair bound at do-effect +0.99, sibling decoys still refused — source-scanned: zero latent organ names in the revise/propose/do paths (c546df3) |
+| **World projection (MC futures)** | split anticipated **4.9× above base rate** before it happens (P 0% → 11.4% → 53.0% vs 10.8%); the do-refused decoy projects at max 12.6% — strip the causal memory (correlation-only control) and it jumps to **76.6%, the top projected binding**: consistency ≠ truth, the causal gate sets the priors (851befb) |
+| **F1 ablation — silence buys correctness** | gate ON vs OFF formal A/B: ON 72/80 honest-score (90.8% answerable, 2 hallucinations) vs OFF 7/80 (10.8%, **15 hallucinations**); 65/80 rows differ, every one ON-pass→OFF-fail; the cost of honesty is **+80.0 pts**, not a refusal tax (d759a78) |
+| **ARC-AGI** |
 | **ARC-AGI** | 400 training tasks, loader + grid adapter (cells-as-nouns, shapes-as-organs, prepositions); honest **0/3 → 6/10** after the drawing-operator vocabulary ("let mortar draw") — draw_line, spiral, symmetrize, extend, connect, component_recolor DISCOVERED per-task; 4 abstentions name their exact gaps (M13 law: a rule must reproduce EVERY train pair, else no rule) |
 | Prior art | 10 systems + open sweep: **IBM Watson DeepQA is the closest** (extractive no-generation, confidence-gated silence); the defensible claim is a new **assembly** — zero-model answer path, silence as a structural gate, preposition-space theory — not a new *type* |
 | Fleet deployment | **live on the network** — Lappy :8765, 26 domains, tense-dispatched, audit trails with provenance, the qwen4-brained verifier in the gate, appetite growing |
@@ -208,6 +214,20 @@ ask ──▶ TENSE ROUTER┼── future ▶ MONTE CARLO  N counterfactual wor
 - **The honest tiers**: the **paper track (ideas-over-score) is the primary lane** — winnable on the theory and discipline that already exist. A mid-board leaderboard entry (25–50% on public eval) is possible if the compositional rule layer lands by 2027. The top-3 prizes are the tier above — not our game, and pretending otherwise would break every law on this page.
 - **Owner gate**: the open-source mandate (own code CC0/MIT-0 **before** receiving private scores) is an entry precondition.
 - **Full plan**: `COMPETITION_PLAN.md` (rules, dates, scoring verbatim, M0–M6 dated backwards from the assumed deadline, risks). Prior-art ground truth: `PRIOR_ART.md`.
+
+
+## The papers
+
+| Paper | Claim | Status |
+|---|---|---|
+| `ARCPOSIUM_PAPER.md` — *The Answer That Cites Its Wall* | honest silence as a structural guarantee in a zero-model answer path | draft complete, 36-row evidence table, F1 answered |
+| `BODIES_PAPER.md` — *Predictive Coherence Is Not Structural Membership* | intervention-based binding vs correlation-first alternatives; replication SUPPORTED (30 worlds, pre-registered) | draft complete, benchmark frozen at f14250d |
+| `PRIOR_ART.md` | Watson DeepQA named closest; the defensible claim is a new assembly, not a new type | committed |
+| `COMPETITION_PLAN.md` + `ARC_AGI2_GAP_ANALYSIS.md` | ARC Prize 2027 entry: rules, dates, the three measured gaps | committed |
+
+## The failure registry
+
+`FAILURES.md` curates every named failure — the storm hidden inside the dry organs, the transient verb churn, the 329 refused fragments, the ARC abstention audits, the real-English null — because where the architecture struggles is as informative as where it wins.
 
 ## Honest limits
 
