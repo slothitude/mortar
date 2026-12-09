@@ -174,19 +174,36 @@ condition). The refusal ledger is the next round's work order:
 ARC_WORLDLOOP_R4_FINDINGS §1:
 - 8 tasks: canvas change (CROPPED/RESIZED) — the chain layer refuses by law.
 - 8 tasks: added ink with no input source — no map/slide conjures ink.
-- 3 order candidates (5792cb4d, 99caaf76, f341894c): 1 solved, 2 abstained with
-  measured causes that NAME r5.
+- 3 order candidates (5792cb4d, 99caaf76, f341894c): 5792cb4d solved by the
+  chainpath mirror (r4); 99caaf76 then solved by the junction frame (r5); f341894c
+  abstained with a measured cause that NAMES r6 (the swap condition is a derivation
+  problem, not a clock).
 
-**The named r5 slots (pending — the lane is running; results are theirs to record):**
-1. **Branching-ink relational acts** — 99caaf76's ink measures max 4-connected degree
-   4 in ALL THREE train pairs: a TREE, not a path; the chain grammar refuses it by
-   name (pre-registered before the run, then confirmed). Closure: relational acts over
-   graphs ("the color at a junction flows to its arms") or a sprite-grain chain.
-2. **Conditional pairwise acts** — f341894c measures pairwise 6/1 domino swaps (three
-   swapped adjacent pairs in pair 0, two in pair 1, two in pair 2) where WHICH
-   dominoes swap is conditional on global structure the grammar does not carry (some
-   6/1 pairs swap, identically-shaped pairs in the same grid do not). Closure: the
-   swap CONDITION, expressed and measured.
+**The named r5 slots (RESULTS — landed 2026-12-10, commit `829e898`, ARC_WORLDLOOP_R5_FINDINGS.md):**
+1. **Branching-ink relational acts: BOUND — 99caaf76 SOLVED (slot 1, exact).** Not as
+   order: a relational compound — every tree slides toward its short side until the
+   short arm's tip lands on the grid edge, and the junction's distance-1 cells swap
+   colors with their opposite arms (U<->D, L<->R); non-tree ink rides the nearest
+   tree. TD alone and TE alone both refused M13; traversal mirrors and degree
+   recolors bound nothing — the chain mirror's true tree generalization is the
+   junction-anchored arm correspondence.
+2. **Conditional pairwise acts: NOT bound — the honest FAIL, as pre-registered.**
+   Colors literally 6 and 1; exactly 7 of 18 dominoes swap (3/2/2), counts preserved;
+   ALL FOUR declared condition classes refused (color-pair set, all-pairs control,
+   orientation/first-color, row/col band), plus 7-alignment and distance-to-7 — the
+   swap discriminator remains unnamed.
+3. **World-loop verdict after r5: 3/20** (aabf363d, 5792cb4d, 99caaf76), regression
+   CLEAN vs r2/r3/r4, deterministic re-run reproduced 3x. The temporal wall's final
+   cell: on trees-and-conditions the binding structure is RELATIONAL, not temporal —
+   the tree half is REAL (junction frame: opposite arms + short-side-to-edge
+   destination), the condition half stays CLOSED.
+4. **The named r6 closures:** (a) f341894c's swap condition needs a derivation
+   vocabulary (matching/partition over dominoes, or a system read off the 7s'
+   arrangement); (b) 17829a00 has unique-junction trees but all 16 declared tree acts
+   refused — its acts are outside the set; (c) 7d7772cc and e45ef808 carry branching
+   ink WITHOUT a unique max-degree junction (new named refusal) — needs a
+   tie-break/multi-junction frame; (d) the 16 canvas-change/added-ink tasks remain
+   outside every act vocabulary (unchanged from r4).
 
 **The named r6 space (declared, unrun):** added-ink generators (8 tasks no order rule
 can touch) and crop-canvas tasks (8 more) — 16 of 20 tasks sit outside every act
@@ -335,8 +352,9 @@ they are used.
 
 ## 5. SUBMISSION CHECKLIST — what the entry package still needs
 
-1. **Final world-loop number** — pending r5 (branching-ink + conditional pairs). The
-   paper's headline table carries r4's 2/20 with the r5 slot written, per the
+1. **Final world-loop number for this cycle** — r5 landed 3/20 (commit `829e898`); the
+   headline climbs to 3/20 with the r6 space declared (derivation vocabulary,
+   multi-junction frames, the 16 canvas/added-ink tasks), per the
    nothing-invented law.
 2. **The probes' grid results referenced** (in hand, 8cbcfd4): symbolic 0/3,083
    collapse; compositional 0%/0% at depth ≤3 with depth-4 adding zero; contextual
