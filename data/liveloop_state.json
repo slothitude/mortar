@@ -1,0 +1,126 @@
+{
+ "as_of": 32,
+ "as_of_seq": 1928,
+ "bodies": [],
+ "counts": {
+  "bodies": 0,
+  "ledger_events": 0,
+  "organs": 0,
+  "refusals": 2
+ },
+ "honest_state": {
+  "bodies_alive": 0,
+  "organs_discovered": 0,
+  "pre_engine_refusals": [
+   {
+    "constant_value": 20.0,
+    "metric": "cpu_temp_c",
+    "reason": "refused: INSUFFICIENT_VARIATION (sd = 0) - a constant series has no regimes to discover; none invented",
+    "sd": 0.0
+   }
+  ],
+  "verdict": "bindings_insufficient",
+  "what_would_change_it": [
+   "organs: a record in which two sensors enter the same regime together on >= 60% of ticks (pairwise Jaccard >= 0.60, support >= 8) - e.g. a co-scheduled workload pair whose load and memory regimes fire together; the current best measured cohesion is 0.486",
+   "bindings: episode structure whose coupling clears r >= 0.50 in EVERY episode (the M13 law); the current record shows no organ-grade co-movement to couple in the first place",
+   "confirmation: samples with provenance=intervention - do-episodes the common-cause control could test in; this stream declares zero interventions, so nothing can be confirmed on it"
+  ],
+  "why": {
+   "best_measured_cohesion": 0.486272,
+   "best_measured_gap": 0.113728,
+   "cohesion_floor": 0.6,
+   "mapping": {
+    "episode_len_ticks": 60,
+    "presence_fraction": {
+     "cpu_load": 0.51944,
+     "disk_pct": 0.671332,
+     "memory_pct": 0.66563
+    },
+    "rule": "declared scale-free half-split: <metric>.high present on ticks at/above the record median (see module docstring: absolute mid-points leave pct metrics with no contrast; finer banding caps Jaccard at 0.5, below the 0.60 cohesion floor)",
+    "split_points": {
+     "cpu_load": 0.15,
+     "disk_pct": 82.0,
+     "memory_pct": 16.0
+    }
+   },
+   "no_intervention_channel": "1929/1929 samples provenance=observation",
+   "proposal_floors": {
+    "co_ticks_per_episode": 12,
+    "coupled_episode_r": 0.55,
+    "m13_confirm_r": 0.5,
+    "mean_r": 0.45
+   },
+   "raw_correlations": {
+    "cpu_load x cpu_temp_c": 0.0,
+    "cpu_load x disk_pct": -0.035859,
+    "cpu_load x memory_pct": 0.254523,
+    "cpu_temp_c x disk_pct": 0.0,
+    "cpu_temp_c x memory_pct": 0.0,
+    "disk_pct x memory_pct": -0.315072
+   },
+   "refusal_groups": [
+    {
+     "cohesion": 0.486272,
+     "features": [
+      "cpu_load.high",
+      "disk_pct.high",
+      "memory_pct.high"
+     ],
+     "reason": "cohesion 0.486 < 0.60 floor - refused, kept unbound in the pool"
+    }
+   ]
+  }
+ },
+ "mapping": {
+  "episode_len_ticks": 60,
+  "presence_fraction": {
+   "cpu_load": 0.51944,
+   "disk_pct": 0.671332,
+   "memory_pct": 0.66563
+  },
+  "rule": "declared scale-free half-split: <metric>.high present on ticks at/above the record median (see module docstring: absolute mid-points leave pct metrics with no contrast; finer banding caps Jaccard at 0.5, below the 0.60 cohesion floor)",
+  "split_points": {
+   "cpu_load": 0.15,
+   "disk_pct": 82.0,
+   "memory_pct": 16.0
+  }
+ },
+ "metrics": [
+  "cpu_load",
+  "cpu_temp_c",
+  "disk_pct",
+  "memory_pct"
+ ],
+ "model_version": "mortar-live-v0",
+ "organs": [],
+ "projection": {
+  "horizon_steps": 4,
+  "label": "SIMULATED",
+  "mean_consistency": 1.0,
+  "n_trajectories": 500,
+  "p_vs_base_rate": null,
+  "seed": 4242,
+  "top_candidate": null
+ },
+ "refusals": [
+  {
+   "cohesion": 0.486272,
+   "do_effect": null,
+   "floor": 0.6,
+   "kind": "cohesion_floor",
+   "pair": [
+    "cpu_load.high",
+    "disk_pct.high",
+    "memory_pct.high"
+   ],
+   "reason": "cohesion 0.486 < 0.60 floor - refused, kept unbound in the pool"
+  },
+  {
+   "do_effect": null,
+   "kind": "no_do_world",
+   "pair": null,
+   "reason": "the do-operator common-cause control has no do-world to test in: 1929/1929 stream samples carry provenance=observation (zero interventions), so no binding could be confirmed - correlation alone never binds"
+  }
+ ],
+ "samples": 1929
+}
