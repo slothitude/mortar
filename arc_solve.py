@@ -23,6 +23,13 @@ from arc_adapter import solve_task, describe
 from arc_loader import (load_task, task_ids, grid_dims,
                         classify_pair_via_bbox)
 
+# PRIMITIVE-BREADTH (wave 3): arc_primitives.py registers the extraction /
+# translation / context-recolor vocabulary into the adapter -- searched only
+# when the transform + drawing vocabulary abstains, same M13 law.
+import arc_adapter
+import arc_primitives
+arc_primitives.register(arc_adapter)
+
 
 def grids_equal(a, b):
     return a == b
