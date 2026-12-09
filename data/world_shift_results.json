@@ -1,0 +1,262 @@
+{
+ "control": {
+  "b1_alive": true,
+  "b1_ever_dissolved": false,
+  "b2_after_K_only": false,
+  "b2_dissolve_episodes": [],
+  "b2_dissolved": false,
+  "b3_after_K": false,
+  "b3_alive": false,
+  "b3_bound_episodes": [],
+  "b3_confirmed": false,
+  "decoy_ever_confirmed": false,
+  "decoy_refused_phase1": true,
+  "decoy_refused_phase2": false,
+  "detection_episode": null,
+  "detection_lag": null,
+  "detections": [],
+  "final_alive": [
+   [
+    "O1",
+    "O2"
+   ],
+   [
+    "O3",
+    "O4"
+   ]
+  ],
+  "final_structure_correct": true,
+  "ledger_counts": {
+   "body_born": 3,
+   "body_bound": 2,
+   "body_dissolved": 1,
+   "body_split": 0
+  },
+  "n_revisions": 0,
+  "no_collapse": false,
+  "organs": 8,
+  "revisions": [],
+  "seed": 200,
+  "shift_episode": null,
+  "structure_events_post_bootstrap": 0,
+  "true_body_dissolutions": []
+ },
+ "elapsed_s": 0.8,
+ "loop_constants": {
+  "batch_episodes": 2,
+  "bootstrap_episodes": 5,
+  "do_seed_offset": 7000,
+  "ep_len": 90,
+  "independent_band": 0.55,
+  "n_episodes": 16,
+  "recent_window": 4,
+  "shift_error_cum": 0.7
+ },
+ "shift_worlds": [
+  {
+   "all_measures": true,
+   "b1_alive": true,
+   "b1_ever_dissolved": false,
+   "b2_after_K_only": true,
+   "b2_dissolve_episodes": [
+    8
+   ],
+   "b2_dissolved": true,
+   "b3_after_K": true,
+   "b3_alive": true,
+   "b3_bound_episodes": [
+    12
+   ],
+   "b3_confirmed": true,
+   "bootstrap": {
+    "batch": 0,
+    "episode": 4,
+    "kind": "bootstrap",
+    "organs": 8,
+    "proposals": 3,
+    "seq": 0,
+    "spikes": 0
+   },
+   "decoy_ever_confirmed": false,
+   "decoy_refused_phase1": true,
+   "decoy_refused_phase2": true,
+   "detection_episode": 8,
+   "detection_lag": 0,
+   "final_alive": [
+    [
+     "O1",
+     "O2"
+    ],
+    [
+     "O7",
+     "O8"
+    ]
+   ],
+   "final_structure_correct": true,
+   "ledger_counts": {
+    "body_born": 4,
+    "body_bound": 3,
+    "body_dissolved": 2,
+    "body_split": 0
+   },
+   "ledger_events_total": 9,
+   "no_collapse": true,
+   "organs": 8,
+   "revisions": [
+    {
+     "boundary": 8,
+     "episode": 8
+    },
+    {
+     "boundary": 8,
+     "episode": 12
+    }
+   ],
+   "seed": 101,
+   "shift_episode": 8,
+   "true_body_dissolutions": [
+    [
+     "O3",
+     "O4"
+    ]
+   ]
+  },
+  {
+   "all_measures": true,
+   "b1_alive": true,
+   "b1_ever_dissolved": false,
+   "b2_after_K_only": true,
+   "b2_dissolve_episodes": [
+    8
+   ],
+   "b2_dissolved": true,
+   "b3_after_K": true,
+   "b3_alive": true,
+   "b3_bound_episodes": [
+    10
+   ],
+   "b3_confirmed": true,
+   "bootstrap": {
+    "batch": 0,
+    "episode": 4,
+    "kind": "bootstrap",
+    "organs": 8,
+    "proposals": 3,
+    "seq": 0,
+    "spikes": 0
+   },
+   "decoy_ever_confirmed": false,
+   "decoy_refused_phase1": true,
+   "decoy_refused_phase2": true,
+   "detection_episode": 8,
+   "detection_lag": 2,
+   "final_alive": [
+    [
+     "O1",
+     "O2"
+    ],
+    [
+     "O7",
+     "O8"
+    ]
+   ],
+   "final_structure_correct": true,
+   "ledger_counts": {
+    "body_born": 4,
+    "body_bound": 3,
+    "body_dissolved": 2,
+    "body_split": 0
+   },
+   "ledger_events_total": 9,
+   "no_collapse": true,
+   "organs": 8,
+   "revisions": [
+    {
+     "boundary": 8,
+     "episode": 8
+    },
+    {
+     "boundary": 8,
+     "episode": 10
+    }
+   ],
+   "seed": 102,
+   "shift_episode": 6,
+   "true_body_dissolutions": [
+    [
+     "O3",
+     "O4"
+    ]
+   ]
+  },
+  {
+   "all_measures": true,
+   "b1_alive": true,
+   "b1_ever_dissolved": false,
+   "b2_after_K_only": true,
+   "b2_dissolve_episodes": [
+    10
+   ],
+   "b2_dissolved": true,
+   "b3_after_K": true,
+   "b3_alive": true,
+   "b3_bound_episodes": [
+    12
+   ],
+   "b3_confirmed": true,
+   "bootstrap": {
+    "batch": 0,
+    "episode": 4,
+    "kind": "bootstrap",
+    "organs": 8,
+    "proposals": 3,
+    "seq": 0,
+    "spikes": 2
+   },
+   "decoy_ever_confirmed": false,
+   "decoy_refused_phase1": true,
+   "decoy_refused_phase2": true,
+   "detection_episode": 10,
+   "detection_lag": 3,
+   "final_alive": [
+    [
+     "O1",
+     "O2"
+    ],
+    [
+     "O7",
+     "O8"
+    ]
+   ],
+   "final_structure_correct": true,
+   "ledger_counts": {
+    "body_born": 4,
+    "body_bound": 3,
+    "body_dissolved": 2,
+    "body_split": 0
+   },
+   "ledger_events_total": 9,
+   "no_collapse": true,
+   "organs": 8,
+   "revisions": [
+    {
+     "boundary": 10,
+     "episode": 10
+    },
+    {
+     "boundary": 10,
+     "episode": 12
+    }
+   ],
+   "seed": 103,
+   "shift_episode": 7,
+   "true_body_dissolutions": [
+    [
+     "O3",
+     "O4"
+    ]
+   ]
+  }
+ ],
+ "verdict": "3/3 shift worlds passed all six measures; control stable"
+}
