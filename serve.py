@@ -312,6 +312,16 @@ class Handler(BaseHTTPRequestHandler):
                               for (a, b), w in tops],
                 "state": "persisted",
             })
+        elif path == "/liveloop":
+            # LIVELOOP FEED: the learning-loop state mortar_live.py persists to
+            # data/liveloop_state.json, served verbatim. A missing or torn file
+            # serves the honest empty feed (zero organs, nothing invented).
+            try:
+                with open(os.path.join("data", "liveloop_state.json"), encoding="utf-8") as f:
+                    self._send(200, json.load(f))
+            except (OSError, ValueError):
+                self._send(200, {"as_of": None, "organs": [], "bodies": [],
+                                 "refusals": [], "counts": {}})
         else:
             self._send(404, {"error": "not found"})
         log(f"GET {path} -> {self.last_code} ({time.perf_counter() - t0:.3f}s)")
