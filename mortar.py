@@ -220,12 +220,16 @@ class MortarAgent:
     def wall_images(self, obj, act):
         """The patch's figure files in seed order, [] when the patch has no
         images (or the wall predates the image lane) — logical names the
-        caller maps to served assets; never invented."""
+        caller maps to served assets; never invented, never crashes on an
+        old wall (every wall built before 12-10 has no patch_images table)."""
         con = self.wall()
-        rows = con.execute(
-            "SELECT img FROM patch_images WHERE object=? AND action=? ORDER BY order_idx",
-            (obj, act),
-        ).fetchall()
+        try:
+            rows = con.execute(
+                "SELECT img FROM patch_images WHERE object=? AND action=? ORDER BY order_idx",
+                (obj, act),
+            ).fetchall()
+        except sqlite3.OperationalError:
+            return []                    # wall predates the image lane
         return [f"{self.domain}/{r[0]}" for r in rows]
 
     def wall(self):
