@@ -7,6 +7,13 @@ Four clocks, one tide, one null baseline, one seasonality:
     CSL.AX  defensive (null baseline)   JBH.AX  EOFY June-30 seasonality
     CHC.AX  REIT (rate cycle)           ^AXJO   the market tide (S&P/ASX 200)
 
+    VAS.csv  the VANGUARD AUSTRALIAN SHARES INDEX ETF - THE INDEX FUND TO BEAT.
+             Owner-supplied raw feed (Date as YYYYMMDD int, OHLCV only, no
+             AdjClose, no dividend ledger): NEVER fetched, never overwritten.
+             Owner law 12-09: the STANDING PAIR is VAS:PMGOLD - the real close
+             prices ARE the index; every gym strategy is judged against VAS
+             buy-and-hold over the SAME window (section 6).
+
 DATA HYGIENE LAW (owner directive): <ticker>.csv holds RAW UNADJUSTED OHLCV
 (candlestick anatomy needs the real wicks); every EX_DIVIDEND the source
 reports is written as an explicit ledger event <ticker>_divledger.csv so an
@@ -33,6 +40,7 @@ Pure python stdlib.  Deterministic: no RNG, no wall clocks (the time law).
 import csv
 import json
 import os
+import re
 import statistics
 import sys
 import time
@@ -577,6 +585,399 @@ def eofy(rows):
 
 
 # ---------------------------------------------------------------------------
+# VAS benchmark - the index fund to beat (owner law 12-09: standing pair
+# VAS:PMGOLD; the real close prices ARE the index, no adjustment theory)
+# ---------------------------------------------------------------------------
+VAS_CSV = os.path.join(DATA, "VAS.csv")                 # owner-supplied, never fetched
+PMGOLD_CSV = os.path.join(ROOT, "data", "PMGOLD.csv")   # the bedford_seal tape, read-only here
+BEDFORD_SEED = os.path.join(ROOT, "data", "bedford_rules.seed.json")
+VAS_DIST_YIELD = (0.04, 0.05)   # stated band, NOT measured: the distribution
+                                # yield the raw price line omits (~4-5%/yr)
+
+
+def load_owner_feed(path):
+    """The owner-supplied feed shape (VAS.csv, PMGOLD.csv): Date as a YYYYMMDD
+    int, plain OHLCV - no AdjClose and no dividend ledger, i.e. the REAL PRICE
+    line, distributions NOT reinvested.  Dates normalized to ISO so every
+    date-keyed join in the gym matches the Yahoo lane."""
+    rows = []
+    with open(path) as f:
+        for r in csv.DictReader(f):
+            d = (r.get("Date") or "").strip()
+            if not d or not r.get("Close"):
+                continue
+            if "-" not in d:
+                d = "%s-%s-%s" % (d[:4], d[4:6], d[6:])
+            rows.append({"date": d,
+                         "o": float(r["Open"]), "h": float(r["High"]),
+                         "l": float(r["Low"]), "c": float(r["Close"]),
+                         "v": float(r["Volume"]) if r["Volume"] else 0.0,
+                         "adj": None})
+    return rows
+
+
+def _iso_day(d):
+    """bedford_seal Bar dates are raw 'YYYYMMDD' strings -> ISO for the joins."""
+    return d if "-" in d else "%s-%s-%s" % (d[:4], d[4:6], d[6:])
+
+
+def bh_return(rows, d0=None, d1=None):
+    """Buy-and-hold on closes: buy the first close dated >= d0, exit the last
+    close dated <= d1 (None = tape end).  Returns (ret, buy_date, sell_date),
+    or (None, None, None) when the window holds fewer than 2 sessions."""
+    sub = [r for r in rows
+           if (d0 is None or r["date"] >= d0) and (d1 is None or r["date"] <= d1)]
+    if len(sub) < 2:
+        return None, None, None
+    return sub[-1]["c"] / sub[0]["c"] - 1.0, sub[0]["date"], sub[-1]["date"]
+
+
+def drawdown_episodes(rows):
+    """Every peak-to-trough episode on closes: peak date, trough date, depth,
+    recovery date (None = still underwater at tape end).  Worst first."""
+    eps = []
+    peak_c, peak_d = rows[0]["c"], rows[0]["date"]
+    trough_c, trough_d = peak_c, peak_d
+    for r in rows[1:]:
+        if r["c"] >= peak_c:
+            if trough_c < peak_c:
+                eps.append({"peak": peak_d, "trough": trough_d,
+                            "dd": trough_c / peak_c - 1.0,
+                            "recovered": r["date"]})
+            peak_c, peak_d = r["c"], r["date"]
+            trough_c, trough_d = r["c"], r["date"]
+        elif r["c"] < trough_c:
+            trough_c, trough_d = r["c"], r["date"]
+    if trough_c < peak_c:
+        eps.append({"peak": peak_d, "trough": trough_d,
+                    "dd": trough_c / peak_c - 1.0, "recovered": None})
+    eps.sort(key=lambda e: e["dd"])
+    return eps
+
+
+def calendar_years(rows):
+    """Calendar-year close-to-close returns.  A year counts as FULL iff it has
+    sessions in both its January and its December; the head and tail partial
+    years are reported but flagged."""
+    by = {}
+    for r in rows:
+        by.setdefault(r["date"][:4], []).append(r)
+    out = {}
+    for y in sorted(by):
+        s = by[y]
+        out[y] = {"ret": s[-1]["c"] / s[0]["c"] - 1.0,
+                  "full": s[0]["date"][5:7] == "01" and s[-1]["date"][5:7] == "12",
+                  "sessions": len(s)}
+    return out
+
+
+def vas_profile(vas):
+    """MEASURED profile of the index fund: span, buy-and-hold, CAGR, the
+    drawdown episodes (with dates), the worst calendar year."""
+    import datetime
+    ret, d0, d1 = bh_return(vas)
+    years = ((datetime.date.fromisoformat(d1) -
+              datetime.date.fromisoformat(d0)).days) / 365.25
+    cagr = (1.0 + ret) ** (1.0 / years) - 1.0
+    eps = drawdown_episodes(vas)
+    yearly = calendar_years(vas)
+    full = {y: v for y, v in yearly.items() if v["full"]}
+    worst = min(full, key=lambda y: full[y]["ret"])
+    best = max(full, key=lambda y: full[y]["ret"])
+    return {"span": [d0, d1], "sessions": len(vas),
+            "first_close": vas[0]["c"], "last_close": vas[-1]["c"],
+            "bh_ret": ret, "years": years, "cagr": cagr,
+            "top_dds": eps[:5], "yearly": yearly, "n_full_years": len(full),
+            "worst_year": (worst, full[worst]["ret"]),
+            "best_year": (best, full[best]["ret"])}
+
+
+def gold_specific(events, tide_move=TIDE_MOVE):
+    """Tide events where the index line did NOT explain the move: neutral, or
+    anti-aligned (or missing).  The gold-specific remainder."""
+    return [e for e in events
+            if e[2] is None or abs(e[2]) < tide_move or (e[2] > 0) != (e[1] > 0)]
+
+
+def tide_remeasure(nst, vas, xjo):
+    """The NST tide confound with the real index fund as the line.  Three runs
+    of the same machinery: ^AXJO full history (the published lane number),
+    ^AXJO clipped to the VAS common window (window control), and VAS itself -
+    NST events clipped to the common window in the latter two so the
+    comparison is same-events."""
+    d0 = vas[0]["date"]
+
+    def clip(rows):
+        return [r for r in rows if r["date"] >= d0]
+
+    runs = {"xjo_full": tide_test(nst, xjo),
+            "xjo_window": tide_test(clip(nst), clip(xjo)),
+            "vas_window": tide_test(clip(nst), vas)}
+    for t in runs.values():
+        t["gold_specific"] = len(gold_specific(t["events"], TIDE_MOVE))
+    return runs
+
+
+def market_link(a_rows, b_rows, big=BIG_MOVE, move=TIDE_MOVE):
+    """Pairwise daily-return link over common dates: correlation, beta, R^2,
+    co-move on days the fund moved, and alignment on a's big moves.  Used to
+    answer 'how much of BHP's tide is just VAS'."""
+    def rets(rows):
+        return {rows[i]["date"]: (rows[i]["c"] - rows[i - 1]["c"]) / rows[i - 1]["c"]
+                for i in range(1, len(rows)) if rows[i - 1]["c"] > 0}
+    ar, br = rets(a_rows), rets(b_rows)
+    pairs = [(ar[d], br[d]) for d in sorted(set(ar) & set(br))]
+    n = len(pairs)
+    if n < 10:
+        return {"n": n, "corr": 0.0}
+    ma = sum(a for a, _b in pairs) / n
+    mb = sum(b for _a, b in pairs) / n
+    cov = sum((a - ma) * (b - mb) for a, b in pairs) / n
+    va = sum((a - ma) ** 2 for a, _b in pairs) / n
+    vb = sum((b - mb) ** 2 for _a, b in pairs) / n
+    corr = cov / (va ** 0.5 * vb ** 0.5) if va and vb else 0.0
+    beta = cov / vb if vb else 0.0
+    moved = [(a, b) for a, b in pairs if abs(b) >= move]
+    same = sum(1 for a, b in moved if (a > 0) == (b > 0))
+    bigs = [(a, b) for a, b in pairs if abs(a) >= big]
+    aligned = sum(1 for a, b in bigs
+                  if abs(b) >= move and (a > 0) == (b > 0))
+    return {"n": n, "corr": corr, "beta": beta, "r2": corr * corr,
+            "moved_days": len(moved),
+            "same_sign_on_moved": same / max(1, len(moved)),
+            "big_moves": len(bigs),
+            "big_aligned": aligned / max(1, len(bigs))}
+
+
+def bedford_rewalk():
+    """Read-only re-walk of the Bedford rules on the PMGOLD tape to get each
+    rule's TRUE active window (first entry -> last exit) and expectancy.
+    Uses bedford_seal's own deterministic walk-forward machinery; the RNG
+    gates (do-placebo, monte carlo) are NOT run and nothing is written."""
+    try:
+        import bedford_seal
+    except Exception as e:            # noqa: BLE001
+        return None, "bedford_seal not importable: %r" % (e,)
+    bars = bedford_seal.load_tape()
+    tp = bedford_seal.Tape(bars)
+    organs = bedford_seal.extract_bar_organs(bars)
+    by_rule, _n = bedford_seal.walk_forward(tp, organs)
+    out = []
+    for (organ, regime), fired in by_rule.items():
+        if len(fired) < bedford_seal.N_FLOOR:
+            continue                  # unmeasured rules are not verdict rows
+        out.append({"organ": organ, "regime": regime, "n": len(fired),
+                    "exp": sum(f["r"] for f in fired) / len(fired),
+                    "sum_r": sum(f["r"] for f in fired),
+                    "first": _iso_day(min(f["entry_date"] for f in fired)),
+                    "last": _iso_day(max(f["exit_date"] for f in fired))})
+    out.sort(key=lambda r: -r["n"])
+    return out, None
+
+
+def bedford_seed_rules(path=BEDFORD_SEED):
+    """The recorded wall: per admitted patch, the MEASURED expectancy and the
+    BOOTSTRAP monte-carlo median final return (1% risk/trade) - quoted from
+    the seed bedford_seal wrote, not recomputed here."""
+    out = []
+    try:
+        with open(path) as f:
+            seed = json.load(f)
+    except Exception:                 # noqa: BLE001
+        return out
+    for p in seed.get("patches", []):
+        row = {"organ": p.get("object"), "action": p.get("action"),
+               "regime": None, "n": None, "exp": None, "mc_final": None}
+        for line in p.get("signposts", []):
+            m = re.search(r"fires in ([a-z_]+) on the key level", line)
+            if m:
+                row["regime"] = m.group(1).upper()
+            m = re.search(r"trades N=(\d+).*?expectancy ([+-]?\d+\.\d+) R", line)
+            if m:
+                row["n"], row["exp"] = int(m.group(1)), float(m.group(2))
+            m = re.search(r"median final return ([+-]?\d+\.\d+) pct", line)
+            if m:
+                row["mc_final"] = float(m.group(1))
+        out.append(row)
+    return out
+
+
+def vas_verdicts(loaded, vas):
+    """THE BENCHMARK RULE: every system's worth is its return over its own
+    window W vs VAS buy-and-hold over the SAME W.  A system that does not
+    span the VAS window head gets that span stated as an honest absence -
+    never silently folded into a return."""
+    v0, v1 = vas[0]["date"], vas[-1]["date"]
+    out = []
+    for sym in TICKERS + ["PMGOLD"]:
+        if sym == "PMGOLD":
+            try:
+                srows = load_owner_feed(PMGOLD_CSV)
+            except Exception as e:    # noqa: BLE001
+                print("    %-8s tape unreadable (%r) - honest zero" % (sym, e))
+                continue
+        elif sym in loaded:
+            srows = loaded[sym][0]
+        else:
+            print("    %-8s MISSING - honest zero" % sym)
+            continue
+        w0, w1 = max(v0, srows[0]["date"]), min(v1, srows[-1]["date"])
+        sret, sd0, sd1 = bh_return(srows, w0, w1)
+        vret, _vd0, _vd1 = bh_return(vas, w0, w1)
+        if sret is None or vret is None:
+            continue
+        out.append({"system": sym, "w0": w0, "w1": w1, "ret": sret,
+                    "vas": vret, "gap": sret - vret})
+        print("    %-8s W %s -> %s   sys %+8.1f%%  VAS %+7.1f%%  margin %+8.1fpp  %s"
+              % (sym, sd0, sd1, 100 * sret, 100 * vret, 100 * (sret - vret),
+                 "BEAT" if sret > vret else "LOST"))
+        if w0 > v0:
+            print("           honest absence: starts %s - %s -> %s of the VAS "
+                  "window is unspanned and scored as exactly that"
+                  % (srows[0]["date"], v0, w0))
+    return out
+
+
+def vas_benchmark_section(loaded):
+    """Section 6 - VAS: the index fund to beat.  6a profile, 6b the benchmark
+    rule, 6c the Bedford-PMGOLD rules vs the fund, 6d the tide re-measured."""
+    vas = load_owner_feed(VAS_CSV)
+    print("=" * 100)
+    print("6. VAS BENCHMARK  (the index fund to beat; owner law 12-09 - "
+          "STANDING PAIR VAS:PMGOLD, real close prices)")
+    print("=" * 100)
+
+    # ---- 6a. the measured profile ----
+    prof = vas_profile(vas)
+    print("6a. PROFILE  %s -> %s, %d sessions (raw feed: Date int, OHLCV, no "
+          "AdjClose - distributions NOT reinvested)"
+          % (prof["span"][0], prof["span"][1], prof["sessions"]))
+    print("    buy-and-hold %.2f -> %.2f = %+6.1f%% over %.2f years = "
+          "CAGR %+.2f%%/yr" % (prof["first_close"], prof["last_close"],
+                               100 * prof["bh_ret"], prof["years"],
+                               100 * prof["cagr"]))
+    for e in prof["top_dds"]:
+        rec = ("recovered %s" % e["recovered"]) if e["recovered"] else "NOT recovered by tape end"
+        print("    drawdown %+6.1f%%  peak %s -> trough %s  (%s)"
+              % (100 * e["dd"], e["peak"], e["trough"], rec))
+    wy, by = prof["worst_year"], prof["best_year"]
+    print("    worst calendar year %s %+6.2f%%   best %s %+6.2f%%   "
+          "(full calendar years only, %d scored)"
+          % (wy[0], 100 * wy[1], by[0], 100 * by[1], prof["n_full_years"]))
+    print("    yearly: " + "  ".join("%s %+5.1f%%" % (y, 100 * prof["yearly"][y]["ret"])
+                                     for y in sorted(prof["yearly"])))
+    dlo, dhi = VAS_DIST_YIELD
+    print("    DISTRIBUTIONS: this is the raw price line - true VAS investor "
+          "return is UNDERSTATED by the distribution yield (~%.0f-%.0f%%/yr, "
+          "stated not measured) -> total-return CAGR ~%.1f-%.1f%%/yr"
+          % (100 * dlo, 100 * dhi, 100 * prof["cagr"] + 100 * dlo,
+             100 * prof["cagr"] + 100 * dhi))
+
+    # ---- 6b. the benchmark rule over the gym ----
+    print("-" * 100)
+    print("6b. THE BENCHMARK RULE  (every system vs VAS buy-and-hold over the "
+          "SAME window W)")
+    print("-" * 100)
+    verdicts = vas_verdicts(loaded, vas)
+
+    # ---- 6c. the standing pair: PMGOLD strategies vs the fund ----
+    print("-" * 100)
+    print("6c. STANDING PAIR VAS:PMGOLD  (gold instrument vs the index fund; "
+          "the allocation question)")
+    print("-" * 100)
+    pm = load_owner_feed(PMGOLD_CSV)
+    gret, gd0, gd1 = bh_return(pm)
+    vret_tape, vd0, vd1 = bh_return(vas, gd0, gd1)
+    import datetime
+    pyears = ((datetime.date.fromisoformat(gd1) -
+               datetime.date.fromisoformat(gd0)).days) / 365.25
+    gcagr = (1.0 + gret) ** (1.0 / pyears) - 1.0
+    vcagr = (1.0 + vret_tape) ** (1.0 / pyears) - 1.0
+    print("    PMGOLD b&h %.2f -> %.2f = %+7.1f%% (CAGR %+.2f%%/yr)"
+          % (pm[0]["c"], pm[-1]["c"], 100 * gret, 100 * gcagr))
+    print("    VAS    b&h over the SAME %s -> %s = %+7.1f%% (CAGR %+.2f%%/yr)"
+          % (gd0, gd1, 100 * vret_tape, 100 * vcagr))
+    print("    price verdict: %s by %+.1fpp of return (%+.2fpp/yr of CAGR)"
+          % ("GOLD BEAT THE FUND" if gret > vret_tape else "FUND BEAT GOLD",
+             100 * (gret - vret_tape), 100 * (gcagr - vcagr)))
+    print("    distributions: VAS total-return CAGR ~%.1f-%.1f%%/yr (yield "
+          "~%.0f-%.0f%%) vs PMGOLD %+.2f%%/yr (no yield) -> %s"
+          % (100 * vcagr + 100 * dlo, 100 * vcagr + 100 * dhi,
+             100 * dlo, 100 * dhi, 100 * gcagr,
+             "near a tie - the allocation question is OPEN once distributions "
+             "are counted" if gcagr <= vcagr + dhi else
+             "gold still ahead even on total-return terms"))
+    rules, err = bedford_rewalk()
+    seed = bedford_seed_rules()
+    print("    bedford rules (re-walk %s; MC quoted from the recorded wall seed)"
+          % ("MEASURED" if rules is not None else err))
+    for s in seed:
+        match = next((r for r in (rules or [])
+                      if r["organ"].lower() == (s["organ"] or "").lower()
+                      and r["regime"] == s["regime"]), None)
+        if match is None:
+            continue
+        ok = match["n"] == s["n"] and abs(match["exp"] - s["exp"]) < 5e-3
+        vret_w, w_a, w_b = bh_return(vas, match["first"], match["last"])
+        print("    %-13s %-20s N=%-3d exp %+5.2f R (re-walk %s seed %+.2f, %s)"
+              % (match["organ"], match["regime"], match["n"], match["exp"],
+                 "matches" if ok else "DIFFERS from", s["exp"] or 0.0,
+                 "seed MEASURED" if ok else "seed MISMATCH - investigate"))
+        if s["mc_final"] is not None and vret_tape is not None:
+            gap = s["mc_final"] - 100 * vret_tape
+            print("        MC median final %+6.1f%% (BOOTSTRAP, 1%% risk/trade, "
+                  "tape %s -> %s) vs VAS b&h %+6.1f%% same window -> %s by "
+                  "%.1fpp" % (s["mc_final"], vd0, vd1, 100 * vret_tape,
+                              "BEAT" if gap > 0 else "LOST", abs(gap)))
+        if vret_w is not None:
+            print("        active window %s -> %s: VAS b&h %+6.1f%% over the "
+                  "rule's own W" % (match["first"], match["last"], 100 * vret_w))
+
+    # ---- 6d. the tide re-measured ----
+    print("-" * 100)
+    print("6d. THE TIDE RE-MEASURED  (NST big moves vs the index line; VAS "
+          "replaces the earlier proxy)")
+    print("-" * 100)
+    nst = loaded.get("NST.AX", (None,))[0]
+    xjo = loaded.get("^AXJO", (None,))[0]
+    bhp = loaded.get("BHP.AX", (None,))[0]
+    tide, link = {}, {}
+    if nst and xjo:
+        tide = tide_remeasure(nst, vas, xjo)
+        print("    common window %s -> %s (NST clipped to the fund's span)"
+              % (vas[0]["date"], vas[-1]["date"]))
+        for k, lab in (("xjo_full", "^AXJO full history (published lane)"),
+                       ("xjo_window", "^AXJO same-window   (control)"),
+                       ("vas_window", "VAS same-window      (THE line)")):
+            t = tide[k]
+            ev = t["events"]
+            print("    %-34s big=%-4d aligned %5.1f%% anti %5.1f%% neutral "
+                  "%5.1f%% lift %+5.1fpp gold-specific %d/%d=%.0f%% "
+                  "corr %.3f/%.3f"
+                  % (lab, t["nst_big_moves"], 100 * t["aligned"], 100 * t["anti"],
+                     100 * t["neutral"], 100 * t["tide_lift"],
+                     t["gold_specific"], len(ev),
+                     100 * t["gold_specific"] / max(1, len(ev)),
+                     t["corr_all_days"], t["corr_event_days"]))
+    if bhp:
+        link = market_link(bhp, vas)
+        print("    BHP vs VAS: corr %.3f  beta %.2f  R^2 %.3f  "
+              "same-sign on |VAS|>=0.5%% days %.1f%% (n=%d)  "
+              "BHP big moves VAS-aligned %.1f%% (n=%d)"
+              % (link["corr"], link["beta"], link["r2"],
+                 100 * link["same_sign_on_moved"], link["moved_days"],
+                 100 * link["big_aligned"], link["big_moves"]))
+
+    return {"profile": prof, "verdicts": verdicts,
+            "pair": {"pmgold_ret": gret, "pmgold_cagr": gcagr, "vas_ret": vret_tape,
+                     "vas_cagr": vcagr, "years": pyears, "window": [gd0, gd1]},
+            "bedford": {"rules": rules, "seed": seed, "error": err},
+            "tide": {k: {kk: vv for kk, vv in t.items() if kk != "events"}
+                     for k, t in tide.items()},
+            "link": link}
+
+
+# ---------------------------------------------------------------------------
 # the run
 # ---------------------------------------------------------------------------
 def cmd_run():
@@ -749,6 +1150,12 @@ def cmd_run():
                                       100 * p["july"], 100 * p["tail5"],
                                       100 * p["head5"]))
 
+    vas_out = None
+    try:
+        vas_out = vas_benchmark_section(loaded)
+    except Exception as e:            # noqa: BLE001
+        print("VAS BENCHMARK FAILED: %r" % (e,))
+
     with open(os.path.join(DATA, "seal_gym_report.json"), "w") as f:
         slim_clocks = {}
         for k, v in clocks.items():
@@ -761,9 +1168,10 @@ def cmd_run():
                    "tide_events": (tide or {}).get("events", []),
                    "eofy": {k: v for k, v in (eoy or {}).items()
                             if k != "pairs"},
-                   "eofy_pairs": (eoy or {}).get("pairs", [])},
+                   "eofy_pairs": (eoy or {}).get("pairs", []),
+                   "vas": vas_out},
                   f, indent=1, default=str)
-    return loaded, organs_by_sym, clocks, tide, eoy
+    return loaded, organs_by_sym, clocks, tide, eoy, vas_out
 
 
 if __name__ == "__main__":

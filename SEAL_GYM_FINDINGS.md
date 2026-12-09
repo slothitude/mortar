@@ -109,3 +109,128 @@ Excess ≈ +1.6pp, z = **1.36**.
 3. The tide confound on NST is weak (1.20×, r=0.166) and the defensive-null confound is absent (r=0.037).
 4. EOFY on JBH: right direction, z=1.36 — not significant, report as folklore-grade.
 5. Organ profiles: liquid tapes share one personality (REJECTION-heavy), gold is decision-heavy red-lean, the REIT is indecision-heavy — the gym has three distinct organ personalities to learn against.
+
+---
+
+# THE VAS BENCHMARK — the index fund to beat (lane VAS-BENCHMARK, added 2026-12-09)
+
+**STANDING PAIR: VAS:PMGOLD (owner law 12-09) — gold instrument vs the index fund to beat.**
+The benchmark is the REAL CLOSE PRICES head-to-head: **VAS close vs PMGOLD close over the
+same window — a straight comparison of what the market actually printed.** The pair exists
+because the law says use the pair; the real prices are the index. No adjustment theory, no
+proxy discussion. Data: `data/seal_gym/VAS.csv` (owner-supplied feed: Date as a YYYYMMDD
+int, OHLCV only, no AdjClose, no dividend ledger) and the Bedford lane's `data/PMGOLD.csv`
+(same feed shape) — both NEVER fetched, never overwritten by `cmd_fetch`. Section 6 of
+`python seal_gym.py run` reproduces everything below; full numbers also in
+`data/seal_gym/seal_gym_report.json` under `"vas"`.
+
+## V1. VAS profile (MEASURED)
+
+- Span **2009-05-08 → 2026-12-09, 4,455 sessions**; buy-and-hold **50.61 → 112.64 =
+  +122.6% over 17.59 years = CAGR +4.65%/yr**.
+- **Max drawdown −35.8%: peak 2020-02-20 → trough 2020-03-23 (COVID), recovered
+  2021-05-10** — 15 months underwater. Next four: −22.4% (2010-04-15 → 2011-10-04,
+  recovered 2013-02-19), −21.0% (2015-03-20 → 2016-02-12, recovered 2017-11-07),
+  −18.0% (2021-08-13 → 2022-10-03, recovered 2024-03-08), −14.4% (2018-08-30 →
+  2018-12-21, recovered 2019-05-20).
+- **Worst calendar year: 2011, −13.31%** (17 full calendar years scored; best 2019
+  +21.62%). Yearly: 2009 +25.5% (partial) · 2010 −1.4% · **2011 −13.3%** · 2012 +14.6% ·
+  2013 +14.6% · 2014 +1.5% · 2015 −0.8% · 2016 +8.8% · 2017 +7.5% · 2018 −6.4% ·
+  2019 +21.6% · 2020 −0.2% · 2021 +12.4% · **2022 −9.7%** · 2023 +10.0% · 2024 +8.0% ·
+  2025 +7.5% · 2026 +4.0% (YTD).
+- **Dividend status: RAW — distributions NOT reinvested.** Buy-and-hold here UNDERSTATES
+  the true VAS investor return by the distribution yield (**~4-5%/yr, stated not
+  measured**) → total-return CAGR **~8.7-9.7%/yr**. Every VAS verdict below is
+  price-only and therefore conservatively LOW for the fund.
+
+## V2. The benchmark rule — every system vs VAS over the SAME window
+
+A strategy's worth is now `strategy return over window W` vs `VAS buy-and-hold over the
+same W`. Honest zeros: where a system does not span the VAS window head, that span is
+stated as an absence — never folded into a return.
+
+| system | window W | system b&h | VAS same W | margin | verdict |
+|---|---|---|---|---|---|
+| BHP.AX | 2009-05-08 → 2026-12-09 | +96.7% | +122.6% | −25.8pp | **LOST** |
+| CBA.AX | same | +372.7% | +122.6% | +250.2pp | BEAT |
+| WBC.AX | same | +80.7% | +122.6% | −41.9pp | **LOST** |
+| NST.AX | same | +120,712% | +122.6% | +120,590pp | BEAT (honesty note V5) |
+| CSL.AX | same | +530.7% | +122.6% | +408.2pp | BEAT |
+| JBH.AX | same | +464.4% | +122.6% | +341.8pp | BEAT |
+| CHC.AX | same | +1,288.7% | +122.6% | +1,166.1pp | BEAT |
+| ^AXJO (price index) | same | +130.5% | +122.6% | +7.9pp | BEAT |
+| PMGOLD | **2011-01-05 → 2026-12-09** | +314.5% | +85.9% | +228.6pp | BEAT |
+
+The ^AXJO row is the measured fee/tracking drag: the un-investable price index edges the
+investable fund's price line by ~7.9pp over 17.6y (~0.4pp/yr — fees + ASX300-vs-ASX200
+sampling). The single-name BEAT rows are hindsight-selected (the gym's roster is 2026's
+known winners); they are instruments, not achievable strategy returns — the honest
+verdict rows are the tradable ones in V3.
+
+## V3. The standing-pair verdict + the Bedford rules vs the fund
+
+**Allocation headline (VAS:PMGOLD, real close prices, same window 2011-01-05 →
+2026-12-09): PMGOLD b&h +314.5% (CAGR +9.34%/yr) vs VAS b&h +85.9% (CAGR +3.97%/yr) —
+GOLD BEAT THE FUND by +228.6pp of return (+5.37pp/yr of CAGR).** Crediting VAS's stated
+4-5%/yr distribution yield narrows it to **VAS total-return CAGR ~8.0-9.0%/yr vs PMGOLD
++9.34%/yr (gold pays no yield): gold still ahead even on total-return terms, but the
+margin collapses from 5.4pp/yr to under ~1.3pp/yr — the pair verdict is "gold ahead,
+thin once distributions are counted."**
+
+The two admitted Bedford rules (re-walked on the PMGOLD tape with bedford_seal's own
+deterministic walk-forward — both reproduce the recorded wall seed exactly; MC quoted
+from the seed, not recomputed):
+
+| rule | N | expectancy | MC median final (BOOTSTRAP, 1% risk/trade) | VAS b&h same tape window | verdict |
+|---|---|---|---|---|---|
+| DARK_CLOUD / UPTREND short | 68 | +0.33 R | +21.3% | +85.9% | **LOST by 64.6pp** |
+| DECISION_BEAR / UPTREND short | 34 | +0.11 R | +3.4% | +85.9% | **LOST by 82.5pp** |
+
+Both admitted rules beat their placebo — and BOTH lost to simply holding the index fund
+over the same 2011→2026 window. Honest context: they are SHORT rules that traded against
+a +9.3%/yr gold bull market, and the MC return is a sizing-dependent simulation vs a
+buy-and-hold path (directional comparison, not path-for-path). Rule active windows:
+DARK_CLOUD 2011-05-27 → 2026-03-26 (VAS +75.9% over that W), DECISION_BEAR 2011-06-27 →
+2025-07-01 (VAS +82.8%).
+
+## V4. The tide re-measured — VAS as the index line
+
+NST big moves (≥2.5% close-to-close) vs the index line, NST clipped to the fund's common
+window (2009-05-08 → 2026-12-09; 1,569 events vs 2,107 full-history). Baselines: the
+committed Yahoo-lane tide test (git c55d951) measured **+10.0pp** XJO alignment lift on
+full history; the GYM-ANALYSIS lane above (§3) used a BHP proxy (63% co-move, 1.20×
+enrichment, NST/BHP r=0.166).
+
+| line | aligned | anti | neutral | tide lift | gold-specific | corr all/event days |
+|---|---|---|---|---|---|---|
+| ^AXJO full history (committed lane) | 35.0% | 19.1% | 45.9% | **+10.0pp** | 65% | 0.143 / 0.198 |
+| ^AXJO same-window (control) | 37.3% | 17.3% | 45.4% | +12.5pp | 63% | 0.177 / 0.236 |
+| **VAS same-window (THE line)** | **37.6%** | 17.5% | 44.9% | **+12.2pp** | **62% (979/1569)** | 0.169 / 0.229 |
+
+- VAS ≈ XJO on identical events (+12.2pp vs +12.5pp lift; 62% vs 63% gold-specific) —
+  the investable fund and the index tell the same story; there is no proxy gap left.
+- Headline moves from +10.0pp to **+12.2pp aligned above chance** — and the same-window
+  XJO control shows the extra ~2pp is the WINDOW (2009-2026 was a more correlated era),
+  not the index choice. **62% of NST's big moves remain gold-specific.**
+- **BHP vs VAS: corr 0.654, beta 1.20, R² 0.427** — 43% of BHP's daily variance is just
+  the market fund; BHP closes same-direction as the fund on **84.0%** of fund-moving days
+  (|VAS| ≥ 0.5%, n=2,262), and **73.0%** of BHP's own big moves (≥2.5%, n=552) are
+  VAS-aligned. BHP's "tide" is mostly the fund plus one extra commodity leg (beta 1.2) —
+  a leveraged market proxy, not a separate market.
+
+## V5. Honest gaps (VAS section)
+
+1. VAS.csv and PMGOLD.csv are owner-supplied feeds (Date int, OHLCV, no AdjClose, no
+   dividend ledger): the price line, distributions NOT reinvested. The 4-5%/yr
+   distribution yield is a STATED band, not measured; every VAS verdict here is
+   therefore conservative against the fund.
+2. NST's +120,712% is the feed's own line: no split-scale discontinuity exists in the
+   series (largest overnight jumps all < 3.5x — measured) and 2008-09 rows are frozen
+   zero-volume pads; but it is hindsight-selected survivorship, not an achievable return.
+3. Bedford MC median-final returns are BOOTSTRAP equity simulations (1% risk/trade)
+   compared against a buy-and-hold path — directional, honestly labeled, not
+   path-for-path.
+4. VAS starts 2009-05-08, so the tide re-measure clips NST to 1,569 events; PMGOLD
+   starts 2011-01-05, so its verdict window starts there and 2009-05-08 → 2011-01-05 of
+   the VAS window is reported as an honest absence.
+
