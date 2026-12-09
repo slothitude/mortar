@@ -1,0 +1,195 @@
+{
+ "bodies": {
+  "body:0235040c": {
+   "binding_evidence": [
+    "proposal[org[glow+pulse+whir]@w1+org[sway+thrum+tick]@w1]"
+   ],
+   "body_id": "body:0235040c",
+   "born_in": "w1",
+   "evidence": [
+    "born: proposal[org[glow+pulse+whir]@w1+org[sway+thrum+tick]@w1]",
+    "bound: proposal[org[glow+pulse+whir]@w1+org[sway+thrum+tick]@w1] survived the common-cause control",
+    "re-affirmed on w2: glow+pulse+whi..+sway+thrum+tic.. held on w2"
+   ],
+   "members": [
+    "org[glow+pulse+whir]@w1",
+    "org[sway+thrum+tick]@w1"
+   ],
+   "model_version": "bodies-v0",
+   "state": "confirmed",
+   "validity_conditions": [
+    "coupling >= 0.50 in every episode",
+    "pooled do-effect >= 0.50 in the do-world (both directions tested)"
+   ]
+  },
+  "body:143a0754": {
+   "binding_evidence": [
+    "proposal[org[charge+hum+surge]@w1+org[chime+creep+ripple]@w1]",
+    "proposal[org[charge+hum+surge]@w1+org[drift+tap+warmth]@w1]"
+   ],
+   "body_id": "body:143a0754",
+   "born_in": "w1",
+   "evidence": [
+    "born: proposal[org[charge+hum+surge]@w1+org[chime+creep+ripple]@w1]",
+    "bound: proposal[org[charge+hum+surge]@w1+org[chime+creep+ripple]@w1] survived the common-cause control",
+    "bound: proposal[org[charge+hum+surge]@w1+org[drift+tap+warmth]@w1] survived the common-cause control",
+    "split: org[chime+creep+ripple]@w1 left (charge+hum+sur..+chime+creep+ri.. FAILED on w2 (5,6,7); charge+hum+sur..+drift+tap+warm.. held on w2)"
+   ],
+   "members": [
+    "org[charge+hum+surge]@w1",
+    "org[drift+tap+warmth]@w1"
+   ],
+   "model_version": "bodies-v0",
+   "state": "split",
+   "validity_conditions": [
+    "coupling >= 0.50 in every episode",
+    "pooled do-effect >= 0.50 in the do-world (both directions tested)"
+   ]
+  },
+  "body:f7a94d3d": {
+   "binding_evidence": [
+    "proposal[org[flicker+rattle+static]@w1+org[grind+shiver+tock]@w1]"
+   ],
+   "body_id": "body:f7a94d3d",
+   "born_in": "w1",
+   "evidence": [
+    "born: proposal[org[flicker+rattle+static]@w1+org[grind+shiver+tock]@w1]",
+    "dissolved: no binding survived the common-cause control: correlation only"
+   ],
+   "members": [
+    "org[flicker+rattle+static]@w1",
+    "org[grind+shiver+tock]@w1"
+   ],
+   "model_version": "bodies-v0",
+   "state": "dissolved",
+   "validity_conditions": [
+    "coupling >= 0.50 in every episode",
+    "pooled do-effect >= 0.50 in the do-world (both directions tested)"
+   ]
+  }
+ },
+ "events": [
+  {
+   "act": "body_born",
+   "domain": "structure",
+   "obj": "body:143a0754",
+   "payload": {
+    "members": [
+     "org[charge+hum+surge]@w1",
+     "org[chime+creep+ripple]@w1"
+    ],
+    "proposal": "proposal[org[charge+hum+surge]@w1+org[chime+creep+ripple]@w1]",
+    "state": "emergent",
+    "window": "w1"
+   },
+   "seq": 0
+  },
+  {
+   "act": "body_born",
+   "domain": "structure",
+   "obj": "body:f7a94d3d",
+   "payload": {
+    "members": [
+     "org[flicker+rattle+static]@w1",
+     "org[grind+shiver+tock]@w1"
+    ],
+    "proposal": "proposal[org[flicker+rattle+static]@w1+org[grind+shiver+tock]@w1]",
+    "state": "emergent",
+    "window": "w1"
+   },
+   "seq": 1
+  },
+  {
+   "act": "body_born",
+   "domain": "structure",
+   "obj": "body:0235040c",
+   "payload": {
+    "members": [
+     "org[glow+pulse+whir]@w1",
+     "org[sway+thrum+tick]@w1"
+    ],
+    "proposal": "proposal[org[glow+pulse+whir]@w1+org[sway+thrum+tick]@w1]",
+    "state": "emergent",
+    "window": "w1"
+   },
+   "seq": 2
+  },
+  {
+   "act": "body_bound",
+   "domain": "structure",
+   "obj": "body:143a0754",
+   "payload": {
+    "members": [
+     "org[charge+hum+surge]@w1",
+     "org[chime+creep+ripple]@w1",
+     "org[drift+tap+warmth]@w1"
+    ],
+    "note": "survived the common-cause control",
+    "proposal": "proposal[org[charge+hum+surge]@w1+org[chime+creep+ripple]@w1]",
+    "state": "confirmed"
+   },
+   "seq": 3
+  },
+  {
+   "act": "body_bound",
+   "domain": "structure",
+   "obj": "body:143a0754",
+   "payload": {
+    "members": [
+     "org[charge+hum+surge]@w1",
+     "org[chime+creep+ripple]@w1",
+     "org[drift+tap+warmth]@w1"
+    ],
+    "note": "survived the common-cause control",
+    "proposal": "proposal[org[charge+hum+surge]@w1+org[drift+tap+warmth]@w1]",
+    "state": "confirmed"
+   },
+   "seq": 4
+  },
+  {
+   "act": "body_bound",
+   "domain": "structure",
+   "obj": "body:0235040c",
+   "payload": {
+    "members": [
+     "org[glow+pulse+whir]@w1",
+     "org[sway+thrum+tick]@w1"
+    ],
+    "note": "survived the common-cause control",
+    "proposal": "proposal[org[glow+pulse+whir]@w1+org[sway+thrum+tick]@w1]",
+    "state": "confirmed"
+   },
+   "seq": 5
+  },
+  {
+   "act": "body_dissolved",
+   "domain": "structure",
+   "obj": "body:f7a94d3d",
+   "payload": {
+    "members": [
+     "org[flicker+rattle+static]@w1",
+     "org[grind+shiver+tock]@w1"
+    ],
+    "reason": "no binding survived the common-cause control: correlation only",
+    "state": "dissolved"
+   },
+   "seq": 6
+  },
+  {
+   "act": "body_split",
+   "domain": "structure",
+   "obj": "body:143a0754",
+   "payload": {
+    "leaving_member": "org[chime+creep+ripple]@w1",
+    "note": "charge+hum+sur..+chime+creep+ri.. FAILED on w2 (5,6,7); charge+hum+sur..+drift+tap+warm.. held on w2",
+    "remaining_members": [
+     "org[charge+hum+surge]@w1",
+     "org[drift+tap+warmth]@w1"
+    ],
+    "state": "split"
+   },
+   "seq": 7
+  }
+ ],
+ "model_version": "bodies-v0"
+}
