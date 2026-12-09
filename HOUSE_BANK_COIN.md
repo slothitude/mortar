@@ -103,6 +103,21 @@ interest ~20% would eat the coin's entire return); the 20% cap bounds any
 bill the card can force; the card is unsecured debt against a fully-backed
 reserve — never the reverse.
 
+## THE SECOND IDENTITY — KingCoin is the true measure of inflation (owner, 2026-12-10)
+
+*"kingcoin is the true measure of inflation"* — the coin is the house's
+price index and deflator. **AUD:KingCoin = 1/NAV**: at genesis 1 AUD bought
+0.0100 units; today it buys 0.0033 (NAV 300.22) — the dollar lost two-thirds
+of its KingCoin purchasing power in 15.9 years, **~6.7%/yr true
+wealth-inflation** against the ABS CPI's claimed ~2.5–4%. Why this measure
+is truer: real assets only (economy's output + monetary metal — no hedonic
+adjustments, no substitution games), real closes daily, and tradeable — a
+measurement you can act on. The Fisher decomposition falls out free:
+7.15% pool return = real growth + currency decay, with VAS carrying
+productivity and PMGOLD carrying the pure monetary decay. Scope honesty: it
+deflates wealth against real assets; consumption-specific inflation sits
+outside its basket — for the household's savings it is the right deflator.
+
 ## AMENDMENT II — the Redemption Protocol (owner, 2026-12-10)
 
 *"so make an easer protical to allow the automatic selling of up to 20% of
