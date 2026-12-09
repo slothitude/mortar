@@ -1,95 +1,1311 @@
 {
   "domain": "firstaid",
-  "provenance": {"source": "seed", "confidence": "curated"},
+  "provenance": {
+    "source": "mixed (curated seed + AWFA E-Manual v7.4)",
+    "confidence": "documented"
+  },
   "patches": [
     {
-      "object": "burn",
-      "object_keywords": ["burn", "scald", "burnt skin", "burned skin"],
-      "action": "treat",
-      "action_keywords": ["treat", "hurt", "pain", "care"],
-      "signposts": [
-        "a fresh burn needs cool water first",
-        "hold it under gently running cool water for around twenty minutes",
-        "never put ice, butter, or ointments on burned skin"
-      ]
-    },
-    {
       "object": "cut",
-      "object_keywords": ["cut", "gash", "open wound", "nicked skin"],
+      "object_keywords": [
+        "cut",
+        "gash",
+        "open wound",
+        "nicked skin"
+      ],
       "action": "treat",
-      "action_keywords": ["treat", "bleeding", "bandage", "care"],
+      "action_keywords": [
+        "treat",
+        "bleeding",
+        "bandage",
+        "care"
+      ],
       "signposts": [
         "a fresh cut usually bleeds freely at first",
         "press firmly on it with a clean cloth and hold the pressure without peeking",
         "once the bleeding settles, cover it with a clean dressing and keep it dry"
-      ]
+      ],
+      "provenance": {
+        "source": "seed",
+        "confidence": "curated"
+      }
     },
     {
       "object": "splinter",
-      "object_keywords": ["splinter", "wood shard", "thorn", "fine sliver"],
+      "object_keywords": [
+        "splinter",
+        "wood shard",
+        "thorn",
+        "fine sliver"
+      ],
       "action": "remove",
-      "action_keywords": ["remove", "pull out", "tweeze", "extract"],
+      "action_keywords": [
+        "remove",
+        "pull out",
+        "tweeze",
+        "extract"
+      ],
       "signposts": [
         "a splinter sitting close to the skin surface can often be lifted out at home",
         "clean the area first, then ease it out with tweezers at the same angle it went in",
         "wash the spot afterwards and stop digging if it will not come free"
-      ]
-    },
-    {
-      "object": "sprain",
-      "object_keywords": ["sprain", "twisted ankle", "strained wrist", "sore joint"],
-      "action": "rest",
-      "action_keywords": ["rest", "recover", "support", "settle"],
-      "signposts": [
-        "a freshly twisted joint tends to swell and stiffen over the next few hours",
-        "rest it, keep it raised, and hold something cool against it in short stretches",
-        "keep weight off it while it settles, and give it easy days before testing it again"
-      ]
+      ],
+      "provenance": {
+        "source": "seed",
+        "confidence": "curated"
+      }
     },
     {
       "object": "nosebleed",
-      "object_keywords": ["nosebleed", "nose bleed", "bloody nose", "nose dripping blood"],
+      "object_keywords": [
+        "nosebleed",
+        "nose bleed",
+        "bloody nose",
+        "nose dripping blood"
+      ],
       "action": "stop",
-      "action_keywords": ["stop", "bleeding", "control", "calm"],
+      "action_keywords": [
+        "stop",
+        "bleeding",
+        "control",
+        "calm"
+      ],
       "signposts": [
         "a fresh nosebleed often looks far worse than it is",
         "sit upright, lean slightly forward, and pinch the soft part of the nose for ten unhurried minutes",
         "breathe through the mouth and resist checking early, since peeking restarts the flow"
-      ]
+      ],
+      "provenance": {
+        "source": "seed",
+        "confidence": "curated"
+      }
     },
     {
       "object": "blister",
-      "object_keywords": ["blister", "fluid bump", "friction bubble", "skin bubble"],
+      "object_keywords": [
+        "blister",
+        "fluid bump",
+        "friction bubble",
+        "skin bubble"
+      ],
       "action": "protect",
-      "action_keywords": ["protect", "cover", "cushion", "pad"],
+      "action_keywords": [
+        "protect",
+        "cover",
+        "cushion",
+        "pad"
+      ],
       "signposts": [
         "an intact blister is its own best natural cover",
         "wash gently around it and pad it so rubbing stays off the raised skin",
         "leave the skin unbroken until it flattens on its own rather than popping it"
-      ]
+      ],
+      "provenance": {
+        "source": "seed",
+        "confidence": "curated"
+      }
     },
     {
       "object": "sting",
-      "object_keywords": ["sting", "insect sting", "bee sting", "stung skin"],
+      "object_keywords": [
+        "sting",
+        "insect sting",
+        "bee sting",
+        "stung skin"
+      ],
       "action": "soothe",
-      "action_keywords": ["soothe", "itch", "swelling", "cool"],
+      "action_keywords": [
+        "soothe",
+        "itch",
+        "swelling",
+        "cool"
+      ],
       "signposts": [
         "a fresh sting usually brings a sharp itch and a small raised spot",
         "scrape away any leftover stinger with a flat edge and hold something cool against the spot",
         "keep hands off the itch as it fades, and ask for help promptly if swelling spreads far beyond the spot"
-      ]
+      ],
+      "provenance": {
+        "source": "seed",
+        "confidence": "curated"
+      }
     },
     {
       "object": "bruise",
-      "object_keywords": ["bruise", "black and blue mark", "bump mark", "tender swelling"],
+      "object_keywords": [
+        "bruise",
+        "black and blue mark",
+        "bump mark",
+        "tender swelling"
+      ],
       "action": "ease",
-      "action_keywords": ["ease", "soothe", "recover", "reduce"],
+      "action_keywords": [
+        "ease",
+        "soothe",
+        "recover",
+        "reduce"
+      ],
       "signposts": [
         "a fresh bruise starts as a tender patch that darkens over a day",
         "rest the area and hold something cool against it in short stretches during that first day",
         "raise it when you can and let the colour fade through its shades without rubbing it"
-      ]
+      ],
+      "provenance": {
+        "source": "seed",
+        "confidence": "curated"
+      }
+    },
+    {
+      "object": "cpr",
+      "object_keywords": [
+        "cpr",
+        "resuscitation",
+        "cardiopulmonary resuscitation",
+        "not breathing",
+        "no pulse"
+      ],
+      "action": "resuscitate",
+      "action_keywords": [
+        "resuscitate",
+        "compressions",
+        "rescue breaths",
+        "revive",
+        "30:2"
+      ],
+      "signposts": [
+        "cardiopulmonary resuscitation (CPR) is used in an emergency if someone is not breathing normally, or their heart has stopped (cardiac arrest)",
+        "without CPR, it only takes a few minutes for someone's brain to become injured due to a lack of oxygen",
+        "ANZCOR Guideline 8: 30 compressions, followed by 2 rescue breaths at a rate of 100-120 compressions per minute for all ages",
+        "place the other hand over the top of the first one",
+        "press straight down on the sternum, one third the depth of the chest",
+        "allow a complete recoil of the sternum back to its starting position",
+        "repeat this 30 times, at a speed of 100 - 120 times per minute (approx. 2 compressions per second)",
+        "for children, use either one hand or two hands",
+        "for infants, use the 2-finger technique as shown"
+      ],
+      "images": [
+        "p033-0.png",
+        "p033-1.png",
+        "p034-0.png",
+        "p034-1.png",
+        "p036-0.png"
+      ],
+      "provenance": {
+        "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
+        "confidence": "documented"
+      }
+    },
+    {
+      "object": "drsabcd",
+      "object_keywords": [
+        "drsabcd",
+        "danger",
+        "response",
+        "send for help",
+        "airway",
+        "primary survey"
+      ],
+      "action": "assess",
+      "action_keywords": [
+        "assess",
+        "check response",
+        "open airway",
+        "scene safety"
+      ],
+      "signposts": [
+        "BASIC LIFE SUPPORT (DRSABCD)",
+        "danger (Hazards, Risks, Safety) (DRSABCD)",
+        "body fluids (blood, saliva, vomit, excrement, urine)",
+        "biohazards, chemicals, fuels etc",
+        "electricity, gases, fire, smoke, fumes, flammable materials",
+        "fallen power lines, trees, structures",
+        "traffic, pedestrians, bystanders",
+        "sharp objects, glass, metal edges, slippery or unstable surfaces",
+        "glass, sharp metal, debris"
+      ],
+      "images": [
+        "p025-0.png",
+        "p027-0.png",
+        "p028-0.png",
+        "p028-1.png",
+        "p029-0.png",
+        "p030-0.png",
+        "p030-1.png",
+        "p030-2.png",
+        "p031-0.png"
+      ],
+      "provenance": {
+        "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
+        "confidence": "documented"
+      }
+    },
+    {
+      "object": "defibrillator",
+      "object_keywords": [
+        "aed",
+        "defibrillator",
+        "automatic external defibrillator",
+        "defib pads"
+      ],
+      "action": "use",
+      "action_keywords": [
+        "use",
+        "shock",
+        "pads",
+        "attach"
+      ],
+      "signposts": [
+        "CPR is continued while another individual opens and sets up AED",
+        "follow the spoken/visual prompts of the AED",
+        "remove clothing from chest, ensure chest is dry before attaching the electrode pads as shown on the pads",
+        "continue CPR until AED is ready to analyse",
+        "ensure nobody touches the casualty while the AED is analysing the rhythm and/or when a shock is being delivered",
+        "ensure nobody touches the casualty",
+        "push the shock button as directed",
+        "note: fully automatic AEDs will deliver the shock automatically",
+        "when directed resume CPR (30 compressions: 2 breaths)"
+      ],
+      "images": [
+        "p036-0.png",
+        "p038-0.png",
+        "p038-1.png",
+        "p039-0.png",
+        "p039-1.png"
+      ],
+      "provenance": {
+        "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
+        "confidence": "documented"
+      }
+    },
+    {
+      "object": "choking",
+      "object_keywords": [
+        "choking",
+        "airway obstruction",
+        "blocked airway",
+        "foreign body"
+      ],
+      "action": "clear",
+      "action_keywords": [
+        "clear",
+        "back blows",
+        "chest thrusts",
+        "cough",
+        "obstruction"
+      ],
+      "signposts": [
+        "should you encounter a person with an apparent objection who is coughing effectively, DO NOT",
+        "if a casualty appears to be in increasing distress, then the object may be totally obstructing the airway",
+        "effective Cough (Mild/Partial Obstruction)",
+        "difficulty and noisy breathing, but still able to cough",
+        "cyanosis (bluish skin colour around lips)",
+        "encourage the casualty to keep coughing",
+        "if blockage has not been cleared call Triple Zero (000) for an ambulance",
+        "*Do not slap the casualty with a partial obstruction on the back",
+        "ineffective Cough (Severe/Complete Obstruction)"
+      ],
+      "images": [
+        "p040-0.png",
+        "p041-0.png",
+        "p042-0.png"
+      ],
+      "provenance": {
+        "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
+        "confidence": "documented"
+      }
+    },
+    {
+      "object": "heart attack",
+      "object_keywords": [
+        "heart attack",
+        "myocardial infarction",
+        "chest pain",
+        "cardiac"
+      ],
+      "action": "treat",
+      "action_keywords": [
+        "treat",
+        "rest",
+        "call 000",
+        "angina"
+      ],
+      "signposts": [
+        "the Heart Foundation of Australia states that approximately 54,000 heart attacks occur every year in",
+        "australia (148 per day). Approximately 11,000 of these are fatal (28 deaths every day), making it the biggest killer in Australia",
+        "blockage can occur in one or several coronary arteries",
+        "although Heart Attacks are often classed as mild, moderate, and severe, all of them require immediate medical attention",
+        "rapid, shallow respirations or difficulty breathing",
+        "chest pain or discomfort, usually in the centre of the chest, may spread or radiate to the shoulders, neck, jaw and/or arms",
+        "call Triple Zero (000) for an ambulance",
+        "call for someone to bring an A.E.D",
+        "rest the casualty in a position of comfort, usually sitting"
+      ],
+      "images": [
+        "p043-0.png",
+        "p043-1.png"
+      ],
+      "provenance": {
+        "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
+        "confidence": "documented"
+      }
+    },
+    {
+      "object": "stroke",
+      "object_keywords": [
+        "stroke",
+        "fast",
+        "face droop",
+        "arm weakness",
+        "speech difficulty"
+      ],
+      "action": "recognise",
+      "action_keywords": [
+        "recognise",
+        "signs",
+        "symptoms",
+        "fast test"
+      ],
+      "signposts": [
+        "use the F.A.S.T. method to identify stroke",
+        "facial weakness. Can the person smile? Has their mouth or eye drooped?",
+        "arm weakness. Can the person raise both arms?",
+        "speech problems. Can the person speak clearly and understand what you say?",
+        "time to act. Call Triple Zero (000) for an ambulance",
+        "**If the casualty fails any one of the FAST tests, call Triple Zero (000) immediately",
+        "sudden nausea and/or vomiting",
+        "warm, flushed, clammy skin",
+        "may have distended neck veins"
+      ],
+      "images": [
+        "p046-0.png",
+        "p046-1.png"
+      ],
+      "provenance": {
+        "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
+        "confidence": "documented"
+      }
+    },
+    {
+      "object": "stroke",
+      "object_keywords": [
+        "stroke",
+        "fast test"
+      ],
+      "action": "treat",
+      "action_keywords": [
+        "treat",
+        "care",
+        "call 000",
+        "recovery position"
+      ],
+      "signposts": [
+        "if the casualty fails any one of the FAST tests act FAST and call Triple Zero (000)",
+        "adopt position of comfort, taking care that the airway does not become obstructed",
+        "reassurance - talk to the casualty even if unconscious",
+        "recovery position if unconscious and breathing, constantly observe",
+        "maintain body temperature",
+        "do not give anything to eat or drink",
+        "prompt action can prevent further damage to the brain and help the casualty make a full recovery",
+        "delays in obtaining treatment can result in death or major long-term disabilities",
+        "for further information contact National Stroke Foundation call 1800 787 653 or visit https://strokefoundation.org.au/"
+      ],
+      "images": [
+        "p046-0.png",
+        "p046-1.png"
+      ],
+      "provenance": {
+        "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
+        "confidence": "documented"
+      }
+    },
+    {
+      "object": "seizure",
+      "object_keywords": [
+        "seizure",
+        "fit",
+        "convulsion",
+        "epilepsy",
+        "febrile convulsion"
+      ],
+      "action": "treat",
+      "action_keywords": [
+        "treat",
+        "protect",
+        "recovery position",
+        "time it"
+      ],
+      "signposts": [
+        "tonic-clonic seizures are convulsive seizures where the body stiffens (tonic phase) followed by general muscle jerking",
+        "(clonic phase) and involves the whole brain",
+        "for all seizures, regardless of cause, the first aid treatment is the same",
+        "stay calm and remain with the casualty",
+        "protect from harm. Move any objects and/or bystanders out of the way if a chance of injuring the casualty",
+        "protect the head from impacts",
+        "note the start time and length of the seizure",
+        "follow the casualty's seizure management plan (if there is one in place)",
+        "when convulsions stop, or if vomiting starts, roll into recovery position and maintain airway"
+      ],
+      "images": [],
+      "provenance": {
+        "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
+        "confidence": "documented"
+      }
+    },
+    {
+      "object": "asthma",
+      "object_keywords": [
+        "asthma",
+        "wheeze",
+        "puffer",
+        "inhaler",
+        "spacer",
+        "asthma attack"
+      ],
+      "action": "treat",
+      "action_keywords": [
+        "treat",
+        "puffer",
+        "spacer",
+        "4 puffs",
+        "salbutamol"
+      ],
+      "signposts": [
+        "treatment for asthma attacks are the same for mild/moderate and severe asthma attacks",
+        "assess the site for danger to self, casualty, and others, and minimise any danger",
+        "sit the casualty comfortably upright",
+        "do not leave casualty alone, continue to monitor",
+        "if casualty has an Asthma Action Plan, written by their doctor, then follow the directions on the plan",
+        "4x4x4 Technique - 1 puff, 4 breaths, 4 times, 4 Minutes",
+        "shake inhaler (before each puff) and insert mouthpiece into spacer",
+        "repeat until FOUR puffs have been given",
+        "wait FOUR minutes. If there is little or no improvement, repeat the above sequence"
+      ],
+      "images": [
+        "p051-0.png",
+        "p051-1.png",
+        "p052-0.png",
+        "p052-1.png",
+        "p053-0.png",
+        "p053-1.png",
+        "p054-0.png",
+        "p054-1.png"
+      ],
+      "provenance": {
+        "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
+        "confidence": "documented"
+      }
+    },
+    {
+      "object": "anaphylaxis",
+      "object_keywords": [
+        "anaphylaxis",
+        "allergic reaction",
+        "epipen",
+        "anapen",
+        "adrenaline autoinjector",
+        "swelling",
+        "hives"
+      ],
+      "action": "treat",
+      "action_keywords": [
+        "treat",
+        "autoinjector",
+        "adrenaline",
+        "inject",
+        "call 000"
+      ],
+      "signposts": [
+        "*If in doubt, give adrenaline auto injector",
+        "*Mild to moderate allergic reactions may or may not proceed anaphylaxis",
+        "mild to moderate allergic reaction",
+        "for insect allergy - flick out sting if visible",
+        "for tick allergy - freeze dry tick and allow to drop off",
+        "apply cold compress to bite/sting site",
+        "stay with casualty and call for help",
+        "if casualty has an 'ASCIA Action Plan for Allergic Reactions', written by their doctor, then follow directions on the plan",
+        "give other medications (if prescribed)"
+      ],
+      "images": [
+        "p056-0.png",
+        "p056-1.png",
+        "p057-0.png",
+        "p057-1.png",
+        "p057-2.png",
+        "p058-0.png",
+        "p058-1.png",
+        "p059-0.png",
+        "p059-1.png",
+        "p059-2.png",
+        "p060-0.png"
+      ],
+      "provenance": {
+        "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
+        "confidence": "documented"
+      }
+    },
+    {
+      "object": "diabetes",
+      "object_keywords": [
+        "diabetes",
+        "hypoglycaemia",
+        "hyperglycaemia",
+        "low blood sugar",
+        "hypo"
+      ],
+      "action": "treat",
+      "action_keywords": [
+        "treat",
+        "sugar",
+        "glucose",
+        "sweet drink"
+      ],
+      "signposts": [
+        "diabetes is a condition which is characterised by an imbalance of glucose in the blood due to incorrect production or effectiveness of insulin",
+        "it is estimated that one in twelve Australians have diabetes and this rate is increasing",
+        "type 1 Diabetes - only around 18% of diabetics are Type 1. It is usually diagnosed before the age of",
+        "A third type 'gestational diabetes' which is less common may develop in pregnancy",
+        "diabetic emergencies have two causes - Hypoglycaemia and Hyperglycaemia",
+        "drinking alcohol without food",
+        "missing, skipping or delaying meals and snacks",
+        "not eating enough carbohydrate (starchy) food",
+        "too much insulin or diabetes tablets"
+      ],
+      "images": [
+        "p062-0.png"
+      ],
+      "provenance": {
+        "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
+        "confidence": "documented"
+      }
+    },
+    {
+      "object": "drowning",
+      "object_keywords": [
+        "drowning",
+        "near drowning",
+        "water rescue"
+      ],
+      "action": "treat",
+      "action_keywords": [
+        "treat",
+        "rescue",
+        "cpr",
+        "resuscitate"
+      ],
+      "signposts": [
+        "remove from water immediately without endangering your own safety",
+        "call Triple Zero (000) for an ambulance",
+        "lay casualty on their back, tilt head back, check for airway obstruction (tongue, fluid or solid)",
+        "only roll into recovery position to clear an airway obstruction",
+        "if breathing normally, roll into recovery position",
+        "if not breathing normally, commence CPR",
+        "place in recovery position once breathing is restored and closely monitor",
+        "treat hypothermia if present"
+      ],
+      "images": [
+        "p064-0.png",
+        "p064-1.png"
+      ],
+      "provenance": {
+        "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
+        "confidence": "documented"
+      }
+    },
+    {
+      "object": "electric shock",
+      "object_keywords": [
+        "electric shock",
+        "electrocution",
+        "live wire",
+        "power lines"
+      ],
+      "action": "treat",
+      "action_keywords": [
+        "treat",
+        "disconnect",
+        "power",
+        "cpr"
+      ],
+      "signposts": [
+        "inform electrical authorities if high voltage involved",
+        "isolate/turn off the power supply without touching the casualty",
+        "cool burns if safe to do so, with cool running water for 20 minutes",
+        "cover burns with non-stick dressings",
+        "call Triple Zero (000) for an ambulance"
+      ],
+      "images": [],
+      "provenance": {
+        "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
+        "confidence": "documented"
+      }
+    },
+    {
+      "object": "heat illness",
+      "object_keywords": [
+        "heat exhaustion",
+        "heat stroke",
+        "heat cramps",
+        "dehydration",
+        "hyperthermia",
+        "overheating"
+      ],
+      "action": "treat",
+      "action_keywords": [
+        "treat",
+        "cool",
+        "shade",
+        "water",
+        "fan"
+      ],
+      "signposts": [
+        "heat may induce heat cramps, heat exhaustion and/or heat stroke",
+        "profuse and prolonged sweating",
+        "loss of skin elasticity ('pinch test' on back of hand)",
+        "complete rest in the shade, no further exertion",
+        "remove unnecessary clothing",
+        "give frequent small amounts of cool water, or electrolyte drinks (sports drinks)",
+        "ensure casualty has assistance when recovered",
+        "this debit causes the hard-working muscles to lose their vital electrolyte balance, causing muscular contraction (cramping)",
+        "sweating if associated with exertion"
+      ],
+      "images": [],
+      "provenance": {
+        "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
+        "confidence": "documented"
+      }
+    },
+    {
+      "object": "hypothermia",
+      "object_keywords": [
+        "hypothermia",
+        "cold exposure",
+        "freezing",
+        "low temperature",
+        "shivering"
+      ],
+      "action": "treat",
+      "action_keywords": [
+        "treat",
+        "warm",
+        "blanket",
+        "dry",
+        "shelter"
+      ],
+      "signposts": [
+        "call Triple Zero (000) for an ambulance",
+        "remove from cold environment. Provide shelter from cold, rain, wet ground and wind",
+        "remove cold or wet clothing as soon as possible. Dry casualty if wet",
+        "warm casualty, wrap in blanket, 'space blanket'",
+        "if fully conscious, give warm, sweet drinks",
+        "once casualty commences shivering, reassess heating",
+        "be prepared for sudden collapse and resuscitation",
+        "*Warm up slowly - no direct heat or hot bath. Do not expose to excessive heat",
+        "*Do not rub skin to create warmth"
+      ],
+      "images": [],
+      "provenance": {
+        "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
+        "confidence": "documented"
+      }
+    },
+    {
+      "object": "hyperventilation",
+      "object_keywords": [
+        "hyperventilation",
+        "overbreathing",
+        "panic breathing"
+      ],
+      "action": "treat",
+      "action_keywords": [
+        "treat",
+        "calm",
+        "reassure",
+        "breathe"
+      ],
+      "signposts": [
+        "remove the cause of anxiety, if possible",
+        "encourage the casualty to slow their breathing rate",
+        "call Triple Zero (000) for an ambulance if no improvement",
+        "monitor the casualty until the ambulance arrives"
+      ],
+      "images": [],
+      "provenance": {
+        "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
+        "confidence": "documented"
+      }
+    },
+    {
+      "object": "sprain",
+      "object_keywords": [
+        "sprain",
+        "strain",
+        "soft tissue injury",
+        "twisted ankle",
+        "rice"
+      ],
+      "action": "treat",
+      "action_keywords": [
+        "treat",
+        "rest",
+        "ice",
+        "compression",
+        "elevate",
+        "rice"
+      ],
+      "signposts": [
+        "sprains involve the over-extension of a joint, usually with partial rupture of the ligaments",
+        "loss of power and ability to bear weight",
+        "substantial swelling and bruising",
+        "site becomes tender, painful to palpate",
+        "*Note: R.I.C.E.R. is most important for the first 48 - 72 hours",
+        "pain, increasing on movement",
+        "an audible 'pop' may be heard if the tendon parts from the bone",
+        "may have a discernible deformity to the muscle area",
+        "tenderness, discomfort when weight bearing"
+      ],
+      "images": [
+        "p071-0.png",
+        "p072-0.png",
+        "p073-0.png",
+        "p073-1.png"
+      ],
+      "provenance": {
+        "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
+        "confidence": "documented"
+      }
+    },
+    {
+      "object": "fracture",
+      "object_keywords": [
+        "fracture",
+        "broken bone",
+        "dislocation",
+        "break"
+      ],
+      "action": "treat",
+      "action_keywords": [
+        "treat",
+        "immobilise",
+        "sling",
+        "splint",
+        "do not move"
+      ],
+      "signposts": [
+        "sudden pain in the affected joint",
+        "loss of power and movement",
+        "deformity and swelling of the joint",
+        "may have some temporary paralysis of the injured limb",
+        "support affected joint/limb in a position that is comfortable for the casualty",
+        "do NOT move the injured area any more than necessary to make it comfortable",
+        "seek medical assistance, either by calling for an ambulance or transporting to hospital",
+        "any attempt to reduce a dislocation is only to be made by a doctor",
+        "closed - Where the bone has fractured but has no obvious external wound"
+      ],
+      "images": [
+        "p074-0.png",
+        "p074-1.png"
+      ],
+      "provenance": {
+        "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
+        "confidence": "documented"
+      }
+    },
+    {
+      "object": "spinal injury",
+      "object_keywords": [
+        "spinal injury",
+        "spine",
+        "neck injury",
+        "back injury",
+        "paralysis"
+      ],
+      "action": "treat",
+      "action_keywords": [
+        "treat",
+        "immobilise",
+        "do not move",
+        "head",
+        "call 000"
+      ],
+      "signposts": [
+        "call Triple Zero (000) for an ambulance",
+        "take extreme care in initial examination",
+        "encourage the casualty to remain still in the position they were found",
+        "examine for shock and maintain body temperature",
+        "treat any bleeding injuries by applying pressure to wound, cool any burns with water",
+        "*DO NOT proceed further until directed to do so by a Medical Professional",
+        "*Cervical collars and spinal boards are only to be used by medical personnel trained to do so",
+        "call Triple Zero (000) for an ambulance",
+        "gently roll the casualty into the recovery position, using the spinal roll technique (the"
+      ],
+      "images": [
+        "p077-0.png"
+      ],
+      "provenance": {
+        "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
+        "confidence": "documented"
+      }
+    },
+    {
+      "object": "head injury",
+      "object_keywords": [
+        "head injury",
+        "concussion",
+        "skull",
+        "dazed",
+        "unconscious after bump"
+      ],
+      "action": "treat",
+      "action_keywords": [
+        "treat",
+        "monitor",
+        "recovery position",
+        "call 000"
+      ],
+      "signposts": [
+        "call Triple Zero (000) for an ambulance",
+        "if unconscious or drowsy, put casualty in the recovery position while supporting the head",
+        "allow any fluid to drain from ears freely - if in recovery position, put the injured side down with a pad under the ear to collect the fluid",
+        "if the casualty becomes unresponsive and is not breathing normally, commence CPR",
+        "*Do not allow concussed casualties to 'play on'",
+        "*All head injury and unconscious patients must be treated for spinal injuries as well"
+      ],
+      "images": [],
+      "provenance": {
+        "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
+        "confidence": "documented"
+      }
+    },
+    {
+      "object": "crush injury",
+      "object_keywords": [
+        "crush injury",
+        "crushed",
+        "pinned",
+        "trapped"
+      ],
+      "action": "treat",
+      "action_keywords": [
+        "treat",
+        "release",
+        "15 minutes",
+        "call 000"
+      ],
+      "signposts": [
+        "use DRSABCD and check for dangers",
+        "call Triple Zero (000) and seek advice from the operator",
+        "if it's safe, and physically possible, remove the crushing object as soon as possible",
+        "if unable to physically remove the object (tree, car, etc) seek medical advice",
+        "control any external bleeding and manage any other injuries",
+        "remain with the casualty. Comfort and reassure",
+        "continue to monitor. If the casualty becomes unresponsive and is not breathing normally, commence CPR",
+        "*All crush injuries should be assessed by a medical professional"
+      ],
+      "images": [],
+      "provenance": {
+        "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
+        "confidence": "documented"
+      }
+    },
+    {
+      "object": "eye injury",
+      "object_keywords": [
+        "eye injury",
+        "eye",
+        "puncture",
+        "cut eye",
+        "object in eye",
+        "welder's flash"
+      ],
+      "action": "treat",
+      "action_keywords": [
+        "treat",
+        "cover",
+        "do not remove",
+        "eye"
+      ],
+      "signposts": [
+        "lay the casualty flat with complete rest",
+        "call Triple Zero (000) for an ambulance",
+        "do not remove any protruding object",
+        "cover the affected eye, using a 'ring bandage'",
+        "cover the unaffected eye, to reduce movement of the injured one, but remove it if the casualty becomes anxious",
+        "be calm and provide reassurance",
+        "* With children, keep their hands away from the eye",
+        "*Eye-drops are not to be used under any circumstances",
+        "apply cool compresses and cover the eyes with pads"
+      ],
+      "images": [],
+      "provenance": {
+        "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
+        "confidence": "documented"
+      }
+    },
+    {
+      "object": "burn",
+      "object_keywords": [
+        "burn",
+        "scald",
+        "burnt skin",
+        "burned skin",
+        "chemical burn",
+        "burn depth"
+      ],
+      "action": "treat",
+      "action_keywords": [
+        "treat",
+        "cool water",
+        "20 minutes",
+        "cover",
+        "burn aid"
+      ],
+      "signposts": [
+        "initial response for burns",
+        "ensure safety for all: rescuers, bystanders and casualty",
+        "do not enter a burning or toxic atmosphere without appropriate protection",
+        "stop, Drop, Cover and Roll",
+        "smother any flames with a blanket",
+        "move away from the burn source to a safe environment as soon as possible",
+        "assess the adequacy of airway and breathing",
+        "call Triple Zero (000) for an ambulance",
+        "radiation burns (e.g. heat burns)"
+      ],
+      "images": [
+        "p085-0.png"
+      ],
+      "provenance": {
+        "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
+        "confidence": "documented"
+      }
+    },
+    {
+      "object": "bleeding",
+      "object_keywords": [
+        "bleeding",
+        "haemorrhage",
+        "nosebleed",
+        "severe bleeding",
+        "blood loss",
+        "amputation",
+        "embedded object"
+      ],
+      "action": "treat",
+      "action_keywords": [
+        "treat",
+        "pressure",
+        "bandage",
+        "elevate",
+        "tourniquet",
+        "stop"
+      ],
+      "signposts": [
+        "external bleeding is usually associated with wounds. Serious wounds involve damage to blood",
+        "arteries - Damage to an artery is characterised by blood which can 'spurt' and 'pulse' with each heartbeat",
+        "veins - Damage to veins tend to flow, sometimes heavily, rather than spurt",
+        "capillaries - Damage capillaries are associated with wounds close to the skin and oozes rather than flows",
+        "A wound is caused when our body tissue is torn or cut. Types of wounds include cuts, abrasions, amputations, incisions, lacerations, and punctures",
+        "amputation is the severing or partial severing of part of the body, such as a finger or toe, a limb or part of a limb. This a life-threatening bleed",
+        "they may also leave an object embedded in the wound. These may be life threatening",
+        "the principles for basic wound care are irrespective of the type or level of wound be treated",
+        "it applies to the basic ways a wound is cared for to reduce risk of infection before any dressings are applied"
+      ],
+      "images": [
+        "p088-0.png",
+        "p089-0.png",
+        "p090-0.png",
+        "p091-0.png",
+        "p091-1.png",
+        "p091-2.png"
+      ],
+      "provenance": {
+        "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
+        "confidence": "documented"
+      }
+    },
+    {
+      "object": "abdominal injury",
+      "object_keywords": [
+        "abdominal injury",
+        "evisceration",
+        "organs exposed",
+        "abdominal wound"
+      ],
+      "action": "treat",
+      "action_keywords": [
+        "treat",
+        "knees",
+        "cover",
+        "do not touch",
+        "call 000"
+      ],
+      "signposts": [
+        "call Triple Zero (000) for an ambulance",
+        "follow 'basic wound care' steps",
+        "stabilise any object where it is and pad around the wound",
+        "if the wound permits and the casualty is conscious, lay casualty on back and elevate legs bent at the knees",
+        "*Avoid removing or touching penetrating objects",
+        "evisceration (exposed internal organs)",
+        "obvious protrusion of organs",
+        "rapid, weak pulse, with evidence of shock",
+        "may be faecal odour if organs have been lacerated"
+      ],
+      "images": [
+        "p093-0.png",
+        "p094-0.png",
+        "p094-1.png"
+      ],
+      "provenance": {
+        "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
+        "confidence": "documented"
+      }
+    },
+    {
+      "object": "shock",
+      "object_keywords": [
+        "shock",
+        "pale",
+        "clammy",
+        "rapid weak pulse",
+        "faint"
+      ],
+      "action": "treat",
+      "action_keywords": [
+        "treat",
+        "lie down",
+        "legs",
+        "warmth",
+        "reassure"
+      ],
+      "signposts": [
+        "call Triple Zero (000) for an ambulance",
+        "follow 'basic wound care' steps",
+        "if conscious, lie the casualty down on their back",
+        "if unconscious, place into the recovery position",
+        "provide reassurance and monitor",
+        "keep casualty warm by whatever means necessary, but DO NOT apply heat",
+        "*Do not raise the legs. Keep the casualty lying flat"
+      ],
+      "images": [
+        "p095-0.png"
+      ],
+      "provenance": {
+        "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
+        "confidence": "documented"
+      }
+    },
+    {
+      "object": "poisoning",
+      "object_keywords": [
+        "poison",
+        "poisoning",
+        "swallowed",
+        "overdose",
+        "toxic",
+        "pills"
+      ],
+      "action": "treat",
+      "action_keywords": [
+        "treat",
+        "poisons information",
+        "13 11 26",
+        "call",
+        "vomit"
+      ],
+      "signposts": [
+        "do not try to induce vomiting",
+        "do not use Ipecac Syrup unless recommended by the Poisons Information Centre or your doctor",
+        "remove contaminated clothing, taking care to avoid contact with the poison",
+        "flood skin with cool running water",
+        "gently wash with soap and water. Rinse well",
+        "immediately aid the casualty to fresh air, without placing yourself at risk",
+        "avoid breathing in the fumes",
+        "if it is safe to do so, open doors and windows wide",
+        "flood the eye with cool water from a running tap or a cup/jug"
+      ],
+      "images": [],
+      "provenance": {
+        "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
+        "confidence": "documented"
+      }
+    },
+    {
+      "object": "snake bite",
+      "object_keywords": [
+        "snake bite",
+        "snakebite",
+        "snake",
+        "venomous bite",
+        "bit",
+        "bitten"
+      ],
+      "action": "treat",
+      "action_keywords": [
+        "treat",
+        "pressure bandage",
+        "immobilise",
+        "bandage",
+        "do not wash"
+      ],
+      "signposts": [
+        "the main treatment for a snake bite is application of the 'pressure immobilisation technique' (PIT), as soon as possible",
+        "casualty must remain as still as possible to slow venom travelling through the body",
+        "keep casualty under constant observation and provide reassurance",
+        "follow DRSABCD and be prepared to perform CPR",
+        "if on a limb, ASAP, apply a wide heavy elastic bandage (10 - 15 cm wide) over the bite site",
+        "the bandage should be firm and tight. To test, you should not be able to easily slide a finger between the bandage and the skin",
+        "apply a second heavy elastic bandage starting from the fingers or toes and winding as far up the limb as possible",
+        "(overlapping half over half), and consistent pressure (firm but not cutting circulation) are the key to an effective PIT",
+        "immobilise the limb and joints with a splint so that limb movement is restricted"
+      ],
+      "images": [
+        "p100-0.png",
+        "p100-1.png",
+        "p101-0.png",
+        "p102-0.png"
+      ],
+      "provenance": {
+        "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
+        "confidence": "documented"
+      }
+    },
+    {
+      "object": "spider bite",
+      "object_keywords": [
+        "spider bite",
+        "spider",
+        "funnel web",
+        "redback",
+        "white tail",
+        "bit",
+        "bitten"
+      ],
+      "action": "treat",
+      "action_keywords": [
+        "treat",
+        "pressure",
+        "bandage",
+        "ice",
+        "call 000"
+      ],
+      "signposts": [
+        "casualty must remain as still as possible to slow venom travelling through the body",
+        "keep casualty under constant observation and provide reassurance. Keep casualty at rest",
+        "follow DRSABCD and be prepared to perform CPR",
+        "if on a limb, apply a wide heavy elastic bandage (10 - 15 cm wide) over the bite site",
+        "the bandage should be firm and tight. To test, you should not be able to easily slide a finger between the bandage and the skin",
+        "immobilise the limb and joints with a splint so that limb movement is restricted",
+        "use a sling for a bite to the arm",
+        "keep the limb immobilised until ambulance arrives",
+        "this spider with the tell-tale red or orange mark on its thorax is the female of the species. The"
+      ],
+      "images": [
+        "p102-0.png",
+        "p103-0.png",
+        "p103-1.png",
+        "p103-2.png",
+        "p103-3.png",
+        "p104-0.png",
+        "p104-1.png"
+      ],
+      "provenance": {
+        "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
+        "confidence": "documented"
+      }
+    },
+    {
+      "object": "insect sting",
+      "object_keywords": [
+        "bee sting",
+        "wasp",
+        "jellyfish",
+        "box jellyfish",
+        "bluebottle",
+        "stonefish",
+        "blue ringed octopus",
+        "sting",
+        "stung",
+        "irukandji",
+        "kid",
+        "child",
+        "children",
+        "bee",
+        "wasp"
+      ],
+      "action": "treat",
+      "action_keywords": [
+        "treat",
+        "sting",
+        "vinegar",
+        "hot water",
+        "ice",
+        "remove"
+      ],
+      "signposts": [
+        "due to the risk of Anaphylaxis, removal of ticks by force is no longer recommended by the Australian",
+        "follow DRSABCD and be prepared to perform CPR",
+        "if the casualty displays signs of anaphylaxis, follow Anaphylaxis Guideline",
+        "immediately kill the tick where it is using an ether-containing spray (for suitable products, refer to your pharmacist)",
+        "wait for the tick to drop off",
+        "if the casualty has a history of tick allergy, seek medical attention from a doctor to remove the dead tick",
+        "move the casualty to a safe place",
+        "apply a cold compress to help reduce pain and swelling",
+        "monitor the casualty at all times. Be alert for signs of allergic reaction"
+      ],
+      "images": [
+        "p104-0.png",
+        "p104-1.png",
+        "p105-0.png",
+        "p105-1.png",
+        "p106-0.png",
+        "p106-1.png",
+        "p107-0.png",
+        "p107-1.png",
+        "p107-2.png",
+        "p108-0.png",
+        "p108-1.png",
+        "p109-0.png"
+      ],
+      "provenance": {
+        "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
+        "confidence": "documented"
+      }
+    },
+    {
+      "object": "child cpr",
+      "object_keywords": [
+        "child cpr",
+        "infant cpr",
+        "baby resuscitation",
+        "child resuscitation",
+        "infant"
+      ],
+      "action": "resuscitate",
+      "action_keywords": [
+        "resuscitate",
+        "compressions",
+        "breaths",
+        "child",
+        "infant"
+      ],
+      "signposts": [
+        "the principles of performing CPR on children and infants are essentially the same as on an adult",
+        "the compression depth is still 1/3 the depth of the chest, and the compression rate is still 100 - 120 compressions per minute",
+        "however, with an infant, only two fingers should be used to perform compressions. With a child aged 1 to 8 years, either one or two hands may be used",
+        "in children, rescue breaths are smaller than for adults",
+        "automated External Defibrillator use on Children and Infants",
+        "if the pads are too large and there is a danger of pad-to- pad arcing, use the front-back position",
+        "post Incident Debriefing with Children",
+        "physically: such as headaches, stomach-ache, nausea, not eating normally, behaving unusually quiet/aloof/distant",
+        "emotionally: such as anger, fear, anxiety, fear of reoccurrence, fear of being left alone, loss of sense of safety, nightmares"
+      ],
+      "images": [
+        "p118-0.png",
+        "p118-1.png"
+      ],
+      "provenance": {
+        "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
+        "confidence": "documented"
+      }
     }
   ]
 }
-

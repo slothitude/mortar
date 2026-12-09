@@ -4,3 +4,4 @@ __pycache__/
 *.log
 swe_repos/
 stream_log.txt
+data/awfa_images/

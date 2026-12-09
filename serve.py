@@ -382,7 +382,9 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         try:
-            reply = FLEET.ask_bm25(text) if lane == "bm25" else FLEET.ask(text)
+            imgs = []
+            reply = (FLEET.ask_bm25(text, images_out=imgs) if lane == "bm25"
+                     else FLEET.ask(text))
         except Exception as e:  # engine failure must not kill the lane
             self._send(500, {"error": f"fleet ask failed: {e}"})
             log(f"POST /ask -> 500 fleet error ({time.perf_counter() - t0:.3f}s)")
@@ -466,6 +468,11 @@ class Handler(BaseHTTPRequestHandler):
             out["error"] = audit_error
         if want_audit:
             out["audit"] = audit_entries
+        if imgs:
+            # the winner's figures, domain-prefixed logical paths — the
+            # console maps them to served assets; absent when the patch has
+            # none (honest absence, never an empty promise)
+            out["images"] = imgs
         if autonomy is not None:
             out["autonomy"] = autonomy
         if verifier is not None:

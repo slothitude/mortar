@@ -122,6 +122,19 @@ def build_agent_wall(seed_path):
             for p in seed["patches"]
         ),
     )
+    # image lane (owner: "mortar first aid with images") — optional per-patch
+    # figure refs, keyed like the signposts so a winner can carry its pictures.
+    con.execute(
+        "CREATE TABLE patch_images (object TEXT, action TEXT, img TEXT, order_idx INT)"
+    )
+    con.executemany(
+        "INSERT INTO patch_images VALUES (?, ?, ?, ?)",
+        (
+            (p["object"], p["action"], img, i)
+            for p in seed["patches"]
+            for i, img in enumerate(p.get("images", []))
+        ),
+    )
     con.commit()
     con.close()
     return wall_path, len(seed["patches"])
@@ -203,6 +216,17 @@ class MortarAgent:
         this (object, action) is not a seeded patch (or the wall predates the
         schema) — provenance is never invented."""
         return self.prov.get((obj, act), dict(PROVENANCE_UNKNOWN))
+
+    def wall_images(self, obj, act):
+        """The patch's figure files in seed order, [] when the patch has no
+        images (or the wall predates the image lane) — logical names the
+        caller maps to served assets; never invented."""
+        con = self.wall()
+        rows = con.execute(
+            "SELECT img FROM patch_images WHERE object=? AND action=? ORDER BY order_idx",
+            (obj, act),
+        ).fetchall()
+        return [f"{self.domain}/{r[0]}" for r in rows]
 
     def wall(self):
         con = getattr(self._local, "con", None)
@@ -304,7 +328,7 @@ class Fleet:
     def size(self):
         return len(self.agents)
 
-    def ask_bm25(self, text):
+    def ask_bm25(self, text, images_out=None):
         """Pure-retrieval route: BM25 ranks, coverage gates per agent, then the
         V5 object-anchor: a candidate is only trusted if a query content word
         anchors its OBJECT region. Kills cross-domain lookups whose rank and
@@ -337,6 +361,10 @@ class Fleet:
             # across walls of different sizes; rank is not (big walls shadow
             # small ones). Coverage wins, rank breaks ties.
             rank, ag, obj, act, _cov = max(passing, key=lambda c: (c[4], -c[0]))
+            if images_out is not None:
+                # the winner's figures ride out-of-band (domain-prefixed
+                # logical paths); the reply string keeps its wire shape
+                images_out.extend(ag.wall_images(obj, act))
             return (
                 f"[{ag.domain}·bm25 {rank:.2f}] "
                 + (stitch(ag.wall(), obj, act) or "[empty patch]")
