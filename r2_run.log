@@ -1,0 +1,91 @@
+==========================================================================
+MORTAR / ARC -- ENTRY R2: the measured contextual bases
+operators: cell_decision_recolor (local-structure feature map) |
+           object_relative_draw (halo/tips/ring) | companion_mark
+law: M13 recurrence -- ONE parameter set reproduces EVERY train
+     pair; searched only on earlier-vocabulary abstention; scorer
+     external; abstention first-class; 0 LLM calls.
+==========================================================================
+--------------------------------------------------------------------------
+PART A -- the worked example 9772c176 (halo + extension tips)
+--------------------------------------------------------------------------
+  baseline (round-2 off): abstained
+  round-2 VERDICT: SOLVED -- predicted grid == held-out test output (exact)
+  rule: object_relative_draw: every cyan object draws a tapered pyramid (extension tips) outward from its all four edges, in color 4, on background cells only
+
+--------------------------------------------------------------------------
+PART B -- the contextual research's seed-45 cohort (30 global
+          failures, regenerated under the shipped engine)
+--------------------------------------------------------------------------
+  cohort: 9772c176, 9356391f, 5207a7b5, 7c8af763, fd4b2b02, 25094a63, 50a16a69, 305b1341, 2dd70a9a, 1e32b0e9, bd14c3bf, 18447a8d, 0e206a2e, fc10701f, 97999447, 62b74c02, 3d6c6e23, 3bd292e8, 37ce87bb, 776ffc46, 845d6e51, 87ab05b8, ad38a9d0, f341894c, dce56571, 3d588dc9, 5b692c0f, 984d8a3e, d511f180, 00dbd492
+  9772c176  solved      object_relative_draw: every cyan object draws a tapered pyramid (extension tips)
+  9356391f  abstained   NO RULE: no rule in the adapter + drawing vocabulary explains all 2 train pairs 
+  5207a7b5  abstained   NO RULE: no rule in the adapter + drawing vocabulary explains all 3 train pairs 
+  7c8af763  abstained   NO RULE: no rule in the adapter + drawing vocabulary explains all 3 train pairs 
+  fd4b2b02  abstained   NO RULE: no rule in the adapter + drawing vocabulary explains all 3 train pairs 
+  25094a63  abstained   NO RULE: no rule in the adapter + drawing vocabulary explains all 2 train pairs 
+  50a16a69  abstained   NO RULE: no rule in the adapter + drawing vocabulary explains all 3 train pairs 
+  305b1341  abstained   NO RULE: no rule in the adapter + drawing vocabulary explains all 3 train pairs 
+  2dd70a9a  abstained   NO RULE: no rule in the adapter + drawing vocabulary explains all 3 train pairs 
+  1e32b0e9  abstained   NO RULE: no rule in the adapter + drawing vocabulary explains all 3 train pairs 
+  bd14c3bf  abstained   NO RULE: no rule in the adapter + drawing vocabulary explains all 3 train pairs 
+  18447a8d  abstained   NO RULE: no rule in the adapter + drawing vocabulary explains all 3 train pairs 
+  0e206a2e  abstained   NO RULE: no rule in the adapter + drawing vocabulary explains all 3 train pairs 
+  fc10701f  abstained   NO RULE: no rule in the adapter + drawing vocabulary explains all 3 train pairs 
+  97999447  abstained   NO RULE: no rule in the adapter + drawing vocabulary explains all 3 train pairs 
+  62b74c02  abstained   NO RULE: no rule in the adapter + drawing vocabulary explains all 3 train pairs 
+  3d6c6e23  abstained   NO RULE: no rule in the adapter + drawing vocabulary explains all 3 train pairs 
+  3bd292e8  abstained   NO RULE: no rule in the adapter + drawing vocabulary explains all 3 train pairs 
+  37ce87bb  abstained   NO RULE: no rule in the adapter + drawing vocabulary explains all 3 train pairs 
+  776ffc46  abstained   NO RULE: no rule in the adapter + drawing vocabulary explains all 4 train pairs 
+  845d6e51  abstained   NO RULE: no rule in the adapter + drawing vocabulary explains all 3 train pairs 
+  87ab05b8  abstained   NO RULE: no rule in the adapter + drawing vocabulary explains all 3 train pairs 
+  ad38a9d0  abstained   NO RULE: no rule in the adapter + drawing vocabulary explains all 2 train pairs 
+  f341894c  abstained   NO RULE: no rule in the adapter + drawing vocabulary explains all 3 train pairs 
+  dce56571  abstained   NO RULE: no rule in the adapter + drawing vocabulary explains all 3 train pairs 
+  3d588dc9  abstained   NO RULE: no rule in the adapter + drawing vocabulary explains all 2 train pairs 
+  5b692c0f  abstained   NO RULE: no rule in the adapter + drawing vocabulary explains all 2 train pairs 
+  984d8a3e  abstained   NO RULE: no rule in the adapter + drawing vocabulary explains all 2 train pairs 
+  d511f180  solved      cell_decision_recolor[n_same4]: every cell's new color is decided by its own loc
+  00dbd492  abstained   NO RULE: no rule in the adapter + drawing vocabulary explains all 4 train pairs 
+
+COHORT: 2/30 solved  (9772c176:solved(object_relative_draw), 9356391f:abstained, 5207a7b5:abstained, 7c8af763:abstained, fd4b2b02:abstained, 25094a63:abstained, 50a16a69:abstained, 305b1341:abstained, 2dd70a9a:abstained, 1e32b0e9:abstained, bd14c3bf:abstained, 18447a8d:abstained, 0e206a2e:abstained, fc10701f:abstained, 97999447:abstained, 62b74c02:abstained, 3d6c6e23:abstained, 3bd292e8:abstained, 37ce87bb:abstained, 776ffc46:abstained, 845d6e51:abstained, 87ab05b8:abstained, ad38a9d0:abstained, f341894c:abstained, dce56571:abstained, 3d588dc9:abstained, 5b692c0f:abstained, 984d8a3e:abstained, d511f180:solved(cell_decision_recolor), 00dbd492:abstained)
+
+--------------------------------------------------------------------------
+PART C -- fresh AGI-2 tasks (seed 47, 10 tasks, disjoint from the
+          cohort and every prior lane's sample): the round-2 delta
+--------------------------------------------------------------------------
+  fresh sample: 1990f7a8, 4e45f183, 66e6c45b, 6855a6e4, 6fa7a44f, 7e576d6e, 8597cfd7, 95755ff2, 9edfc990, a416fc5b
+  1990f7a8  baseline:abstained  round2:abstained  
+  4e45f183  baseline:abstained  round2:abstained  
+  66e6c45b  baseline:abstained  round2:abstained  
+  6855a6e4  baseline:abstained  round2:abstained  
+  6fa7a44f  baseline:abstained  round2:abstained  
+  7e576d6e  baseline:abstained  round2:abstained  
+  8597cfd7  baseline:abstained  round2:abstained  
+  95755ff2  baseline:abstained  round2:abstained  
+  9edfc990  baseline:abstained  round2:abstained  
+  a416fc5b  baseline:abstained  round2:abstained  
+
+FRESH DELTA: baseline 0/10 -> round2 0/10 (+0)
+
+--------------------------------------------------------------------------
+PART D -- REGRESSION: arc_solve's wave-1 sample (seed 42 + the
+          seed-43 drawing rerun) with round-2 enabled
+--------------------------------------------------------------------------
+  0a938d79  solved (was wave-1-solved)
+  11852cab  solved (was wave-1-solved)
+  28e73c20  solved (was wave-1-solved)
+  3631a71a  abstained
+  67385a82  solved (was wave-1-solved)
+  7ddcd7ec  solved (was wave-1-solved)
+  99fa7670  solved (was wave-1-solved)
+  d22278a0  abstained
+  e179c5f4  solved
+  f8b3ba0a  solved
+
+REGRESSION: 6/6 wave-1-solved tasks still solved; 8/10 total solved (must be >= the wave-1 record of 6)
+
+[law] one pass, one verdict; the operator classes were declared
+      from ARC_CONTEXT_FINDINGS.md's measured bases and the TRAIN
+      pairs only; held-out test outputs never self-graded.
