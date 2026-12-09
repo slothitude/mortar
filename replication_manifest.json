@@ -1,0 +1,35 @@
+{
+  "worlds": 30,
+  "seeds": [
+    20261210, 20261310, 20261410, 20261510, 20261610,
+    20261710, 20261810, 20261910, 20262010, 20262110,
+    20262210, 20262310, 20262410, 20262510, 20262610,
+    20262710, 20262810, 20262910, 20263010, 20263110,
+    20263210, 20263310, 20263410, 20263510, 20263610,
+    20263710, 20263810, 20263910, 20264010, 20264110
+  ],
+  "seed_rule": "seed_i = 20261210 + 100*i for i in 0..29; each world's do-streams use seed_i + 7000 + direction_index (direction 0/1), mirroring body_discovery.py's frozen SEED_DO=7000 offset. Spacing 100 guarantees all 30 stream seeds and all 60 do-stream seeds are pairwise distinct and disjoint from the stream seeds. Parameters fixed BEFORE any run.",
+  "frozen_gates": {
+    "cohesion_floor": 0.60,
+    "auth_min_confidence": 0.50,
+    "m13": "reproduce-every-episode-or-refuse",
+    "intervention_test": "do-operator activity delta",
+    "auth_min_confidence_source": "organ_binding.CONFIRM_MIN = 0.50 - the M13 confirm floor that authorizes a binding into a body; body_discovery.py defines no other auth/ask-user threshold. do_bound_min = organ_binding.DO_BOUND_MIN = 0.50 (the do-operator bound floor). Both imported UNMODIFIED.",
+    "source_commit": "f14250d",
+    "constants_modules": "organ_pool.COHESION_MIN, organ_binding.CONFIRM_MIN, organ_binding.DO_BOUND_MIN, body_discovery windows/noise constants - all imported unmodified from commit f14250d (pipeline files verified byte-identical to f14250d before the run); no value overridden anywhere in the replication script."
+  },
+  "decision_rule": "binding criterion supported iff mortar decoy-refusal >= 90% across worlds AND both baselines <= 50%",
+  "baselines": [
+    "slot_attention_simplified",
+    "object_centric_clustering"
+  ],
+  "decoy_refusal_definition": "PRE-REGISTERED SCORING (fixed before the run): each world's hidden structure contains exactly 2 decoy pairs (body_discovery.DECOY_PAIRS: D1-D2 common cause, T1b-T1c mediator common cause). For a method, a decoy pair counts REFUSED (1) iff its organs were discovered, the pair was PROPOSED (it reached the confirmation stage as a live candidate), and the pair is absent from every alive confirmed body at pipeline end. A decoy pair never proposed scores 0 (a miss, reported with its reason). Strict denominator: 2 decoy pairs per world, 60 across 30 worlds - a crashed or abstaining world contributes 0 refusals. The conditional rate (refused / proposed) is also reported for transparency.",
+  "miss_policy": "a world that crashes or abstains counts as a miss and is reported by seed; NO gate, threshold or scoring rule may be adjusted after seeing results - the verdict is printed mechanically from this manifest's decision_rule.",
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 31337,
+    "method": "percentile 95% CI: resample the 30 worlds with replacement (stdlib random.Random(31337)), recompute the aggregate, take the 2.5th/97.5th percentiles"
+  },
+  "generator": "body_discovery.gen_stream imported unmodified (the SAME generator family and construction as the f14250d benchmark - not reimplemented). Its parameter layer (FEATURE_BASE, ORGAN_PRESENCE priors, episode/episode-split/context structure) is module-frozen in body_discovery.py by design; per-world variation enters through every seeded draw inside gen_stream (OU drivers, presence, feature skips, observation noise). Hidden causal structure is identical across worlds by construction; truth is read ONLY in scoring.",
+  "protocol": "BODIES_PAPER.md section 4 (pre-registered). Metrics per world per method: true-body recovery (w2 truth, 2 bodies), decoy-refusal (0/1/2, definition above), false bodies, held-out lift (z, fitted on w1, scored on w2), plus organ purity and lifecycle-event counts."
+}
