@@ -16,6 +16,16 @@ CSVs give 4,034 sessions and a 4.42→1.98 ratio. Measured numbers below are the
   bought at genesis and never touched. It drifts with the ratio, holding more of
   whatever leg wins.
 
+> **CORRECTION (2026-12-10, Amendment I era):** the "never rebalanced" label above
+> is wrong — the √(VAS×PMGOLD) index compounds like a *continuously rebalanced*
+> 50/50 (that is its math), which is why it ran 6.62%/−19.5% and why THE BANK's
+> daily trade-rebalance could "beat" it. The truly never-rebalanced pool — the
+> coin's law under Amendment I — is **buy-and-hold: fixed share counts, 0.5·VAS/VAS₀
+> + 0.5·PMGOLD/PMGOLD₀**, which replays at **7.15%/yr, maxDD −25.6%, ×3.00, ending
+> VAS 31%/PMGOLD 69%** (the drift the discipline would have sold down). Every
+> downstream document uses the corrected numbers; this founding section is kept
+> as written with this note, per the ledger's append-only spirit.
+
 ## The founding question
 
 Does the daily rebalance harvest (Shannon's demon) beat the legs and the unrebalanced
