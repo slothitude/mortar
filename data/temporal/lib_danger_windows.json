@@ -1,0 +1,1165 @@
+{
+  "built": "2026-12-10",
+  "built_by": "lib_sweep.py (the little lib sweep)",
+  "consumer": "condor filter (short-premium entry gating)",
+  "law": "one block per ticker, the bhp_danger_windows.json shape; clocks are the wall's; the seven gym names use their ledgers (the wall's stated rule), VAS/PMGOLD are blind-detected; PMGOLD pays no dividend and its verdict is the false-positive calibration point",
+  "tape_formats": {
+    "BHP": "ISO YYYY-MM-DD",
+    "CBA": "ISO YYYY-MM-DD",
+    "WBC": "ISO YYYY-MM-DD",
+    "NST": "ISO YYYY-MM-DD",
+    "CSL": "ISO YYYY-MM-DD",
+    "JBH": "ISO YYYY-MM-DD",
+    "CHC": "ISO YYYY-MM-DD",
+    "VAS": "YYYYMMDD compact",
+    "PMGOLD": "YYYYMMDD compact"
+  },
+  "tickers": [
+    {
+      "ticker": "BHP",
+      "built": "2026-12-10",
+      "built_by": "lib_sweep.py (the little lib sweep, the wall's machinery)",
+      "consumer": "condor filter (short-premium entry gating)",
+      "law": "a pattern is a shape with a schedule: BHP's usable schedule is month-clock Mar/Sep",
+      "clock": {
+        "axis": "date",
+        "period_months": 12,
+        "months": [
+          3,
+          9
+        ],
+        "survival": 0.44,
+        "chance": 0.1667,
+        "holds": "35/80",
+        "m13_chunks_mean": 0.44,
+        "m13_chunks_min": 0.0,
+        "phase_agreement": "39/39",
+        "verdict": "REAL",
+        "source": "divledger ex-div dates clipped to the tape range (the wall's stated rule) [tape date format: ISO YYYY-MM-DD]",
+        "gym_window_check": {
+          "n": 40,
+          "months": [
+            3,
+            9
+          ],
+          "survival": 0.825,
+          "chance": 0.1667,
+          "holds": 33,
+          "m13_mean": 0.833,
+          "m13_min": 0.0,
+          "phase_agreement": "20/20",
+          "verdict": "REAL",
+          "match_2b": true,
+          "quoted_2b": {
+            "n": 40,
+            "months": [
+              3,
+              9
+            ],
+            "holds": 33
+          },
+          "source": "gym-window clip 2007-03-13->2026-12-09"
+        }
+      },
+      "danger_months": [
+        3,
+        9
+      ],
+      "quiet_months": [
+        1,
+        12
+      ],
+      "measured_ex_div_span": {
+        "window": "close j-3 -> close j+2 around each detected drop",
+        "n": 80,
+        "mean_pct": -1.86,
+        "negative": "49/80",
+        "note": "BHP's own RAW tape; the drop is real and measured -- the reason these months are danger months"
+      },
+      "storm_months_measured": {
+        "months": [],
+        "basis": "months holding >= 10% of BHP's |close-to-close| >= 2% days (uniform share = 8.3%)",
+        "finding": "max big-move month share 9.6% in Oct over ~39 years"
+      },
+      "danger_windows": [
+        {
+          "year": 2027,
+          "kind": "ex_div_window",
+          "start": "2027-02-20",
+          "end": "2027-03-20",
+          "predicted_ex_div": "2027-03-06",
+          "basis": "walk-forward median day-of-year, Mar windows before 2027 only (the gym's section-7 rule); +/-14d tolerance (the gym's H4)"
+        },
+        {
+          "year": 2027,
+          "kind": "results_window_ESTIMATE",
+          "start": "2027-01-09",
+          "end": "2027-02-19",
+          "basis": "DECLARED, not measured: this name reports ahead of its ex-div; announcement dates are NOT in this data -- convention off the ex-div clock"
+        },
+        {
+          "year": 2027,
+          "kind": "ex_div_window",
+          "start": "2027-08-21",
+          "end": "2027-09-18",
+          "predicted_ex_div": "2027-09-04",
+          "basis": "walk-forward median day-of-year, Sep windows before 2027 only (the gym's section-7 rule); +/-14d tolerance (the gym's H4)"
+        },
+        {
+          "year": 2027,
+          "kind": "results_window_ESTIMATE",
+          "start": "2027-07-10",
+          "end": "2027-08-20",
+          "basis": "DECLARED, not measured: this name reports ahead of its ex-div; announcement dates are NOT in this data -- convention off the ex-div clock"
+        },
+        {
+          "year": 2028,
+          "kind": "ex_div_window",
+          "start": "2028-02-20",
+          "end": "2028-03-19",
+          "predicted_ex_div": "2028-03-05",
+          "basis": "walk-forward median day-of-year, Mar windows before 2028 only (the gym's section-7 rule); +/-14d tolerance (the gym's H4)"
+        },
+        {
+          "year": 2028,
+          "kind": "results_window_ESTIMATE",
+          "start": "2028-01-09",
+          "end": "2028-02-19",
+          "basis": "DECLARED, not measured: this name reports ahead of its ex-div; announcement dates are NOT in this data -- convention off the ex-div clock"
+        },
+        {
+          "year": 2028,
+          "kind": "ex_div_window",
+          "start": "2028-08-20",
+          "end": "2028-09-17",
+          "predicted_ex_div": "2028-09-03",
+          "basis": "walk-forward median day-of-year, Sep windows before 2028 only (the gym's section-7 rule); +/-14d tolerance (the gym's H4)"
+        },
+        {
+          "year": 2028,
+          "kind": "results_window_ESTIMATE",
+          "start": "2028-07-09",
+          "end": "2028-08-19",
+          "basis": "DECLARED, not measured: this name reports ahead of its ex-div; announcement dates are NOT in this data -- convention off the ex-div clock"
+        }
+      ],
+      "filter_rule": {
+        "condor_entries": "no NEW short-premium entry whose expiry lands inside any window above",
+        "quiet_calendar": "entries allowed in quiet months ['Jan', 'Dec'] (measured lowest big-move shares, <= 7.5% vs uniform 8.3%)",
+        "hold_through_clock": "never hold the tape through an ex-div window (measured span drag -1.86% mean, 49/80 negative)"
+      },
+      "honesty": [
+        "the clock verdict is the wall's, on 80 events: survival 0.44 vs chance 0.17, m13-chunks mean 0.44 (REAL bar = worse of the two clears 2x chance by >= 0.15)",
+        "premiums are PROXY-GRADE and ASSUMED (inline BS, r=4.25%, sigma=rv60 x 1.15); option listings UNVERIFIED (believed liquid)",
+        "RAW-close yield proxy: the gap is dividend + market noise; it overstates nothing it shouldn't but is not a ledger amount"
+      ],
+      "yield_proxy_calibration": {
+        "n_events_2017plus": 21,
+        "gap_pct": 1.9,
+        "ledger_amount_over_close_pct": 3.21,
+        "ratio": 0.59
+      }
+    },
+    {
+      "ticker": "CBA",
+      "built": "2026-12-10",
+      "built_by": "lib_sweep.py (the little lib sweep, the wall's machinery)",
+      "consumer": "condor filter (short-premium entry gating)",
+      "law": "a pattern is a shape with a schedule: CBA's usable schedule is month-clock Feb/Aug",
+      "clock": {
+        "axis": "date",
+        "period_months": 12,
+        "months": [
+          2,
+          8
+        ],
+        "survival": 0.87,
+        "chance": 0.1667,
+        "holds": "61/70",
+        "m13_chunks_mean": 0.871,
+        "m13_chunks_min": 0.0,
+        "phase_agreement": "35/35",
+        "verdict": "REAL",
+        "source": "divledger ex-div dates clipped to the tape range (the wall's stated rule) [tape date format: ISO YYYY-MM-DD]",
+        "gym_window_check": {
+          "n": 39,
+          "months": [
+            2,
+            8
+          ],
+          "survival": 1.0,
+          "chance": 0.1667,
+          "holds": 39,
+          "m13_mean": 1.0,
+          "m13_min": 1.0,
+          "phase_agreement": "20/20",
+          "verdict": "REAL",
+          "match_2b": true,
+          "quoted_2b": {
+            "n": 39,
+            "months": [
+              2,
+              8
+            ],
+            "holds": 39
+          },
+          "source": "gym-window clip 2007-03-13->2026-12-09"
+        }
+      },
+      "danger_months": [
+        2,
+        8
+      ],
+      "quiet_months": [
+        1,
+        12
+      ],
+      "measured_ex_div_span": {
+        "window": "close j-3 -> close j+2 around each detected drop",
+        "n": 70,
+        "mean_pct": -1.95,
+        "negative": "55/70",
+        "note": "CBA's own RAW tape; the drop is real and measured -- the reason these months are danger months"
+      },
+      "storm_months_measured": {
+        "months": [
+          2,
+          8
+        ],
+        "basis": "months holding >= 10% of CBA's |close-to-close| >= 2% days (uniform share = 8.3%)",
+        "finding": "max big-move month share 11.9% in Aug over ~36 years"
+      },
+      "danger_windows": [
+        {
+          "year": 2027,
+          "kind": "ex_div_window",
+          "start": "2027-02-03",
+          "end": "2027-03-03",
+          "predicted_ex_div": "2027-02-17",
+          "basis": "walk-forward median day-of-year, Feb windows before 2027 only (the gym's section-7 rule); +/-14d tolerance (the gym's H4)"
+        },
+        {
+          "year": 2027,
+          "kind": "results_window_ESTIMATE",
+          "start": "2026-12-23",
+          "end": "2027-02-02",
+          "basis": "DECLARED, not measured: this name reports ahead of its ex-div; announcement dates are NOT in this data -- convention off the ex-div clock"
+        },
+        {
+          "year": 2027,
+          "kind": "ex_div_window",
+          "start": "2027-08-04",
+          "end": "2027-09-01",
+          "predicted_ex_div": "2027-08-18",
+          "basis": "walk-forward median day-of-year, Aug windows before 2027 only (the gym's section-7 rule); +/-14d tolerance (the gym's H4)"
+        },
+        {
+          "year": 2027,
+          "kind": "results_window_ESTIMATE",
+          "start": "2027-06-23",
+          "end": "2027-08-03",
+          "basis": "DECLARED, not measured: this name reports ahead of its ex-div; announcement dates are NOT in this data -- convention off the ex-div clock"
+        },
+        {
+          "year": 2028,
+          "kind": "ex_div_window",
+          "start": "2028-02-03",
+          "end": "2028-03-02",
+          "predicted_ex_div": "2028-02-17",
+          "basis": "walk-forward median day-of-year, Feb windows before 2028 only (the gym's section-7 rule); +/-14d tolerance (the gym's H4)"
+        },
+        {
+          "year": 2028,
+          "kind": "results_window_ESTIMATE",
+          "start": "2027-12-23",
+          "end": "2028-02-02",
+          "basis": "DECLARED, not measured: this name reports ahead of its ex-div; announcement dates are NOT in this data -- convention off the ex-div clock"
+        },
+        {
+          "year": 2028,
+          "kind": "ex_div_window",
+          "start": "2028-08-03",
+          "end": "2028-08-31",
+          "predicted_ex_div": "2028-08-17",
+          "basis": "walk-forward median day-of-year, Aug windows before 2028 only (the gym's section-7 rule); +/-14d tolerance (the gym's H4)"
+        },
+        {
+          "year": 2028,
+          "kind": "results_window_ESTIMATE",
+          "start": "2028-06-22",
+          "end": "2028-08-02",
+          "basis": "DECLARED, not measured: this name reports ahead of its ex-div; announcement dates are NOT in this data -- convention off the ex-div clock"
+        }
+      ],
+      "filter_rule": {
+        "condor_entries": "no NEW short-premium entry whose expiry lands inside any window above",
+        "quiet_calendar": "entries allowed in quiet months ['Jan', 'Dec'] (measured lowest big-move shares, <= 7.5% vs uniform 8.3%)",
+        "hold_through_clock": "never hold the tape through an ex-div window (measured span drag -1.95% mean, 55/70 negative)"
+      },
+      "honesty": [
+        "the clock verdict is the wall's, on 70 events: survival 0.87 vs chance 0.17, m13-chunks mean 0.87 (REAL bar = worse of the two clears 2x chance by >= 0.15)",
+        "premiums are PROXY-GRADE and ASSUMED (inline BS, r=4.25%, sigma=rv60 x 1.15); option listings UNVERIFIED (believed liquid)",
+        "RAW-close yield proxy: the gap is dividend + market noise; it overstates nothing it shouldn't but is not a ledger amount"
+      ],
+      "yield_proxy_calibration": {
+        "n_events_2017plus": 20,
+        "gap_pct": 1.21,
+        "ledger_amount_over_close_pct": 2.1,
+        "ratio": 0.58
+      }
+    },
+    {
+      "ticker": "WBC",
+      "built": "2026-12-10",
+      "built_by": "lib_sweep.py (the little lib sweep, the wall's machinery)",
+      "consumer": "condor filter (short-premium entry gating)",
+      "law": "a pattern is a shape with a schedule: WBC's usable schedule is month-clock May/Nov",
+      "clock": {
+        "axis": "date",
+        "period_months": 12,
+        "months": [
+          5,
+          11
+        ],
+        "survival": 0.6,
+        "chance": 0.1667,
+        "holds": "46/77",
+        "m13_chunks_mean": 0.359,
+        "m13_chunks_min": 0.0,
+        "phase_agreement": "20/39",
+        "verdict": "REAL",
+        "source": "divledger ex-div dates clipped to the tape range (the wall's stated rule) [tape date format: ISO YYYY-MM-DD]",
+        "gym_window_check": {
+          "n": 39,
+          "months": [
+            5,
+            11
+          ],
+          "survival": 1.0,
+          "chance": 0.1667,
+          "holds": 39,
+          "m13_mean": 1.0,
+          "m13_min": 1.0,
+          "phase_agreement": "20/20",
+          "verdict": "REAL",
+          "match_2b": true,
+          "quoted_2b": {
+            "n": 39,
+            "months": [
+              5,
+              11
+            ],
+            "holds": 39
+          },
+          "source": "gym-window clip 2007-03-13->2026-12-09"
+        }
+      },
+      "danger_months": [
+        5,
+        11
+      ],
+      "quiet_months": [
+        1,
+        4,
+        7,
+        12
+      ],
+      "measured_ex_div_span": {
+        "window": "close j-3 -> close j+2 around each detected drop",
+        "n": 77,
+        "mean_pct": -1.61,
+        "negative": "45/77",
+        "note": "WBC's own RAW tape; the drop is real and measured -- the reason these months are danger months"
+      },
+      "storm_months_measured": {
+        "months": [
+          5,
+          11
+        ],
+        "basis": "months holding >= 10% of WBC's |close-to-close| >= 2% days (uniform share = 8.3%)",
+        "finding": "max big-move month share 12.1% in May over ~39 years"
+      },
+      "danger_windows": [
+        {
+          "year": 2027,
+          "kind": "ex_div_window",
+          "start": "2027-05-01",
+          "end": "2027-05-29",
+          "predicted_ex_div": "2027-05-15",
+          "basis": "walk-forward median day-of-year, May windows before 2027 only (the gym's section-7 rule); +/-14d tolerance (the gym's H4)"
+        },
+        {
+          "year": 2027,
+          "kind": "results_window_ESTIMATE",
+          "start": "2027-03-20",
+          "end": "2027-04-30",
+          "basis": "DECLARED, not measured: this name reports ahead of its ex-div; announcement dates are NOT in this data -- convention off the ex-div clock"
+        },
+        {
+          "year": 2027,
+          "kind": "ex_div_window",
+          "start": "2027-10-27",
+          "end": "2027-11-24",
+          "predicted_ex_div": "2027-11-10",
+          "basis": "walk-forward median day-of-year, Nov windows before 2027 only (the gym's section-7 rule); +/-14d tolerance (the gym's H4)"
+        },
+        {
+          "year": 2027,
+          "kind": "results_window_ESTIMATE",
+          "start": "2027-09-15",
+          "end": "2027-10-26",
+          "basis": "DECLARED, not measured: this name reports ahead of its ex-div; announcement dates are NOT in this data -- convention off the ex-div clock"
+        },
+        {
+          "year": 2028,
+          "kind": "ex_div_window",
+          "start": "2028-04-30",
+          "end": "2028-05-28",
+          "predicted_ex_div": "2028-05-14",
+          "basis": "walk-forward median day-of-year, May windows before 2028 only (the gym's section-7 rule); +/-14d tolerance (the gym's H4)"
+        },
+        {
+          "year": 2028,
+          "kind": "results_window_ESTIMATE",
+          "start": "2028-03-19",
+          "end": "2028-04-29",
+          "basis": "DECLARED, not measured: this name reports ahead of its ex-div; announcement dates are NOT in this data -- convention off the ex-div clock"
+        },
+        {
+          "year": 2028,
+          "kind": "ex_div_window",
+          "start": "2028-10-26",
+          "end": "2028-11-23",
+          "predicted_ex_div": "2028-11-09",
+          "basis": "walk-forward median day-of-year, Nov windows before 2028 only (the gym's section-7 rule); +/-14d tolerance (the gym's H4)"
+        },
+        {
+          "year": 2028,
+          "kind": "results_window_ESTIMATE",
+          "start": "2028-09-14",
+          "end": "2028-10-25",
+          "basis": "DECLARED, not measured: this name reports ahead of its ex-div; announcement dates are NOT in this data -- convention off the ex-div clock"
+        }
+      ],
+      "filter_rule": {
+        "condor_entries": "no NEW short-premium entry whose expiry lands inside any window above",
+        "quiet_calendar": "entries allowed in quiet months ['Jan', 'Apr', 'Jul', 'Dec'] (measured lowest big-move shares, <= 7.5% vs uniform 8.3%)",
+        "hold_through_clock": "never hold the tape through an ex-div window (measured span drag -1.61% mean, 45/77 negative)"
+      },
+      "honesty": [
+        "the clock verdict is the wall's, on 77 events: survival 0.60 vs chance 0.17, m13-chunks mean 0.36 (REAL bar = worse of the two clears 2x chance by >= 0.15)",
+        "premiums are PROXY-GRADE and ASSUMED (inline BS, r=4.25%, sigma=rv60 x 1.15); option listings UNVERIFIED (believed liquid)",
+        "RAW-close yield proxy: the gap is dividend + market noise; it overstates nothing it shouldn't but is not a ledger amount"
+      ],
+      "yield_proxy_calibration": {
+        "n_events_2017plus": 19,
+        "gap_pct": 2.3,
+        "ledger_amount_over_close_pct": 2.73,
+        "ratio": 0.84
+      }
+    },
+    {
+      "ticker": "NST",
+      "built": "2026-12-10",
+      "built_by": "lib_sweep.py (the little lib sweep, the wall's machinery)",
+      "consumer": "condor filter (short-premium entry gating)",
+      "law": "a pattern is a shape with a schedule: NST's usable schedule is month-clock Mar/Sep",
+      "clock": {
+        "axis": "date",
+        "period_months": 12,
+        "months": [
+          3,
+          9
+        ],
+        "survival": 0.83,
+        "chance": 0.1667,
+        "holds": "25/30",
+        "m13_chunks_mean": 0.811,
+        "m13_chunks_min": 0.0,
+        "phase_agreement": "15/15",
+        "verdict": "REAL",
+        "source": "divledger ex-div dates clipped to the tape range (the wall's stated rule) [tape date format: ISO YYYY-MM-DD]",
+        "gym_window_check": {
+          "n": 30,
+          "months": [
+            3,
+            9
+          ],
+          "survival": 0.8333333333333334,
+          "chance": 0.1667,
+          "holds": 25,
+          "m13_mean": 0.811,
+          "m13_min": 0.0,
+          "phase_agreement": "15/15",
+          "verdict": "REAL",
+          "match_2b": true,
+          "quoted_2b": {
+            "n": 30,
+            "months": [
+              3,
+              9
+            ],
+            "holds": 25
+          },
+          "source": "gym-window clip 2007-03-13->2026-12-09"
+        }
+      },
+      "danger_months": [
+        3,
+        9
+      ],
+      "quiet_months": [
+        1,
+        12
+      ],
+      "measured_ex_div_span": {
+        "window": "close j-3 -> close j+2 around each detected drop",
+        "n": 30,
+        "mean_pct": 1.08,
+        "negative": "12/30",
+        "note": "NST's own RAW tape; the drops do NOT reliably drag the tape here"
+      },
+      "storm_months_measured": {
+        "months": [],
+        "basis": "months holding >= 10% of NST's |close-to-close| >= 2% days (uniform share = 8.3%)",
+        "finding": "max big-move month share 9.2% in May over ~24 years"
+      },
+      "danger_windows": [
+        {
+          "year": 2027,
+          "kind": "ex_div_window",
+          "start": "2027-02-20",
+          "end": "2027-03-20",
+          "predicted_ex_div": "2027-03-06",
+          "basis": "walk-forward median day-of-year, Mar windows before 2027 only (the gym's section-7 rule); +/-14d tolerance (the gym's H4)"
+        },
+        {
+          "year": 2027,
+          "kind": "results_window_ESTIMATE",
+          "start": "2027-01-09",
+          "end": "2027-02-19",
+          "basis": "DECLARED, not measured: this name reports ahead of its ex-div; announcement dates are NOT in this data -- convention off the ex-div clock"
+        },
+        {
+          "year": 2027,
+          "kind": "ex_div_window",
+          "start": "2027-08-23",
+          "end": "2027-09-20",
+          "predicted_ex_div": "2027-09-06",
+          "basis": "walk-forward median day-of-year, Sep windows before 2027 only (the gym's section-7 rule); +/-14d tolerance (the gym's H4)"
+        },
+        {
+          "year": 2027,
+          "kind": "results_window_ESTIMATE",
+          "start": "2027-07-12",
+          "end": "2027-08-22",
+          "basis": "DECLARED, not measured: this name reports ahead of its ex-div; announcement dates are NOT in this data -- convention off the ex-div clock"
+        },
+        {
+          "year": 2028,
+          "kind": "ex_div_window",
+          "start": "2028-02-20",
+          "end": "2028-03-19",
+          "predicted_ex_div": "2028-03-05",
+          "basis": "walk-forward median day-of-year, Mar windows before 2028 only (the gym's section-7 rule); +/-14d tolerance (the gym's H4)"
+        },
+        {
+          "year": 2028,
+          "kind": "results_window_ESTIMATE",
+          "start": "2028-01-09",
+          "end": "2028-02-19",
+          "basis": "DECLARED, not measured: this name reports ahead of its ex-div; announcement dates are NOT in this data -- convention off the ex-div clock"
+        },
+        {
+          "year": 2028,
+          "kind": "ex_div_window",
+          "start": "2028-08-22",
+          "end": "2028-09-19",
+          "predicted_ex_div": "2028-09-05",
+          "basis": "walk-forward median day-of-year, Sep windows before 2028 only (the gym's section-7 rule); +/-14d tolerance (the gym's H4)"
+        },
+        {
+          "year": 2028,
+          "kind": "results_window_ESTIMATE",
+          "start": "2028-07-11",
+          "end": "2028-08-21",
+          "basis": "DECLARED, not measured: this name reports ahead of its ex-div; announcement dates are NOT in this data -- convention off the ex-div clock"
+        }
+      ],
+      "filter_rule": {
+        "condor_entries": "no NEW short-premium entry whose expiry lands inside any window above",
+        "quiet_calendar": "entries allowed in quiet months ['Jan', 'Dec'] (measured lowest big-move shares, <= 7.5% vs uniform 8.3%)",
+        "hold_through_clock": "never hold the tape through an ex-div window (measured span drag +1.08% mean, 12/30 negative)"
+      },
+      "honesty": [
+        "the clock verdict is the wall's, on 30 events: survival 0.83 vs chance 0.17, m13-chunks mean 0.81 (REAL bar = worse of the two clears 2x chance by >= 0.15)",
+        "premiums are PROXY-GRADE and ASSUMED (inline BS, r=4.25%, sigma=rv60 x 1.15); option listings UNVERIFIED (UNKNOWN)",
+        "RAW-close yield proxy: the gap is dividend + market noise; it overstates nothing it shouldn't but is not a ledger amount"
+      ],
+      "yield_proxy_calibration": {
+        "n_events_2017plus": 20,
+        "gap_pct": 1.62,
+        "ledger_amount_over_close_pct": 1.06,
+        "ratio": 1.52
+      }
+    },
+    {
+      "ticker": "CSL",
+      "built": "2026-12-10",
+      "built_by": "lib_sweep.py (the little lib sweep, the wall's machinery)",
+      "consumer": "condor filter (short-premium entry gating)",
+      "law": "a pattern is a shape with a schedule: CSL's usable schedule is month-clock Mar/Sep",
+      "clock": {
+        "axis": "date",
+        "period_months": 12,
+        "months": [
+          3,
+          9
+        ],
+        "survival": 0.82,
+        "chance": 0.1667,
+        "holds": "53/65",
+        "m13_chunks_mean": 0.803,
+        "m13_chunks_min": 0.0,
+        "phase_agreement": "33/33",
+        "verdict": "REAL",
+        "source": "divledger ex-div dates clipped to the tape range (the wall's stated rule) [tape date format: ISO YYYY-MM-DD]",
+        "gym_window_check": {
+          "n": 40,
+          "months": [
+            3,
+            9
+          ],
+          "survival": 1.0,
+          "chance": 0.1667,
+          "holds": 40,
+          "m13_mean": 1.0,
+          "m13_min": 1.0,
+          "phase_agreement": "20/20",
+          "verdict": "REAL",
+          "match_2b": true,
+          "quoted_2b": {
+            "n": 40,
+            "months": [
+              3,
+              9
+            ],
+            "holds": 40
+          },
+          "source": "gym-window clip 2007-03-13->2026-12-09"
+        }
+      },
+      "danger_months": [
+        3,
+        9
+      ],
+      "quiet_months": [
+        1,
+        12
+      ],
+      "measured_ex_div_span": {
+        "window": "close j-3 -> close j+2 around each detected drop",
+        "n": 65,
+        "mean_pct": -1.45,
+        "negative": "41/65",
+        "note": "CSL's own RAW tape; the drop is real and measured -- the reason these months are danger months"
+      },
+      "storm_months_measured": {
+        "months": [
+          8
+        ],
+        "basis": "months holding >= 10% of CSL's |close-to-close| >= 2% days (uniform share = 8.3%)",
+        "finding": "max big-move month share 10.8% in Aug over ~33 years"
+      },
+      "danger_windows": [
+        {
+          "year": 2027,
+          "kind": "ex_div_window",
+          "start": "2027-02-26",
+          "end": "2027-03-26",
+          "predicted_ex_div": "2027-03-12",
+          "basis": "walk-forward median day-of-year, Mar windows before 2027 only (the gym's section-7 rule); +/-14d tolerance (the gym's H4)"
+        },
+        {
+          "year": 2027,
+          "kind": "results_window_ESTIMATE",
+          "start": "2027-01-15",
+          "end": "2027-02-25",
+          "basis": "DECLARED, not measured: this name reports ahead of its ex-div; announcement dates are NOT in this data -- convention off the ex-div clock"
+        },
+        {
+          "year": 2027,
+          "kind": "ex_div_window",
+          "start": "2027-08-30",
+          "end": "2027-09-27",
+          "predicted_ex_div": "2027-09-13",
+          "basis": "walk-forward median day-of-year, Sep windows before 2027 only (the gym's section-7 rule); +/-14d tolerance (the gym's H4)"
+        },
+        {
+          "year": 2027,
+          "kind": "results_window_ESTIMATE",
+          "start": "2027-07-19",
+          "end": "2027-08-29",
+          "basis": "DECLARED, not measured: this name reports ahead of its ex-div; announcement dates are NOT in this data -- convention off the ex-div clock"
+        },
+        {
+          "year": 2028,
+          "kind": "ex_div_window",
+          "start": "2028-02-26",
+          "end": "2028-03-25",
+          "predicted_ex_div": "2028-03-11",
+          "basis": "walk-forward median day-of-year, Mar windows before 2028 only (the gym's section-7 rule); +/-14d tolerance (the gym's H4)"
+        },
+        {
+          "year": 2028,
+          "kind": "results_window_ESTIMATE",
+          "start": "2028-01-15",
+          "end": "2028-02-25",
+          "basis": "DECLARED, not measured: this name reports ahead of its ex-div; announcement dates are NOT in this data -- convention off the ex-div clock"
+        },
+        {
+          "year": 2028,
+          "kind": "ex_div_window",
+          "start": "2028-08-29",
+          "end": "2028-09-26",
+          "predicted_ex_div": "2028-09-12",
+          "basis": "walk-forward median day-of-year, Sep windows before 2028 only (the gym's section-7 rule); +/-14d tolerance (the gym's H4)"
+        },
+        {
+          "year": 2028,
+          "kind": "results_window_ESTIMATE",
+          "start": "2028-07-18",
+          "end": "2028-08-28",
+          "basis": "DECLARED, not measured: this name reports ahead of its ex-div; announcement dates are NOT in this data -- convention off the ex-div clock"
+        }
+      ],
+      "filter_rule": {
+        "condor_entries": "no NEW short-premium entry whose expiry lands inside any window above",
+        "quiet_calendar": "entries allowed in quiet months ['Jan', 'Dec'] (measured lowest big-move shares, <= 7.5% vs uniform 8.3%)",
+        "hold_through_clock": "never hold the tape through an ex-div window (measured span drag -1.45% mean, 41/65 negative)"
+      },
+      "honesty": [
+        "the clock verdict is the wall's, on 65 events: survival 0.82 vs chance 0.17, m13-chunks mean 0.80 (REAL bar = worse of the two clears 2x chance by >= 0.15)",
+        "premiums are PROXY-GRADE and ASSUMED (inline BS, r=4.25%, sigma=rv60 x 1.15); option listings UNVERIFIED (believed liquid)",
+        "RAW-close yield proxy: the gap is dividend + market noise; it overstates nothing it shouldn't but is not a ledger amount"
+      ],
+      "yield_proxy_calibration": {
+        "n_events_2017plus": 20,
+        "gap_pct": 1.06,
+        "ledger_amount_over_close_pct": 0.71,
+        "ratio": 1.49
+      }
+    },
+    {
+      "ticker": "JBH",
+      "built": "2026-12-10",
+      "built_by": "lib_sweep.py (the little lib sweep, the wall's machinery)",
+      "consumer": "condor filter (short-premium entry gating)",
+      "law": "a pattern is a shape with a schedule: JBH's usable schedule is month-clock Feb/Aug",
+      "clock": {
+        "axis": "date",
+        "period_months": 12,
+        "months": [
+          2,
+          8
+        ],
+        "survival": 0.85,
+        "chance": 0.1667,
+        "holds": "39/46",
+        "m13_chunks_mean": 0.848,
+        "m13_chunks_min": 0.0,
+        "phase_agreement": "23/23",
+        "verdict": "REAL",
+        "source": "divledger ex-div dates clipped to the tape range (the wall's stated rule) [tape date format: ISO YYYY-MM-DD]",
+        "gym_window_check": {
+          "n": 40,
+          "months": [
+            2,
+            8
+          ],
+          "survival": 0.975,
+          "chance": 0.1667,
+          "holds": 39,
+          "m13_mean": 0.975,
+          "m13_min": 0.5,
+          "phase_agreement": "20/20",
+          "verdict": "REAL",
+          "match_2b": true,
+          "quoted_2b": {
+            "n": 40,
+            "months": [
+              2,
+              8
+            ],
+            "holds": 39
+          },
+          "source": "gym-window clip 2007-03-13->2026-12-09"
+        }
+      },
+      "danger_months": [
+        2,
+        8
+      ],
+      "quiet_months": [
+        4,
+        7,
+        11,
+        12
+      ],
+      "measured_ex_div_span": {
+        "window": "close j-3 -> close j+2 around each detected drop",
+        "n": 46,
+        "mean_pct": -2.57,
+        "negative": "36/46",
+        "note": "JBH's own RAW tape; the drop is real and measured -- the reason these months are danger months"
+      },
+      "storm_months_measured": {
+        "months": [],
+        "basis": "months holding >= 10% of JBH's |close-to-close| >= 2% days (uniform share = 8.3%)",
+        "finding": "max big-move month share 9.9% in Feb over ~24 years"
+      },
+      "danger_windows": [
+        {
+          "year": 2027,
+          "kind": "ex_div_window",
+          "start": "2027-02-05",
+          "end": "2027-03-05",
+          "predicted_ex_div": "2027-02-19",
+          "basis": "walk-forward median day-of-year, Feb windows before 2027 only (the gym's section-7 rule); +/-14d tolerance (the gym's H4)"
+        },
+        {
+          "year": 2027,
+          "kind": "results_window_ESTIMATE",
+          "start": "2026-12-25",
+          "end": "2027-02-04",
+          "basis": "DECLARED, not measured: this name reports ahead of its ex-div; announcement dates are NOT in this data -- convention off the ex-div clock"
+        },
+        {
+          "year": 2027,
+          "kind": "ex_div_window",
+          "start": "2027-08-09",
+          "end": "2027-09-06",
+          "predicted_ex_div": "2027-08-23",
+          "basis": "walk-forward median day-of-year, Aug windows before 2027 only (the gym's section-7 rule); +/-14d tolerance (the gym's H4)"
+        },
+        {
+          "year": 2027,
+          "kind": "results_window_ESTIMATE",
+          "start": "2027-06-28",
+          "end": "2027-08-08",
+          "basis": "DECLARED, not measured: this name reports ahead of its ex-div; announcement dates are NOT in this data -- convention off the ex-div clock"
+        },
+        {
+          "year": 2028,
+          "kind": "ex_div_window",
+          "start": "2028-02-05",
+          "end": "2028-03-04",
+          "predicted_ex_div": "2028-02-19",
+          "basis": "walk-forward median day-of-year, Feb windows before 2028 only (the gym's section-7 rule); +/-14d tolerance (the gym's H4)"
+        },
+        {
+          "year": 2028,
+          "kind": "results_window_ESTIMATE",
+          "start": "2027-12-25",
+          "end": "2028-02-04",
+          "basis": "DECLARED, not measured: this name reports ahead of its ex-div; announcement dates are NOT in this data -- convention off the ex-div clock"
+        },
+        {
+          "year": 2028,
+          "kind": "ex_div_window",
+          "start": "2028-08-08",
+          "end": "2028-09-05",
+          "predicted_ex_div": "2028-08-22",
+          "basis": "walk-forward median day-of-year, Aug windows before 2028 only (the gym's section-7 rule); +/-14d tolerance (the gym's H4)"
+        },
+        {
+          "year": 2028,
+          "kind": "results_window_ESTIMATE",
+          "start": "2028-06-27",
+          "end": "2028-08-07",
+          "basis": "DECLARED, not measured: this name reports ahead of its ex-div; announcement dates are NOT in this data -- convention off the ex-div clock"
+        }
+      ],
+      "filter_rule": {
+        "condor_entries": "no NEW short-premium entry whose expiry lands inside any window above",
+        "quiet_calendar": "entries allowed in quiet months ['Apr', 'Jul', 'Nov', 'Dec'] (measured lowest big-move shares, <= 7.5% vs uniform 8.3%)",
+        "hold_through_clock": "never hold the tape through an ex-div window (measured span drag -2.57% mean, 36/46 negative)"
+      },
+      "honesty": [
+        "the clock verdict is the wall's, on 46 events: survival 0.85 vs chance 0.17, m13-chunks mean 0.85 (REAL bar = worse of the two clears 2x chance by >= 0.15)",
+        "premiums are PROXY-GRADE and ASSUMED (inline BS, r=4.25%, sigma=rv60 x 1.15); option listings UNVERIFIED (UNKNOWN)",
+        "RAW-close yield proxy: the gap is dividend + market noise; it overstates nothing it shouldn't but is not a ledger amount"
+      ],
+      "yield_proxy_calibration": {
+        "n_events_2017plus": 20,
+        "gap_pct": 1.24,
+        "ledger_amount_over_close_pct": 2.58,
+        "ratio": 0.48
+      }
+    },
+    {
+      "ticker": "CHC",
+      "built": "2026-12-10",
+      "built_by": "lib_sweep.py (the little lib sweep, the wall's machinery)",
+      "consumer": "condor filter (short-premium entry gating)",
+      "law": "a pattern is a shape with a schedule: CHC's usable schedule is month-clock Jun/Dec",
+      "clock": {
+        "axis": "date",
+        "period_months": 12,
+        "months": [
+          6,
+          12
+        ],
+        "survival": 1.0,
+        "chance": 0.1667,
+        "holds": "41/41",
+        "m13_chunks_mean": 1.0,
+        "m13_chunks_min": 1.0,
+        "phase_agreement": "22/22",
+        "verdict": "REAL",
+        "source": "divledger ex-div dates clipped to the tape range (the wall's stated rule) [tape date format: ISO YYYY-MM-DD]",
+        "gym_window_check": {
+          "n": 39,
+          "months": [
+            6,
+            12
+          ],
+          "survival": 1.0,
+          "chance": 0.1667,
+          "holds": 39,
+          "m13_mean": 1.0,
+          "m13_min": 1.0,
+          "phase_agreement": "20/20",
+          "verdict": "REAL",
+          "match_2b": true,
+          "quoted_2b": {
+            "n": 39,
+            "months": [
+              6,
+              12
+            ],
+            "holds": 39
+          },
+          "source": "gym-window clip 2007-03-13->2026-12-09"
+        }
+      },
+      "danger_months": [
+        6,
+        12
+      ],
+      "quiet_months": [
+        4,
+        9
+      ],
+      "measured_ex_div_span": {
+        "window": "close j-3 -> close j+2 around each detected drop",
+        "n": 41,
+        "mean_pct": -1.2,
+        "negative": "24/41",
+        "note": "CHC's own RAW tape; the drop is real and measured -- the reason these months are danger months"
+      },
+      "storm_months_measured": {
+        "months": [
+          6
+        ],
+        "basis": "months holding >= 10% of CHC's |close-to-close| >= 2% days (uniform share = 8.3%)",
+        "finding": "max big-move month share 10.1% in Jun over ~22 years"
+      },
+      "danger_windows": [
+        {
+          "year": 2027,
+          "kind": "ex_div_window",
+          "start": "2027-06-13",
+          "end": "2027-07-11",
+          "predicted_ex_div": "2027-06-27",
+          "basis": "walk-forward median day-of-year, Jun windows before 2027 only (the gym's section-7 rule); +/-14d tolerance (the gym's H4)"
+        },
+        {
+          "year": 2027,
+          "kind": "results_window_ESTIMATE",
+          "start": "2027-05-02",
+          "end": "2027-06-12",
+          "basis": "DECLARED, not measured: this name reports ahead of its ex-div; announcement dates are NOT in this data -- convention off the ex-div clock"
+        },
+        {
+          "year": 2027,
+          "kind": "ex_div_window",
+          "start": "2027-12-13",
+          "end": "2028-01-10",
+          "predicted_ex_div": "2027-12-27",
+          "basis": "walk-forward median day-of-year, Dec windows before 2027 only (the gym's section-7 rule); +/-14d tolerance (the gym's H4)"
+        },
+        {
+          "year": 2027,
+          "kind": "results_window_ESTIMATE",
+          "start": "2027-11-01",
+          "end": "2027-12-12",
+          "basis": "DECLARED, not measured: this name reports ahead of its ex-div; announcement dates are NOT in this data -- convention off the ex-div clock"
+        },
+        {
+          "year": 2028,
+          "kind": "ex_div_window",
+          "start": "2028-06-12",
+          "end": "2028-07-10",
+          "predicted_ex_div": "2028-06-26",
+          "basis": "walk-forward median day-of-year, Jun windows before 2028 only (the gym's section-7 rule); +/-14d tolerance (the gym's H4)"
+        },
+        {
+          "year": 2028,
+          "kind": "results_window_ESTIMATE",
+          "start": "2028-05-01",
+          "end": "2028-06-11",
+          "basis": "DECLARED, not measured: this name reports ahead of its ex-div; announcement dates are NOT in this data -- convention off the ex-div clock"
+        },
+        {
+          "year": 2028,
+          "kind": "ex_div_window",
+          "start": "2028-12-12",
+          "end": "2029-01-09",
+          "predicted_ex_div": "2028-12-26",
+          "basis": "walk-forward median day-of-year, Dec windows before 2028 only (the gym's section-7 rule); +/-14d tolerance (the gym's H4)"
+        },
+        {
+          "year": 2028,
+          "kind": "results_window_ESTIMATE",
+          "start": "2028-10-31",
+          "end": "2028-12-11",
+          "basis": "DECLARED, not measured: this name reports ahead of its ex-div; announcement dates are NOT in this data -- convention off the ex-div clock"
+        }
+      ],
+      "filter_rule": {
+        "condor_entries": "no NEW short-premium entry whose expiry lands inside any window above",
+        "quiet_calendar": "entries allowed in quiet months ['Apr', 'Sep'] (measured lowest big-move shares, <= 7.5% vs uniform 8.3%)",
+        "hold_through_clock": "never hold the tape through an ex-div window (measured span drag -1.20% mean, 24/41 negative)"
+      },
+      "honesty": [
+        "the clock verdict is the wall's, on 41 events: survival 1.00 vs chance 0.17, m13-chunks mean 1.00 (REAL bar = worse of the two clears 2x chance by >= 0.15)",
+        "premiums are PROXY-GRADE and ASSUMED (inline BS, r=4.25%, sigma=rv60 x 1.15); option listings UNVERIFIED (UNKNOWN)",
+        "RAW-close yield proxy: the gap is dividend + market noise; it overstates nothing it shouldn't but is not a ledger amount"
+      ],
+      "yield_proxy_calibration": {
+        "n_events_2017plus": 19,
+        "gap_pct": 1.5,
+        "ledger_amount_over_close_pct": 1.72,
+        "ratio": 0.87
+      }
+    },
+    {
+      "ticker": "VAS",
+      "built": "2026-12-10",
+      "built_by": "lib_sweep.py (the little lib sweep, the wall's machinery)",
+      "consumer": "condor filter (short-premium entry gating)",
+      "law": "a pattern is a shape with a schedule: VAS's usable schedule is NONE found in its tape (measured; discovered candidate Apr/Oct did not clear the REAL bar",
+      "clock": {
+        "axis": "date",
+        "period_months": 12,
+        "months": [
+          4,
+          10
+        ],
+        "survival": 0.29,
+        "chance": 0.1667,
+        "holds": "12/42",
+        "m13_chunks_mean": 0.185,
+        "m13_chunks_min": 0.0,
+        "phase_agreement": "14/18",
+        "verdict": "weak",
+        "source": "BLIND RAW-gap drop detector, declared rule, no ledger (the wall's stated rule) [tape date format: YYYYMMDD compact]",
+        "gym_window_check": null
+      },
+      "danger_months": [],
+      "quiet_months": [
+        1,
+        7,
+        11,
+        12
+      ],
+      "measured_ex_div_span": {
+        "window": "close j-3 -> close j+2 around each detected drop",
+        "n": 42,
+        "mean_pct": -1.63,
+        "negative": "32/42",
+        "note": "VAS's own RAW tape; the drop is real and measured -- the reason these months are danger months"
+      },
+      "storm_months_measured": {
+        "months": [
+          3,
+          9,
+          10
+        ],
+        "basis": "months holding >= 10% of VAS's |close-to-close| >= 2% days (uniform share = 8.3%)",
+        "finding": "max big-move month share 11.9% in Mar over ~17 years"
+      },
+      "danger_windows": [],
+      "filter_rule": {
+        "condor_entries": "no measured calendar to gate on -- the clock did not clear the REAL bar",
+        "quiet_calendar": "entries allowed in quiet months ['Jan', 'Jul', 'Nov', 'Dec'] (measured lowest big-move shares, <= 7.5% vs uniform 8.3%)",
+        "hold_through_clock": "never hold the tape through an ex-div window (measured span drag -1.63% mean, 32/42 negative)"
+      },
+      "honesty": [
+        "the clock verdict is the wall's, on 42 events: survival 0.29 vs chance 0.17, m13-chunks mean 0.18 (REAL bar = worse of the two clears 2x chance by >= 0.15)",
+        "premiums are PROXY-GRADE and ASSUMED (inline BS, r=4.25%, sigma=rv60 x 1.15); option listings UNVERIFIED (UNKNOWN)",
+        "blind detector, declared rule (gap <= -0.8%, close below prior close, de-clustered 60 sessions); no ledger exists for this name"
+      ]
+    },
+    {
+      "ticker": "PMGOLD",
+      "built": "2026-12-10",
+      "built_by": "lib_sweep.py (the little lib sweep, the wall's machinery)",
+      "consumer": "condor filter (short-premium entry gating)",
+      "law": "a pattern is a shape with a schedule: PMGOLD's usable schedule is NONE found in its tape (measured; discovered candidate Mar/Aug cleared the wall's bar on CRASH GAPS -- read as NONE: no dividend exists, this is the false-positive calibration point",
+      "clock": {
+        "axis": "date",
+        "period_months": 12,
+        "months": [
+          3,
+          8
+        ],
+        "survival": 0.37,
+        "chance": 0.1667,
+        "holds": "14/38",
+        "m13_chunks_mean": 0.344,
+        "m13_chunks_min": 0.0,
+        "phase_agreement": "13/16",
+        "verdict": "REAL",
+        "source": "BLIND RAW-gap drop detector, declared rule, no ledger (the wall's stated rule) [tape date format: YYYYMMDD compact]",
+        "gym_window_check": null
+      },
+      "danger_months": [],
+      "quiet_months": [
+        7,
+        9,
+        12
+      ],
+      "measured_ex_div_span": {
+        "window": "close j-3 -> close j+2 around each detected drop",
+        "n": 38,
+        "mean_pct": -1.95,
+        "negative": "30/38",
+        "note": "PMGOLD's own RAW tape; the drop is real and measured -- the reason these months are danger months"
+      },
+      "storm_months_measured": {
+        "months": [
+          1,
+          3,
+          8
+        ],
+        "basis": "months holding >= 10% of PMGOLD's |close-to-close| >= 2% days (uniform share = 8.3%)",
+        "finding": "max big-move month share 12.2% in Jan over ~16 years"
+      },
+      "danger_windows": [],
+      "filter_rule": {
+        "condor_entries": "no measured calendar to gate on -- the clock did not clear the REAL bar",
+        "quiet_calendar": "entries allowed in quiet months ['Jul', 'Sep', 'Dec'] (measured lowest big-move shares, <= 7.5% vs uniform 8.3%)",
+        "hold_through_clock": "never hold the tape through an ex-div window (measured span drag -1.95% mean, 30/38 negative)"
+      },
+      "honesty": [
+        "the clock verdict is the wall's, on 38 events: survival 0.37 vs chance 0.17, m13-chunks mean 0.34 (REAL bar = worse of the two clears 2x chance by >= 0.15)",
+        "premiums are PROXY-GRADE and ASSUMED (inline BS, r=4.25%, sigma=rv60 x 1.15); option listings UNVERIFIED (UNKNOWN)",
+        "blind detector, declared rule (gap <= -0.8%, close below prior close, de-clustered 60 sessions); no ledger exists for this name",
+        "false-positive calibration point: PMGOLD pays no dividend; any clock the wall returns here is built from crash gaps, not a schedule -- read the verdict as NONE"
+      ],
+      "verdict_for_use": "NONE -- no dividend exists; the wall's REAL here is the false-positive calibration point (its events are crash gaps, not a schedule)"
+    }
+  ]
+}
