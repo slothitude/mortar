@@ -105,10 +105,16 @@ The ledger records the system's own cognitive operations too: question asked, wa
 | Organ system (Phases 1–4) | synthetic **7/7** + real data honest: confidence withheld, variation refused, 0 invented |
 | SWE navigation | Tier A **file-hit 12/12 delta** on home repo; Tier B fn-hit **Δ+1** on external astroid (file-level saturated by Qwen4 training knowledge — honest ceiling) |
 | M12 reality acceptance | **all three PASS** — reconstruction 5/5 position-cited; do-effect **−1.000** measured on real interventions (sequence≠causation visible in the audit); Brier 0.000 (honest plateau caveat) |
+| External calibration (M14) | projector graded against held-out reality for the first time: **Brier 0.137 vs 0.170 base-rate null** — beats the null on real data; 15 scenarios, 820 questions, thresholds frozen pre-scoring |
+| Signpost provenance | every audit line carries `source=qwen4 confidence=teacher` vs `seed/curated` vs `miner/mined` — **"stored" and "true" stay visibly distinct**; answer behavior byte-identical |
+| Rule discovery (M13) | the composition RULES hidden — the rule **DISCOVERED** from raw edges alone; **12/12** predictions true, FDR 6.9% |
+| Clause mining (M15) | 9,868 clause-level records, graph **59×** — real-English rule discovery still **NULL**, now with the reason: hub nouns concentrate chains; the criterion rewards diversity real docstrings lack |
 | Rule discovery (M13) | the composition RULES hidden — the rule **DISCOVERED** from raw edges alone; **12/12** predictions true, FDR 6.9% |
 | Temporal entity discovery | **6/6 entities, 0 labels** — births and deaths discovered; prediction beats the noise floor |
 | SWE ladder (A→B→C) | fn-hit **61% vs 35%** at Tier C scale (23 tasks, 6 repos); file-level saturated by Qwen4 training knowledge — the honest ceiling |
-| Fleet deployment | **live on the network** — Lappy :8765, 26 domains, tense-dispatched, audit trails, the trained verifier in the gate, appetite growing |
+| **ARC-AGI** | 400 training tasks, loader + grid adapter (cells-as-nouns, shapes-as-organs, prepositions); honest **0/3 → 6/10** after the drawing-operator vocabulary ("let mortar draw") — draw_line, spiral, symmetrize, extend, connect, component_recolor DISCOVERED per-task; 4 abstentions name their exact gaps (M13 law: a rule must reproduce EVERY train pair, else no rule) |
+| Prior art | 10 systems + open sweep: **IBM Watson DeepQA is the closest** (extractive no-generation, confidence-gated silence); the defensible claim is a new **assembly** — zero-model answer path, silence as a structural gate, preposition-space theory — not a new *type* |
+| Fleet deployment | **live on the network** — Lappy :8765, 26 domains, tense-dispatched, audit trails with provenance, the qwen4-brained verifier in the gate, appetite growing |
 
 ## The laws
 
@@ -180,11 +186,21 @@ ask ──▶ TENSE ROUTER┼── future ▶ MONTE CARLO  N counterfactual wor
 
 ## Roadmap
 
-- **tev1 verifier** — dataset banked; trains when walls go dense
-- **signpost provenance** — every signpost carries its source and confidence, so "stored" and "true" stay distinct
+- **tev1 verifier** — dataset banked; the serving gate now runs the **qwen4 brain** (few-shot exemplars fixed the collision class the 0.5B hallucinated — honest negative recorded: d1-2B as verifier scored 63.3%, crisp criteria are d1's game, exemplar judgment is not)
+- **signpost provenance** — ✅ done: every signpost carries its source and confidence; "stored" and "true" stay distinct
 - **edge quality** — mined edges are proposals (27% in-world rediscovery measured); traversal + operator typing upgrade them to verified connections
-- **external calibration** — the bank's machinery is proven (Brier 0.0 self-consistent); an independent truth set grades the projector for real
+- **external calibration** — ✅ done: the projector beats the base-rate null on held-out reality (Brier 0.137 vs 0.170)
 - **stitcher-LM v1** — fluency only at the joints, never per-word
+- **rule discovery, wave 2** — clause-level mining narrowed the real-English null to hub concentration; the next lever is operator-typed records
+
+## ARC Prize 2027 — the competition push
+
+**ARC is the arena where Mortar's discipline is the design philosophy**: rules discovered from a handful of observations, held-out truth never self-graded, composition over memorization. Non-LLM systems are explicitly legal ("open to all model types"; the starter kit ships a CPU profile "suitable for non-ML agents").
+
+- **Where we are**: 400 training tasks loaded; grid adapter (cells as nouns, shapes as organs, spatial prepositions, BECAME/MOVED/ADDED/REMOVED observations); a drawing-operator vocabulary (draw_line, connect, extend, symmetrize, spiral, surround, fill_rect, stamp, count_place, component_recolor) discovered per-task under the M13 law — **6/10 honest on training tasks, every abstention naming its gap** (the abstention audit is part of the result, not an apology).
+- **The rule that shapes the entry**: the leaderboard scores exactly 2 predicted grids per test input, exact-match, blank = wrong — **honest abstention is fatal as submission behavior**. So it becomes internal policy: abstain inward, emit the two best-effort grids outward, disclose the abstention rate in the writeup. The honesty law governs what Mortar claims, never whether it shows up.
+- **The honest tiers**: the **paper track (ideas-over-score) is the primary lane** — winnable on the theory and discipline that already exist. A mid-board leaderboard entry (25–50% on public eval) is possible if the compositional rule layer lands by 2027. The top-3 prizes are a compute-and-team game — not our game, and pretending otherwise would break every law on this page.
+- **Full plan**: `COMPETITION_PLAN.md` (rules, dates, scoring verbatim, M0–M6 dated, risks). Prior-art ground truth: `PRIOR_ART.md`.
 
 ## Honest limits
 
