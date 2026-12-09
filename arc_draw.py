@@ -84,6 +84,33 @@ unchanged: the measured parameterization must reproduce EVERY train pair.
                      components point first->last, a gradient) and extend or
                      move every other object ALONG it, magnitude = cue
                      length / cue count / as far as the canvas allows
+
+STEP 8 (AGI-2 wave 3) adds the operators the semantic wave's abstention
+audits NAMED as missing (f8eb824's gap list), same paradigm: numbers are
+measured from the input, only the discrete roles are searched.
+  per_symbol_direction  direction cues are COLOR-CODED: each single-cell
+                        marker moves in the direction its own color maps to;
+                        the symbol -> direction map is derived per task by
+                        the search (never a fixed table)
+  reflect_across_line   the input contains a LINE (one straight same-color
+                        run of 2+ cells, any of the four grid angles); every
+                        other ink cell is reflected across it -- the line is
+                        the mirror axis -- optionally opening the mirror
+                        where a reflection's own path crosses it
+  line_opens_at_crossing extended lines STOP at crossing ink and resume
+                        after it: full stripes drawn with a gap at every
+                        foreign-ink cell instead of refusing
+  minority_orientation  every two-color two-cell object (domino) has a
+                        state -- which of its colors reads first; the
+                        minority state is aligned to the target (the
+                        measured majority, or an explicit lead color)
+  corner_triangle_growth triangles grow from corners: the scattered markers
+                        are gathered into a filled right triangle anchored
+                        at a corner, legs along the two edges meeting there,
+                        leg = the measured marker count
+  recolor_invented      output-only colors: when every present-color rule
+                        failed, the recolor family also tries repainting the
+                        scoped ink to a color ABSENT from the input
 """
 from arc_loader import grid_dims
 
@@ -1003,6 +1030,345 @@ def ground_direction_semantic(g, params):
 
 
 # ---------------------------------------------------------------------------
+# 16-21. THE AUDIT-NAMED OPERATORS (AGI-2 wave 3).  The semantic wave's
+#     abstention audit (f8eb824) named the gap kinds its 0/10 cohort left on
+#     the table; these operators encode them under the SAME contract as
+#     STEP 7: every number is MEASURED from the input inside ground(), only
+#     the discrete roles form the declared search grid, the paint law never
+#     overwrites foreign ink, and the M13 law disposes (ONE parameter set
+#     must reproduce EVERY train pair).  Tried LAST in discover_draw_rule,
+#     so every shipped vocabulary is unchanged.
+# ---------------------------------------------------------------------------
+PER_SYMBOL_ACTIONS = ("to_block", "one_step")
+_SYMBOL_CAP = 4   # bounded map search: k symbol colors -> 4^k assignments
+
+LINE_OPEN_PARAMS = [
+    {"axis_rule": "row", "extent": "both"},
+    {"axis_rule": "row", "extent": "forward"},
+    {"axis_rule": "col", "extent": "both"},
+    {"axis_rule": "col", "extent": "forward"},
+]
+
+REFLECT_SIDES = (True, False)   # keep_source
+REFLECT_OPENS = (True, False)   # open_line
+
+_INVENTED_SCOPES = ("all", "small", "medium", "large")
+
+_CORNER_DIRS = {"tl": (1, 1), "tr": (1, -1), "bl": (-1, 1), "br": (-1, -1)}
+
+_SIZE_CLASS = {"small": lambda n: n <= 2, "medium": lambda n: 3 <= n <= 8,
+               "large": lambda n: n >= 9}
+
+
+def _bg_color(g):
+    """The grid's own background: its modal cell value (0 on a sparse canvas),
+    ties -> the smaller value.  Vacated cells restore to it on every move."""
+    counts = {}
+    for row in g:
+        for v in row:
+            counts[v] = counts.get(v, 0) + 1
+    return min((-n, v) for v, n in counts.items())[1]
+
+
+def _objects_mixed(g):
+    """4-connected groups of NONZERO cells -- mixed colors share one object
+    (a cell of color a 4-adjacent to a cell of color b is one object)."""
+    h, w = grid_dims(g)
+    seen = [[False] * w for _ in range(h)]
+    out = []
+    for r in range(h):
+        for c in range(w):
+            if seen[r][c] or g[r][c] == 0:
+                seen[r][c] = True
+                continue
+            stack, cells = [(r, c)], []
+            seen[r][c] = True
+            while stack:
+                cr, cc = stack.pop()
+                cells.append((cr, cc))
+                for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    nr, nc = cr + dr, cc + dc
+                    if 0 <= nr < h and 0 <= nc < w and not seen[nr][nc] \
+                            and g[nr][nc] != 0:
+                        seen[nr][nc] = True
+                        stack.append((nr, nc))
+            cells.sort()
+            out.append({"cells": cells, "size": len(cells)})
+    return out
+
+
+def _mirror_point(dr, dc, r0, c0, r, c):
+    """Reflection of the cell centre (r, c) across the mirror line through
+    (r0, c0) running in direction (dr, dc) -- one of the four grid angles, so
+    cell centres map onto cell centres exactly."""
+    if dr == 0:                      # horizontal mirror
+        return (2 * r0 - r, c)
+    if dc == 0:                      # vertical mirror
+        return (r, 2 * c0 - c)
+    if dr == dc:                     # main-diagonal mirror (r - c = const)
+        k = r0 - c0
+        return (c + k, r - k)
+    s = r0 + c0                      # anti-diagonal mirror (r + c = const)
+    return (s - c, s - r)
+
+
+def ground_per_symbol_direction(g, params):
+    """Direction cues are COLOR-CODED: every single-cell marker moves in the
+    direction its own color maps to.  The symbol -> direction map is a
+    per-task derivation (searched, never a fixed table); `to_block` runs each
+    marker as far as the canvas allows before foreign ink stops it,
+    `one_step` moves it a single cell (a blocked marker stays).  Vacated
+    cells restore to the grid's measured background; markers walk in
+    discovery order and stop at each other's new positions."""
+    h, w = grid_dims(g)
+    amap = params["map"]
+    bg = _bg_color(g)
+    out = _blank(g)
+    moved = False
+    for comp in _components(g, conn8=False):
+        if comp["size"] != 1:
+            continue
+        d = amap.get(comp["color"])
+        if d is None:
+            return None          # an unmapped symbol: inapplicable setting
+        dr, dc = _DIRS[d]
+        r, c = comp["cells"][0]
+        col = comp["color"]
+        steps = w * h if params["action"] == "to_block" else 1
+        for _ in range(steps):
+            nr, nc = r + dr, c + dc
+            if not (0 <= nr < h and 0 <= nc < w) or out[nr][nc] != bg:
+                break            # the canvas edge or foreign ink stops it
+            out[nr][nc] = col    # background only: the paint law holds
+            out[r][c] = bg       # vacated cell restores to the background
+            r, c, moved = nr, nc, True
+    return out if moved else None
+
+
+_MIRROR_DIRS = ((0, 1), (1, 0), (1, 1), (1, -1))  # horiz, vert, \, /
+
+
+def _axis_line(g, acol):
+    """The input's mirror: the longest straight run of >= 2 cells in `acol`
+    over the four grid angles (direction order breaks length ties).  ->
+    (dr, dc, r0, c0) through the run's first cell, or None."""
+    cells = [(r, c) for r, row in enumerate(g) for c, v in enumerate(row)
+             if v == acol]
+    best = None
+    for (dr, dc) in _MIRROR_DIRS:
+        if not cells:
+            break
+        if dc == 0:              # vertical step: runs live within a column
+            keyed = {}
+            for (r, c) in cells:
+                keyed.setdefault(c, []).append((r, c))
+        elif dr == 0:            # horizontal step: runs live within a row
+            keyed = {}
+            for (r, c) in cells:
+                keyed.setdefault(r, []).append((r, c))
+        elif dc == 1:            # \ diagonal: runs share r - c
+            keyed = {}
+            for (r, c) in cells:
+                keyed.setdefault(r - c, []).append((r, c))
+        else:                    # / diagonal: runs share r + c
+            keyed = {}
+            for (r, c) in cells:
+                keyed.setdefault(r + c, []).append((r, c))
+        for k in sorted(keyed):
+            for run in _runs(sorted(keyed[k]), dr, dc):
+                if len(run) < 2:
+                    continue
+                if best is None or len(run) > best[0]:
+                    best = (len(run), dr, dc, run[0][0], run[0][1])
+    if best is None:
+        return None
+    _n, dr, dc, r0, c0 = best
+    return (dr, dc, r0, c0)
+
+
+def ground_reflect_across_line(g, params):
+    """The input contains a LINE -- the longest straight run of 2+ cells in
+    `axis_color` (any of the four grid angles) -- and every OTHER ink cell is
+    reflected across it, the line acting as a mirror axis.  keep_source: the
+    original ink stays / vacates to the measured background (the mirror
+    itself always stays).  open_line: the mirror opens -- the crossed cell
+    restores to the background -- wherever a reflected cell's own straight
+    path crosses it.  An image landing off the canvas leaves the whole
+    setting inapplicable; an image landing on surviving foreign ink is
+    refused (no-overwrite)."""
+    h, w = grid_dims(g)
+    acol = params["axis_color"]
+    axis = _axis_line(g, acol)
+    if axis is None:
+        return None              # no straight line in the axis color
+    dr, dc, r0, c0 = axis
+    bg = _bg_color(g)
+    images = []
+    for r in range(h):
+        for c in range(w):
+            v = g[r][c]
+            if v == 0 or v == acol:
+                continue
+            ir, ic = _mirror_point(dr, dc, r0, c0, r, c)
+            if not (0 <= ir < h and 0 <= ic < w):
+                return None      # the reflection leaves the canvas
+            images.append((r, c, ir, ic, v))
+    out = _blank(g)
+    if not params["keep_source"]:
+        for (r, c, _ir, _ic, _v) in images:
+            out[r][c] = bg       # the source ink vacates (never the mirror)
+    if params["open_line"]:
+        for (r, c, ir, ic, _v) in images:
+            sr = (ir > r) - (ir < r)
+            sc = (ic > c) - (ic < c)
+            cr, cc = r, c
+            while (cr, cc) != (ir, ic):
+                cr, cc = cr + sr, cc + sc
+                if g[cr][cc] == acol and out[cr][cc] == acol:
+                    out[cr][cc] = bg   # the mirror opens at the crossing
+    for (r, c, ir, ic, v) in images:
+        if out[ir][ic] not in (0, v):
+            return None          # a surviving line cell or foreign ink
+        out[ir][ic] = v
+    return out if out != g else None
+
+
+def ground_line_opens_at_crossing(g, params):
+    """Extended lines STOP at crossing ink and RESUME after it: every
+    single-cell marker extends to a full row/column stripe exactly like
+    draw_line, except a cell already holding foreign ink is left untouched
+    (the gap at the crossing) and the stripe continues beyond it -- draw
+    with gaps at intersections, not a refusal."""
+    mks = _markers(g)
+    if not mks:
+        return None
+    h, w = grid_dims(g)
+    out = _blank(g)
+    painted = False
+    for m in mks:
+        (r, c), col = m["cells"][0], m["color"]
+        if params["axis_rule"] == "row":
+            span = range(w) if params["extent"] == "both" else range(c, w)
+            cells = [(r, cc) for cc in span]
+        else:
+            span = range(h) if params["extent"] == "both" else range(r, h)
+            cells = [(rr, c) for rr in span]
+        for (cr, cc) in cells:
+            if g[cr][cc] not in (0, col) or out[cr][cc] not in (0, col):
+                continue         # the crossing: a gap, then the line resumes
+            out[cr][cc] = col
+            painted = True
+    return out if painted else None
+
+
+def ground_minority_orientation(g, params):
+    """Align the minority: every two-cell object holding TWO colors (a
+    domino) has a state -- which of its colors occupies the first cell in
+    reading order.  Target `majority` = the state most of THIS input's
+    dominoes already hold (measured; a tie leaves the setting inapplicable).
+    An explicit `lead` color makes that color lead in every domino.  The
+    minority dominoes swap their two cells; the rest are untouched."""
+    doms = []
+    for obj in _objects_mixed(g):
+        if obj["size"] != 2:
+            continue
+        (r1, c1), (r2, c2) = obj["cells"]
+        col1, col2 = g[r1][c1], g[r2][c2]
+        if col1 != col2:
+            doms.append((r1, c1, col1, r2, c2, col2))
+    if not doms:
+        return None
+    lead = params.get("lead")
+    if lead is None:
+        counts = {}
+        for (r1, c1, col1, _r2, _c2, _col2) in doms:
+            counts[col1] = counts.get(col1, 0) + 1
+        best = max(counts.values())
+        if sum(1 for v in counts.values() if v == best) != 1:
+            return None          # a tied majority: no measured target
+        lead = min(c for c, n in counts.items() if n == best)
+    out = _blank(g)
+    flipped = False
+    for (r1, c1, col1, r2, c2, col2) in doms:
+        if lead not in (col1, col2):
+            return None          # a domino without the lead color
+        if col1 == lead:
+            continue             # already aligned: untouched
+        out[r1][c1], out[r2][c2] = col2, col1
+        flipped = True
+    return out if flipped else None
+
+
+def ground_corner_triangle_growth(g, params):
+    """Triangles grow from corners: the scattered markers (the input's
+    single-cell components) are gathered into a filled right triangle
+    anchored at `corner`, its legs of `leg` cells running along the two
+    canvas edges that meet there, hypotenuse facing the canvas centre.
+    `leg` is MEASURED per input -- the marker count -- so ONE parameter set
+    grounds a different triangle on every pair.  clear_markers: the input
+    markers vanish (absorbed into the triangle) / stay.  The rest of the ink
+    is kept; a triangle cell still holding ink after that leaves the setting
+    inapplicable (the paint law)."""
+    h, w = grid_dims(g)
+    mks = _markers(g)
+    leg = len(mks)
+    if leg < 1:
+        return None
+    bg = _bg_color(g)
+    sr, sc = _CORNER_DIRS[params["corner"]]
+    r0 = 0 if sr > 0 else h - 1
+    c0 = 0 if sc > 0 else w - 1
+    out = _blank(g)
+    if params["clear_markers"]:
+        bg_grid = [[bg] * w for _ in range(h)]
+        out = bg_grid
+        for comp in _components(g, conn8=False):
+            if comp["size"] > 1:      # the anchored ink survives the gathering
+                for (r, c) in comp["cells"]:
+                    out[r][c] = g[r][c]
+    marker_cells = {m["cells"][0] for m in mks}
+    cells = []
+    for a in range(leg):
+        for b in range(leg - a):
+            r, c = r0 + a * sr, c0 + b * sc
+            if not (0 <= r < h and 0 <= c < w):
+                return None      # a leg longer than the canvas edge
+            if (r, c) in marker_cells and params["clear_markers"]:
+                pass             # the marker vacates into the triangle
+            elif g[r][c] not in (0, params["color"]):
+                return None      # surviving ink blocks the fill
+            cells.append((r, c, params["color"]))
+    if not _paint(out, cells):
+        return None
+    return out if out != g else None
+
+
+def ground_recolor_invented(g, params):
+    """Output-only colors: repaint the scoped ink to a color ABSENT from the
+    input -- all ink, or per 4-connected component size class (small <= 2 /
+    medium 3-8 / large >= 9 cells).  This is the recolor family's hypothesis
+    for colors the output shows and the input never does; searched only
+    after every present-color rule failed."""
+    col, scope = params["color"], params["scope"]
+    out = _blank(g)
+    changed = False
+    if scope == "all":
+        for r, row in enumerate(g):
+            for c, v in enumerate(row):
+                if v:
+                    out[r][c] = col
+                    changed = True
+    else:
+        pred = _SIZE_CLASS[scope]
+        for comp in _components(g, conn8=False):
+            if pred(comp["size"]):
+                for (r, c) in comp["cells"]:
+                    out[r][c] = col
+                    changed = True
+    return out if changed else None
+
+
+# ---------------------------------------------------------------------------
 # discovery -- bounded parameter search under the M13 recurrence law
 # ---------------------------------------------------------------------------
 def _output_colors(pairs):
@@ -1325,6 +1691,159 @@ def discover_draw_rule(pairs):
                                    "extended" if action == "extend"
                                    else "moved", _SCALE_NAMES[scale]))
 
+    # -- 16-21. the audit-named operators (AGI-2 wave 3), tried after every
+    #        shipped vocabulary.  Same shape: the discrete roles below are
+    #        the declared search grid; every number is measured inside
+    #        ground().  Same M13 law: ONE parameter set, EVERY pair.
+    # 16. per-symbol direction: the cue is the symbol itself (its color);
+    #     the symbol -> direction map is derived per task by this search.
+    sym_cols = sorted({c["color"] for p in pairs
+                       for c in _components(p["input"], conn8=False)
+                       if c["size"] == 1})
+    if len(sym_cols) > _SYMBOL_CAP:
+        tried.append({"op": "per_symbol_direction",
+                      "params": {"symbols": len(sym_cols)},
+                      "verdict": "skipped:%d_symbols>cap_%d" % (
+                          len(sym_cols), _SYMBOL_CAP)})
+    else:
+        from itertools import product as _product
+        for dirs in _product(range(4), repeat=len(sym_cols)):
+            amap = dict(zip(sym_cols, dirs))
+            for action in PER_SYMBOL_ACTIONS:
+                params = {"map": amap, "action": action}
+                ok = _check(ground_per_symbol_direction, pairs, params=params)
+                tried.append({"op": "per_symbol_direction",
+                              "params": params,
+                              "verdict": "fit" if ok else "no",
+                              "near": None if ok else _near_miss(
+                                  ground_per_symbol_direction, pairs,
+                                  params=params)})
+                if ok:
+                    words = ("per_symbol_direction: the color-coded symbols "
+                             "-- %s -- each move in their own mapped "
+                             "direction (%s), %s" % (
+                                 ", ".join("%d->%s" % (col, _DIR8_NAMES[
+                                     _DIRS[amap[col]]])
+                                     for col in sym_cols),
+                                 "as far as the canvas allows"
+                                 if action == "to_block" else "one step",
+                                 "vacated cells restore to the measured "
+                                 "background"))
+                    return hit("per_symbol_direction", params, words)
+
+    # 17. reflect-across-a-line: the mirror is the longest straight run of
+    #     2+ cells in the axis color; every other ink cell reflects across it.
+    for acol in iflat:
+        for keep in REFLECT_SIDES:
+            for opening in REFLECT_OPENS:
+                params = {"axis_color": acol, "keep_source": keep,
+                          "open_line": opening}
+                ok = _check(ground_reflect_across_line, pairs, params=params)
+                tried.append({"op": "reflect_across_line", "params": params,
+                              "verdict": "fit" if ok else "no",
+                              "near": None if ok else _near_miss(
+                                  ground_reflect_across_line, pairs,
+                                  params=params)})
+                if ok:
+                    return hit("reflect_across_line", params,
+                               "reflect_across_line: the color-%d line acts "
+                               "as a mirror axis (any of the four grid "
+                               "angles); every other ink cell is reflected "
+                               "across it%s%s" % (
+                                   acol,
+                                   ", the original ink vacating to the "
+                                   "background" if not keep else
+                                   ", the original ink kept",
+                                   ", the mirror opening where a "
+                                   "reflection's own path crosses it"
+                                   if opening else ""))
+
+    # 18. line-opens-at-crossing: extended stripes draw with gaps at the
+    #     crossing ink and resume after it.
+    for params in LINE_OPEN_PARAMS:
+        ok = _check(ground_line_opens_at_crossing, pairs, params=params)
+        tried.append({"op": "line_opens_at_crossing", "params": params,
+                      "verdict": "fit" if ok else "no",
+                      "near": None if ok else _near_miss(
+                          ground_line_opens_at_crossing, pairs,
+                          params=params)})
+        if ok:
+            return hit("line_opens_at_crossing", params,
+                       "line_opens_at_crossing: every marker extends to a "
+                       "full %s stripe%s, stopping at crossing ink -- the "
+                       "crossed cell stays the gap -- and resuming after it"
+                       % (params["axis_rule"],
+                          ", forward from the marker"
+                          if params["extent"] == "forward" else ""))
+
+    # 19. minority-orientation: two-color dominoes aligned to the measured
+    #     majority state, or to an explicit lead color.
+    for lead in (None,) + tuple(iflat):
+        params = {} if lead is None else {"lead": lead}
+        ok = _check(ground_minority_orientation, pairs, params=params)
+        tried.append({"op": "minority_orientation", "params": params,
+                      "verdict": "fit" if ok else "no",
+                      "near": None if ok else _near_miss(
+                          ground_minority_orientation, pairs,
+                          params=params)})
+        if ok:
+            return hit("minority_orientation", params,
+                       "minority_orientation: every two-color domino is "
+                       "aligned to the %s" % (
+                           "measured majority state (the state most dominoes "
+                           "already hold)" if lead is None else
+                           "state with color %d leading in reading order"
+                           % lead))
+
+    # 20. corner-triangle growth: the scattered markers gathered into a
+    #     corner-anchored right triangle, leg = the measured marker count.
+    for corner in ("tl", "tr", "bl", "br"):
+        for col in ocols:
+            for clear in (True, False):
+                params = {"corner": corner, "color": col,
+                          "clear_markers": clear}
+                ok = _check(ground_corner_triangle_growth, pairs,
+                            params=params)
+                tried.append({"op": "corner_triangle_growth",
+                              "params": params,
+                              "verdict": "fit" if ok else "no",
+                              "near": None if ok else _near_miss(
+                                  ground_corner_triangle_growth, pairs,
+                                  params=params)})
+                if ok:
+                    n0 = len(_markers(pairs[0]["input"]))
+                    return hit("corner_triangle_growth", params,
+                               "corner_triangle_growth: the %d scattered "
+                               "markers %s a filled right triangle at the %s "
+                               "corner (legs = the measured marker count = "
+                               "%d, along the two edges meeting there) in "
+                               "color %d" % (
+                                   n0,
+                                   "growing into" if clear else
+                                   "join (and stay beside)",
+                                   corner, n0, col))
+
+    # 21. invented colors: when every present-color rule failed, the recolor
+    #     family also tries repainting scoped ink to an ABSENT color.
+    absent = [c for c in range(1, 10) if c not in iflat]
+    for col in absent:
+        for scope in _INVENTED_SCOPES:
+            params = {"color": col, "scope": scope}
+            ok = _check(ground_recolor_invented, pairs, params=params)
+            tried.append({"op": "recolor_invented", "params": params,
+                          "verdict": "fit" if ok else "no",
+                          "near": None if ok else _near_miss(
+                              ground_recolor_invented, pairs, params=params)})
+            if ok:
+                return hit("recolor_invented", params,
+                           "recolor_invented: %s ink repainted to color %d "
+                           "-- a color the input never shows (output-only "
+                           "color)" % (
+                               {"all": "all", "small": "every small (<=2 "
+                                "cell)", "medium": "every medium (3-8 "
+                                "cell)", "large": "every large (>=9 cell)"}
+                               [scope], col))
+
     return None, tried
 
 
@@ -1365,4 +1884,16 @@ def apply_draw_rule(rule, grid):
         return ground_order_transform(grid, params)
     if op == "direction_semantic":
         return ground_direction_semantic(grid, params)
+    if op == "per_symbol_direction":
+        return ground_per_symbol_direction(grid, params)
+    if op == "reflect_across_line":
+        return ground_reflect_across_line(grid, params)
+    if op == "line_opens_at_crossing":
+        return ground_line_opens_at_crossing(grid, params)
+    if op == "minority_orientation":
+        return ground_minority_orientation(grid, params)
+    if op == "corner_triangle_growth":
+        return ground_corner_triangle_growth(grid, params)
+    if op == "recolor_invented":
+        return ground_recolor_invented(grid, params)
     raise ValueError("unknown draw op %r" % op)
