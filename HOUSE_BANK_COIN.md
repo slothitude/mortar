@@ -1,0 +1,107 @@
+# KingCoin — the constitution of the house bank coin
+
+Christened by the owner 2026-12-10 ("the coin is call KingCoin"). Founded on the
+owner directive of the same day: **"the main goal is to make the house bank coin.
+this is our money."**
+Script: `house_bank_coin.py` · Data: RAW closes (`data/PMGOLD.csv`,
+`data/seal_gym/VAS.csv`) · Books: `data/house_bank/`
+
+## What KingCoin IS
+
+A claim on the house pool: **50% VAS / 50% PMGOLD by value, kept there by the
+rebalance discipline**. One unit = a 100 AUD slice of that pool at genesis.
+COIN:AUD is the unit's NAV in real dollars, replayed from real RAW closes —
+never invented. The coin is the structure: it doesn't pick winners, it harvests
+the pair's churn and halves the drawdown of either leg alone.
+
+## THE LAWS (owner-authored, 2026-12-10)
+
+1. **The pool is always both legs** — VAS and PMGOLD, 50/50 by value at mint.
+2. **The founded rule is band-5%** — rebalance only when drift exceeds 5pp
+   from 50/50 (founding law below chose it from the sweep).
+3. **The minimum move is $500** — the coin never stages a trade smaller than
+   $500 (owner: "min $500.00 move"). Below the floor: hold.
+4. **The founding amount is $10,000 AUD** (owner: "start amount is
+   $10,000.00AUD") — minted 2026-12-10, recorded in the mint ledger.
+5. **Staging-only** — the mint computes the next trade, a human places it.
+   The coin never auto-submits anywhere.
+6. **The books are kept** — every rebalance is a CGT disposal; the FIFO
+   journal records cost basis, proceeds, held days and discount eligibility.
+
+## The founding (measured, not assumed)
+
+Genesis 2011-01-05 at NAV 100 AUD; 4,034 sessions of real closes to
+2026-12-09. The founding sweep replayed ten rebalance rules over the whole
+history with honest fixed-$ brokerage per side and a FIFO lot book:
+
+| rule | CAGR% | maxDD% | trades/yr | turn%/yr | net@ $5 | net@ $11 | %sold >365d |
+|---|---|---|---|---|---|---|---|
+| daily | 7.38 | −19.0 | 253.1 | 68.1 | 6.45 | **5.14** | 88.1% |
+| band-2% | 7.28 | −19.0 | 5.8 | 13.3 | 7.26 | 7.23 | 86.8% |
+| **band-5%** | **7.25** | **−19.6** | **1.0** | **5.3** | **7.24** | **7.24** | **82.9%** |
+| band-10% | 7.25 | −20.3 | 0.25 | 2.7 | 7.25 | 7.24 | 70.0% |
+| band-20% | 7.27 | −19.9 | 0.06 | 1.3 | 7.27 | 7.27 | 100% |
+| period-week | 7.36 | −19.1 | 52.2 | 30.7 | 7.18 | 6.95 | 90.8% |
+| period-month | 7.27 | −19.4 | 12.0 | 14.4 | 7.23 | 7.18 | 91.5% |
+| period-quarter | 7.25 | −19.2 | 3.5 | 7.5 | 7.25 | 7.23 | 86.7% |
+| period-year | 7.04 | −19.3 | 0.9 | 3.2 | 7.04 | 7.03 | 83.3% |
+
+**Founding law: best net CAGR at $11/side among rules trading ≥ 1×/yr →
+band-5%.** The discovery that founded the coin: the daily rule's famous
++0.73%/yr harvest is **eaten alive by retail brokerage at household scale**
+(−2.24pp/yr at $11/side) — while band-5% keeps 98% of the harvest trading
+once a year, avg $5,302 on a 100k pool. Under the owner's $500 minimum-move
+law the daily rule recovers to 6.67% net (its tiniest trades skipped) — band-5%
+still wins.
+
+## The coin's numbers (2026-12-09 session)
+
+- NAV: **100 → 304.76 AUD** (×3.05 over 15.9 yrs), CAGR 7.25% net, maxDD −19.6%
+- 100k AUD buys 328.13 units; 16 rebalances in 16 years; last trade
+  2025-10-14 buy VAS / sell PMGOLD $17,692
+- Backfill weights now: VAS 53.5% / PMGOLD 46.5% — drift +3.5pp, inside the
+  band, **no rebalance due**
+- 82.9% of sold units cleared 365 days (CGT-discount-eligible, FIFO)
+
+## THE LIVE POOL (the real money)
+
+| | |
+|---|---|
+| Founding deposit | **$10,000.00 AUD on 2026-12-10** |
+| Minted | 32.8127 KingCoin units at NAV 304.76 |
+| Bought | 44.3892 VAS @ 112.64 + 87.9198 PMGOLD @ 56.87 (2026-12-09 closes, 50/50) |
+| Venue fit | IBKR Australia tiered: 0.08% min $5.00 (+GST → $5.50/side). Band-5% costs ~$11/yr ≈ 0.11% of pool — the harvest survives untouched |
+| Execution | staging-only; the human places; the coin never submits |
+
+At $10,000 the $500 minimum-move law ≈ the 5pp band exactly (5pp × $10k =
+$500): on this pool the two laws are the same constraint, which is honest
+symmetry, not a coincidence to hide.
+
+## The honesty (what the coin does NOT claim)
+
+- **It loses to pure gold.** PMGOLD alone beat the bank by 1.96%/yr over the
+  window (×4.15 vs ×3.05). The coin buys the drawdown halving (−19.6% vs
+  −32.6%) and the end of leg-picking — that is the product, priced honestly.
+- **RAW closes, no distributions reinvested** — VAS distributions are the
+  holder's cash, not this NAV.
+- **CGT is real.** Every rebalance is a disposal in a live account; the FIFO
+  journal (`hb_tax_events.csv`) is bookkeeping, not tax advice — the owner's
+  accountant owns that line.
+- **The backfill is evidence, not history.** The coin's 2011→2026 NAV is a
+  replay proving the structure; the live pool's own history starts 2026-12-10.
+
+## The mint ledger
+
+`data/house_bank/mint_ledger.jsonl` — append-only: genesis (2011-01-05,
+1,000 units at NAV 100), deposit (2026-12-10, $10,000 → 32.8127 units),
+christening (2026-12-10, KingCoin).
+
+## Replay
+
+```
+python C:/Users/aaron/mortar/house_bank_coin.py
+```
+
+Live lens: `GET /agent/bank` on the Omni agent server (:8760) — NAV, live
+pool value, drift, band status, the staged next trade. The morning briefing
+card leads with the live pool.
