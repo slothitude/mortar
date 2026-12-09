@@ -2,3 +2,5 @@ __pycache__/
 .cache/
 *.sqlite
 *.log
+swe_repos/
+stream_log.txt
