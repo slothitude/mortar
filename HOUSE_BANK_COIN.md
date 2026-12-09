@@ -67,6 +67,16 @@ measured paper-first.
 **Deposits still mint 50/50** (new money, no disposal, no CGT). Withdrawals
 burn units FIFO.
 
+## CUSTODY — the ledger stays with the KingCoin broker (owner, 2026-12-10)
+
+*"the leger can stay with the kingcoin broker"* — one custodian keeps the
+ledger; **no node network is deployed**. Every event stays signed and
+prev-hash chained (tamper-evident: anyone can verify, only the custodian
+writes); the k-of-n control-node machinery stays dormant in
+`kingcoin_chain.py` / `kingcoin_node.py` for the day distribution is wanted.
+The honest trade, stated: a single keeper can alter the ledger — the chain
+makes it evident, not impossible.
+
 ## AMENDMENT II — the Redemption Protocol (owner, 2026-12-10)
 
 *"so make an easer protical to allow the automatic selling of up to 20% of
