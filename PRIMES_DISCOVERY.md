@@ -112,7 +112,7 @@ Beyond-target blind finds: the HL rung deficit (0.8845), the gap-10/gap-14 singu
 - **The statistical layer found what the owner never claimed as proved:** the twin deficit 0.8845 ≈ 4C₂/3 and the singular-series gap ranking — structure living between T5's boundary and Hardy-Littlewood, recovered on the owner's own object without prime semantics.
 - **Honest negatives worked.** The machinery declined to confirm the owner's hypothesis-side (mod-12), which is precisely what a discovery lane owes a proved-core-plus-hypothesis source.
 
-## 8. Next steps — the squaring-chain fractal as a cross-stream M13 target (spec'd, not run)
+## 8. Next steps — the squaring-chain fractal as a cross-stream M13 target (spec'd; run in §9)
 
 The owner's "squaring and cubing as fractal maps" deserve a depth-resolved run, which the 100k window cannot give (second-generation landings leave the window at k > 129). Spec:
 
@@ -122,8 +122,55 @@ The owner's "squaring and cubing as fractal maps" deserve a depth-resolved run, 
 - Control stream: the cubing map (rail-preserving) with the same rules at slope 3.
 - Cheap extension: rerun this window at K = 2,000,000 (the owner's own tested range) — MR-only cost ~3 min, triples every count, tightens the rung ratio and the seed z.
 
-## 9. Files
+## 9. fractal-M13 (owner-directed run)
+
+**Lane:** MORTAR FRACTAL-M13 · 2026-12-09 · `primes_fractal_m13.py` (run: `python primes_fractal_m13.py`, ~60 s, stdlib only, deterministic). The owner directed the §8 spec be run — "test it, it could be very interesting." This section is that run.
+
+**Setup.** Value-space squaring chains n₀ = 6k+s → n_{i+1} = n_i², to depth 5. Seeds: every marked rail position in the 100k window (49,096 primes: rail− 24,572 / rail+ 24,524) at depth 1; full chains for the 6,055 seeds with k ≤ 10,000; cube control (rail-preserving, slope 3) for the 1,436 seeds with k ≤ 2,000 to depth 3. Primality: witnesses {2,3,5,7} deterministic below 3.2e9; 12 witnesses deterministic below 3.3e24 (chain depths 1-2 land there); strong-probable-prime grade beyond (depths 3-5 land on ~128-512-bit n) — labelled, not hidden.
+
+### Rules a-d (M13: hold at EVERY element; one violation disposes)
+
+| Rule | Coverage | Violations | Verdict |
+|---|---|---|---|
+| **(a) rail+ conservation** — every square landing ≡ 1 (mod 6), both rails; cubes preserve their own rail | 49,096 window squares + 24,220 chain landings (depths 2-5) + 4,308 cube landings | 0 | **SURVIVES** — owner T3 confirmed at fractal depth |
+| **(b) never-prime** — p² is never prime, every generation | 49,096 window squares MR-tested + 24,220 deeper landings by proper-divisor certificate (p \| n_i, certain at every depth) | 0 | **SURVIVES** — the square map is a total composite engine |
+| **(c) XOR branch conservation** — sign bit of a composite child of two rail primes = XOR of the parents' sign bits; every chain element = parent⊗parent | 84,894 two-rail-prime children (products ≤ 600,001) + 30,275 chain XOR elements | 0 | **SURVIVES** — owner T2's accumulated parity holds through the chains |
+| **(d) log-slope** — log n_i = 2^i · log n₀ | exact power identity on 30,275 chain elements; OLS slope of ln n_i on ln n₀ | 0; slopes **2 / 4 / 8 / 16 / 32** to 6 dp (cube control 3 / 9 / 27) | **SURVIVES** — §5's "expansion is multiplication in log space", measured exactly |
+| **index map** k₂ = 6k² + 2ks | fitted from the data (balanced fit k₂/k on k), then verified exact on all 49,096 images + 30,275 chain recurrences k_i = 6k_{i-1}² + 2k_{i-1}s_{i-1} | fit recovers **A = 6.000000, B = ±2.000000**; 0 exact failures | **SURVIVES** |
+
+Honest grade on a-d: these are arithmetic certainties (the owner PROVED T3; §4-iii already called XOR verification-grade) — the run re-derives them bit-level at depth rather than discovering them. Owner anchors all reproduce: 23² lands (88, +); 527 = 17·31 with 1 XOR 0 = 1 = rail−; 17² → (48, +), 31² → (160, +), 29² → (140, +); minus-rail k = 1→4, 2→20, 3→48, 4→88; cubes 1→21, 2→222, 3→819.
+
+### Depth-resolved seed-rate z-drift (the §8 discriminator)
+
+The twist (owner §4, PATTERN by the owner's own label): at each landing n_i (always rail +) the opposite rail holds w = n_i − 2; hits = w prime. Raw baseline: local rail− density at size w = 3/ln w. Corr exp = raw × partial singular-series multiplier (primes q ∈ [5, 241], squarefree, tail omitted — a diagnostic, not a prediction; it encodes the sieve shift that q can divide p^(2^i) − 2 only when 2 is a 2^i-th power residue mod q).
+
+| depth | landings | hits | raw exp | rate | exp rate | ratio | z | corr exp | ratio/corr |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 (full window) | 49,096 | 6,905 | 6,101.6 | 0.1406 | 0.1243 | **1.132** | **+11.0** | 7,447.1 | 0.927 |
+| 1 (chains, k≤10k) | 6,055 | 1,070 | 937.9 | 0.1767 | 0.1549 | 1.141 | +4.7 | 1,144.8 | 0.935 |
+| 2 | 6,055 | 639 | 469.0 | 0.1055 | 0.0774 | **1.363** | +8.2 | 665.5 | 0.960 |
+| 3 | 6,055 | 301 | 234.5 | 0.0497 | 0.0387 | 1.284 | +4.4 | 304.2 | 0.989 |
+| 4 | 6,055 | 148 | 117.2 | 0.0244 | 0.0194 | 1.262 | +2.9 | 152.1 | 0.973 |
+| 5 | 6,055 | 52 | 58.6 | 0.0086 | 0.0097 | 0.887 | −0.9 | 76.1 | 0.684 |
+
+Cube control (rail-preserving; the opposite-rail target flips with the seed rail): ratios 1.174 / 1.235 / 1.001 (z +2.5 / +1.9 / +0.0); ratio/corr 0.909 / 0.978 / 0.793.
+
+**Reading (honest).** The twist is REAL above raw density — z +11.0 over 49,096 depth-1 landings, the primes lane's thin 135-image hint (0.341 vs 0.290, z 1.3, §6-3) confirmed at 364× the coverage. But it does NOT drift upward with depth, which is what genuine fractal generation structure would do: measured/raw is flat-to-declining (1.14 → 1.36 → 1.28 → 1.26 → 0.89) and the residue-structure correction explains it almost exactly through depth 4 (ratio/corr 0.93-0.99). The cube control shows the same shape on a rail-preserving stream — the excess is not squaring-specific. **Verdict: the twist is density + residue structure, not generation structure; §4's fractal-generation reading is buried, and its PATTERN label was earned.** The depth-5 dip below both baselines (52 hits, ratio/corr 0.684) is small-N and partial-correction-limited — flagged, not claimed.
+
+### Honest misses
+
+1. Rules a-d are verification-grade, not surprise-grade — the owner proved them (T2/T3, §5 of the PDF). The value here is independent bit-level re-derivation at fractal depth, the same tier as scorecard iii.
+2. The singular-series correction is truncated (q ≤ 241, squarefree only, tail omitted). It is largest exactly where it is least trustworthy — depth 5 — so the 0.684 ratio/corr is a flag for a bigger window, not a finding.
+3. Depths 3-5 primality calls are strong-probable-prime grade (12 witnesses, error bound < 4⁻¹²), not deterministic — the values exceed the 3.3e24 deterministic range. Never-prime at those depths rests on the certain proper-divisor certificate instead.
+4. §8's germination/branching stream (continue from the germinated seed, split otherwise) was NOT built — the directed scope is pure squaring chains; branching enters only through rule (c)'s two-prime-children test. The branch tree remains unmeasured.
+5. One bug caught and fixed in-flight, kept on the owner's own record-keeping pattern (Proof Edition §8 keeps its test bug): the first cube rail check compared residues (5/1) against the sign encoding (±1) and falsely "disposed" rule (a); corrected, it survives everywhere.
+6. The window question stands as §8 left it: second-generation landings leave any index window instantly (k₂ of k=10,000 is already 6.0e8), so the chains are value-space by construction — the bit-string channels cannot see them, and the seed rate is the only window-independent measurement.
+
+Cross-reference: `monad-rh/PROOF.md` (read-only) — the XOR rule verified here on 84,894 two-prime children is the same χ₁ mod 6 character structure GRH-closed there; the chains exercise the owner's accumulated-parity corollary, sign(N) = XOR over any factorisation.
+
+## 10. Files
 
 - `mortar/primes_discovery.py` — channels + blind machinery + score, deterministic, stdlib only
+- `mortar/primes_fractal_m13.py` — §9 fractal-M13: squaring chains to depth 5, rules a-d, seed-rate z-drift, cube control
 - `mortar/PRIMES_DISCOVERY.md` — this report
 - Source: `Downloads/expansive-prime-index-fractal.pdf` (read-only) · context: `monad-rh/PROOF.md` (read-only)
