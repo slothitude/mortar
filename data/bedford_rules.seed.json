@@ -1,0 +1,64 @@
+{
+ "domain": "bedford",
+ "provenance": {
+  "source": "autodidact_bedford",
+  "confidence": "mined"
+ },
+ "patches": [
+  {
+   "object": "dark_cloud",
+   "object_keywords": [
+    "dark",
+    "cloud",
+    "bear",
+    "midpoint",
+    "cover",
+    "uptrend",
+    "pmgold",
+    "gold",
+    "bedford"
+   ],
+   "action": "short",
+   "action_keywords": [
+    "short",
+    "enter",
+    "entry",
+    "trade",
+    "sell"
+   ],
+   "signposts": [
+    "dark_cloud fires in uptrend on the key level (resistance test), next bar confirms, enter next bar close, stop over the pattern high or the broken support plus 0.10 ATR buffer, exit at stop or a 10 bar horizon",
+    "walk-forward trades N=68 on PMGOLD daily 2011-2026, expectancy +0.327 R (MEASURED)",
+    "placebo same-count same-volatility in-regime bars expectancy -0.107 R, decoy delta-do +0.434 R, permutation p=0.20 over 200 shuffles (BOOTSTRAP)",
+    "bootstrap 10000 curves median final return +21.3 pct, median max drawdown 11.4 pct, P(20 pct drawdown) 0.07 (SIMULATED)"
+   ]
+  },
+  {
+   "object": "decision_bear",
+   "object_keywords": [
+    "decision",
+    "bear",
+    "strong",
+    "body",
+    "uptrend",
+    "pmgold",
+    "gold",
+    "bedford"
+   ],
+   "action": "short",
+   "action_keywords": [
+    "short",
+    "enter",
+    "entry",
+    "trade",
+    "sell"
+   ],
+   "signposts": [
+    "decision_bear fires in uptrend on the key level (ema20 test), next bar confirms, enter next bar close, stop over the pattern high or the broken support plus 0.10 ATR buffer, exit at stop or a 10 bar horizon",
+    "walk-forward trades N=34 on PMGOLD daily 2011-2026, expectancy +0.113 R (MEASURED)",
+    "placebo same-count same-volatility in-regime bars expectancy -0.148 R, decoy delta-do +0.261 R, permutation p=0.29 over 200 shuffles (BOOTSTRAP)",
+    "bootstrap 10000 curves median final return +3.4 pct, median max drawdown 6.3 pct, P(20 pct drawdown) 0.00 (SIMULATED)"
+   ]
+  }
+ ]
+}
