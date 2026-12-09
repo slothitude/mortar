@@ -1,5 +1,45 @@
 # BODY EMERGENCE — the synthetic closed loop (12-09, owner-run experiment)
 
+## Experiment 2 — the corrected noun/verb model, with speed (12-09, owner-run)
+
+16,000 observations from 8 hidden noun concepts × 6 hidden verb concepts;
+each observation = noisy description embedding + associated event. The
+learner clustered WITHOUT the individual labels (cluster counts supplied —
+recorded as a gap, removed in experiment 3).
+
+| Stage | Result |
+|---|---|
+| Noun organ discovery | **ARI 0.769** (noun embeddings overlap more — harder) |
+| Verb organ discovery | **ARI 0.980** (verb patterns separate cleanly) |
+| Noun–verb associations (lift, translated back to hidden labels) | Water*Flows 2.28 · Stone*Falls 3.69 · Bird*Flies 4.87 · Fish*Swims 4.96 · Wind*Moves 3.47 · Fire*Burns 4.77 |
+| **The false body** | **Tree → Moves** — strong association, caused by a hidden storm moving tree AND boat. Intervention test: noun=tree vs noun=boat, storm identical → **0.000 difference in predicted movement probability → REFUSED** |
+| Speed: full 12,000-embedding scan | 28.37 ms |
+| Speed: prototype routing | **0.190 ms — 149× on CPU** |
+| Memory: full embeddings vs prototype index + rotations | 2.30 MB vs **11.9 KB** (193×) |
+
+Caveats recorded verbatim: the speed advantage comes from prototype
+COMPRESSION and ROUTING, not from rotations making computation faster; the
+prototype index trades away retrieval detail; the rotations acted as
+orthogonal coordinate transforms in this benchmark — semantic navigation
+advantage is not yet shown; the benchmark is small and not a comparison
+against the fastest retrieval systems. Bodies were found from co-occurrence
+with one subsequent intervention audit, not full causal discovery.
+
+The structure uncovered: noun organs (descriptions + embeddings + evidence),
+verb organs (descriptions + embeddings + transformations), emergent
+noun–verb bodies (evidence-supported assemblies), Earth + Sky rotations as
+two navigation operators over the shared structure.
+
+**Next experiment (owner-directed)**: remove the supplied cluster counts;
+natural-language descriptions instead of synthetic embeddings; organs
+emerge over time; bodies grow, split and dissolve. "That's where Mortar
+starts to become genuinely interesting: not just retrieving words quickly,
+but discovering what the words point to and how those things behave."
+
+---
+
+# EXPERIMENT 1 — the transformation closed loop
+
 ## The result
 
 End-to-end: raw numerical observations → discovered organs → composed
