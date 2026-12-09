@@ -32,6 +32,24 @@ raw text in the confidence note (an honest miss, never a guessed verdict).
 evidence_class is always "INFERENCE": this is a fine-tuned model's judgement,
 not an engine fact.
 
+The systemone brain (TEV1_BRAIN=systemone, 12-09) documents its own mapping
+honestly here: it does NOT follow the prompt-fidelity law above. It sends a
+reduced state (the ask + candidate lines, truncated to 1500 chars; no tev1
+system row, no collision exemplars) to llama-swap's typed-decision lane
+(/v1/systemone, d1-2B) as ONE score question — criteria
+["REJECTED","UNKNOWN","VERIFIED"], 3 levels — and maps the integer score
+straight onto the verdict enum (0->REJECTED, 1->UNKNOWN, 2->VERIFIED). The
+d1 probability rides in the confidence note; out-of-range scores are honest
+UNKNOWNs. The llamaswap/local brains keep the trained prompt untouched.
+
+Tier-2 eval history (79 rows, real candidates; the one allowed instruction
+revision, both numbers reported):
+  revision 1 (the plain 3-way definition wording):
+    gold 29/31, no_wall 7/38 = 18.4%, wrong_action 0/10, total 36/79 = 45.6%
+  revision 2 (ordered decision rule: object-absence gate -> action test):
+    gold 27/31 = 87.1%, no_wall 22/38 = 57.9%, wrong_action 1/10 = 10.0%,
+    total 50/79 = 63.3%
+
 Run (on Lappy):
   cd /home/aaron/mortar && nohup /home/aaron/ssa-train-venv/bin/python \
       verify_serve.py >> verify.log 2>&1 &
@@ -43,6 +61,7 @@ import json
 import os
 import threading
 import time
+import urllib.request  # noqa: E402
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 # Offline first: the base weights live in the HF cache on Lappy; no network.
@@ -61,6 +80,59 @@ ADAPTER = os.environ.get(
 MAX_NEW_TOKENS = 8  # the seam: the verdict is one word; 8 tokens is generous
 MAX_CANDIDATES = 8  # cap the candidate block (ranked rows, never truncated silently)
 EVIDENCE_CLASS = "INFERENCE"  # model judgement, not an engine fact
+
+# ---- the brain switch (12-09): TEV1_BRAIN=llamaswap serves the verdict from
+# llama-swap's qwen4 (the full tev1: a 35B judging lookups, the collision
+# class included as exemplars) instead of the 0.5B+LoRA local brain. Same
+# prompt contract, same verdict enum, same API — only the judgement improves.
+BRAIN = os.environ.get("TEV1_BRAIN", "local")  # "local" | "llamaswap" | "systemone"
+LLAMASWAP_URL = os.environ.get(
+    "TEV1_LLAMASWAP_URL", "http://127.0.0.1:8180/v1/chat/completions")
+LLAMASWAP_MODEL = os.environ.get("TEV1_BRAIN_MODEL", "qwen4")
+
+# ---- the third brain (12-09): TEV1_BRAIN=systemone routes the verdict to
+# llama-swap's typed-decision lane (d1-2B resident) at /v1/systemone. One
+# score question, 3 levels; the criteria order IS the verdict enum:
+# score 0 -> REJECTED, 1 -> UNKNOWN, 2 -> VERIFIED.
+SYSTEMONE_URL = os.environ.get(
+    "TEV1_SYSTEMONE_URL", "http://127.0.0.1:8180/v1/systemone")
+SYSTEMONE_MODEL = os.environ.get("TEV1_BRAIN_MODEL", "d1-2B")
+SYSTEMONE_STATE_CHARS = 1500  # state budget: the ask + candidate lines, hard cap
+SYSTEMONE_CRITERIA = ["REJECTED", "UNKNOWN", "VERIFIED"]  # index = verdict
+# Revision 2 (12-09): the first wording ("Does the candidate wall pair match
+# the ask's objects? ...") scored 36/79 — d1 read an absent object as a
+# proven REJECT and an object-match/wrong-action as UNKNOWN or VERIFIED. The
+# revision makes the decision ordered (object-absence gate first, then the
+# action test) instead of a three-way definition list. One revision only;
+# both numbers are recorded in the module docstring.
+SYSTEMONE_INSTRUCTIONS = (
+    "Decide in this order. First: is the candidate pair's object word the "
+    "same object the ask is about? If NO — the object is absent from the "
+    "ask's objects and the pair comes from a different wall — score "
+    "UNKNOWN: an absent object is missing evidence, not a proven mismatch. "
+    "If YES, then: does the pair's action word match the action the ask "
+    "wants done? If the action matches (or is a direct form of it), score "
+    "VERIFIED. If the action is a different, wrong action for the ask, "
+    "score REJECTED — a wrong action is a real mismatch, never an unknown."
+)
+
+# Collision-class exemplars — the trained row shapes, including the exact
+# mower failure the 0.5B hallucinates (pylib logging-config*start at
+# gate-passing rank/coverage) and its generalization (filing cabinet).
+FEWSHOT = (
+    ("ASK: my lantern has lamp and place problems\n\nCANDIDATES:\n"
+     "1. [wall=campsite] lantern*hang | rank=-7.31 | coverage=0.50",
+     "VERIFIED"),
+    ("ASK: the water filter needs handling\n\nCANDIDATES:\n"
+     "1. [wall=campsite] water filter*rinse | rank=-3.50 | coverage=0.91",
+     "REJECTED"),
+    ("ASK: the mower will not start\n\nCANDIDATES:\n"
+     "1. [wall=pylib] logging config*start | rank=-7.29 | coverage=0.75",
+     "UNKNOWN"),
+    ("ASK: the filing cabinet won't start\n\nCANDIDATES:\n"
+     "1. [wall=pylib] logging config*start | rank=-7.29 | coverage=0.75",
+     "UNKNOWN"),
+)
 
 # Byte-for-byte the training system row (tev1_train_prep.py SYSTEM).
 SYSTEM = (
@@ -115,8 +187,104 @@ def verdict_of(text):
     return None
 
 
+def _verify_llamaswap(ask, candidates):
+    """Qwen4 as the verifier brain: the trained prompt + collision-class
+    exemplars, greedy, thinking disabled for latency (chat_template_kwargs).
+    Same verdict enum and honest-miss semantics as the local brain."""
+    messages = [{"role": "system", "content": SYSTEM}]
+    for user_row, assistant_row in FEWSHOT:
+        messages += [{"role": "user", "content": user_row},
+                     {"role": "assistant", "content": assistant_row}]
+    messages.append({"role": "user",
+                     "content": build_user_content(ask, candidates)})
+    body = json.dumps({
+        "model": LLAMASWAP_MODEL,
+        "messages": messages,
+        "temperature": 0.0,
+        "max_tokens": MAX_NEW_TOKENS,
+        "chat_template_kwargs": {"enable_thinking": False},
+    }).encode("utf-8")
+    req = urllib.request.Request(LLAMASWAP_URL, data=body,
+                                 headers={"Content-Type": "application/json"})
+    t0 = time.perf_counter()
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    raw = ((data.get("choices") or [{}])[0].get("message", {})
+           .get("content") or "").strip()
+    verdict = verdict_of(raw)
+    if verdict is None:
+        snippet = raw[:60] or "<empty>"
+        return {"verdict": "UNKNOWN",
+                "confidence_note": ("no enum prefix in qwen4 output "
+                                    "(raw: {!r})".format(snippet)),
+                "evidence_class": EVIDENCE_CLASS}
+    return {"verdict": verdict,
+            "confidence_note": "qwen4 brain ({} tok in {:.2f}s)".format(
+                LLAMASWAP_MODEL, time.perf_counter() - t0),
+            "evidence_class": EVIDENCE_CLASS}
+
+
+def _verify_systemone(ask, candidates):
+    """d1-2B (the systemone typed-decision lane) as the verifier brain.
+
+    Honest mapping note — this brain does NOT keep the prompt-fidelity law:
+    the llamaswap/local brains send byte-for-byte the trained tev1 prompt
+    (system row + collision exemplars + greedy enum decode); systemone sends
+    a REDUCED state (the ask plus the candidate lines, truncated to
+    SYSTEMONE_STATE_CHARS; no tev1 system row, no few-shot exemplars) and one
+    score question, then maps the integer score straight onto the verdict
+    enum via the criteria order. The d1 answer's own probabilities and
+    confidence ride in the confidence note. A missing or out-of-range score
+    is an honest UNKNOWN, never a guessed verdict."""
+    cands = list(candidates)[:MAX_CANDIDATES]
+    state = "ASK: " + ask.strip()
+    if cands:
+        lines = [cand_line(i + 1, str(c.get("wall", "")), str(c.get("pair", "")),
+                           c.get("rank", 0.0), c.get("coverage", 0.0))
+                 for i, c in enumerate(cands)]
+        state += "\n\nCANDIDATES:\n" + "\n".join(lines)
+    else:
+        state += ("\n\nCANDIDATES: none above floor "
+                  "(best rank=0.0 | coverage=0.0)")
+    state = state[:SYSTEMONE_STATE_CHARS]
+    body = json.dumps({
+        "model": SYSTEMONE_MODEL,
+        "state": state,
+        "questions": {"match": {"instructions": SYSTEMONE_INSTRUCTIONS,
+                                "type": "score",
+                                "criteria": SYSTEMONE_CRITERIA}},
+    }).encode("utf-8")
+    req = urllib.request.Request(SYSTEMONE_URL, data=body,
+                                 headers={"Content-Type": "application/json"})
+    t0 = time.perf_counter()
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    ans = ((data.get("answers") or {}).get("match") or {})
+    try:
+        idx = int(round(float(ans.get("score", -1))))
+    except (TypeError, ValueError):
+        idx = -1
+    if not 0 <= idx < len(SYSTEMONE_CRITERIA):
+        return {"verdict": "UNKNOWN",
+                "confidence_note": ("systemone score out of enum range "
+                                    "(raw: {!r})".format(ans.get("score"))),
+                "evidence_class": EVIDENCE_CLASS}
+    p = (ans.get("probabilities") or {}).get(str(idx))
+    return {"verdict": SYSTEMONE_CRITERIA[idx],
+            "confidence_note": ("systemone score={} p={} conf={} ({} in "
+                                "{:.2f}s)".format(
+                                    idx, p, ans.get("confidence"),
+                                    SYSTEMONE_MODEL,
+                                    time.perf_counter() - t0)),
+            "evidence_class": EVIDENCE_CLASS}
+
+
 def verify(ask, candidates):
     """One consult: trained prompt -> greedy 8 tokens -> enum prefix match."""
+    if BRAIN == "llamaswap":
+        return _verify_llamaswap(ask, candidates)
+    if BRAIN == "systemone":
+        return _verify_systemone(ask, candidates)
     messages = [
         {"role": "system", "content": SYSTEM},
         {"role": "user", "content": build_user_content(ask, candidates)},
@@ -199,8 +367,16 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         t0 = time.perf_counter()
         if self.path.split("?")[0] == "/health":
-            self._send(200, {"ok": _MODEL is not None, "model": BASE_MODEL,
+            self._send(200, {"ok": (_MODEL is not None
+                                    or BRAIN in ("llamaswap", "systemone")),
+                             "model": BASE_MODEL,
                              "adapter": ADAPTER, "device": "cpu",
+                             "brain": BRAIN,
+                             "brain_model": (LLAMASWAP_MODEL
+                                             if BRAIN == "llamaswap"
+                                             else (SYSTEMONE_MODEL
+                                                   if BRAIN == "systemone"
+                                                   else BASE_MODEL)),
                              "evidence_class": EVIDENCE_CLASS})
         else:
             self._send(404, {"error": "not found"})
@@ -253,11 +429,19 @@ def main():
     ap.add_argument("--host", default=HOST)
     ap.add_argument("--port", type=int, default=PORT)
     args = ap.parse_args()
-    load()
+    if BRAIN == "llamaswap":
+        print("[tev1-verify] brain=llamaswap ({} via {}) — no local weights "
+              "loaded".format(LLAMASWAP_MODEL, LLAMASWAP_URL), flush=True)
+    elif BRAIN == "systemone":
+        print("[tev1-verify] brain=systemone ({} via {}) — no local weights "
+              "loaded".format(SYSTEMONE_MODEL, SYSTEMONE_URL), flush=True)
+    else:
+        load()
     if args.selftest:
         raise SystemExit(0 if selftest() else 1)
-    print("[tev1-verify] listening on {}:{} (cpu, evidence_class={})".format(
-        args.host, args.port, EVIDENCE_CLASS), flush=True)
+    print("[tev1-verify] listening on {}:{} (cpu, brain={}, "
+          "evidence_class={})".format(args.host, args.port, BRAIN,
+                                      EVIDENCE_CLASS), flush=True)
     ThreadingHTTPServer((args.host, args.port), Handler).serve_forever()
 
 
