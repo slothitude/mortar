@@ -363,3 +363,126 @@ no fleet-corpus search; NARS evidence from the OpenNARS README rather than
 Wang's primary texts; SWE-navigation prior art (code-graph navigation) not
 swept — Mortar's Tier A/B/C claims need their own sweep before claiming
 anything there.
+
+---
+
+# ADDENDUM 12-09 — Near-neighbor systems, second review
+
+**Provenance (honest, same rule as the method note above):** a second
+external review swept the object-centric / world-model lineage this first
+sweep did not cover. Verdicts below are graded from the review's summaries,
+relayed 12-09; **primary sources have NOT been read by this sweep.** Every
+verdict here is provisional until the primary pass is done — add it to the
+residual-gaps list before any camera-ready novelty claim.
+
+## 11. Object-Centric Learning for Part-Whole Hierarchies (2026-11-30)
+
+(a) **What it is (per review):** recent object-centric learning work on
+part-whole hierarchies; reports bottom-up grouping as LESS RELIABLE, and
+the hierarchies it learns as inconsistent with true part-whole structure.
+
+(b) **Overlap:** Mortar's bottom-up law (WORLD → AIR → BODIES → LANGUAGE;
+e7115f8) is exactly the bottom-up grouping wager this paper reports as
+unreliable.
+
+(c) **Difference:** Mortar groups on evidence signatures, prediction lift,
+and the do-operator's common-cause control — not latent-feature similarity;
+organs split and merge by model selection over observation time (the
+dynamic organ law, e1b9b58) and never promote on density (fixation law,
+64411d7).
+
+(d) **Verdict: DIRECT BASELINE AND OPENING.** This is the strongest
+published evidence against the bottom-up wager, and the ideas-track paper
+must open with it, not around it. Mortar's current answer is a designed
+control that passed on synthetic data (decoy collapse 0.260 → 0.024,
+c0bc932) plus honest refusal on real data (8c4380f) — a wager plus a
+passing control, not a demonstrated refutation.
+
+## 12. FOCUS (2025)
+
+(a) Object-centric latent dynamics for robot learning (per review).
+(b) **Overlap:** entities with dynamics learned from observation streams —
+the WORLD→BODIES shape.
+(c) **Difference:** starts object-centric (objects are given by the
+representation); no free-organ population; no abstention/provenance gates.
+(d) **Verdict: NEIGHBOR** — the object-first vs discovered-object contrast
+is the cleanest statement of what Mortar's AIR layer claims.
+
+## 13. Cosmos (ICLR 2024)
+
+(a) Symbolic entities bound to interaction rules; symbols supplied by VLMs,
+not emergent (per review).
+(b) **Overlap:** entities + interaction rules — structurally the same
+world-model target.
+(c) **Difference:** symbols are VLM-given; Mortar's organs and bodies are
+discovered from observations, with language as the last layer (e7115f8).
+(d) **Verdict: NEIGHBOR.**
+
+## 14. GLOM (Hinton, 2021)
+
+(a) The conceptual ancestor of the whole lineage: part-whole hierarchies
+via islands of agreement; explicitly an imagined, unbuilt system.
+(b) **Overlap:** bottom-up grouping into part-whole structure.
+(c) **Difference:** GLOM is a proposal without a running implementation;
+Mortar is a small running implementation (92 commits, stdlib-only) without
+GLOM's scale of ambition.
+(d) **Verdict: ANCESTOR** — cite as the lineage's origin; reviewers will
+already know it.
+
+## 15. Active Inference (Friston et al.; Sept 2026 work cited by review)
+
+(a) Sampling for structure discovery + Bayesian model reduction.
+(b) **Overlap:** the nearest neighbor of Mortar's Monte Carlo
+discovery/evolution/revision processes (WORLD_MODEL.md §THE MC THREE
+PROCESSES; P(M|D) update; reversible-jump instincts already named there).
+(c) **Difference:** Mortar's projector is discrete ledger sampling with an
+external-grading gate (M14, 39a0d4f) and silence as a first-class outcome.
+(d) **Verdict: NEIGHBOR** — the Bayesian model-reduction literature is
+where Mortar's world-revision should be formally grounded before any
+theory-section claim.
+
+## 16. Quick rows (review-level)
+
+- **NARS** — see §6 above (inference under insufficiency; no withholding
+  mechanism).
+- **OpenCog Hyperon** — symbolic AGI stack (atomspace + PLN); atoms and
+  rules given by design, not discovered; no coverage/refusal contract.
+- **Sigma** — cognitive architecture, hybrid continuous/symbolic;
+  architecture-first, same objection.
+- **Slot Attention** — the standard object-centric baseline; fixed-k slots
+  driven by features — the direct comparator for the common-cause test
+  (see Baselines in flight, below).
+- **Capsule Networks** — part-whole via routing-by-agreement; the lineage's
+  other ancestor.
+
+## The framing table (from the review; Mortar's column is ours)
+
+| Question | The lineage's common answer | Mortar |
+|---|---|---|
+| What comes first? | objects/slots/symbols given by the representation | observations → free organs (discovered, e7115f8) |
+| What justifies an assembly? | reconstruction loss / feature similarity | held-out lift + causal intervention (do-operator, c0bc932) |
+| Where does language live? | a grounding layer on a latent space | points into a discovered world — last layer, not medium |
+| How is the past represented? | replay buffers / training data | append-only Ledger, positions not timestamps (84df92b) |
+| How is the future represented? | rollouts of a learned latent dynamics model | Monte Carlo over counterfactual ledgers — trajectories as hypotheses, never facts (3712de8) |
+| How is uncertainty kept honest? | calibrated confidence | provenance + coverage/admission gates; silence structural (7b11285, eb0334a) |
+
+## The thesis this addendum forces
+
+After both sweeps, the honest statement of the contribution: **THE
+CONTRIBUTION IS THE COMBINATION** — unsupervised reusable units +
+dynamically formed bodies + causal false-association tests + relational
+navigation + ledger reconstruction + probabilistic futures + strict
+evidence classes. No single mechanism is new (the first sweep's verdict
+stands). In the review's own framing: **"it remains to be demonstrated by
+the running implementation and independent experiments"** — that is the
+standard we are running to; the README's evidence table is the running
+implementation's side of it.
+
+## Baselines in flight
+
+The review's decisive comparison — slot attention and plain bottom-up
+grouping on the SAME common-cause test Mortar passes (decoy 0.260 → 0.024
+under do-intervention, c0bc932) — is running now. Its table lands as the
+experimental section's centerpiece when it does. Until then the paper
+claims no victory on the bottom-up wager, only the wager itself plus the
+control that passed.
