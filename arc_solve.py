@@ -30,6 +30,12 @@ import arc_adapter
 import arc_primitives
 arc_primitives.register(arc_adapter)
 
+# PHYSICS (wave 4): arc_physics.py registers the gravity/support vocabulary
+# (drop | roll | settle | sink_float) -- searched only when every earlier
+# vocabulary abstains, same M13 law.
+import arc_physics
+arc_physics.register(arc_adapter)
+
 
 def grids_equal(a, b):
     return a == b
