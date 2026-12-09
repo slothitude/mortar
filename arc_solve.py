@@ -171,8 +171,74 @@ def run_draw():
     return results
 
 
+# ---------------------------------------------------------------------------
+# STEP 6 -- ARC wave 2: the periodic/region/tally operator classes land;
+# the 4 wave-1 abstentions rerun plus a fresh seed-44 sample of 10.
+# ---------------------------------------------------------------------------
+ABSTAINED_IDS = ["e179c5f4", "3631a71a", "d22278a0", "f8b3ba0a"]
+WAVE2_SEED = 44
+WAVE2_N = 10
+
+
+def run_wave2():
+    print("=" * 74)
+    print("MORTAR / ARC -- WAVE 2 (STEP 6): tiling / region / tally operators")
+    print("tasks: the 4 wave-1 abstentions %s + a fresh seed-%d sample of %d"
+          % (ABSTAINED_IDS, WAVE2_SEED, WAVE2_N))
+    print("new operators: bounce_wave | staircase_weave (periodic tiling) |")
+    print("               region_symmetry | count_report")
+    print("law: same M13 recurrence (one rule explains EVERY train pair),")
+    print("     same external scorer, zero tuning against test outputs.")
+    print("=" * 74)
+    sample = fresh_sample(seed=WAVE2_SEED, n=WAVE2_N)
+    print()
+    print("fresh sample class check (survey cheap checks, declared seed %d):"
+          % WAVE2_SEED)
+    for tid, cls in sample:
+        print("    %s  %s" % (tid, cls))
+    ids = ABSTAINED_IDS + [tid for tid, _ in sample]
+    results = []
+    for tid in ids:
+        task = load_task(tid)
+        report = solve_task(task)
+        verdict, why = score(task, report)
+        results.append((tid, verdict))
+        print()
+        print("task %s   (%d train pairs)" % (tid, report["n_train"]))
+        rule = report["rule"]
+        if rule is not None and rule["kind"] == "draw":
+            print("  OPERATOR DISCOVERED: %s" % rule["op"])
+            print("  parameters: %s" % rule["params"])
+        print("  rule hypothesis: %s" % describe(report))
+        print("  prediction: %s" % report["prediction_note"])
+        print("  VERDICT: %s -- %s" % (verdict.upper(), why))
+        if rule is None:
+            fits = sum(1 for t in report["draw_tried"] if t["verdict"] == "fit")
+            ops = sorted({t["op"] for t in report["draw_tried"]})
+            print("  abstention audit: %d operator settings searched (%s); "
+                  "%d reproduced every train pair (must be >= 1 to predict)"
+                  % (len(report["draw_tried"]), ", ".join(ops), fits))
+            near = [t for t in report["draw_tried"] if t.get("near") is not None]
+            for t in near[:3]:
+                print("    nearest miss: %s %s -- %s" % (t["op"], t["params"],
+                                                         t["near"]))
+    solved = sum(1 for _t, v in results if v == "solved")
+    print()
+    print("SCORE: %d/%d  (%s)" % (
+        solved, len(results),
+        ", ".join("%s:%s" % (tid, {"solved": "SOLVED", "abstained": "abstain",
+                                   "not_solved": "miss"}[v])
+                  for tid, v in results)))
+    print("[law] one pass, one verdict; the new operator classes were declared")
+    print("      from the wave-1 abstention gaps and the TRAIN pairs only; the")
+    print("      held-out test outputs were never opened during design.")
+    return results
+
+
 if __name__ == "__main__":
-    if "--draw" in sys.argv:
+    if "--wave2" in sys.argv:
+        run_wave2()
+    elif "--draw" in sys.argv:
         run_draw()
     else:
         seed = 42

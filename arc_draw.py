@@ -36,6 +36,27 @@ Vocabulary (declaration order = preference when several rules fit):
   stamp             paste one dihedral transform of the ink about its centre
   count_place       paste n-1 extra copies of the ink at a fixed offset
 
+STEP 6 (ARC wave 2) adds three operator classes named by the wave-1
+abstentions:
+  bounce_wave       periodic tiling: the canvas is filled with one color,
+                    threaded by a beam in the single marker's color whose
+                    column triangle-wave bounces off the side walls (period,
+                    phase and direction are the symbolic params; the marker
+                    grounds the phase)
+  staircase_weave   periodic tiling: each marker emits dashed 45-degree
+                    stripes (offset-parity family) inside its own half-band
+                    territory, threads crossing leave a hole
+  region_symmetry   complete the grid to a d4 symmetry about the GRID itself
+                    (not the ink bbox): cells holding a noise color are
+                    replaced by their symmetry partner's value (orbit
+                    fallback); axis cells are left empty -- symmetry
+                    completes only what symmetry constrains
+  count_report      count-and-report: count per-color components of a size
+                    class in the INPUT, render the ranked colors (count
+                    descending, dominant optionally skipped) as a vertical
+                    bar column -- the output is computed counts drawn as
+                    marks, so its dims differ from the input's
+
 Every operator carries a precondition guard (e.g. spiral needs an empty
 canvas, draw_line tiling needs exactly two single-cell markers); a guard
 failure means the operator is INAPPLICABLE for the pair -- reported, never
@@ -513,6 +534,192 @@ def ground_count_place(g, params):
 
 
 # ---------------------------------------------------------------------------
+# 11. bounce_wave -- fill + a bouncing beam threaded through it (periodic)
+# ---------------------------------------------------------------------------
+BOUNCE_WAVE_PARAMS = [{"direction": 1}, {"direction": -1}]
+
+
+def _bounce(c, lo, hi):
+    """Triangle-wave fold of c into [lo, hi] -- period 2*(hi-lo)."""
+    span = hi - lo
+    m = (c - lo) % (2 * span)
+    return lo + (m if m <= span else 2 * span - m)
+
+
+def ground_bounce_wave(g, params):
+    """The canvas is painted `fill`, threaded by a beam in the single
+    marker's color: the beam column triangle-waves off the side walls, at the
+    marker's own column on the marker's row (the marker grounds the phase),
+    stepping `direction` per row. Guard: exactly one single-cell marker."""
+    fill = params["fill"]
+    singles = _markers(g)
+    if len(singles) != 1:
+        return None
+    m = singles[0]
+    h, w = grid_dims(g)
+    beam_col = {}
+    for r in range(h):
+        beam_col[r] = _bounce(m["cells"][0][1] + params["direction"] * (r - m["cells"][0][0]),
+                              0, w - 1)
+    out = _blank(g)
+    for r in range(h):  # fill first, beam cell of each row left open
+        if not _paint(out, [(r, c, fill) for c in range(w) if c != beam_col[r]]):
+            return None
+    if not _paint(out, [(r, beam_col[r], m["color"]) for r in range(h)]):
+        return None
+    return out
+
+
+# ---------------------------------------------------------------------------
+# 12. staircase_weave -- dashed 45-degree stripes from every marker
+# ---------------------------------------------------------------------------
+STAIRCASE_WEAVE_PARAMS = [
+    {"spacing": 1, "phase": 0, "crossing": "hole"},
+    {"spacing": 1, "phase": 1, "crossing": "hole"},
+    {"spacing": 2, "phase": 0, "crossing": "hole"},
+    {"spacing": 2, "phase": 1, "crossing": "hole"},
+    {"spacing": 2, "phase": 2, "crossing": "hole"},
+    {"spacing": 2, "phase": 3, "crossing": "hole"},
+    {"spacing": 1, "phase": 0, "crossing": "first"},
+    {"spacing": 1, "phase": 1, "crossing": "first"},
+    {"spacing": 2, "phase": 0, "crossing": "first"},
+    {"spacing": 2, "phase": 2, "crossing": "first"},
+]
+
+
+def ground_staircase_weave(g, params):
+    """Every marker emits dashed diagonal stripes: a cell (r,c) is claimed by
+    the marker at (mr,mc) iff max(|r-mr|, |c-mc|) advances the family with the
+    given spacing/phase (the staircase stride). Each weave owns its half-band
+    territory -- the rows on its marker's side of the horizontal midline,
+    split at the vertical midline only when another marker shares that row
+    band. Threads crossing (a cell claimed by 2+ weaves) leave a hole (the
+    weave), or the first color wins. Guards: at least one marker."""
+    marks = _components(g, conn8=False)
+    if not marks:
+        return None
+    h, w = grid_dims(g)
+    mid_r, mid_c = h // 2, w // 2
+    sp, ph = params["spacing"], params["phase"]
+    claims = {}
+    for m in marks:
+        mr, mc = m["cells"][0]
+        top = mr < mid_r
+        band = [x for x in marks if (x["cells"][0][0] < mid_r) == top]
+        shared = len(band) > 1
+        for r in range(h):
+            if (r < mid_r) != top:
+                continue
+            for c in range(w):
+                if shared and ((c < mid_c) != (mc < mid_c)):
+                    continue
+                d = max(abs(r - mr), abs(c - mc))
+                if (d + ph) % (2 * sp) < sp:
+                    claims.setdefault((r, c), set()).add(m["color"])
+    out = _blank(g)
+    for (r, c) in sorted(claims):
+        cols = claims[(r, c)]
+        if params["crossing"] == "hole" and len(cols) > 1:
+            continue  # the threads cross here: neither passes
+        col = min(cols)
+        if not _paint(out, [(r, c, col)]):
+            return None
+    changed = any(claims)
+    return out if changed else None
+
+
+# ---------------------------------------------------------------------------
+# 13. region_symmetry -- complete to a symmetry ABOUT THE GRID (a region axis)
+# ---------------------------------------------------------------------------
+REGION_SYMMETRY_MAPS = [6, 2, 4, 5, 1, 3, 7]  # transpose, rot180, flip-h,
+# flip-v, rot90, rot270, anti-transpose -- declaration order = preference
+
+
+def ground_region_symmetry(g, params):
+    """Complete the grid to the d4 symmetry `map` about the GRID centre: every
+    cell holding the `noise` color is replaced by its partner's value under
+    that map; a partner still holding noise falls back to the declared orbit
+    (map first, then the rest). Axis cells -- self-partnered under the map --
+    are erased to background: symmetry completes only what symmetry
+    constrains; what the axis should hold is the underlying pattern's own
+    business. Guard: the map's axis must exist (square grid for the
+    diagonal maps)."""
+    import arc_loader
+    k = params["map"]
+    if k in (1, 3, 6, 7):  # rot90/rot270/transpose/anti need a square grid
+        h, w = grid_dims(g)
+        if h != w:
+            return None
+    noise = params["noise"]
+    h, w = grid_dims(g)
+    idx = [[(r, c) for c in range(w)] for r in range(h)]
+    prim = arc_loader.dihedral(idx, k)
+    orbit = [arc_loader.dihedral(idx, kk)
+             for kk in REGION_SYMMETRY_MAPS
+             if kk != k and (kk not in (1, 3, 6, 7) or h == w)]
+    out = _blank(g)
+    changed = False
+    for r in range(h):
+        for c in range(w):
+            if g[r][c] != noise:
+                continue
+            pr, pc = prim[r][c]
+            if (pr, pc) == (r, c):
+                out[r][c] = 0  # axis cell: not constrained by the symmetry
+                changed = True
+                continue
+            pick = None
+            if g[pr][pc] != noise:
+                pick = g[pr][pc]
+            else:
+                for mp in orbit:
+                    qr, qc = mp[r][c]
+                    if (qr, qc) != (r, c) and g[qr][qc] != noise:
+                        pick = g[qr][qc]
+                        break
+            if pick is None:
+                pick = 0
+            out[r][c] = pick
+            changed = True
+    return out if changed else None
+
+
+# ---------------------------------------------------------------------------
+# 14. count_report -- count instances in the input, draw the tally
+# ---------------------------------------------------------------------------
+COUNT_REPORT_PARAMS = [
+    {"min_size": 1, "skip_top": True},
+    {"min_size": 1, "skip_top": False},
+    {"min_size": 2, "skip_top": True},
+    {"min_size": 2, "skip_top": False},
+    {"min_size": 3, "skip_top": True},
+    {"min_size": 4, "skip_top": True},
+    {"min_size": 4, "skip_top": False},
+]
+
+
+def ground_count_report(g, params):
+    """Count-and-report: count the per-color components of size >= min_size
+    in the INPUT, rank the colors by count descending (ties -> smaller color
+    first), optionally skip the dominant color, and draw the ranking as a
+    vertical mark column -- one cell per reported color, top = most counted.
+    The output is computed counts rendered as marks, so its height is the
+    number of reported colors and its width is 1 (dims differ from the
+    input's by design)."""
+    comps = _components(g, conn8=False)
+    big = [c for c in comps if c["size"] >= params["min_size"]]
+    counts = {}
+    for c in big:
+        counts[c["color"]] = counts.get(c["color"], 0) + 1
+    ranked = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+    if params["skip_top"]:
+        ranked = ranked[1:]
+    if not ranked:
+        return None
+    return [[col] for col, _ in ranked]
+
+
+# ---------------------------------------------------------------------------
 # discovery -- bounded parameter search under the M13 recurrence law
 # ---------------------------------------------------------------------------
 def _output_colors(pairs):
@@ -530,6 +737,22 @@ def _check(ground, pairs, **kw):
         if out is None or out != p["output"]:
             return False
     return True
+
+
+def _near_miss(ground, pairs, **kw):
+    """How close a failed setting came: the fewest wrong cells any single
+    train pair left (None if every ground() was inapplicable). Evidence for
+    naming the abstention gap, never used to upgrade a rule."""
+    best = None
+    for p in pairs:
+        out = ground(p["input"], **kw)
+        if out is None or grid_dims(out) != grid_dims(p["output"]):
+            continue
+        mm = sum(1 for r in range(len(out))
+                 for c in range(len(out[0])) if out[r][c] != p["output"][r][c])
+        if best is None or mm < best:
+            best = mm
+    return best
 
 
 def discover_draw_rule(pairs):
@@ -669,6 +892,72 @@ def discover_draw_rule(pairs):
                                "%d along direction %d" % (nplace, spacing,
                                                           direction))
 
+    for direction in (1, -1):
+        for col in ocols:
+            params = {"direction": direction, "fill": col}
+            ok = _check(ground_bounce_wave, pairs, params=params)
+            tried.append({"op": "bounce_wave", "params": params,
+                          "verdict": "fit" if ok else "no",
+                          "near": None if ok else _near_miss(
+                              ground_bounce_wave, pairs, params=params)})
+            if ok:
+                return hit("bounce_wave", params,
+                           "bounce_wave: the canvas is filled with color %d "
+                           "and threaded by a beam in the marker's color, the "
+                           "beam column bouncing off the side walls (triangle "
+                           "wave, phase grounded at the marker, stepping %s "
+                           "per row)" % (col, "down-right" if direction == 1
+                                         else "down-left"))
+
+    for params in STAIRCASE_WEAVE_PARAMS:
+        ok = _check(ground_staircase_weave, pairs, params=params)
+        tried.append({"op": "staircase_weave", "params": params,
+                      "verdict": "fit" if ok else "no",
+                      "near": None if ok else _near_miss(
+                          ground_staircase_weave, pairs, params=params)})
+        if ok:
+            return hit("staircase_weave", params,
+                       "staircase_weave: every marker emits dashed 45-degree "
+                       "stripes (spacing %d, phase %d) inside its half-band "
+                       "territory; crossings leave a hole" % (
+                           params["spacing"], params["phase"]))
+
+    for k in REGION_SYMMETRY_MAPS:
+        for noise in range(1, 10):
+            params = {"map": k, "noise": noise}
+            ok = _check(ground_region_symmetry, pairs, params=params)
+            tried.append({"op": "region_symmetry", "params": params,
+                          "verdict": "fit" if ok else "no",
+                          "near": None if ok else _near_miss(
+                              ground_region_symmetry, pairs, params=params)})
+            if ok:
+                return hit("region_symmetry", params,
+                           "region_symmetry: cells holding color %d are "
+                           "replaced by their %s partner about the grid "
+                           "centre (orbit fallback for doubly-noised cells, "
+                           "axis cells left empty), completing the grid to "
+                           "that symmetry" % (
+                               noise, {6: "transpose", 2: "rot180",
+                                       4: "flip-h", 5: "flip-v", 1: "rot90",
+                                       3: "rot270",
+                                       7: "anti-transpose"}[k]))
+
+    for params in COUNT_REPORT_PARAMS:
+        ok = _check(ground_count_report, pairs, params=params)
+        tried.append({"op": "count_report", "params": params,
+                      "verdict": "fit" if ok else "no",
+                      "near": None if ok else _near_miss(
+                          ground_count_report, pairs, params=params)})
+        if ok:
+            return hit("count_report", params,
+                       "count_report: per-color components of size >= %d "
+                       "counted in the input; the colors ranked by count "
+                       "%s rendered as a vertical mark column, one cell "
+                       "each, top = most counted" % (
+                           params["min_size"],
+                           "descending (dominant skipped), " if
+                           params["skip_top"] else "descending, "))
+
     return None, tried
 
 
@@ -695,4 +984,12 @@ def apply_draw_rule(rule, grid):
         return ground_stamp(grid, params)
     if op == "count_place":
         return ground_count_place(grid, params)
+    if op == "bounce_wave":
+        return ground_bounce_wave(grid, params)
+    if op == "staircase_weave":
+        return ground_staircase_weave(grid, params)
+    if op == "region_symmetry":
+        return ground_region_symmetry(grid, params)
+    if op == "count_report":
+        return ground_count_report(grid, params)
     raise ValueError("unknown draw op %r" % op)
