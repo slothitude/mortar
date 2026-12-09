@@ -8,25 +8,64 @@ Script: `house_bank_coin.py` · Data: RAW closes (`data/PMGOLD.csv`,
 
 ## What KingCoin IS
 
-A claim on the house pool: **50% VAS / 50% PMGOLD by value, kept there by the
-rebalance discipline**. One unit = a 100 AUD slice of that pool at genesis.
+**The LP share of the house's liquidity pool** — a constant-product AMM pool
+over VAS and PMGOLD, exactly like a Uniswap pair. Reserves x (VAS shares) and
+y (PMGOLD shares); the invariant **x·y = k**; the pool's price is y/x; a unit
+of KingCoin is a slice of the pool's reserves. Deposits mint 50/50 by value.
 COIN:AUD is the unit's NAV in real dollars, replayed from real RAW closes —
-never invented. The coin is the structure: it doesn't pick winners, it harvests
-the pair's churn and halves the drawdown of either leg alone.
+never invented. The pool doesn't pick winners and (per Amendment I) doesn't
+re-equalise: it drifts, and the divergence between pool price and market price
+is the arbitrage a trader earns by swapping against it.
 
 ## THE LAWS (owner-authored, 2026-12-10)
 
 1. **The pool is always both legs** — VAS and PMGOLD, 50/50 by value at mint.
-2. **The founded rule is band-5%** — rebalance only when drift exceeds 5pp
-   from 50/50 (founding law below chose it from the sweep).
-3. **The minimum move is $500** — the coin never stages a trade smaller than
-   $500 (owner: "min $500.00 move"). Below the floor: hold.
+2. ~~The founded rule is band-5%~~ — **REPEALED same day by Amendment I.**
+3. ~~The minimum move is $500~~ — **DORMANT under Amendment I** (nothing ever
+   stages a trade; the law stands for if trading flow is ever legalised).
 4. **The founding amount is $10,000 AUD** (owner: "start amount is
    $10,000.00AUD") — minted 2026-12-10, recorded in the mint ledger.
-5. **Staging-only** — the mint computes the next trade, a human places it.
-   The coin never auto-submits anywhere.
-6. **The books are kept** — every rebalance is a CGT disposal; the FIFO
-   journal records cost basis, proceeds, held days and discount eligibility.
+5. **Staging-only** — no machine ever places an order; the human holds the
+   submit button.
+6. **The books are kept** — under Amendment I the journal is empty by law
+   (a drifting pool never disposes); it exists for the day flow returns.
+
+## AMENDMENT I — the pool never re-equalises (owner, 2026-12-10)
+
+*"i think the reequalising shouldnot happen"* · *"its a liquidity pool, like in crypto"*
+
+The band-5% rebalance rule — founded that same morning from the sweep — was
+repealed hours later. KingCoin is an AMM: **x·y = k, 50/50 at mint, drift by
+design**. The pool never sells the winner to buy the loser; the reserves just
+sit, and the market ratio moves around the pool's frozen price.
+
+**What the amendment measures (15.9y replay):**
+
+| | never re-equalise (the law) | repealed band-5% | repealed daily |
+|---|---|---|---|
+| CAGR | **7.15%** | 7.25% | 7.38% gross / 6.67% net @$11 |
+| maxDD | **−25.6%** | −19.6% | −19.0% |
+| trades/yr | **0** | 1.0 | 87.8 (post-$500-law) |
+| CGT events | **0** | ~1/yr | ~88/yr |
+| final NAV per unit | **300.22 AUD** (×3.00) | 304.76 (×3.05) | — |
+
+The honest ledger of the amendment: it costs **0.10pp/yr** of forgone harvest
+gross (~$10/yr on the $10k pool — inside noise), it **beats the daily rule net
+of brokerage**, and it makes the tax journal empty by law. The price is real:
+**maxDD deepens −19.6% → −25.6%**, and on a gold-winning window the no-flow
+pool concentrates (replay end weights: VAS 31% / PMGOLD 69%). Still half of
+gold-alone's −32.6%.
+
+**What trading flow would earn**: the gap between daily-rebalance gross
+(7.38%) and no-flow (7.15%) = **+0.23pp/yr** is the maximum fee revenue the
+pool could charge traders before LPs fall back to no-flow parity — at the
+historical ~49%/yr turnover that's a breakeven swap fee of ~5bps; a
+Uniswap-style 30bps would earn LPs well above parity. The trader Mortar
+(#1 goal) swapping against the pool is the flow that turns this live —
+measured paper-first.
+
+**Deposits still mint 50/50** (new money, no disposal, no CGT). Withdrawals
+burn units FIFO.
 
 ## The founding (measured, not assumed)
 

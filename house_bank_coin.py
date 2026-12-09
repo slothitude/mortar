@@ -17,8 +17,15 @@ WHAT THIS SCRIPT DECIDES (measured, not assumed)
   among rules that actually practice the discipline (>= 1 trade/yr) and
   writes its books.
 
+  AMENDMENT I (owner, 2026-12-10: "i think the reequalising shouldnot happen"):
+  the founded band-5% rule is REPEALED the same day it was founded. The coin's
+  law is now NEVER RE-EQUALISE: 50/50 at mint, then drift forever - zero
+  trades, zero brokerage, zero CGT events; gains compound untaxed until
+  disposal. The sweep keeps band-5% as the measured "what it costs" line.
+
   HBNAV:  data/house_bank/hb_nav.csv        the coin's full price history
-  BOOKS:  data/house_bank/hb_tax_events.csv the founding rule's CGT journal
+  BOOKS:  data/house_bank/hb_tax_events.csv the amended law's CGT journal
+          (empty by law - a drifting pool never disposes)
   LEDGER: data/house_bank/mint_ledger.jsonl the mint (genesis event first)
 
 Replay:  python C:/Users/aaron/mortar/house_bank_coin.py
@@ -66,6 +73,8 @@ def bank_path(dates, vas, pm, rule="band", band=0.10, period=None,
     trades = 0
 
     def trigger(t):
+        if rule == "never":
+            return False                      # Amendment I: drifts forever
         if rule == "daily":
             return t > 0
         if rule == "band":
@@ -150,7 +159,7 @@ def max_drawdown(series):
 
 # ---------------------------------------------------------------- the sweep
 def rule_grid(dates, vas, pm):
-    cfgs = [("daily", 0.0, None)]
+    cfgs = [("never", 0.0, None), ("daily", 0.0, None)]
     cfgs += [("band", b, None) for b in (0.02, 0.05, 0.10, 0.15, 0.20)]
     cfgs += [("period", None, p) for p in ("week", "month", "quarter", "year")]
     rows = []
@@ -163,8 +172,9 @@ def rule_grid(dates, vas, pm):
         elig = sum(u for u, a in r["ages"] if a > CGT_DISCOUNT_DAYS) / sold_units
         med_age = float(np.median([a for _, a in r["ages"]])) if r["ages"] else 0.0
         row = {
-            "rule": rule + (f"-{period}" if period else
-                            (f"-{int(band*100)}%" if band else "")),
+            "rule": ("never (AMM, no flow - the coin)" if rule == "never" else
+                     rule + (f"-{period}" if period else
+                             (f"-{int(band*100)}%" if band else ""))),
             "cagr_pct": cagr(nav) * 100.0,
             "maxdd_pct": max_drawdown(nav) * 100.0,
             "trades_per_yr": r["trades"] / yrs,
@@ -210,11 +220,26 @@ def main():
           "net of flat $ brokerage per side) ---")
     print(show.round(2).to_string(index=False))
 
-    # founding law: best NET rule among rules that practice the discipline
-    eligible = grid[grid["trades_per_yr"] >= MIN_TRADES_PER_YR]
-    best = eligible.loc[eligible["net_cagr_$11_pct"].idxmax()]
-    print(f"\nFOUNDED RULE: {best['rule']}  (founding law: best net CAGR at "
-          f"$11/side among rules trading >= {MIN_TRADES_PER_YR:.0f}x/yr)")
+    # AMENDMENT I (owner 12-10): the coin never re-equalises. band-5% was
+    # founded in the morning and repealed the same afternoon; it stays in the
+    # sweep as the measured cost of the amendment, nothing more.
+    best_name = "never"
+    repealed = grid[grid["rule"].str.startswith("band-5%")]
+    best = grid[grid["rule"].str.startswith("never")].iloc[0]
+    rep = repealed.iloc[0] if len(repealed) else None
+    print(f"\nTHE LAW (AMENDMENT I, owner 12-10): the coin NEVER re-equalises "
+          f"- 50/50 at mint, then drifts. Zero trades, zero brokerage, zero "
+          f"CGT events.")
+    if rep is not None:
+        print(f"  what the amendment costs (measured, gross): never "
+              f"{best['cagr_pct']:.2f}%/yr vs repealed band-5% "
+              f"{rep['cagr_pct']:.2f}%/yr = {(rep['cagr_pct']-best['cagr_pct']):.2f}pp/yr "
+              f"of forgone harvest; maxDD DEEPENS {best['maxdd_pct']:.1f}% vs "
+              f"{rep['maxdd_pct']:.1f}% (still half of gold's -32.6%, but 6pp "
+              f"more than the repealed rule's discipline bought)")
+        print(f"  what the amendment saves: {rep['trades_per_yr']:.1f} trades/yr "
+              f"brokerage, annual CGT realizations on {rep['pct_sold_gt365d']:.0f}% "
+              f"discount-eligible lots, and the discipline itself")
     print(f"  net {best['net_cagr_$11_pct']:.2f}%/yr  trades "
           f"{best['trades_per_yr']:.1f}/yr  turnover {best['turnover_per_yr_pct']:.1f}%/yr  "
           f"avg trade ${best['avg_trade_aud_100k']:,.0f} on a 100k pool")
@@ -224,12 +249,9 @@ def main():
     print(f"  vs daily: 7.38% gross but {daily_net:.2f}% net at $11/side - "
           f"brokerage eats {(7.38 - daily_net):.2f}pp/yr of the harvest at household scale")
 
-    # books for the founded rule
-    rule, _, spec = best["rule"].partition("-")
+    # books under the AMENDED law (never re-equalise)
     journal = []
-    r = bank_path(dates, v, p, rule=rule,
-                  band=(float(spec.rstrip("%")) / 100.0 if rule == "band" else 0.0),
-                  period=(spec if rule == "period" else None), journal=journal)
+    r = bank_path(dates, v, p, rule="never", journal=journal)
     nav = r["nav"]
 
     os.makedirs(OUT, exist_ok=True)
@@ -244,8 +266,9 @@ def main():
     nav_path = os.path.join(OUT, "hb_nav.csv")
     nav_df.to_csv(nav_path, index=False)
 
-    tx = pd.DataFrame(journal)[["date", "leg", "units", "cost_basis_aud",
-                                "proceeds_aud", "held_days", "discount_eligible"]]
+    tx = pd.DataFrame(journal,
+                      columns=["date", "leg", "units", "cost_basis_aud",
+                               "proceeds_aud", "held_days", "discount_eligible"])
     tx_path = os.path.join(OUT, "hb_tax_events.csv")
     tx.to_csv(tx_path, index=False)
 
@@ -253,14 +276,14 @@ def main():
     genesis = {
         "event": "genesis", "date": str(dates[0].date()),
         "aud_in": START_CAPITAL, "units_minted": UNITS_AT_GENESIS,
-        "nav_aud": NAV_AT_GENESIS, "rule": best["rule"],
+        "nav_aud": NAV_AT_GENESIS, "rule": "never (Amendment I, 12-10)",
         "note": "founding mint of the house bank coin (backfilled constitution "
                 "unit, 1 KingCoin = a 100 AUD slice of the 50/50 pool at genesis)",
     }
     with open(ledger_path, "w", encoding="utf-8") as f:
         f.write(json.dumps(genesis) + "\n")
 
-    print("\n--- THE COIN (KingCoin, founded on " + best["rule"] + ") ---")
+    print("\n--- THE COIN (KingCoin, law: never re-equalise) ---")
     final_nav = float(nav.iloc[-1] / nav.iloc[0] * NAV_AT_GENESIS)
     print(f"genesis NAV : {NAV_AT_GENESIS:.2f} AUD ({dates[0].date()})")
     print(f"final NAV   : {final_nav:,.2f} AUD ({dates[-1].date()})  "
@@ -276,12 +299,12 @@ def main():
     print(f"mint ledger : {os.path.relpath(ledger_path, HERE)}")
 
     print("\n--- THE HONEST MONEY NOTES ---")
-    print("1. every rebalance is a CGT disposal in a real account - the journal")
-    print(f"   shows {best['pct_sold_gt365d']:.0f}% of sold units clear 365d (discount")
-    print("   eligible); bookkeeping, not tax advice - the owner's accountant owns it")
-    print("2. brokerage is the founding constraint: the daily rule trades 68%/yr")
-    print("   and the $ drag eats the harvest at household scale; the founded rule")
-    print(f"   trades {best['trades_per_yr']:.1f}x/yr for the same structure")
+    print("1. under Amendment I the pool never disposes - the CGT journal is")
+    print("   empty by law; gains compound untaxed until the holder sells (the")
+    print("   >365d discount applies at that disposal); bookkeeping, not tax advice")
+    print("2. Amendment I: the coin never re-equalises - zero trades, zero")
+    print("   brokerage, zero CGT events; the drift term measured -0.03%/yr on")
+    print("   this pair, and deposits still mint 50/50 (new money, no disposal)")
     print("3. execution is staging-only: the mint computes the next trade, a human")
     print("   places it. The coin never auto-submits.")
     print("4. dividends: VAS pays distributions, PMGOLD does not - RAW closes here")
