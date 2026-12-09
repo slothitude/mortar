@@ -68,7 +68,7 @@ import os
 import re
 import sys
 import time
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 
 import appetite
@@ -89,7 +89,12 @@ AUDIT_TAIL = 4  # conclusion entries (inference + unknowns) kept under the cap
 # M11 GOVERNOR — the autonomy wire's law, as constants. The appetite says
 # WHEN a box is demanded; this says whether the machine may act on it alone.
 # ---------------------------------------------------------------------------
-AUTONOMY_ENABLED = True   # master switch: work orders may fire the teacher
+AUTONOMY_ENABLED = False  # serving instance: refusals still feed appetite work
+                          # orders (the offline teacher consumes them) but the
+                          # teacher NEVER runs inline on the serving thread —
+                          # an inline teach froze all of :8765 for minutes under
+                          # public demo traffic (12-09). Flip True only for
+                          # private, non-serving runs.
 MAX_TEACH_PER_HOUR = 3    # completed teaches allowed in a rolling hour
 TEACH_MIN_CLUSTER = 3     # refusal_cluster count gate for auto-teaching;
                           # ledger_event orders always stay human
@@ -619,6 +624,6 @@ if __name__ == "__main__":
         f"min_cluster={TEACH_MIN_CLUSTER}")
     log(f"[mortar-serve] listening on {HOST}:{PORT}")
     try:
-        HTTPServer((HOST, PORT), Handler).serve_forever()
+        ThreadingHTTPServer((HOST, PORT), Handler).serve_forever()
     except KeyboardInterrupt:
         sys.exit(0)
