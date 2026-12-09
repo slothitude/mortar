@@ -74,6 +74,7 @@ from urllib.parse import parse_qs, urlsplit
 import appetite
 import audit
 import mortar
+import mortar_game  # the game lane (POST /game): its own wall, bodies, journal
 import neurion_feed  # read-only import: the M10 NeurionFeed (ingest_ask + persistence)
 import stitcher
 import teacher  # read-only import: the M11 teacher (teach + admission law)
@@ -84,6 +85,7 @@ HOST = "0.0.0.0"
 PORT = 8765
 AUDIT_CAP = 60  # max ledger entries echoed per audited ask
 AUDIT_TAIL = 4  # conclusion entries (inference + unknowns) kept under the cap
+MAX_BODY_BYTES = 100_000  # ask cap: a larger Content-Length is refused 413, unread
 
 # ---------------------------------------------------------------------------
 # M11 GOVERNOR — the autonomy wire's law, as constants. The appetite says
@@ -206,6 +208,7 @@ def verifier_consult(text, cands):
 
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
+    timeout = 30  # socket timeout: a stalled/partial sender can never hold a read open forever
 
     def _send(self, code: int, payload):
         self.last_code = code
@@ -218,6 +221,23 @@ class Handler(BaseHTTPRequestHandler):
 
     def log_message(self, fmt, *args):  # default logger writes to stderr; we log our own line
         pass
+
+    def _game(self, t0):
+        """POST /game {"command": str} — the textual SCUMM lane. Narration
+        comes from the wall, the journal is the ledger, every binding the
+        player solves is a real body. One Game per lane; autonomy-free."""
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+            if not 0 < length <= MAX_BODY_BYTES:
+                raise ValueError("bad body size %r" % length)
+            command = str(json.loads(self.rfile.read(length).decode("utf-8"))
+                          .get("command") or "").strip()
+            if not command:
+                raise ValueError("'command' must be a non-empty string")
+            self._send(200, GAME.handle(command))
+        except Exception as e:
+            self._send(400, {"error": f"bad game command: {e}"})
+        log(f"POST /game -> {self.last_code} ({time.perf_counter() - t0:.3f}s)")
 
     def do_GET(self):
         t0 = time.perf_counter()
@@ -299,6 +319,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         t0 = time.perf_counter()
         path = self.path.split("?")[0]
+        if path == "/game":
+            return self._game(t0)
         if path != "/ask":
             self._send(404, {"error": "not found"})
             log(f"POST {path} -> 404 ({time.perf_counter() - t0:.3f}s)")
@@ -308,6 +330,13 @@ class Handler(BaseHTTPRequestHandler):
             length = int(self.headers.get("Content-Length") or 0)
         except ValueError:
             length = 0
+        if length > MAX_BODY_BYTES:  # the wedge fix: refuse oversized asks UNREAD
+            self.close_connection = True
+            self._send(413, {"error": f"body too large: {length} > "
+                                      f"{MAX_BODY_BYTES} bytes"})
+            log(f"POST {path} -> 413 body {length}B over cap "
+                f"({time.perf_counter() - t0:.3f}s)")
+            return
         raw = self.rfile.read(length) if length > 0 else b""
         try:
             body = json.loads(raw.decode("utf-8"))
@@ -454,6 +483,9 @@ APPETITE = appetite.Appetite(FLEET)
 # state (data/neurion_state.json) at startup and saves on every ingest, so
 # the learned ledger survives restarts.
 NEURION_FEED = neurion_feed.NeurionFeed()
+# One Game for the lane's whole life: its own pirate-island wall, bodies
+# registry and journal. POST /game drives it; all state is the journal.
+GAME = mortar_game.Game()
 # M11: one teacher for the lane's whole life (teacher.py's own flow, reused
 # programmatically — teach() stages the seed, admit() runs the bench gate)
 # plus the rate-limit bookkeeping: wall-clock stamps of COMPLETED teach()

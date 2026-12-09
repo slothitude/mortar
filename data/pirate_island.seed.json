@@ -1,0 +1,607 @@
+{
+  "domain": "pirate_island",
+  "provenance": {"source": "pirate_island.seed", "confidence": "curated"},
+  "patches": [
+    {
+      "object": "dock",
+      "object_keywords": ["dock", "pier", "wharf", "planks"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe", "read"],
+      "signposts": [
+        "the dock leans on salt-rotten pilings above the tide",
+        "a grog barrel stands at the far end and a sword stands in a post",
+        "the treasure chest sits mid-plank, locked and patient",
+        "the ghost pirate holds the gangplank of the only ship"
+      ]
+    },
+    {
+      "object": "dock",
+      "object_keywords": ["dock", "pier", "wharf"],
+      "action": "go",
+      "action_keywords": ["go", "walk", "enter", "head", "travel"],
+      "signposts": [
+        "you step onto the dock and the planks announce you",
+        "the island path heads inland toward the jungle",
+        "the gangplank waits at the seaward end, ghost and all"
+      ]
+    },
+    {
+      "object": "island",
+      "object_keywords": ["island", "isle"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the island is a green thumbprint on a blue sheet",
+        "the jungle path climbs from the dock toward the governor's mansion",
+        "from the sea it looks like nowhere; from here it looks like a problem"
+      ]
+    },
+    {
+      "object": "jungle",
+      "object_keywords": ["jungle", "path", "green"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the jungle is dim, green, and full of opinion",
+        "a banana tree leans over the path with one banana hanging low",
+        "a monkey watches from a branch with a folded map under one foot",
+        "the governor's mansion door stands at the path's far end, shut"
+      ]
+    },
+    {
+      "object": "jungle",
+      "object_keywords": ["jungle", "path"],
+      "action": "go",
+      "action_keywords": ["go", "walk", "enter", "head", "travel"],
+      "signposts": [
+        "you push into the green and the dock noise fades behind you",
+        "a monkey chatters somewhere ahead",
+        "beyond the monkey, the mansion door waits in the trees"
+      ]
+    },
+    {
+      "object": "mansion",
+      "object_keywords": ["mansion", "house", "governor's mansion"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the governor's mansion is the island's one building with curtains",
+        "the governor sits inside at a desk, thirsting by policy",
+        "a parrot on his shoulder takes minutes of everything"
+      ]
+    },
+    {
+      "object": "mansion",
+      "object_keywords": ["mansion", "house"],
+      "action": "go",
+      "action_keywords": ["go", "walk", "enter", "head", "travel"],
+      "signposts": [
+        "you step into the mansion and the parrot reads you aloud",
+        "the governor's desk holds the island's one iron key, used as a paperweight"
+      ]
+    },
+    {
+      "object": "deck",
+      "object_keywords": ["deck", "aboard"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the deck is canvas-furled and tide-ready",
+        "a cannon sits amidships, painted an optimistic red",
+        "the rail looks out on the open sea like a held breath"
+      ]
+    },
+    {
+      "object": "deck",
+      "object_keywords": ["deck", "aboard"],
+      "action": "go",
+      "action_keywords": ["go", "walk", "board", "enter", "head", "travel"],
+      "signposts": [
+        "you come aboard and the gangplank is yours now",
+        "the sea waits off the rail, patient as arithmetic"
+      ]
+    },
+    {
+      "object": "sea",
+      "object_keywords": ["sea", "ocean", "water", "tide"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the sea goes on being the sea, horizon to horizon",
+        "it is the only way off this island that counts",
+        "somewhere out there, every grog ever spilled is still floating"
+      ]
+    },
+    {
+      "object": "sea",
+      "object_keywords": ["sea", "ocean", "horizon"],
+      "action": "sail",
+      "action_keywords": ["sail", "set sail", "leave", "escape", "cast off"],
+      "signposts": [
+        "you slip the anchor and the island shrinks to a green thumbprint",
+        "the sea takes the hull the way it takes everything: eventually, and all the way",
+        "the ghost waves from the rail with a root beer he did not pay for",
+        "you sailed; the journal holds the whole journey in the order it happened"
+      ]
+    },
+    {
+      "object": "ship",
+      "object_keywords": ["ship", "vessel", "sloop"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the ship rides at anchor past the gangplank, masts tall, hull patient",
+        "it is the only ship, which makes it the escape",
+        "the ghost pirate holds its gangplank like a toll gate"
+      ]
+    },
+    {
+      "object": "rowboat",
+      "object_keywords": ["rowboat", "dinghy", "boat"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "a rowboat knocks softly against the dock's pilings",
+        "its rope is knotted to a cleat by someone in a hurry",
+        "it has two oars and one moral position"
+      ]
+    },
+    {
+      "object": "map",
+      "object_keywords": ["map", "chart", "parchment"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe", "read"],
+      "signposts": [
+        "the map is folded into a shape that suggests hiding",
+        "the ink says: the iron key sits with the governor of this island",
+        "a second line says: the chest on the dock wants that key",
+        "the margins are annotated in monkey"
+      ]
+    },
+    {
+      "object": "map",
+      "object_keywords": ["map", "chart"],
+      "action": "take",
+      "action_keywords": ["take", "grab", "get", "pick up", "pick"],
+      "signposts": [
+        "you take the map and the ink is smug about it",
+        "the monkey's margin note reads: was mine"
+      ]
+    },
+    {
+      "object": "banana",
+      "object_keywords": ["banana", "fruit"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the banana hangs low on the tree, yellow and unguarded",
+        "it is the exact color of a monkey's intention"
+      ]
+    },
+    {
+      "object": "banana",
+      "object_keywords": ["banana", "fruit"],
+      "action": "take",
+      "action_keywords": ["take", "grab", "get", "pick up", "pick"],
+      "signposts": [
+        "you take the banana and the tree keeps the shade",
+        "somewhere above, a monkey stops chewing to watch"
+      ]
+    },
+    {
+      "object": "grog",
+      "object_keywords": ["grog", "rum", "tankard", "drink"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "a tankard of grog sits on the barrel by the dock's end",
+        "grog — the sea it floats on, distilled to a dare",
+        "the governor would sign away a key for it and call it policy"
+      ]
+    },
+    {
+      "object": "grog",
+      "object_keywords": ["grog", "rum", "tankard"],
+      "action": "take",
+      "action_keywords": ["take", "grab", "get", "pick up", "pick"],
+      "signposts": [
+        "you take the grog and it slops exactly once, on principle",
+        "the barrel keeps the rest for better decisions"
+      ]
+    },
+    {
+      "object": "key",
+      "object_keywords": ["iron key", "key"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe", "read"],
+      "signposts": [
+        "the iron key is warm from the governor's desk",
+        "its teeth are cut for one honest lock: the chest on the dock",
+        "it weighs more than its story"
+      ]
+    },
+    {
+      "object": "key",
+      "object_keywords": ["iron key", "key"],
+      "action": "take",
+      "action_keywords": ["take", "grab", "get", "pick up", "pick"],
+      "signposts": [
+        "you take the iron key and the governor pretends not to watch",
+        "the desk where it sat keeps a key-shaped lesson"
+      ]
+    },
+    {
+      "object": "root beer",
+      "object_keywords": ["root beer", "rootbeer", "beer", "soda", "bottle"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the root beer bottles stand in straw inside the chest",
+        "it is the only root beer on the island, which makes it treasure",
+        "the ghost can smell it through glass, probably"
+      ]
+    },
+    {
+      "object": "root beer",
+      "object_keywords": ["root beer", "rootbeer", "bottle"],
+      "action": "take",
+      "action_keywords": ["take", "grab", "get", "pick up", "pick"],
+      "signposts": [
+        "you take a bottle of root beer and the straw sighs",
+        "the chest keeps the rest cold as a verdict"
+      ]
+    },
+    {
+      "object": "treasure chest",
+      "object_keywords": ["treasure chest", "chest", "lock", "lid"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the treasure chest sits mid-dock, iron-banded and locked",
+        "its lock is honest iron, cut for one key",
+        "through the slats: straw, glass, the shoulder of a brown bottle"
+      ]
+    },
+    {
+      "object": "treasure chest",
+      "object_keywords": ["treasure chest", "chest", "lock"],
+      "action": "unlock",
+      "action_keywords": ["unlock", "open", "key", "lock", "locked"],
+      "signposts": [
+        "the iron key turns and the lock gives up its one opinion",
+        "the lid rises on straw and bottles: root beer, cold as a verdict"
+      ]
+    },
+    {
+      "object": "sword",
+      "object_keywords": ["sword", "blade", "steel"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "a sword stands upright in a dock post, left point-first",
+        "the blade is sharp and the history is not",
+        "it has never met a ghost, and it shows"
+      ]
+    },
+    {
+      "object": "sword",
+      "object_keywords": ["sword", "blade", "steel"],
+      "action": "take",
+      "action_keywords": ["take", "grab", "get", "pick up", "pick"],
+      "signposts": [
+        "you pull the sword from the post and the post keeps the hole",
+        "it balances like an argument nobody won"
+      ]
+    },
+    {
+      "object": "door",
+      "object_keywords": ["door", "front door", "mansion door"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the mansion's front door is shut, paint blistered in sheets",
+        "it is not locked; it is committed",
+        "a shoulder would change its mind"
+      ]
+    },
+    {
+      "object": "door",
+      "object_keywords": ["door", "front door"],
+      "action": "open",
+      "action_keywords": ["open", "push", "pull", "shut", "shoulder"],
+      "signposts": [
+        "you shoulder the door and it gives with a declarative creak",
+        "the mansion is open; the parrot adjusts its notes"
+      ]
+    },
+    {
+      "object": "ghost pirate",
+      "object_keywords": ["ghost pirate", "ghost", "spook", "phantom"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the ghost pirate stands on the gangplank, translucent and firm",
+        "he has guarded this ship since his grog days ended badly",
+        "steel passes through him; so, currently, does everything else",
+        "he is thirsty in a way that outlasted the grave"
+      ]
+    },
+    {
+      "object": "ghost pirate",
+      "object_keywords": ["ghost pirate", "ghost"],
+      "action": "thirst",
+      "action_keywords": ["thirst", "thirsty", "drink", "root beer", "parched"],
+      "signposts": [
+        "the root beer leaves your hands and lands where ghosts keep thirst",
+        "he drinks it down like weather and the gangplank clears",
+        "the ship is yours to board; the ghost tips his hat, honest at last"
+      ]
+    },
+    {
+      "object": "ghost pirate",
+      "object_keywords": ["ghost pirate", "ghost"],
+      "action": "talk",
+      "action_keywords": ["talk", "talk to", "ask", "speak", "say", "hello"],
+      "signposts": [
+        "'three hundred years on this plank,' he says, 'and dry the whole time'",
+        "'your sword is a fine thought,' he says, 'for fencing weather'",
+        "'bring me a root beer,' he says, 'and we shall discuss passage'"
+      ]
+    },
+    {
+      "object": "monkey",
+      "object_keywords": ["monkey", "ape", "vermin"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "a monkey owns the highest branch and the lowest standards",
+        "a folded map sits under one clever foot",
+        "it watches your banana-colored future with both eyes"
+      ]
+    },
+    {
+      "object": "monkey",
+      "object_keywords": ["monkey", "ape"],
+      "action": "want",
+      "action_keywords": ["want", "banana", "hunger", "crave", "wants"],
+      "signposts": [
+        "the monkey takes the banana with ceremony and drops the map with contempt",
+        "the map is yours to take; the monkey is busy"
+      ]
+    },
+    {
+      "object": "monkey",
+      "object_keywords": ["monkey", "ape"],
+      "action": "talk",
+      "action_keywords": ["talk", "talk to", "ask", "speak", "say", "hello"],
+      "signposts": [
+        "the monkey says nothing and implies everything",
+        "its eyes make an offer your banana cannot refuse"
+      ]
+    },
+    {
+      "object": "governor",
+      "object_keywords": ["governor", "official", "mayor"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the governor is a tidy man with an untidy thirst",
+        "he keeps the island's one iron key on his desk like a paperweight",
+        "he will trade it for grog and call the trade policy"
+      ]
+    },
+    {
+      "object": "governor",
+      "object_keywords": ["governor", "official"],
+      "action": "thirst",
+      "action_keywords": ["thirst", "thirsty", "grog", "drink", "wants"],
+      "signposts": [
+        "the governor takes the grog in one motion and signs the key away with the other",
+        "the iron key is on the desk, suddenly administrative"
+      ]
+    },
+    {
+      "object": "governor",
+      "object_keywords": ["governor", "official"],
+      "action": "talk",
+      "action_keywords": ["talk", "talk to", "ask", "speak", "say", "hello"],
+      "signposts": [
+        "'grog,' says the governor, 'is the island's only stable currency'",
+        "'the chest on the dock,' he adds, 'wants the key I keep'",
+        "'a monkey has your map,' he notes, 'monkeys respect fruit, not property'"
+      ]
+    },
+    {
+      "object": "pirate",
+      "object_keywords": ["pirate", "pete", "one-eyed pete", "crewman"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "One-Eyed Pete slumps against the grog barrel, asleep in the active voice",
+        "his one eye opens on principle when coins are mentioned",
+        "he has been wrecked on this island longer than it has been an island"
+      ]
+    },
+    {
+      "object": "pirate",
+      "object_keywords": ["pirate", "pete"],
+      "action": "talk",
+      "action_keywords": ["talk", "talk to", "ask", "speak", "say", "hello"],
+      "signposts": [
+        "'the ghost won't take steel,' Pete mutters, 'he was robbed of better'",
+        "'root beer,' says Pete, 'the man misspent his whole life avoiding water'",
+        "'the monkey wants the banana,' he adds, 'the governor wants the grog; everyone wants something'"
+      ]
+    },
+    {
+      "object": "barrel",
+      "object_keywords": ["barrel", "cask", "keg"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the grog barrel stands at the dock's end, tapped and honest",
+        "its tap has poured more decisions than the governor"
+      ]
+    },
+    {
+      "object": "gangplank",
+      "object_keywords": ["gangplank", "plank", "ramp"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the gangplank runs from dock to ship, plank by plank",
+        "the ghost pirate holds its near end; its far end holds everything"
+      ]
+    },
+    {
+      "object": "parrot",
+      "object_keywords": ["parrot", "bird", "macaw"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the governor's parrot sits on his shoulder, taking minutes",
+        "it repeats only the incriminating sentences"
+      ]
+    },
+    {
+      "object": "tree",
+      "object_keywords": ["banana tree", "tree", "palm"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the banana tree leans over the jungle path, one hand low",
+        "its single banana is the color of negotiation"
+      ]
+    },
+    {
+      "object": "cannon",
+      "object_keywords": ["cannon", "gun", "artillery"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the deck cannon is painted red and aimed at nothing yet",
+        "somebody's optimism, cast in bronze"
+      ]
+    },
+    {
+      "object": "lantern",
+      "object_keywords": ["lantern", "lamp", "light"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "a lantern hangs by the mansion door, unlit in daylight",
+        "it has guided exactly no one and stands by that record"
+      ]
+    },
+    {
+      "object": "rope",
+      "object_keywords": ["rope", "coil", "line"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "a coil of rope hangs on the dock post, frayed at the argument end",
+        "it has knotted the rowboat since before the monkey was born"
+      ]
+    },
+    {
+      "object": "anchor",
+      "object_keywords": ["anchor", "chain"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the ship's anchor hangs at the chain, patient as arithmetic",
+        "it is the only thing on this island that wants to stay"
+      ]
+    },
+    {
+      "object": "skull rock",
+      "object_keywords": ["skull rock", "skull", "rock"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "Skull Rock grins over the jungle, wearing its one joke",
+        "sailors name rocks after what they fear; this one obliged"
+      ]
+    },
+    {
+      "object": "seagull",
+      "object_keywords": ["seagull", "gull", "bird"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "a seagull supervises the dock from the flag spar",
+        "it has opinions about your sandwich and no sandwich itself"
+      ]
+    }
+  ],
+  "world": {
+    "start": "dock",
+    "locations": {
+      "dock": {"exits": ["jungle", "deck"]},
+      "jungle": {"exits": ["dock", "mansion"]},
+      "mansion": {"exits": ["jungle"]},
+      "deck": {"exits": ["dock"]},
+      "sea": {"exits": []}
+    },
+    "horizon": {
+      "dock": ["sea", "island"],
+      "jungle": ["island", "skull rock"],
+      "mansion": ["island"],
+      "deck": ["sea", "island", "dock", "ship"],
+      "sea": ["island", "sea"]
+    },
+    "item_at": {
+      "grog": "dock",
+      "sword": "dock",
+      "barrel": "dock",
+      "treasure chest": "dock",
+      "root beer": "dock",
+      "rowboat": "dock",
+      "rope": "dock",
+      "gangplank": "dock",
+      "ship": "dock",
+      "ghost pirate": "dock",
+      "pirate": "dock",
+      "seagull": "dock",
+      "banana": "jungle",
+      "tree": "jungle",
+      "monkey": "jungle",
+      "map": "jungle",
+      "door": "jungle",
+      "lantern": "jungle",
+      "skull rock": "jungle",
+      "governor": "mansion",
+      "parrot": "mansion",
+      "key": "mansion",
+      "cannon": "deck",
+      "anchor": "deck"
+    },
+    "takeable": ["banana", "grog", "key", "map", "root beer", "sword"],
+    "take_gates": {
+      "map": {"held_by": "monkey", "binding": ["banana", "monkey"]},
+      "key": {"held_by": "governor", "binding": ["grog", "governor"]},
+      "root beer": {"inside": "treasure chest", "binding": ["key", "treasure chest"]}
+    },
+    "move_gates": {
+      "mansion": {"needs": "the mansion door is open", "journal": {"act": "open", "obj": "door"}},
+      "deck": {"needs": "the ghost pirate appeased", "binding": ["root beer", "ghost pirate"]}
+    },
+    "bindings": [
+      {"instrument": "banana", "target": "monkey", "act": "want",
+       "support": "the monkey's want is exactly one banana — hunger mapped onto the wall's want-signs"},
+      {"instrument": "grog", "target": "governor", "act": "thirst",
+       "support": "the governor's thirst is exactly grog — the island's only stable currency"},
+      {"instrument": "key", "target": "treasure chest", "act": "unlock",
+       "support": "the iron key's teeth are cut for the chest's one honest lock"},
+      {"instrument": "root beer", "target": "ghost pirate", "act": "thirst",
+       "support": "the ghost's thirst outlasted the grave and wants root beer, not water"}
+    ],
+    "hint_acts": ["thirst", "want", "unlock", "open"],
+    "aliases": {"ship": "deck"},
+    "escape": {
+      "proposal": "proposal[escape]",
+      "members": [["ship", "board"], ["sea", "sail"]],
+      "with_bindings": true
+    }
+  }
+}
