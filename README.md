@@ -32,6 +32,12 @@ And in graph terms: content words are **nodes**, glue words are **edges**, a phr
 
 **The bottom-up layering, as a data model**: WORLD (observations produce evidence) → **AIR** (free organs — distinctions discovered from observations, floating unbound, each known by its evidence signature) → **BODIES** (organs bound into coherent assemblies by recurring interaction, proven by prediction and by the do-operator's common-cause control) → **LANGUAGE** (names and navigational signals pointing into the world). Nouns and verbs are linguistic roles — a noun names a body, a verb names a binding — not the definition of the medium. Air is the population of everything discovered but not yet joined. And per the 12-09 refinement: **organs are transformations that keep reappearing in observations** — the synthetic closed loop discovered six of them blind, identified Earth/Sky as the strongest disjoint rotation pair, composed them on 500 unseen states (RMSE 0.0016), and refused the strongest merely-correlated pair by intervention. See `BODIES_EXPERIMENT.md`.
 
+## See it live
+
+- **retromonkey.com.au/omni/** — the public showcase: the architecture animated, and a working Mortar demo (ask anything — instant provenance-cited answers or honest silence, your choice of question)
+- **retromonkey.com.au/chat/** — the full console (Telegram-gated): Omni with the agent loop, artifacts, skills, memory, docs, subagents
+- **retromonkey.com.au/cc/client_example.md** — the machine contract: any agent with the token talks to Omni's full gated loop from anywhere
+
 ## The tiers — each does exactly one job
 
 ```text
@@ -121,6 +127,8 @@ The ledger records the system's own cognitive operations too: question asked, wa
 | **Error-driven self-restructure** | learn → freeze → contradict → restructure: the stale binding's break-record names the exact failing episodes (r +0.94…+0.98 held, then −0.38/−0.29/−0.13), the body split + dissolved, the new pair bound at do-effect +0.99, sibling decoys still refused — source-scanned: zero latent organ names in the revise/propose/do paths (c546df3) |
 | **World projection (MC futures)** | split anticipated **4.9× above base rate** before it happens (P 0% → 11.4% → 53.0% vs 10.8%); the do-refused decoy projects at max 12.6% — strip the causal memory (correlation-only control) and it jumps to **76.6%, the top projected binding**: consistency ≠ truth, the causal gate sets the priors (851befb) |
 | **F1 ablation — silence buys correctness** | gate ON vs OFF formal A/B: ON 72/80 honest-score (90.8% answerable, 2 hallucinations) vs OFF 7/80 (10.8%, **15 hallucinations**); 65/80 rows differ, every one ON-pass→OFF-fail; the cost of honesty is **+80.0 pts**, not a refusal tax (d759a78) |
+| **AGI-2 probes — the gaps measured** | 1,120 AGI-2 tasks on disk; symbolic axis: canonicalization collapse **0/3,083 pairs** — a paradigm gap (counting/ordering/direction semantics), not a relabel · compositional: matched cohorts **0%/0%** at depth ≤3, depth-4 added zero chains — vocabulary, not depth · contextual: relation-record predicates captured **nothing new** (0.52% unchanged, pair-set identical) — the basis lives elsewhere. ARC_AGI2_GAP_ANALYSIS.md + AGI-2 probes (8cbcfd4, arc_predicates 7095207) |
+| **AGI-2 entry build — underway** |
 | **AGI-2 entry build — underway** | 1,120 AGI-2 tasks on disk; the three gaps probed and MEASURED (symbolic: paradigm gap, canonicalization collapse 0.00% — needs semantic operators, not relabels · compositional: 0/0% matched cohorts — vocabulary, not depth · contextual: 0.52% conditional-collapse, relation-record predicates captured nothing new — the basis is elsewhere). The entry build fired: semantic operators (counting/ordering/direction with parameters derived from measurement), primitive breadth (extraction + context-recolor — the composition lane's named closers), and the contextual-basis research (measuring what AGI-2's rule scope actually lives on across failing-task pairs) |
 | **ARC-AGI** |
 | **ARC-AGI** |
