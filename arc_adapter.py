@@ -27,6 +27,11 @@ rule_discovery.py -- M13 recurrence law):
   - the hypothesis space is the adapter's own operator vocabulary:
     identity | dihedral(k) | recolor(map) | recolor+dihedral | crop_bbox
     [+ crop_bbox+dihedral, translate-with-placement only if honest]
+  - STEP 5 (arc_draw.py): when the transform vocabulary fails, the search
+    continues into the GENERATIVE DRAWING vocabulary (draw_line, connect,
+    extend, symmetrize, spiral, component_recolor, surround, fill_rect,
+    stamp, count_place) -- same law: one parameter set must reproduce EVERY
+    train pair, else the operator is reported inconsistent, never upgraded
   - no rule found = honest NULL with the named gap.
 
 Evidence classes used in reporting:
@@ -41,6 +46,7 @@ from collections import defaultdict
 
 from arc_loader import (COLOR_NAMES, components, grid_dims, bbox, bbox_crop,
                         dihedral, DIHEDRAL_NAMES, color_remap, load_task)
+import arc_draw
 
 # ---------------------------------------------------------------------------
 # Mortar operator vocabulary over ARC (adapter-owned semantics)
@@ -287,23 +293,34 @@ def _try_rule(kind, pairs):
 
 def hypothesize_rule(pairs):
     """The honest hypothesis pass. Returns a report dict; rule=None means the
-    vocabulary could not explain the pairs (named gap, never a guess)."""
+    vocabulary could not explain the pairs (named gap, never a guess).
+    Transform vocabulary first (simplest), generative drawing vocabulary
+    second (STEP 5); a drawing rule survives only under the same M13 law."""
     consistent, recurrence = [], {}
     for kind in RULE_KINDS:
         r = _try_rule(kind, pairs)
         recurrence[kind] = "all %d pairs" % len(pairs) if r else "no"
         if r:
             consistent.append(r)
-    # pick the most specific consistent rule: fewer kinds explain the data ->
-    # keep the declaration order (identity < dihedral < recolor < composite <
-    # crop); a rule consistent earlier is strictly simpler.
     rule = consistent[0] if consistent else None
+    draw_tried = []
+    if rule is None:
+        draw_rule, draw_tried = arc_draw.discover_draw_rule(pairs)
+        if draw_rule is not None:
+            rule = draw_rule
+            consistent.append(draw_rule)
+            recurrence["draw:" + draw_rule["op"]] = \
+                "all %d pairs" % len(pairs)
+    gap = None
+    if rule is None:
+        n_draw = len(draw_tried)
+        gap = ("no rule in the adapter + drawing vocabulary explains all %d "
+               "train pairs (representation gap: %d drawing-operator settings "
+               "searched -- %s -- none reproduced every pair)" % (
+                   len(pairs), n_draw,
+                   ", ".join(sorted({t["op"] for t in draw_tried}))))
     return {"rule": rule, "all_consistent": [r["kind"] for r in consistent],
-            "recurrence": recurrence,
-            "gap": None if rule else
-            "no rule in the adapter vocabulary explains all %d train pairs "
-            "(representation gap: structural change beyond recolor/geometric/"
-            "crop)" % len(pairs)}
+            "recurrence": recurrence, "draw_tried": draw_tried, "gap": gap}
 
 
 def apply_rule(rule, grid):
@@ -311,6 +328,13 @@ def apply_rule(rule, grid):
     if rule is None:
         return None, "no rule: no prediction made (honest abstention)"
     k = rule.get("kind")
+    if k == "draw":
+        out = arc_draw.apply_draw_rule(rule, grid)
+        if out is None:
+            return None, ("rule found on train but its precondition failed on "
+                          "the test input -- no prediction (honest abstention)")
+        return out, ("%s applied (same ground() that passed recurrence on all "
+                     "train pairs)" % rule["op"])
     if k == "identity":
         return [row[:] for row in grid], "identity applied"
     if k == "dihedral":
@@ -351,7 +375,7 @@ def solve_task(task):
     # 3. rule hypothesis by cross-pair recurrence (M13 law)
     hyp = hypothesize_rule(task["train"])
     report.update({k: hyp[k] for k in ("rule", "all_consistent", "recurrence",
-                                       "gap")})
+                                       "gap", "draw_tried")})
     # 4. prediction on the test input (inferred; never self-graded here)
     test_in = task["test"][0]["input"]
     pred, note = apply_rule(report["rule"], test_in)
