@@ -714,6 +714,17 @@ institutional-scale validation, and none should be described as if it did
 
 ## 9. WHAT WOULD FALSIFY THE THESIS
 
+> **F1 STATUS (12-09): RUN — the kill condition is NOT met.** The
+> gate-on/gate-off A/B (f1_ablation.py, commit d759a78, bench.py's exact
+> case set and committed constants): gate ON 72/80 honest-score (59/65
+> answerable accuracy, 13/15 refusal correctness, 2 hallucinations); gate
+> OFF 7/80 (7/65 answerable, 0/15, 15 hallucinations — every
+> should-refuse case became a wrong answer). 65 of 80 case rows differ,
+> every one ON-pass → OFF-fail; gate-off never fixes a gate-on failure.
+> **Silence buys correctness (+80.0 pts on answerable accuracy), not
+> mere refusal.** F1 is closed as a live risk; it remains in this
+> section as the falsification template.
+
 The thesis, stated killably: *honest silence enforced structurally, on a
 zero-model answer path, is a better shape for question answering than
 generation with calibrated confidence — and the discovery discipline around
