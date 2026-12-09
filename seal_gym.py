@@ -1561,6 +1561,321 @@ def cmd_calendar():
             "vas_cagr": vcagr, "vas_ret": vret, "years": vyears}
 
 
+# ---------------------------------------------------------------------------
+# 8. THE STAGGERED ROTATION - always-in-the-accumulation-window (lane ROTATION)
+#
+# THE HYPOTHESIS (the gym's own discovery): the simple calendar trade FAILED
+# (section 7 - the rally-into-ex-div is absent on 6/7 tapes), BUT the clocks
+# are STAGGERED across the year - CBA+JBH Feb/Aug, BHP+NST+CSL Mar/Sep, WBC
+# May/Nov, CHC Jun/Dec - so almost every month SOME ticker sits in its
+# pre-ex-div accumulation window.  THE ROTATION: always hold the ticker(s)
+# whose accumulation window is live, rotating as each window passes.  THE
+# FUND TO BEAT: VAS buy-and-hold.  THE NO-SKILL BASELINE: equal-weight all 7
+# (the rotation earns its keep only if its TIMING beats just holding all
+# seven equally).
+#
+# RULE (one rule, declared): at each session, QUALIFIERS = tickers whose
+# next walk-forward PREDICTED ex-div is CAL_EXIT_LAG..CAL_ENTRY_LAG trading
+# sessions away (the section-7 accumulation window [T-10 -> T-2]; no new
+# parameters).  Hold the equal-weight basket of qualifiers; if NONE qualify,
+# hold the previous basket (rotation, not forced exit); before the first
+# window ever fires, cash earns 0%.
+#
+# CLOCK: the identical walk-forward machinery as section 7 (cal_predictions:
+# year Y's predicted ex-div = median day-of-year of that month's ledger
+# occurrences in years < Y, expanding window).  A ticker with no clock
+# history (NST before 2013) never qualifies - an honest absence.  Next-year
+# predictions are consulted only once the current year's last predicted
+# window has passed (by then that year's dividends have printed).
+#
+# HONEST COSTS (declared before the run): fills at session closes; brokerage
+# $10 per leg traded (stated, a retail online order); cash earns 0%; raw
+# price lines everywhere so distributions are uncollected on ALL books -
+# the benchmark comparison is price-vs-price, conservatively LOW for VAS by
+# its ~4-5%/yr stated yield.
+# ---------------------------------------------------------------------------
+ROT_BROKERAGE = 10.0            # $ per leg traded (STATED, not measured)
+ROT_START_EQUITY = 100000.0     # the book the brokerage is paid from
+
+
+def rot_master():
+    """The 7 raw tapes on one master calendar (the intersection of their
+    sessions) with per-ticker price columns aligned to it."""
+    px = {}
+    for sym in CAL_CLOCKS:
+        px[sym] = {r["date"]: r["c"] for r in cal_load(sym)}
+    common = None
+    for sym in px:
+        s = set(px[sym])
+        common = s if common is None else (common & s)
+    dates = sorted(common)
+    cols = {s: [px[s][d] for d in dates] for s in px}
+    return cols, dates
+
+
+def rot_pred_indices(sym, dates, years):
+    """Walk-forward predicted ex-div dates -> master-calendar indices (the
+    first session on/after each predicted date).  No-history years are honest
+    absences: their predictions simply never enter the list."""
+    import bisect
+    js = []
+    for p in cal_predictions(cal_ledger_dates(sym), CAL_CLOCKS[sym], years):
+        if p["pred"] is None:
+            continue
+        j = bisect.bisect_left(dates, p["pred"])
+        if j < len(dates):
+            js.append(j)
+    return sorted(set(js))
+
+
+def rot_max_dd(path):
+    peak, dd = path[0], 0.0
+    for v in path:
+        peak = max(peak, v)
+        dd = min(dd, v / peak - 1.0)
+    return dd
+
+
+def rot_cagr(path, d0, d1):
+    import datetime
+    years = (datetime.date.fromisoformat(d1)
+             - datetime.date.fromisoformat(d0)).days / 365.25
+    return (path[-1] / path[0]) ** (1.0 / years) - 1.0, years
+
+
+def cmd_rotation():
+    import bisect
+    vas = load_owner_feed(VAS_CSV)
+    vas_map = {r["date"]: r["c"] for r in vas}
+    cols, dates = rot_master()
+    years = sorted({int(d[:4]) for d in dates})
+    years.append(years[-1] + 1)     # tail sessions need next-year predictions
+    i0 = bisect.bisect_left(dates, vas[0]["date"])   # benchmark common window
+
+    ret = {s: [0.0] + [cols[s][i] / cols[s][i - 1] - 1.0
+                       for i in range(1, len(dates))] for s in cols}
+
+    print("=" * 100)
+    print("8. THE STAGGERED ROTATION - always-in-the-accumulation-window "
+          "(walk-forward, no lookahead)")
+    print("=" * 100)
+    print("HYPOTHESIS (the gym's own discovery): the calendar trade failed "
+          "(section 7) BUT the clocks are STAGGERED (CBA+JBH Feb/Aug, "
+          "BHP+NST+CSL Mar/Sep, WBC May/Nov, CHC Jun/Dec) so almost every "
+          "month SOME ticker is in its accumulation window.")
+    print("RULE (one rule, declared): hold the equal-weight basket of tickers "
+          "whose next PREDICTED ex-div is %d..%d trading sessions away "
+          "(the section-7 window [T-%d -> T-%d]); if none qualify hold the "
+          "previous basket (rotation, not forced exit); before the first "
+          "window, cash earns 0%%."
+          % (CAL_EXIT_LAG, CAL_ENTRY_LAG, CAL_ENTRY_LAG, CAL_EXIT_LAG))
+    print("CLOCK (no lookahead): identical walk-forward to section 7 - year "
+          "Y's predicted ex-div = median day-of-year of that month's ledger "
+          "occurrences in years < Y (expanding).")
+    print("COSTS (declared): fills at session closes, $%.0f brokerage per "
+          "leg traded, cash earns 0%%, distributions uncollected (raw price "
+          "lines everywhere; VAS price line is conservatively LOW by its "
+          "~4-5%%/yr stated yield)." % ROT_BROKERAGE)
+    print("BENCHMARKS: VAS buy-and-hold (the fund to beat) + equal-weight "
+          "all-7 buy-and-hold (the no-skill baseline the rotation must beat).")
+    print("-" * 100)
+    print("DATA: 7 raw tapes on one master calendar, %d sessions %s -> %s "
+          "(identical sessions on every tape); VAS joins all %d sessions "
+          "from %s (common benchmark window %s -> %s, %.2f years)."
+          % (len(dates), dates[0], dates[-1], len(dates) - i0,
+             vas[0]["date"], dates[i0], dates[-1],
+             rot_cagr([1.0, 1.0], dates[i0], dates[-1])[1]))
+
+    # ---- the engine: walk-forward predictions -> holdings ----
+    js_by = {s: rot_pred_indices(s, dates, years) for s in CAL_CLOCKS}
+    print("predicted ex-div windows mapped (walk-forward): %s"
+          % "  ".join("%s %d" % (s, len(js_by[s])) for s in CAL_CLOCKS))
+
+    def qualifiers(i):
+        """Tickers whose next PREDICTED ex-div sits inside the accumulation
+        window [T-10 -> T-2] (trading sessions) at session i."""
+        q = []
+        for s in CAL_CLOCKS:
+            js = js_by[s]
+            k = bisect.bisect_left(js, i)
+            if k < len(js) and CAL_EXIT_LAG <= js[k] - i <= CAL_ENTRY_LAG:
+                q.append(s)
+        return q
+
+    holds, cur, n_live = [], frozenset(), 0
+    for i in range(len(dates)):
+        q = qualifiers(i)
+        if q:
+            cur = frozenset(q)
+            n_live += 1
+        holds.append(cur)
+    n_cash = sum(1 for b in holds if not b)
+    n_carry = len(dates) - n_live - n_cash
+    sizes = [len(b) for b in holds if b]
+    print("EXPOSURE: live-window sessions %d (%.1f%%) | carried previous "
+          "basket %d (%.1f%%) | cash %d (%.1f%%); basket size when invested "
+          "mean %.2f (min %d max %d)"
+          % (n_live, 100.0 * n_live / len(dates), n_carry,
+             100.0 * n_carry / len(dates), n_cash,
+             100.0 * n_cash / len(dates), statistics.fmean(sizes),
+             min(sizes), max(sizes)))
+    share = {s: 100.0 * sum(1 for b in holds if s in b) / len(dates)
+             for s in CAL_CLOCKS}
+    print("sessions held per ticker: %s"
+          % "  ".join("%s %.1f%%" % (s, share[s]) for s in CAL_CLOCKS))
+    live_r, carry_r = [], []        # book's daily return live vs carried
+    for i in range(1, len(dates)):
+        b = holds[i - 1]
+        if not b:
+            continue
+        r = statistics.fmean([ret[s][i] for s in b])
+        (live_r if qualifiers(i) else carry_r).append(r)
+
+    # ---- equity paths (net of brokerage, and gross) ----
+    eq, eqg = [ROT_START_EQUITY], [ROT_START_EQUITY]
+    prev, legs_total = frozenset(), 0
+    for i in range(1, len(dates)):
+        b = holds[i - 1]
+        legs = len(b ^ prev)            # trades executed at the prior close
+        prev = b
+        legs_total += legs
+        r = statistics.fmean([ret[s][i] for s in b]) if b else 0.0
+        eq.append(eq[-1] * (1.0 + r) - ROT_BROKERAGE * legs)
+        eqg.append(eqg[-1] * (1.0 + r))
+
+    # ---- spells + rotation win-rate ----
+    spells = []
+    for i, b in enumerate(holds):
+        if spells and spells[-1][2] == b:
+            spells[-1][1] = i
+        else:
+            spells.append([i, i, b])
+    rots = [(a[2], b[2], b[0], b[1]) for a, b in zip(spells, spells[1:])
+            if a[2] and b[2] and a[2] != b[2]]
+    edges, wins = [], 0
+    for A, B, s0, s1 in rots:
+        rb = ra = 1.0
+        for i in range(s0 + 1, s1 + 1):
+            rb *= 1.0 + statistics.fmean([ret[s][i] for s in B])
+            ra *= 1.0 + statistics.fmean([ret[s][i] for s in A])
+        edges.append(rb - ra)
+        wins += 1 if rb > ra else 0
+    yrs_full = rot_cagr([1.0, 1.0], dates[0], dates[-1])[1]
+    brokerage = legs_total * ROT_BROKERAGE
+    print("-" * 100)
+    print("ROTATIONS: %d spells, %d basket->basket switches (%.1f/yr) | "
+          "legs traded %d -> brokerage $%.0f (%.2f%% of the $%.0f book)"
+          % (len(spells), len(rots), len(rots) / yrs_full, legs_total,
+             brokerage, 100.0 * brokerage / ROT_START_EQUITY,
+             ROT_START_EQUITY))
+    print("WIN-RATE BY ROTATION: %d/%d = %.1f%% of switches where the "
+          "newly-held basket beat the abandoned one over the new holding "
+          "period (mean edge %+.2f%%/switch, median %+.2f%%)"
+          % (wins, len(rots), 100.0 * wins / max(1, len(rots)),
+             100.0 * statistics.fmean(edges) if edges else 0.0,
+             100.0 * statistics.median(edges) if edges else 0.0))
+
+    # ---- headline: the three books over the SAME common window ----
+    d0, d1 = dates[i0], dates[-1]
+    strat = [v / eq[i0] for v in eq[i0:]]
+    stratg = [v / eqg[i0] for v in eqg[i0:]]
+    ew = [statistics.fmean([cols[s][i0 + k] / cols[s][i0]
+                            for s in cols]) for k in range(len(strat))]
+    vp, last = [], None
+    for d in dates[i0:]:
+        last = vas_map.get(d) or last
+        vp.append(last)
+    scagr, yrs = rot_cagr(strat, d0, d1)
+    sgcagr, _ = rot_cagr(stratg, d0, d1)
+    vcagr, _ = rot_cagr(vp, d0, d1)
+    ecagr, _ = rot_cagr(ew, d0, d1)
+    fcagr, _ = rot_cagr(eq, dates[0], dates[-1])
+    print("-" * 100)
+    print("HEADLINE (common window %s -> %s, %.2f years, all books "
+          "price-only):" % (d0, d1, yrs))
+    print("  ROTATION (net $%.0f/leg): CAGR %+.2f%%/yr  maxDD %.1f%%  "
+          "(gross of costs %+.2f%%/yr; full 2007+ tape: CAGR %+.2f%%/yr, "
+          "maxDD %.1f%%, cash sessions %d)"
+          % (ROT_BROKERAGE, 100 * scagr, 100 * rot_max_dd(strat),
+             100 * sgcagr, 100 * fcagr, 100 * rot_max_dd(eq), n_cash))
+    print("  VAS buy-and-hold:       CAGR %+.2f%%/yr  maxDD %.1f%%  "
+          "(price line; +4-5%%/yr stated yield NOT counted)"
+          % (100 * vcagr, 100 * rot_max_dd(vp)))
+    print("  EQUAL-WEIGHT all-7 b&h: CAGR %+.2f%%/yr  maxDD %.1f%%"
+          % (100 * ecagr, 100 * rot_max_dd(ew)))
+    ewm = [1.0]
+    for i in range(i0 + 1, len(dates)):
+        ewm.append(ewm[-1] * (1.0 + statistics.fmean([ret[s][i] for s in cols])))
+    emcagr = rot_cagr(ewm, d0, d1)[0]
+    print("  EW maintained (daily rebal 1/7, cost-free): CAGR %+.2f%%/yr  "
+          "maxDD %.1f%%  <- the honest 'equally' reference; the b&h book "
+          "drifts to ~90%% NST"
+          % (100 * emcagr, 100 * rot_max_dd(ewm)))
+    print("  VERDICT vs the fund:    %s by %.2fpp/yr   |   vs the no-skill "
+          "baseline (b&h): %s by %.2fpp/yr   |   vs EW maintained: %s by "
+          "%.2fpp/yr"
+          % ("BEAT" if scagr > vcagr else "LOST", abs(100 * (scagr - vcagr)),
+             "BEAT" if scagr > ecagr else "LOST", abs(100 * (scagr - ecagr)),
+             "BEAT" if scagr > emcagr else "LOST", abs(100 * (scagr - emcagr))))
+
+    # ---- the honest decomposition ----
+    print("-" * 100)
+    print("HONEST DECOMPOSITION (pp/yr of CAGR, same window): rotation-VAS "
+          "%+.2f = universe beta (EW-VAS) %+.2f + rotation timing "
+          "(rot-EW) %+.2f"
+          % (100 * (scagr - vcagr), 100 * (ecagr - vcagr),
+             100 * (scagr - ecagr)))
+    print("  same decomposition against EW MAINTAINED (the true "
+          "'equally' book): timing %+.2fpp/yr; and the windows themselves "
+          "are NEGATIVE - mean daily return in live windows %+.4f%% vs "
+          "carried %+.4f%% (both below zero)"
+          % (100 * (scagr - emcagr),
+             100 * statistics.fmean(live_r), 100 * statistics.fmean(carry_r)))
+    print("  -> the rotation timing %s just holding all seven equally%s"
+          % ("BEATS" if scagr > ecagr and scagr > emcagr
+             else "DOES NOT BEAT",
+             " - the accumulation-window edge is real and the staggering "
+             "harvests it" if scagr > ecagr and scagr > emcagr else
+             "; the accumulation window itself is a NEGATIVE-expectancy "
+             "holding (findings 7) and the staggering does not rescue it"))
+    print("-" * 100)
+    print("HONESTY:")
+    print("  * Costs: $%.0f/leg brokerage is STATED (retail online order); "
+          "fills at session closes, no slippage, no CGT.  Cash earns 0%%.  "
+          "Raw price lines mean distributions are uncollected on ALL books "
+          "incl. VAS - price-vs-price, and conservatively LOW for the fund."
+          % ROT_BROKERAGE)
+    print("  * EW baselines carry NST's hindsight-selected survivor line "
+          "(findings V5: +952x over the window) - b&h drifts to ~90% NST, "
+          "so EW MAINTAINED is the honest equal-weight reference; the "
+          "rotation loses to BOTH.")
+    print("  * Carrying is the price of 'rotation, not forced exit': %.1f%% "
+          "of sessions hold a basket whose window has PASSED (through the "
+          "predicted ex-div drop) - the rotation is not the section-7 "
+          "in-and-out trade."
+          % (100.0 * n_carry / len(dates)))
+    print("  * NST has no ledger history before 2012 -> no predictions -> it "
+          "cannot qualify before 2013 (honest absence, same as section 7).")
+    print("  * One rule, zero tuned parameters: the [T-%d -> T-%d] window "
+          "and the clocks are section-7's declared constants; nothing was "
+          "changed after peeking at this run."
+          % (CAL_ENTRY_LAG, CAL_EXIT_LAG))
+    return {"cagrs": {"rotation": scagr, "rotation_gross": sgcagr,
+                      "rotation_full": fcagr, "vas": vcagr, "ew": ecagr,
+                      "ew_maintained": emcagr},
+            "maxdd": {"rotation": rot_max_dd(strat), "vas": rot_max_dd(vp),
+                      "ew": rot_max_dd(ew), "ew_maintained": rot_max_dd(ewm),
+                      "rotation_full": rot_max_dd(eq)},
+            "rotations": len(rots), "rotations_per_yr": len(rots) / yrs_full,
+            "legs": legs_total, "brokerage": brokerage,
+            "win_rate": wins / max(1, len(rots)),
+            "mean_edge": statistics.fmean(edges) if edges else 0.0,
+            "daily": {"live": statistics.fmean(live_r),
+                      "carried": statistics.fmean(carry_r)},
+            "exposure": {"live": n_live, "carried": n_carry, "cash": n_cash},
+            "window": [d0, d1], "years": yrs}
+
+
 if __name__ == "__main__":
     arg = sys.argv[1] if len(sys.argv) > 1 else "all"
     if arg in ("fetch", "all"):
@@ -1569,3 +1884,5 @@ if __name__ == "__main__":
         cmd_run()
     if arg in ("calendar", "all"):
         cmd_calendar()
+    if arg in ("rotation", "all"):
+        cmd_rotation()

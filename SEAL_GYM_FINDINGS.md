@@ -329,3 +329,108 @@ being in cash while the market falls.
 - Nothing was tuned after peeking: clock months (findings 2b), the ±14d tolerance
   (H4), T−10/T−2, and the four gates were declared before the run.
 
+---
+
+# THE STAGGERED ROTATION — always in the accumulation window (lane ROTATION, added 2026-12-10)
+
+**VERDICT: NEGATIVE — LOST to VAS, and LOST to every no-skill baseline.** The clocks
+ARE staggered across the year (findings 2b), but there is no accumulation-window edge
+to stagger: the window itself is a negative-expectancy holding (findings 7), so
+rotating WHO holds it just rotates the loss. Full-history rotation (net of stated
+brokerage) **CAGR −17.53%/yr vs VAS +4.65%/yr → LOST by 22.18pp/yr**; vs equal-weight
+all-7 maintained **LOST by 38.33pp/yr**. Max drawdown −97.0% vs the fund's −35.8%.
+`python seal_gym.py rotation` (section 8, appended to `seal_gym.py`; pure stdlib,
+deterministic, rules printed before results) reproduces everything below.
+
+## THE RULE (one rule, declared — zero new parameters)
+
+- CLOCK: identical walk-forward to section 7 — year Y's predicted ex-div = median
+  day-of-year of that month's ledger occurrences in years < Y (expanding, no
+  lookahead). Windows mapped: CBA 40 · WBC 39 · CHC 38 · JBH 37 · BHP 35 · NST 25 ·
+  CSL 40. NST has no ledger history before 2012 → cannot qualify before 2013
+  (honest absence).
+- ENGINE: at each session, QUALIFIERS = tickers whose next predicted ex-div is
+  2..10 trading sessions away (section 7's [T−10 → T−2] window). Hold the
+  equal-weight basket of qualifiers; **if none qualify, hold the previous basket
+  (rotation, not forced exit)**; before the first window, cash earns 0%.
+- DATA: 7 raw tapes share one identical 5,000-session master calendar
+  (2007-03-13 → 2026-12-09); VAS joins all 4,455 sessions from 2009-05-08 — the
+  three-way CAGR comparison uses that common window (17.59y).
+
+## THE NUMBERS (common window 2009-05-08 → 2026-12-09, all books price-only)
+
+| book | CAGR | maxDD |
+|---|---|---|
+| **ROTATION (net $10/leg)** | **−17.53%/yr** (gross −5.11%/yr; full 2007+ tape −25.37%/yr, maxDD −99.8%) | **−97.0%** |
+| VAS buy-and-hold (the fund) | +4.65%/yr (+4-5%/yr stated yield NOT counted) | −35.8% |
+| Equal-weight all-7 **b&h** | +32.78%/yr | −56.5% |
+| Equal-weight **maintained** (daily rebal 1/7, cost-free) | +20.80%/yr | −37.1% |
+
+Verdicts: vs VAS **LOST by 22.18pp/yr** · vs EW b&h **LOST by 50.31pp/yr** · vs EW
+maintained **LOST by 38.33pp/yr**.
+
+**EW caveat (V5 bites here):** the equal-weight b&h book drifts to ~90% NST (its
+hindsight-selected line does +952x over the window) — that is why +32.78%/yr is NOT
+a real baseline; EW maintained is the honest "just holding all seven equally" book.
+The rotation loses to BOTH, so the NST caveat cannot rescue it.
+
+## ROTATION MECHANICS (measured)
+
+- **16.2 switches/year** (319 basket→basket switches over 17.59y, 320 spells);
+  505 legs traded → **$5,050 brokerage** (5.05% of the $100k book — and the fixed
+  $10/leg compounds brutally as the book shrinks: gross −5.11%/yr → net −17.53%/yr).
+- **WIN-RATE BY ROTATION: 128/319 = 40.1%** — switches where the newly-held basket
+  beat the abandoned one over the new holding period; mean edge **−1.73%/switch**
+  (median −0.09%). The timing is a coin that lands against you.
+- **Exposure: live windows only 34.9% of sessions; carried 65.1%; cash 0%.** Basket
+  size when invested: mean 1.12 (max 3) — the clocks almost never overlap, so the
+  "staggered coverage" is mostly sequential single names, not a covered year.
+- Held time: CSL 30.8% · CHC 27.7% · WBC 21.7% · CBA 9.3% · NST 8.2% · JBH 7.4% ·
+  BHP 6.7%. "Rotation, not forced exit" hands the book to whoever's window fired
+  LAST before a quiet stretch — and that is systematically the weakest tape.
+
+## THE HONEST DECOMPOSITION (pp/yr of CAGR, same window)
+
+**rotation − VAS = −22.18 = universe beta (EW − VAS) +28.13 + rotation timing
+(rot − EW) −50.31** (−38.33pp/yr vs EW maintained).
+
+- The 7-stock universe is a monster vs the fund (+28pp/yr) — but that is the
+  hindsight-selected roster (V5), not an achievable edge.
+- **The rotation timing is the whole loss.** The rotation does not add timing
+  value, it subtracts ~38-50pp/yr of it.
+- And the seed of the failure: **the accumulation window itself is a
+  negative-expectancy holding — mean daily return in live windows −0.0217% vs
+  carried days −0.0437% (both below zero).** Section 7 already measured the
+  rally-into-ex-div as absent on 6/7 tapes; the rotation inherits that and adds
+  carrying risk on top.
+
+## WHY IT LOST (measured)
+
+1. **A rotation needs an edge in the thing being rotated INTO.** The [T−10 → T−2]
+   window has none (findings 7: mean +0.13%/trade vs +0.55% drift). Staggering six
+   negative-expectancy windows across the calendar produces always-invested
+   negative expectancy.
+2. **Carrying is the poison.** 65.1% of sessions hold a basket whose window has
+   PASSED — through the predicted ex-div drop and the drift beyond; carried days
+   average −0.0437% (worse than live days). "Not forced exit" means never
+   harvesting the only positive the calendar trade had (ex-drop avoidance).
+3. **The clock assigns held time perversely.** Long carries land on CSL/CHC/WBC —
+   section 7's three worst tapes (WBC −3.34%/trade). WBC alone accounts for
+   −196% of log return over the run.
+
+## HONESTY
+
+- Costs STATED: $10 brokerage per leg, fills at session closes, no slippage, no
+  CGT; cash earns 0% (it never got the chance — cash sessions 0). Raw price lines
+  everywhere: distributions uncollected on ALL books incl. VAS — price-vs-price,
+  conservatively LOW for the fund, so the true gap is WIDER than 22pp/yr.
+- The rotation holds tickers THROUGH their predicted ex-div dates during carries,
+  so in reality it would collect some dividends; the price line does not credit
+  them. Measured dividend steps are ~−1% to −5% twice a year per name — not
+  remotely enough to close a 22pp/yr gap.
+- One rule, zero tuned parameters: the [T−10 → T−2] window and the clock months
+  are section 7's declared constants; nothing was changed after peeking at this
+  run. A negative verdict is a legitimate finding — it is the headline.
+- The staggering is real as a CALENDAR fact (findings 2b: disjoint month clocks,
+  survival 1.00) — this test asked only whether it is TRADEABLE. It is not.
+
