@@ -414,14 +414,22 @@ class Handler(BaseHTTPRequestHandler):
                 audit_error = f"audit failed: {e}"
 
         # TEV1 VERIFIER WIRE: consult the trained verifier when the gate is
-        # not decisive — an honest-silence reply, or a candidate in the
-        # gate-strictness band. The verdict rides the response as an appended
-        # field; it never rewrites the reply. Any failure (service down,
-        # timeout, odd payload) degrades to no "verifier" key at all.
+        # not decisive — an honest-silence reply, a candidate in the
+        # gate-strictness band, or a SHORT ask (<= 2 content words). Short
+        # asks read as decisive on presence alone: a one-term query scores
+        # coverage 1.00 above the gate, and common-word asks admit through
+        # the rank floor ("hello" -> git gitignore doc, "are you there" ->
+        # pydicom test doc, both served verified 12-10 with tev1 never
+        # asked; consult says REJECTED / UNKNOWN). The constants cannot
+        # shape-judge these; the trained decider can. The verdict rides the
+        # response as an appended field; it never rewrites the reply. Any
+        # failure (service down, timeout, odd payload) degrades to no
+        # "verifier" key at all.
         verifier = None
         try:
             cands = retrieval_candidates(text)
-            if is_refusal(reply) or gate_ambiguous(cands):
+            short_ask = len(LEDGER._content_words(text)) <= 2
+            if is_refusal(reply) or gate_ambiguous(cands) or short_ask:
                 verifier = verifier_consult(text, cands)
                 if verifier is not None:
                     unit = (f"{cands[0]['wall']} {cands[0]['pair']} "
