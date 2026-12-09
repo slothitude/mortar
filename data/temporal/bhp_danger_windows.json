@@ -1,0 +1,117 @@
+{
+  "ticker": "BHP.AX",
+  "built": "2026-12-10",
+  "built_by": "temporal_binding.py (the temporal-binding wall)",
+  "consumer": "condor filter (short-premium entry gating)",
+  "law": "a pattern is a shape with a schedule: BHP's schedule is the Mar/Sep ex-div clock; its big-move weather is NOT calendar-scheduled beyond it (measured)",
+  "clock": {
+    "axis": "date",
+    "period_months": 12,
+    "months": [
+      3,
+      9
+    ],
+    "survival": 0.82,
+    "chance": 0.1667,
+    "holds": "33/40",
+    "m13_chunks_mean": 0.833,
+    "m13_chunks_min": 0.0,
+    "phase_agreement": "20/20",
+    "verdict": "REAL",
+    "source": "data/seal_gym/BHP.AX_divledger.csv ex-div dates clipped to the tape range (the gym's stated rule)"
+  },
+  "danger_months": [
+    3,
+    9
+  ],
+  "quiet_months": [
+    1,
+    12
+  ],
+  "measured_ex_div_span": {
+    "window": "close j-3 -> close j+2 around each ex-div",
+    "n": 33,
+    "mean_pct": -3.71,
+    "negative": "29/33",
+    "note": "BHP's own tape; the drop is real and measured -- the reason these months are danger months"
+  },
+  "storm_months_measured": {
+    "months": [
+      3
+    ],
+    "basis": "months holding >= 10% of BHP's |close-to-close| >= 2% days (uniform share = 8.3%)",
+    "finding": "BHP's big-move weather is near-uniform across months (max share 10.1% in Mar) -- no second calendar exists in the tape; month-clock Mar/Sep (semi-annual) is the only REAL clock"
+  },
+  "danger_windows": [
+    {
+      "year": 2027,
+      "kind": "ex_div_window",
+      "start": "2027-02-20",
+      "end": "2027-03-20",
+      "predicted_ex_div": "2027-03-06",
+      "basis": "walk-forward median day-of-year, Mar windows before 2027 only (the gym's section-7 rule); +/-14d tolerance (the gym's H4)"
+    },
+    {
+      "year": 2027,
+      "kind": "results_window_ESTIMATE",
+      "start": "2027-01-09",
+      "end": "2027-02-19",
+      "basis": "DECLARED, not measured: BHP reports half-year/full-year ahead of its ex-div; announcement dates are NOT in this data -- this window is derived from the ex-div clock as a convention"
+    },
+    {
+      "year": 2027,
+      "kind": "ex_div_window",
+      "start": "2027-08-21",
+      "end": "2027-09-18",
+      "predicted_ex_div": "2027-09-04",
+      "basis": "walk-forward median day-of-year, Sep windows before 2027 only (the gym's section-7 rule); +/-14d tolerance (the gym's H4)"
+    },
+    {
+      "year": 2027,
+      "kind": "results_window_ESTIMATE",
+      "start": "2027-07-10",
+      "end": "2027-08-20",
+      "basis": "DECLARED, not measured: BHP reports half-year/full-year ahead of its ex-div; announcement dates are NOT in this data -- this window is derived from the ex-div clock as a convention"
+    },
+    {
+      "year": 2028,
+      "kind": "ex_div_window",
+      "start": "2028-02-20",
+      "end": "2028-03-19",
+      "predicted_ex_div": "2028-03-05",
+      "basis": "walk-forward median day-of-year, Mar windows before 2028 only (the gym's section-7 rule); +/-14d tolerance (the gym's H4)"
+    },
+    {
+      "year": 2028,
+      "kind": "results_window_ESTIMATE",
+      "start": "2028-01-09",
+      "end": "2028-02-19",
+      "basis": "DECLARED, not measured: BHP reports half-year/full-year ahead of its ex-div; announcement dates are NOT in this data -- this window is derived from the ex-div clock as a convention"
+    },
+    {
+      "year": 2028,
+      "kind": "ex_div_window",
+      "start": "2028-08-20",
+      "end": "2028-09-17",
+      "predicted_ex_div": "2028-09-03",
+      "basis": "walk-forward median day-of-year, Sep windows before 2028 only (the gym's section-7 rule); +/-14d tolerance (the gym's H4)"
+    },
+    {
+      "year": 2028,
+      "kind": "results_window_ESTIMATE",
+      "start": "2028-07-09",
+      "end": "2028-08-19",
+      "basis": "DECLARED, not measured: BHP reports half-year/full-year ahead of its ex-div; announcement dates are NOT in this data -- this window is derived from the ex-div clock as a convention"
+    }
+  ],
+  "filter_rule": {
+    "condor_entries": "no NEW short-premium entry whose expiry lands inside any window above",
+    "quiet_calendar": "entries allowed in quiet months ['Jan', 'Dec'] (measured lowest big-move shares, <= 7.5% vs uniform 8.3%)",
+    "hold_through_clock": "never hold the tape through an ex-div window (measured span drag -3.71% mean, 29/33 negative)"
+  },
+  "honesty": [
+    "the ex-div clock is measured (survival 0.82 vs chance 0.17, m13-chunks 0.83)",
+    "the results window is an ESTIMATE (no announcement dates in this data), labeled as such in every window",
+    "predicted dates are walk-forward (history before the predicted year only) -- no lookahead"
+  ]
+}
