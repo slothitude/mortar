@@ -3,6 +3,8 @@
 Data: the public ARC-AGI-1 training set (400 tasks) at
   data/arc_training/<task_id>.json   -- {"train": [{"input","output"}...],
                                          "test":  [{"input","output"...}]}
+and the disjoint public evaluating set (400 tasks) at data/arc_eval/ --
+select with split="evaluating"; default split is "training" everywhere.
 Grids are lists of lists of ints 0-9 (10 colors, 0 = black/empty).
 
 Loader contract:
@@ -31,6 +33,16 @@ from collections import Counter, defaultdict
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data",
                         "arc_training")
+# Split law: training and evaluating are DISJOINT held-out sets from the same
+# public fchollet/ARC-AGI source. The split is sacred -- eval is touched only
+# by the loader and the survey, never by a solver and never by tuning
+# (held-out truth is never self-graded; the hidden competition set grades).
+SPLIT_DIRS = {
+    "training": DATA_DIR,
+    "evaluating": os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                               "data", "arc_eval"),
+}
+DEFAULT_SPLIT = "training"
 
 COLOR_NAMES = {0: "black", 1: "blue", 2: "red", 3: "green", 4: "yellow",
                5: "grey", 6: "magenta", 7: "orange", 8: "cyan", 9: "brown"}
@@ -118,17 +130,25 @@ def color_remap(in_g, out_g):
 # ---------------------------------------------------------------------------
 # task IO
 # ---------------------------------------------------------------------------
-def task_path(name):
+def _split_dir(split=DEFAULT_SPLIT):
+    if split not in SPLIT_DIRS:
+        raise ValueError("split must be one of %s" % sorted(SPLIT_DIRS))
+    return SPLIT_DIRS[split]
+
+
+def task_path(name, split=DEFAULT_SPLIT):
+    d = _split_dir(split)
     if name.endswith(".json"):
-        return os.path.join(DATA_DIR, name)
-    return os.path.join(DATA_DIR, name + ".json")
+        return os.path.join(d, name)
+    return os.path.join(d, name + ".json")
 
 
-def load_task(name):
+def load_task(name, split=DEFAULT_SPLIT):
     """Load + validate one ARC task. Validation is a real check: grids are
     rectangular lists of lists of ints 0-9, and every train pair has an output
-    (test pairs may lack 'output' in the eval harness; training tasks never do)."""
-    p = task_path(name)
+    (test pairs may lack 'output' in the eval harness; training tasks never do).
+    split: 'training' (default) or 'evaluating' -- disjoint sets, never mixed."""
+    p = task_path(name, split)
     if not os.path.exists(p):
         raise FileNotFoundError("no such task: %s (%s)" % (name, p))
     with open(p) as fh:
@@ -154,9 +174,9 @@ def load_task(name):
     return d
 
 
-def task_ids():
+def task_ids(split=DEFAULT_SPLIT):
     return sorted(os.path.basename(p).replace(".json", "")
-                  for p in glob.glob(os.path.join(DATA_DIR, "*.json")))
+                  for p in glob.glob(os.path.join(_split_dir(split), "*.json")))
 
 
 # ---------------------------------------------------------------------------
@@ -279,8 +299,8 @@ def classify_pair_via_bbox(in_g, out_g):
 # ---------------------------------------------------------------------------
 # STEP 2 SURVEY
 # ---------------------------------------------------------------------------
-def survey(verbose=False):
-    ids = task_ids()
+def survey(split=DEFAULT_SPLIT):
+    ids = task_ids(split)
     pair_counts = Counter()
     size_counter = Counter()
     task_majority = Counter()
@@ -290,7 +310,7 @@ def survey(verbose=False):
     per_class_pairs = defaultdict(int)
 
     for tid in ids:
-        t = load_task(tid)
+        t = load_task(tid, split)
         test_pairs += len(t["test"])
         labels = []
         for pair in t["train"]:
@@ -311,7 +331,8 @@ def survey(verbose=False):
 
     n_tasks = len(ids)
     print("=" * 74)
-    print("MORTAR / ARC -- 400-TASK TRAINING SURVEY (cheap checks, honest)")
+    print("MORTAR / ARC -- %d-TASK %s SURVEY (cheap checks, honest)"
+          % (n_tasks, split.upper()))
     print("=" * 74)
     print("tasks: %d   train pairs: %d   test pairs: %d (each test pair has an "
           "output in the public set)" % (n_tasks, total_pairs, test_pairs))
@@ -341,14 +362,15 @@ def survey(verbose=False):
     print("[law] classification = deterministic cheap checks only; every pair")
     print("      the checks could not explain is labelled structural/other,")
     print("      never upgraded. 0 LLM calls were made.")
+    print("[split law] '%s' tasks only; train/eval splits never mixed." % split)
     return {"n_tasks": n_tasks, "total_pairs": total_pairs,
             "pair_counts": dict(pair_counts),
             "task_majority": dict(task_majority),
             "sizes": len(size_counter), "mixed": len(task_mixed)}
 
 
-def _demo_task(tid):
-    t = load_task(tid)
+def _demo_task(tid, split=DEFAULT_SPLIT):
+    t = load_task(tid, split)
     print("task %s: %d train pairs, %d test pairs" %
           (tid, len(t["train"]), len(t["test"])))
     for i, pair in enumerate(t["train"]):
@@ -362,7 +384,13 @@ def _demo_task(tid):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) >= 3 and sys.argv[1] == "--task":
-        _demo_task(sys.argv[2])
+    args = sys.argv[1:]
+    split = DEFAULT_SPLIT
+    if "--split" in args:
+        i = args.index("--split")
+        split = args[i + 1]
+        args = args[:i] + args[i + 2:]
+    if args and args[0] == "--task":
+        _demo_task(args[1], split)
     else:
-        survey()
+        survey(split)
