@@ -230,11 +230,13 @@ class Handler(BaseHTTPRequestHandler):
             length = int(self.headers.get("Content-Length") or 0)
             if not 0 < length <= MAX_BODY_BYTES:
                 raise ValueError("bad body size %r" % length)
-            command = str(json.loads(self.rfile.read(length).decode("utf-8"))
-                          .get("command") or "").strip()
+            body = json.loads(self.rfile.read(length).decode("utf-8"))
+            command = str(body.get("command") or "").strip()
             if not command:
                 raise ValueError("'command' must be a non-empty string")
-            self._send(200, GAME.handle(command))
+            # the world selector: {"world": "pirate" | "cultivation"} picks the lane
+            self._send(200, mortar_game.world(
+                str(body.get("world") or "pirate")).handle(command))
         except Exception as e:
             self._send(400, {"error": f"bad game command: {e}"})
         log(f"POST /game -> {self.last_code} ({time.perf_counter() - t0:.3f}s)")
@@ -493,9 +495,10 @@ APPETITE = appetite.Appetite(FLEET)
 # state (data/neurion_state.json) at startup and saves on every ingest, so
 # the learned ledger survives restarts.
 NEURION_FEED = neurion_feed.NeurionFeed()
-# One Game for the lane's whole life: its own pirate-island wall, bodies
+# One world per name for the lane's whole life: its own wall, bodies
 # registry and journal. POST /game drives it; all state is the journal.
-GAME = mortar_game.Game()
+# GAME stays the pirate island; mortar_game.world(name) selects per request.
+GAME = mortar_game.world("pirate")
 # M11: one teacher for the lane's whole life (teacher.py's own flow, reused
 # programmatically — teach() stages the seed, admit() runs the bench gate)
 # plus the rate-limit bookkeeping: wall-clock stamps of COMPLETED teach()

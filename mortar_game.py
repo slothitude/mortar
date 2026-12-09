@@ -523,12 +523,31 @@ class Game:
 
 
 # ---------------------------------------------------------------------------
+WORLDS = {}  # name -> one persistent world per name (the serve lane reuses it)
+
+
+def world(name="pirate"):
+    """THE WORLD SELECTOR: pirate (this file's island) | cultivation
+    (cultivation.py's xianxia layer — same bones, storms instead of tides)."""
+    if name not in WORLDS:
+        if name == "cultivation":
+            import cultivation
+            WORLDS[name] = cultivation.CultivationWorld()
+        else:
+            WORLDS[name] = Game()
+    return WORLDS[name]
+
+
 def repl():
-    game = Game()
+    name = (sys.argv[sys.argv.index("--world") + 1] if "--world" in sys.argv
+            else "pirate")
+    game = world(name)
     print("=" * 64)
-    print("PIRATE ISLAND — a textual SCUMM on Mortar's earth/sky/noun-bodies")
+    print(getattr(game, "TITLE",
+                  "PIRATE ISLAND — a textual SCUMM on Mortar's earth/sky/noun-bodies"))
     print("=" * 64)
-    print("You wash ashore at the dock with an empty coat and a strong opinion.")
+    print(getattr(game, "INTRO",
+                  "You wash ashore at the dock with an empty coat and a strong opinion."))
     print("Type help for verbs; look to see where you stand; quit to leave.")
     while True:
         try:

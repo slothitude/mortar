@@ -1,0 +1,581 @@
+{
+  "domain": "cultivation",
+  "provenance": {"source": "cultivation.seed", "confidence": "curated"},
+  "patches": [
+    {
+      "object": "cultivator",
+      "object_keywords": ["cultivator", "self", "me", "body"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the cultivator is you: one breath, one dantian, one shot at the heavens",
+        "your qi, health, satiety and stones ride with you everywhere",
+        "a mortal body unless the meditation streams say otherwise"
+      ]
+    },
+    {
+      "object": "qi",
+      "object_keywords": ["qi", "breath", "energy"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "qi is heaven's breath condensed in things and, with work, in you",
+        "qi pools in the dantian; spent qi is gone qi",
+        "the walls of a realm are made of qi, and so are its doors"
+      ]
+    },
+    {
+      "object": "meridian",
+      "object_keywords": ["meridian", "meridians", "riverbed"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "a meridian is a riverbed your qi carved by circulating",
+        "no meridian, no circulation; no circulation, no cultivation",
+        "the elders say meridians are discovered sitting down, not standing up"
+      ]
+    },
+    {
+      "object": "dantian",
+      "object_keywords": ["dantian", "cauldron", "core"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the dantian is the cauldron below the navel where qi settles",
+        "a cold dantian holds nothing; a kindled one holds a lake",
+        "it is perceived only when your qi runs deep enough to feel it"
+      ]
+    },
+    {
+      "object": "spirit stone",
+      "object_keywords": ["spirit stone", "stone", "stones", "currency"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "spirit stones are condensed qi you can count",
+        "the sect pays in stones and the market thinks in them",
+        "stones buy herbs, methods and slightly better odds"
+      ]
+    },
+    {
+      "object": "spirit stone",
+      "object_keywords": ["spirit stone", "stone", "stones"],
+      "action": "take",
+      "action_keywords": ["take", "grab", "get", "pick up", "pick"],
+      "signposts": [
+        "you pocket the spirit stone and the mountain does not object",
+        "condensed qi, heavier than it looks, exactly as valuable as everyone believes"
+      ]
+    },
+    {
+      "object": "sect elder",
+      "object_keywords": ["sect elder", "elder", "master"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the sect elder has sat through nine tribulations and out-stubborned each",
+        "he reads your spirit root like a bad ledger",
+        "he will say the true thing once and make you ask twice"
+      ]
+    },
+    {
+      "object": "sect elder",
+      "object_keywords": ["sect elder", "elder", "master"],
+      "action": "talk",
+      "action_keywords": ["talk", "talk to", "ask", "speak", "say", "hello"],
+      "signposts": [
+        "'the heavens test refusals,' the elder says, 'not appetites'",
+        "'a sign that predicts is not a sign that causes,' he says, 'write that on your bones'",
+        "'bind nothing under the storm that you cannot make the heavens repeat,' he adds"
+      ]
+    },
+    {
+      "object": "technique manual",
+      "object_keywords": ["technique manual", "manual", "book", "lectern"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe", "read"],
+      "signposts": [
+        "the technique manual is chained to its lectern and generous in proportion",
+        "each method costs one study and pays in qi, effects and its true precondition",
+        "the manual holds: cloud breathing method, nine breath chain, dantian kindling, meridian wash, stone-to-pill conversion, void anchor stance"
+      ]
+    },
+    {
+      "object": "technique manual",
+      "object_keywords": ["technique manual", "manual", "book"],
+      "action": "study",
+      "action_keywords": ["study", "learn", "read", "practice", "memorize"],
+      "signposts": [
+        "you open the manual; retrieving one method costs one sitting",
+        "study by name and the manual yields the method with its qi cost and its true precondition",
+        "the margin warns: a method binds only where its precondition honestly holds"
+      ]
+    },
+    {
+      "object": "tribulation cloud",
+      "object_keywords": ["tribulation cloud", "tribulation", "cloud", "storm", "heavens", "sky"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the tribulation cloud stands over the peak like a held verdict",
+        "lightning without thunder moves inside it, counting",
+        "it offers every climber one temptation before it offers the sky"
+      ]
+    },
+    {
+      "object": "tribulation cloud",
+      "object_keywords": ["tribulation cloud", "tribulation", "storm", "heavens"],
+      "action": "breakthrough",
+      "action_keywords": ["breakthrough", "break through", "attempt", "advance", "ascend", "face"],
+      "signposts": [
+        "the cloud descends and the storm asks its one question",
+        "under the cloud a false technique shines with borrowed evidence",
+        "refuse what merely correlates and the storm lets the breakthrough through"
+      ]
+    },
+    {
+      "object": "tribulation cloud",
+      "object_keywords": ["tribulation cloud", "tribulation", "storm", "heavens"],
+      "action": "refuse",
+      "action_keywords": ["refuse", "reject", "decline", "deny", "withstand"],
+      "signposts": [
+        "the refusal lands and the storm's arithmetic comes up empty",
+        "the heavens offered a binding; the heavens got a refusal; the heavens keep score",
+        "what the storm cannot force the heavens to repeat, the storm withdraws"
+      ]
+    },
+    {
+      "object": "spirit herb",
+      "object_keywords": ["spirit herb", "herb", "herbs", "leaf"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the spirit herb grows where the formation array leaks",
+        "its leaves sweat a qi you can chew",
+        "the elder's note says: eat before you starve; starvation eats cultivation"
+      ]
+    },
+    {
+      "object": "spirit herb",
+      "object_keywords": ["spirit herb", "herb", "herbs"],
+      "action": "take",
+      "action_keywords": ["take", "grab", "get", "pick up", "pick", "harvest"],
+      "signposts": [
+        "you take the spirit herb and leave the leak to refill it",
+        "the herb comes up roots and all; the array hums its objection"
+      ]
+    },
+    {
+      "object": "rival cultivator",
+      "object_keywords": ["rival cultivator", "rival", "trader", "stall"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the rival cultivator dresses better than his realm and trades sharper than his temper",
+        "his pouch of spirit stones is real; his cultivation advice is not",
+        "he knows every market price and no causal mechanism"
+      ]
+    },
+    {
+      "object": "rival cultivator",
+      "object_keywords": ["rival cultivator", "rival", "trader"],
+      "action": "talk",
+      "action_keywords": ["talk", "talk to", "ask", "speak", "say", "hello"],
+      "signposts": [
+        "'comet years are breakthrough years,' the rival swears, 'everyone knows'",
+        "'everyone knows' is the most expensive phrase on this mountain",
+        "'buy low, bind often,' he says, and his meridians tremble"
+      ]
+    },
+    {
+      "object": "rival cultivator",
+      "object_keywords": ["rival cultivator", "rival", "trader", "stall"],
+      "action": "trade",
+      "action_keywords": ["trade", "buy", "sell", "swap", "barter"],
+      "signposts": [
+        "stones change hands; the rival's smile does not",
+        "two stones for one herb, and the rival calls it charity"
+      ]
+    },
+    {
+      "object": "meditation mat",
+      "object_keywords": ["meditation mat", "mat", "cushion"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the meditation mat is flat, worn and honest about both",
+        "sitting here, the body's small fires become observable",
+        "the mat has heard every excuse for standing up"
+      ]
+    },
+    {
+      "object": "meditation mat",
+      "object_keywords": ["meditation mat", "mat", "cushion"],
+      "action": "meditate",
+      "action_keywords": ["meditate", "sit", "sitting", "circulate", "breathe"],
+      "signposts": [
+        "you sit; the streams of the body announce themselves",
+        "co-firing sensations gather into organs; noise stays noise",
+        "each sitting is one window, and windows are how a body is honestly read"
+      ]
+    },
+    {
+      "object": "cave abode",
+      "object_keywords": ["cave abode", "cave", "abode", "home"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the cave abode is one room, one mat, one spring and no rent",
+        "the walls sweat coolness; the silence is load-bearing",
+        "everything cultivated here was read from this room's streams"
+      ]
+    },
+    {
+      "object": "cave abode",
+      "object_keywords": ["cave abode", "cave", "abode"],
+      "action": "go",
+      "action_keywords": ["go", "walk", "enter", "head", "travel", "return"],
+      "signposts": [
+        "you step into the cave abode and the mountain's noise falls away",
+        "the mat waits by the spring the way furniture waits"
+      ]
+    },
+    {
+      "object": "spirit spring",
+      "object_keywords": ["spirit spring", "spring", "water", "pool"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the spirit spring rises through a crack and pools cold and bright",
+        "one drink is a mouthful of somebody else's cultivated water",
+        "the spring refills slower than thirst"
+      ]
+    },
+    {
+      "object": "spirit spring",
+      "object_keywords": ["spirit spring", "spring", "water"],
+      "action": "drink",
+      "action_keywords": ["drink", "sip", "swallow", "sup"],
+      "signposts": [
+        "you drink and the spring's qi joins yours without negotiation",
+        "the cold goes down and settles as countable qi"
+      ]
+    },
+    {
+      "object": "jade slip",
+      "object_keywords": ["jade slip", "jade", "slip", "record"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe", "read"],
+      "signposts": [
+        "the jade slip holds one elder's tribulation, recorded sensation by sensation",
+        "its last line is a refusal, and the refusal is what survived",
+        "the slip is warm in the hand and smug in the way of survived things"
+      ]
+    },
+    {
+      "object": "alchemy furnace",
+      "object_keywords": ["alchemy furnace", "furnace", "cauldron fire", "burner"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the alchemy furnace breathes charcoal and opinions",
+        "herbs go in wrong and come out expensive",
+        "it refines what the mountain grows into what the market wants"
+      ]
+    },
+    {
+      "object": "crane",
+      "object_keywords": ["crane", "spirit crane", "bird"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the spirit crane stands on one leg and patience on the other",
+        "it has watched forty tribulations and refused forty storms' offers",
+        "the crane bows to no comet"
+      ]
+    },
+    {
+      "object": "formation array",
+      "object_keywords": ["formation array", "formation", "array", "ring"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the formation array rings the herb garden, leaking qi at one honest seam",
+        "its stones are worn in a circle that means something to somebody",
+        "the seam is where the mountain is generous"
+      ]
+    },
+    {
+      "object": "mountain",
+      "object_keywords": ["mountain", "peak terraces", "slope"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the sect mountain climbs in terraces: cave, garden, hall, village, peak",
+        "the peak holds the storm; the valley holds the deniability",
+        "everything here is either cultivating, trading, or waiting"
+      ]
+    },
+    {
+      "object": "sect hall",
+      "object_keywords": ["sect hall", "hall", "temple"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the sect hall smells of ink, charcoal and seniority",
+        "the manual on its lectern, the elder by the window, the furnace sulking in the corner",
+        "petitions are filed here; breakthroughs are filed at the peak"
+      ]
+    },
+    {
+      "object": "sect hall",
+      "object_keywords": ["sect hall", "hall", "temple"],
+      "action": "go",
+      "action_keywords": ["go", "walk", "enter", "head", "travel"],
+      "signposts": [
+        "you climb into the sect hall and the ink takes over the air",
+        "the elder looks up exactly far enough to identify you"
+      ]
+    },
+    {
+      "object": "garden",
+      "object_keywords": ["garden", "herb garden", "terrace"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the garden terrace leaks formation qi into everything that grows here",
+        "spirit herbs crowd the honest seam in the array",
+        "the crane supervises, one-legged, unimpressed"
+      ]
+    },
+    {
+      "object": "garden",
+      "object_keywords": ["garden", "herb garden"],
+      "action": "go",
+      "action_keywords": ["go", "walk", "enter", "head", "travel"],
+      "signposts": [
+        "you walk the terrace path into the garden and the qi thickens",
+        "the array's hum drops half a tone, which is the array being polite"
+      ]
+    },
+    {
+      "object": "village",
+      "object_keywords": ["village", "market", "town", "mortal village"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the mortal village hems the mountain's foot with smoke and haggling",
+        "the rival holds his stall where the road forks",
+        "mortals here are one tribulation away from gossip"
+      ]
+    },
+    {
+      "object": "village",
+      "object_keywords": ["village", "market", "town"],
+      "action": "go",
+      "action_keywords": ["go", "walk", "enter", "head", "travel", "descend"],
+      "signposts": [
+        "you descend to the village and the mountain lets you go without comment",
+        "the road forks at the rival's stall, as advertised"
+      ]
+    },
+    {
+      "object": "peak",
+      "object_keywords": ["peak", "summit", "top"],
+      "action": "look",
+      "action_keywords": ["look", "look at", "examine", "inspect", "describe"],
+      "signposts": [
+        "the peak is bare stone under the tribulation cloud's permanent appetite",
+        "breakthroughs are attempted here because the heavens insist on witnesses",
+        "the wind up here reads your meridians without asking"
+      ]
+    },
+    {
+      "object": "peak",
+      "object_keywords": ["peak", "summit"],
+      "action": "go",
+      "action_keywords": ["go", "walk", "enter", "head", "travel", "climb"],
+      "signposts": [
+        "you climb to the peak and the wind starts its examination",
+        "the tribulation cloud leans down, interested"
+      ]
+    },
+    {
+      "object": "cloud breathing method",
+      "object_keywords": ["cloud breathing method", "cloud breathing", "breathing method", "cloud"],
+      "action": "study",
+      "action_keywords": ["study", "learn", "read", "practice", "memorize"],
+      "signposts": [
+        "Cloud Breathing Method: breathe the way a cloud walks - slow, and owned by nothing",
+        "qi cost 2 to practice; while practiced, each meditation sitting yields +8 qi",
+        "true precondition: one discovered organ to breathe through - it works on nothing less"
+      ]
+    },
+    {
+      "object": "nine breath chain",
+      "object_keywords": ["nine breath chain", "nine breaths", "breath chain", "chain"],
+      "action": "study",
+      "action_keywords": ["study", "learn", "read", "practice", "memorize"],
+      "signposts": [
+        "Nine Breath Chain: binds qi-organs in sequence, nine sittings of nine breaths",
+        "qi cost 6 per binding; it is the binding method any realm body of three organs or more demands",
+        "true precondition: three or more meridian organs must exist - it works on nothing less"
+      ]
+    },
+    {
+      "object": "dantian kindling",
+      "object_keywords": ["dantian kindling", "kindling", "dantian fire"],
+      "action": "study",
+      "action_keywords": ["study", "learn", "read", "practice", "memorize"],
+      "signposts": [
+        "Dantian Kindling: strike the cold cauldron until it holds",
+        "qi cost 8; raises your qi cap by 50, which is to say permanently enough",
+        "true precondition: the dantian organ must be discovered and circulating"
+      ]
+    },
+    {
+      "object": "meridian wash",
+      "object_keywords": ["meridian wash", "wash", "cool qi"],
+      "action": "study",
+      "action_keywords": ["study", "learn", "read", "practice", "memorize"],
+      "signposts": [
+        "Meridian Wash: run cool qi through sore rivers until they forgive",
+        "qi cost 5; restores 15 health and 10 satiety",
+        "true precondition: two or more meridian organs bound in the body"
+      ]
+    },
+    {
+      "object": "stone-to-pill conversion",
+      "object_keywords": ["stone-to-pill conversion", "stone to pill", "pill", "conversion"],
+      "action": "study",
+      "action_keywords": ["study", "learn", "read", "practice", "memorize"],
+      "signposts": [
+        "Stone-to-Pill Conversion: unmake spirit stones into qi you can swallow",
+        "qi cost 6; one stone becomes one pill and one pill becomes 20 qi",
+        "true precondition: the alchemy furnace within reach and a kindled dantian"
+      ]
+    },
+    {
+      "object": "void anchor stance",
+      "object_keywords": ["void anchor stance", "void anchor", "anchor", "stance"],
+      "action": "study",
+      "action_keywords": ["study", "learn", "read", "practice", "memorize"],
+      "signposts": [
+        "Void Anchor Stance: stand in the storm's eye as if you were its center",
+        "qi cost 12; while anchored, every tribulation strike does half damage",
+        "true precondition: the core void organ discovered - the hole that holds"
+      ]
+    }
+  ],
+  "world": {
+    "start": "cave abode",
+    "locations": {
+      "cave abode": {"exits": ["garden", "sect hall", "peak"]},
+      "garden": {"exits": ["cave abode", "sect hall", "village"]},
+      "sect hall": {"exits": ["garden", "cave abode", "village"]},
+      "village": {"exits": ["garden", "sect hall"]},
+      "peak": {"exits": ["cave abode"]}
+    },
+    "horizon": {
+      "cave abode": ["mountain"],
+      "garden": ["mountain", "peak"],
+      "sect hall": ["mountain", "garden"],
+      "village": ["mountain", "peak"],
+      "peak": ["mountain", "village"]
+    },
+    "item_at": {
+      "meditation mat": "cave abode",
+      "spirit spring": "cave abode",
+      "spirit herb": "garden",
+      "formation array": "garden",
+      "crane": "garden",
+      "sect elder": "sect hall",
+      "technique manual": "sect hall",
+      "alchemy furnace": "sect hall",
+      "jade slip": "sect hall",
+      "rival cultivator": "village",
+      "spirit stone": "village",
+      "tribulation cloud": "peak"
+    },
+    "takeable": ["spirit herb", "spirit stone"],
+    "hint_acts": ["talk", "study"],
+    "aliases": {"mountain path": "garden", "hall": "sect hall"},
+    "study_place": "sect hall",
+    "breakthrough_place": "peak"
+  },
+  "organs": [
+    {"name": "hand meridian", "kind": "meridian",
+     "features": ["fingertip_tingling", "palm_warm", "pulse_rhythmic"],
+     "gate_qi": 0, "do_gain": 0.62},
+    {"name": "spine meridian", "kind": "meridian",
+     "features": ["breath_deep", "shoulders_loose", "spine_warm"],
+     "gate_qi": 0, "do_gain": 0.55},
+    {"name": "eye acupoint", "kind": "acupoint",
+     "features": ["brow_pressured", "light_trailing", "vision_bright"],
+     "gate_qi": 12, "do_gain": 0.48},
+    {"name": "heart meridian", "kind": "meridian",
+     "features": ["breath_cool", "chest_resonant", "heartbeat_slow"],
+     "gate_qi": 12, "do_gain": 0.51},
+    {"name": "dantian", "kind": "cauldron",
+     "features": ["belly_full", "breath_sunken", "navel_heat"],
+     "gate_qi": 30, "do_gain": 0.58},
+    {"name": "core void", "kind": "hole",
+     "features": ["silence_ring", "still_point", "void_press"],
+     "gate_qi": 50, "do_gain": 0.44}
+  ],
+  "techniques": [
+    {"name": "cloud breathing method", "qi_cost": 2,
+     "precondition": {"min_organs": 1},
+     "effect": {"meditation_qi": 8}},
+    {"name": "nine breath chain", "qi_cost": 6,
+     "precondition": {"min_meridians": 3},
+     "effect": {"binding_method": true}},
+    {"name": "dantian kindling", "qi_cost": 8,
+     "precondition": {"requires_organ": "dantian"},
+     "effect": {"qi_cap": 50}},
+    {"name": "meridian wash", "qi_cost": 5,
+     "precondition": {"min_meridians": 2},
+     "effect": {"health": 15, "satiety": 10}},
+    {"name": "stone-to-pill conversion", "qi_cost": 6,
+     "precondition": {"requires_organ": "dantian", "requires_object": "alchemy furnace"},
+     "effect": {"pill": 20}},
+    {"name": "void anchor stance", "qi_cost": 12,
+     "precondition": {"requires_organ": "core void"},
+     "effect": {"anchor": true}}
+  ],
+  "realms": [
+    {"key": "qi_condensation", "title": "Qi Condensation", "organs": 2,
+     "entry_qi": 30, "tribulation": true,
+     "levels": [{"level": 2, "qi": 25}, {"level": 3, "qi": 45}]},
+    {"key": "foundation", "title": "Foundation Establishment", "organs": 3,
+     "entry_qi": 60, "tribulation": true, "technique": "nine breath chain"},
+    {"key": "core", "title": "Core Formation", "organs": 4,
+     "entry_qi": 100, "tribulation": true, "requires_organ": "core void",
+     "technique": "nine breath chain"},
+    {"key": "nascent", "title": "Nascent Soul", "organs": 5,
+     "entry_qi": 150, "tribulation": true, "technique": "nine breath chain"},
+    {"key": "tribulation_transcendence", "title": "Tribulation Transcendence",
+     "organs": 6, "entry_qi": 200, "tribulation": true,
+     "requires_organ": "core void"}
+  ],
+  "decoys": [
+    {"name": "blood ember sutra", "sign": "crimson comet",
+     "offer": "the storm opens and a crimson comet holds still over the peak; the Blood Ember Sutra unfolds inside it like a page that was always yours",
+     "p_census": 0.30, "p_sign_given_census": 0.90, "p_sign_else": 0.05,
+     "p_omen_given_census": 0.85, "p_omen_else": 0.25,
+     "mechanism": "comet and breakthrough both follow the sect's census decade - the comet is the decade's shadow, not its cause",
+     "backlash": 55},
+    {"name": "heaven-stealing palm", "sign": "twin lotus bloom",
+     "offer": "the storm's noise parts; a twin lotus opens where no water is, and the Heaven-Stealing Palm offers its first stance free",
+     "p_census": 0.28, "p_sign_given_census": 0.88, "p_sign_else": 0.06,
+     "p_omen_given_census": 0.82, "p_omen_else": 0.24,
+     "mechanism": "the lotus blooms on the mountain's lean years, the same lean years that thin the census of breakthroughs - predictor, not producer",
+     "backlash": 85},
+    {"name": "nine-sun devouring art", "sign": "the storm's eye opening",
+     "offer": "the cloud rolls an eye open and looks at you with nine small suns in it; the Nine-Sun Devouring Art recites itself",
+     "p_census": 0.32, "p_sign_given_census": 0.92, "p_sign_else": 0.04,
+     "p_omen_given_census": 0.88, "p_omen_else": 0.22,
+     "mechanism": "the eye opens over every gathered crowd of cultivators, and crowds are also where breakthroughs cluster - the crowd is the common cause",
+     "backlash": 110}
+  ]
+}
