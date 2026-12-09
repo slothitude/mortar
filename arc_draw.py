@@ -61,6 +61,29 @@ Every operator carries a precondition guard (e.g. spiral needs an empty
 canvas, draw_line tiling needs exactly two single-cell markers); a guard
 failure means the operator is INAPPLICABLE for the pair -- reported, never
 silently skipped.
+
+STEP 7 (AGI-2 semantic wave) adds the paradigm the probes measured as missing
+(ARC_AGI2_GAP_ANALYSIS.md s3.1: probe 1's color-canonicalization collapse was
+0/3083 -- AGI-2 hides semantics in COUNTING / ORDERING / DIRECTION, not in
+color identities).  These operators MEASURE their numeric parameters from the
+input -- count the components, rank them, read the arrow -- so the searched
+space stays a small declared grid of DISCRETE roles while every number that
+matters is computed, not enumerated.  One rule (one parameter set) still
+grounds a different count/rank/direction on every pair; the M13 law is
+unchanged: the measured parameterization must reproduce EVERY train pair.
+  place_count        count the instances of a feature (components / cells /
+                     distinct shapes of a color) and place exactly that many
+                     copies of a template (dot / the feature / the whole ink)
+                     in an arrangement (centered row / column / grid fill)
+  order_transform    rank the ink components by an ordering key (size,
+                     leftmost, topmost, color -- ascending) and apply the
+                     rank-derived action: recolor to consecutive colors from
+                     a start color, or move each component by rank x offset
+  direction_semantic read the direction cue IN the input (one straight
+                     cue-color line points along its own run; >= 2 cue-color
+                     components point first->last, a gradient) and extend or
+                     move every other object ALONG it, magnitude = cue
+                     length / cue count / as far as the canvas allows
 """
 from arc_loader import grid_dims
 
@@ -726,6 +749,260 @@ def ground_count_report(g, params):
 
 
 # ---------------------------------------------------------------------------
+# 15. THE SEMANTIC OPERATORS (AGI-2 wave) -- parameters MEASURED from the
+#     input.  Probe 1 measured the symbolic axis at 0/3083 color-collapse:
+#     AGI-2's meaning lives in counting / ordering / direction.  These
+#     operators read their numeric parameters off the input, so the search
+#     stays a small declared grid of DISCRETE roles while every number that
+#     matters is computed, not enumerated.  (Mission name "count_place" is
+#     taken by the STEP-5 generic offset-paster, op 10 above, which
+#     arc_compose references by name -- the counting operator lands as
+#     place_count to keep both vocabularies intact.)
+# ---------------------------------------------------------------------------
+PLACE_COUNT_KINDS = ("components", "cells", "shapes")
+PLACE_COUNT_TEMPLATES = ("dot", "feature", "ink")
+PLACE_COUNT_ARRANGEMENTS = ("row", "column", "grid_fill")
+
+ORDER_KEYS = ("size", "leftmost", "topmost", "color")
+ORDER_ACTIONS = ("rank_recolor", "rank_shift_down", "rank_shift_right")
+ORDER_OFFSETS = (1, 2, -1, -2)
+
+DIR_SEM_ACTIONS = ("extend", "move")
+DIR_SEM_SCALES = ("cue_len", "count", "edge")
+_DIR8_NAMES = {(0, 1): "right", (0, -1): "left", (1, 0): "down",
+               (-1, 0): "up", (1, 1): "down-right", (1, -1): "down-left",
+               (-1, 1): "up-right", (-1, -1): "up-left"}
+_KIND_NAMES = {"components": "components", "cells": "cells",
+               "shapes": "distinct shapes"}
+_SCALE_NAMES = {"cue_len": "magnitude = the cue's own measured length",
+                "count": "magnitude = the cue's measured component count",
+                "edge": "as far as the canvas allows"}
+
+
+def _norm_pattern(cells):
+    """Translation-invariant cell pattern of one component (anchored at its
+    own top-left corner)."""
+    r0 = min(r for r, _ in cells)
+    c0 = min(c for _, c in cells)
+    return tuple(sorted((r - r0, c - c0) for r, c in cells))
+
+
+def _ceil_sqrt(n):
+    q = int(n ** 0.5)
+    while q * q < n:
+        q += 1
+    return q
+
+
+def _feature_count(g, fcolor, kind):
+    """The MEASURED feature count: 4-connected components of `fcolor`, its
+    cells, or the distinct normalized shapes among all ink components."""
+    comps = _components(g, conn8=False)
+    if kind == "components":
+        return len([c for c in comps if c["color"] == fcolor])
+    if kind == "cells":
+        return sum(1 for row in g for v in row if v == fcolor)
+    return len({_norm_pattern(c["cells"]) for c in comps})
+
+
+def ground_place_count(g, params):
+    """Count the feature instances in the INPUT (components / cells / distinct
+    shapes of `feature_color`) and place exactly that many copies of the
+    template -- a single `dot` in `color`, the first feature component's own
+    pattern, or the whole ink -- in a centered `row` / `column` / `grid_fill`
+    arrangement.  n is measured per input, so ONE parameter set grounds a
+    different count on every pair.  Copies land on empty/same-color cells
+    only; a count of 0 or an arrangement that does not fit the canvas leaves
+    the operator inapplicable."""
+    h, w = grid_dims(g)
+    n = _feature_count(g, params["feature_color"], params["kind"])
+    if n <= 0:
+        return None
+    if params["template"] == "dot":
+        pat = [(0, 0, params["color"])]
+    else:
+        comps = _components(g, conn8=False)
+        if params["template"] == "feature":
+            feat = comps if params["kind"] == "shapes" else \
+                [c for c in comps if c["color"] == params["feature_color"]]
+            if not feat:
+                return None
+            pat = [(r, c, feat[0]["color"])
+                   for (r, c) in _norm_pattern(feat[0]["cells"])]
+        else:  # ink: the whole input ink as one stamp
+            pts = [(r, c, v) for r, row in enumerate(g)
+                   for c, v in enumerate(row) if v]
+            if not pts:
+                return None
+            r0 = min(r for r, _, _ in pts)
+            c0 = min(c for _, c, _ in pts)
+            pat = [(r - r0, c - c0, v) for (r, c, v) in pts]
+    th = max(r for r, _, _ in pat) + 1
+    tw = max(c for _, c, _ in pat) + 1
+    if params["arrangement"] == "row":
+        n_row, n_col = 1, n
+    elif params["arrangement"] == "column":
+        n_row, n_col = n, 1
+    else:
+        n_row = _ceil_sqrt(n)
+        n_col = -(-n // n_row)
+    bh = n_row * th + (n_row - 1)
+    bw = n_col * tw + (n_col - 1)
+    if bh > h or bw > w:
+        return None  # the arrangement does not fit the canvas
+    r0 = (h - bh) // 2
+    c0 = (w - bw) // 2
+    out = _blank(g) if params["keep"] else [[0] * w for _ in range(h)]
+    cells = []
+    for k in range(n):
+        kr, kc = divmod(k, n_col)
+        base_r, base_c = r0 + kr * (th + 1), c0 + kc * (tw + 1)
+        cells.extend((base_r + pr, base_c + pc, col)
+                     for (pr, pc, col) in pat)
+    if not _paint(out, cells):
+        return None
+    return out if out != g else None
+
+
+def ground_order_transform(g, params):
+    """Rank the ink components by the ordering key ascending (ties broken by
+    row-major position, the discovery order) and apply the ORDER-derived
+    action: `rank_recolor` paints the rank-r component in the consecutive
+    color c0+r (wrapping 1..9); `rank_shift_down` / `rank_shift_right` MOVE
+    the rank-r component r*offset cells along the axis (old cells empty).
+    The rank is measured from the input, not searched."""
+    comps = _components(g, conn8=False)
+    if not comps:
+        return None
+    key = params["key"]
+    if key == "size":
+        ordered = sorted(comps, key=lambda c: (c["size"], c["r0"], c["c0"]))
+    elif key == "leftmost":
+        ordered = sorted(comps, key=lambda c: (c["c0"], c["r0"], c["c0"]))
+    elif key == "topmost":
+        ordered = sorted(comps, key=lambda c: (c["r0"], c["r0"], c["c0"]))
+    else:
+        ordered = sorted(comps, key=lambda c: (c["color"], c["r0"], c["c0"]))
+    h, w = grid_dims(g)
+    if params["action"] == "rank_recolor":
+        out = _blank(g)
+        c0 = params["c0"]
+        for rank, comp in enumerate(ordered):
+            target = 1 + (c0 - 1 + rank) % 9
+            for (r, c) in comp["cells"]:
+                out[r][c] = target
+    else:
+        out = [[0] * w for _ in range(h)]  # a move: the old cells empty
+        dr, dc = (1, 0) if params["action"] == "rank_shift_down" else (0, 1)
+        cells = []
+        for rank, comp in enumerate(ordered):
+            k = rank * params["offset"]
+            cells.extend((r + k * dr, c + k * dc, comp["color"])
+                         for (r, c) in comp["cells"])
+        if not _paint(out, cells):
+            return None
+    return out if out != g else None
+
+
+def _line_dir(cells):
+    """(dr, dc) if the cells form one straight consecutive line, else None."""
+    s = sorted(cells)
+    (r0, c0), (r1, c1) = s[0], s[-1]
+    dr = (r1 > r0) - (r1 < r0)
+    dc = (c1 > c0) - (c1 < c0)
+    if (dr, dc) == (0, 0):
+        return None
+    for k, (r, c) in enumerate(s):
+        if (r, c) != (r0 + k * dr, c0 + k * dc):
+            return None
+    return (dr, dc)
+
+
+def _direction_cue(g, ccolor):
+    """The MEASURED direction cue in the input: one cue-color component that
+    is a straight line of length >= 2 points along its own run (an arrow
+    shaft); otherwise >= 2 cue-color components point from the first to the
+    last (row-major) cell of their ink -- a gradient.  -> (dr, dc, cells,
+    n_comps) or None (no cue derivable)."""
+    comps = [c for c in _components(g, conn8=False) if c["color"] == ccolor]
+    if not comps:
+        return None
+    if len(comps) == 1:
+        d = _line_dir(comps[0]["cells"])
+        if d is None:
+            return None
+        return (d[0], d[1], len(comps[0]["cells"]), 1)
+    pts = sorted(rc for comp in comps for rc in comp["cells"])
+    (r0, c0), (r1, c1) = pts[0], pts[-1]
+    dr = (r1 > r0) - (r1 < r0)
+    dc = (c1 > c0) - (c1 < c0)
+    if (dr, dc) == (0, 0):
+        return None
+    return (dr, dc, len(pts), len(comps))
+
+
+def ground_direction_semantic(g, params):
+    """Read the direction cue from the input (`cue_color`, see
+    _direction_cue) and transform every OTHER object along it: `extend`
+    draws each object's own color onward from its extreme cell in the cued
+    direction, `move` translates every non-cue object rigidly.  The
+    magnitude is measured: the cue's own length, its component count, or --
+    for scale `edge` -- as far as the canvas allows (extend runs to the
+    edge, move takes the largest shift that stays inside and off the cue
+    ink).  No cue, no other objects, or a zero move = inapplicable."""
+    h, w = grid_dims(g)
+    cue = _direction_cue(g, params["cue_color"])
+    if cue is None:
+        return None
+    dr, dc, cue_len, n_cue = cue
+    comps = _components(g, conn8=False)
+    cue_cells = {(r, c) for comp in comps if comp["color"] == params["cue_color"]
+                 for (r, c) in comp["cells"]}
+    objs = [c for c in comps if c["color"] != params["cue_color"]]
+    if not objs:
+        return None
+    if params["action"] == "extend":
+        mag = None if params["scale"] == "edge" else \
+            (cue_len if params["scale"] == "cue_len" else n_cue)
+        out = _blank(g)
+        changed = False
+        for comp in objs:  # discovery order = deterministic paint priority
+            col = comp["color"]
+            er, ec = max(comp["cells"], key=lambda rc: rc[0] * dr + rc[1] * dc)
+            r, c, step = er + dr, ec + dc, 0
+            while 0 <= r < h and 0 <= c < w and (mag is None or step < mag):
+                if not _paint(out, [(r, c, col)]):
+                    break  # foreign ink or the object's own body: stop here
+                changed = True
+                step += 1
+                r, c = r + dr, c + dc
+        return out if changed else None
+    # move
+    if params["scale"] == "edge":
+        mag = 0
+        while True:
+            nxt = [(r + (mag + 1) * dr, c + (mag + 1) * dc)
+                   for comp in objs for (r, c) in comp["cells"]]
+            if not all(0 <= r < h and 0 <= c < w for (r, c) in nxt):
+                break
+            if any(rc in cue_cells for rc in nxt):
+                break
+            mag += 1
+    else:
+        mag = cue_len if params["scale"] == "cue_len" else n_cue
+    if mag <= 0:
+        return None
+    out = [[0] * w for _ in range(h)]  # a move: the old cells empty
+    for (r, c) in cue_cells:
+        out[r][c] = params["cue_color"]
+    cells = [(r + mag * dr, c + mag * dc, comp["color"])
+             for comp in objs for (r, c) in comp["cells"]]
+    if not _paint(out, cells):
+        return None
+    return out if out != g else None
+
+
+# ---------------------------------------------------------------------------
 # discovery -- bounded parameter search under the M13 recurrence law
 # ---------------------------------------------------------------------------
 def _output_colors(pairs):
@@ -964,6 +1241,90 @@ def discover_draw_rule(pairs):
                            "descending (dominant skipped), " if
                            params["skip_top"] else "descending, "))
 
+    # -- 15. the semantic operators (AGI-2 wave), tried LAST: the discrete
+    #        roles (which color, which key, which action) are the declared
+    #        search grid; every numeric parameter is measured from the input
+    #        inside ground().  Same M13 law: ONE parameter set, EVERY pair.
+    iflat = sorted({v for p in pairs for row in p["input"] for v in row if v})
+    for fcolor in iflat:
+        for kind in PLACE_COUNT_KINDS:
+            for template in PLACE_COUNT_TEMPLATES:
+                for arrangement in PLACE_COUNT_ARRANGEMENTS:
+                    for keep in (True, False):
+                        for mcol in (ocols if template == "dot"
+                                     else (fcolor,)):
+                            params = {"feature_color": fcolor, "kind": kind,
+                                      "template": template,
+                                      "arrangement": arrangement,
+                                      "keep": keep, "color": mcol}
+                            ok = _check(ground_place_count, pairs,
+                                        params=params)
+                            tried.append({"op": "place_count",
+                                          "params": params,
+                                          "verdict": "fit" if ok else "no"})
+                            if ok:
+                                n0 = _feature_count(pairs[0]["input"], fcolor,
+                                                    kind)
+                                return hit("place_count", params,
+                                           "place_count: counted %d %s of "
+                                           "color %d in the input -> placed "
+                                           "%d copies of the %s template in "
+                                           "a centered %s arrangement%s" % (
+                                               n0, _KIND_NAMES[kind], fcolor,
+                                               n0, template, arrangement,
+                                               " (input ink kept)"
+                                               if params["keep"] else
+                                               " on a blank canvas"))
+
+    for key in ORDER_KEYS:
+        for action in ORDER_ACTIONS:
+            extra = (("c0", c0) for c0 in ocols) if action == "rank_recolor" \
+                else (("offset", off) for off in ORDER_OFFSETS)
+            for pname, pval in extra:
+                params = {"key": key, "action": action, pname: pval}
+                ok = _check(ground_order_transform, pairs, params=params)
+                tried.append({"op": "order_transform", "params": params,
+                              "verdict": "fit" if ok else "no"})
+                if ok:
+                    if action == "rank_recolor":
+                        words = ("order_transform: the ink components ranked "
+                                 "by %s ascending (ties row-major); rank r "
+                                 "recolored to the consecutive colors from "
+                                 "%d, wrapping 1..9" % (key, pval))
+                    else:
+                        words = ("order_transform: the ink components ranked "
+                                 "by %s ascending (ties row-major); the "
+                                 "rank-r component moved r*(%+d) cells %s" % (
+                                     key, pval,
+                                     "down" if action == "rank_shift_down"
+                                     else "right"))
+                    return hit("order_transform", params, words)
+
+    for ccolor in iflat:
+        for action in DIR_SEM_ACTIONS:
+            for scale in DIR_SEM_SCALES:
+                params = {"cue_color": ccolor, "action": action,
+                          "scale": scale}
+                ok = _check(ground_direction_semantic, pairs, params=params)
+                tried.append({"op": "direction_semantic", "params": params,
+                              "verdict": "fit" if ok else "no",
+                              "near": None if ok else _near_miss(
+                                  ground_direction_semantic, pairs,
+                                  params=params)})
+                if ok:
+                    dr, dc, cells, ncomp = _direction_cue(pairs[0]["input"],
+                                                          ccolor)
+                    return hit("direction_semantic", params,
+                               "direction_semantic: the color-%d cue (%s of "
+                               "%d cells, pointing %s) was read from the "
+                               "input; every other object %s along it, %s" % (
+                                   ccolor,
+                                   "one straight line" if ncomp == 1
+                                   else "a %d-component gradient" % ncomp,
+                                   cells, _DIR8_NAMES[(dr, dc)],
+                                   "extended" if action == "extend"
+                                   else "moved", _SCALE_NAMES[scale]))
+
     return None, tried
 
 
@@ -998,4 +1359,10 @@ def apply_draw_rule(rule, grid):
         return ground_region_symmetry(grid, params)
     if op == "count_report":
         return ground_count_report(grid, params)
+    if op == "place_count":
+        return ground_place_count(grid, params)
+    if op == "order_transform":
+        return ground_order_transform(grid, params)
+    if op == "direction_semantic":
+        return ground_direction_semantic(grid, params)
     raise ValueError("unknown draw op %r" % op)
