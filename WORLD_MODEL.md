@@ -452,3 +452,16 @@ fixation must survive forced variation, a question self-feeding never
 asks. An intelligence with drives but no evidence gate is exactly the
 rumination loop; an intelligence with evidence but no drives never
 acts. Mortar keeps both, legally separated.
+
+   **THE LEARNING LOOP** (owner, 12-09): WORLD — observations →
+   AIR — discover organs → BODIES — assemble relationships →
+   PREDICT — simulate possibilities → TEST — compare with reality →
+   REVISE — split, merge, strengthen or dissolve structures on
+   evidence → REMEMBER — the Ledger preserves what actually happened.
+   Repeat. The system changes its own internal REPRESENTATION, not
+   merely its answers or its weights. The decisive demonstration:
+   a world whose rules change halfway — Mortar must notice via its own
+   failing predictions, revise its bodies, learn the new rules, and
+   PRESERVE the useful old knowledge — repeatedly, on unfamiliar data,
+   with no human specifying the structures. Distinct from general
+   intelligence; substantial as a research result.
