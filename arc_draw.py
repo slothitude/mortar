@@ -659,22 +659,28 @@ def ground_region_symmetry(g, params):
              if kk != k and (kk not in (1, 3, 6, 7) or h == w)]
     out = _blank(g)
     changed = False
+    ph = len(prim)
+    pw = len(prim[0]) if ph else 0
     for r in range(h):
         for c in range(w):
             if g[r][c] != noise:
                 continue
+            if r >= ph or c >= pw:
+                continue  # outside the primitive's frame: unconstrained cell
             pr, pc = prim[r][c]
             if (pr, pc) == (r, c):
                 out[r][c] = 0  # axis cell: not constrained by the symmetry
                 changed = True
                 continue
             pick = None
-            if g[pr][pc] != noise:
+            if pr < len(g) and pc < len(g[pr]) and g[pr][pc] != noise:
                 pick = g[pr][pc]
             else:
                 for mp in orbit:
+                    if r >= len(mp) or c >= len(mp[0]):
+                        continue
                     qr, qc = mp[r][c]
-                    if (qr, qc) != (r, c) and g[qr][qc] != noise:
+                    if (qr, qc) != (r, c) and qr < len(g) and qc < len(g[qr]) and g[qr][qc] != noise:
                         pick = g[qr][qc]
                         break
             if pick is None:

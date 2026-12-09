@@ -102,6 +102,20 @@ Language is the interface that navigates these four. Nothing more.
    binding (or a transformation). Language is the last layer, not the
    medium. Implementation: organ_pool.py (Air), organ_binding.py +
    bodies.py (bodies), body_discovery.py (the emergence experiment).
+   **AIR — THE REFINEMENT** (owner, 12-09, after the synthetic closed
+   loop passed end-to-end — BODIES_EXPERIMENT.md): "stop thinking of
+   organs as things we have to define. Think of them as TRANSFORMATIONS
+   THAT KEEP REAPPEARING IN OBSERVATIONS." Air is the population of
+   discovered transformations; bodies are persistent, causally-supported
+   assemblies of those transformations; Earth and Sky are the two
+   navigation rotations; language supplies the signposts for navigating
+   the resulting structure. The proven reference result: six
+   transformation organs discovered blind from raw observations (ARI
+   1.000), Earth/Sky identified as the strongest disjoint rotation pair
+   (+28.08°/−41.00° vs generated +28/−41), composition RMSE 0.0016 on
+   500 unseen states, two causal bodies bound by intervention (target
+   activity 36→4% and 41→4%), and the strongest merely-correlated pair
+   REFUSED by the same gate.
    ORTHOGONALITY with the temporal split: Earth/Sky (abstractness axis)
    × past/future (time axis) = four quadrants of navigation —
    physical-past (the tyre reconstruction), abstract-future (Monte
