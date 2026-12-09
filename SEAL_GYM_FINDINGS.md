@@ -1,180 +1,111 @@
-# SEAL-GYM FINDINGS — the 8-ticker ASX universe (Bedford calendar-clock lane)
+# SEAL GYM FINDINGS — the measured testbed on the RAW Market Index bars
 
-Date: 2026-12-09 · Lane: seal-gym (MORTAR Bedford experiments) · Script: `seal_gym.py` · Data: `data/seal_gym/`
-Deterministic, stdlib-only. Reproduce: `python seal_gym.py all` (fetch + run).
+Lane: GYM-ANALYSIS · date: 2026-12-09 · script: `seal_gym_analysis.py` (pure stdlib, deterministic, no RNG / no wall clocks)
+Data: `data/seal_gym/marketindex/<TICKER>.csv` — 7 tickers × 5,000 rows, 2007-03-13 .. 2026-12-09 (CHC-1.csv is a byte-identical duplicate of CHC.csv, ignored).
 
-## 0. Source reality (the hygiene law, measured not assumed)
+## DECLARATION (prereg — thresholds fixed before any periodicity was measured)
 
-- **stooq.com is DEAD for programmatic fetch** — it now serves a JavaScript proof-of-work
-  challenge to non-browser clients (curl and plain fetchers both get the challenge page, no CSV).
-  REPORTED per the data-hygiene law. Swapped to the public Yahoo Finance chart v8 endpoint
-  (`period1=0` full history), which additionally serves an **explicit EX_DIVIDEND event feed**
-  — exactly what the ledger law needs.
-- **The quote OHLC is RAW/UNADJUSTED** (verified by hand): CBA ledger ex-div 2024-02-20
-  ($2.15): raw close 2024-02-20 → 02-21 = **-1.99%** (the dividend step, live in the wicks),
-  while the AdjClose column moved only **-0.15%** (smoothed twin). Raw OHLC is stored in
-  `<ticker>.csv`; the adjusted twin + the EX_DIVIDEND ledger live alongside
-  (`AdjClose` column; `<ticker>_divledger.csv`). Adjusted data was NOT used for anatomy.
-- **Ledger dates are coarse**: many are record dates, some are non-trading days (Sundays in the
-  old era — e.g. CBA 2003-02-16). The effective step session lands at -1..+2 sessions around
-  the ledger date, so step verification uses a ±2-session window: 59-87% of ledger events show
-  the raw dividend-scale step (higher in the modern era; pre-2000 rows are partly padded).
-- **Old-era padding measured**: zero-volume rows BHP 2899/9966, WBC 2902/9965, CBA 1953/9010,
-  ^AXJO 6240/8609 (index volume is synthetic). Bar-organ percentages are therefore reported
-  separately for the modern real-data era (2006+), where they are stable.
+| | constant | value |
+|---|---|---|
+| H1 | event metric | overnight gap `g[t] = open[t]/close[t-1] − 1` |
+| H2 | event threshold | per ticker, 2nd percentile of its own gap distribution |
+| H3 | clock candidates | period N ∈ [60, 400] calendar days |
+| H4 | tolerance window | ±14 calendar days, each event must map to its OWN beat k ≥ 1 |
+| H5 | clock fit | max matched fraction → min mean residual → larger N; base period via gcd of matched beats |
+| H6 | tide | "BHP moving" = \|BHP close-to-close\| > 1% same date |
+| H7 | EOFY window | close before last-10-June block → close of 10th July session (20 sessions) |
+| H8 | organs | exact `seal_gym.py` gates: DECISION body/range ≥ 0.80 (B/R), INDECISION ≤ 0.15, REJECTION max-wick/body ≥ 2.0 (top gate), engulfing / piercing / dark-cloud |
 
-### Per-ticker data status
+The Yahoo-lane dividend ledger (`data/seal_gym/<SYM>_divledger.csv`) was opened ONLY afterwards, as hygiene attribution.
 
-| ticker | span | rows | divs | raw step@window | adj also steps | median raw step | zero-vol rows |
-|---|---|---|---|---|---|---|---|
-| BHP.AX | 1988-01-29 → 2026-12-09 | 9966 | 80 | 55% | 39% | 2.6% | 2899 |
-| CBA.AX | 1991-09-30 → 2026-12-09 | 9010 | 70 | 63% | 17% | 2.8% | 1953 |
-| WBC.AX | 1988-01-29 → 2026-12-09 | 9965 | 77 | 62% | 19% | 3.0% | 2902 |
-| NST.AX | 2003-12-16 → 2026-12-09 | 5824 | 30 | 87% | (80%*) | 2.0% | 683 |
-| CSL.AX | 1994-05-31 → 2026-12-09 | 8313 | 65 | 78% | (66%*) | 1.6% | 1251 |
-| JBH.AX | 2003-10-22 → 2026-12-09 | 5863 | 46 | 87% | 54% | 2.5% | 14 |
-| CHC.AX | 2005-06-09 → 2026-12-09 | 5442 | 41 | 59% | 39% | 2.7% | 27 |
-| ^AXJO  | 1992-11-23 → 2026-12-09 | 8609 | 0  | n/a (index) | n/a | n/a | 6240 |
+## 0. INTEGRITY
 
-(*) the ±2-session window test is lenient for high-vol names — for NST/CSL ordinary daily
-volatility clears the threshold, so their adj-step figures are upper bounds, not evidence.
+All 7 series: 5,000 rows, no duplicate dates, span identical. Zero-volume bars: NST 390 (penny-era untraded days — NST opened the sample at $0.115), others ≤ 6.
 
-## 1. Bedford bar-organ extraction (owner gates, verbatim)
+## 1. HYGIENE — **RAW ✓** (dividend step-drops intact)
 
-DECISION body/range ≥ 0.80 (B=bullish/R=red) · INDECISION body/range ≤ 0.15 ·
-REJECTION wick/body ≥ 2.0 · two-bar: engulfing, piercing line, dark cloud cover.
-Full history counts (modern-era 2006+ percentages in parens):
+Ledger ex-div dates in range vs observed overnight step ≤ −1% within ±5 days:
 
-| ticker | DECISION | INDECISION | REJECTION | ENGULF | PIERCE | DARK | dark-on-exdiv |
-|---|---|---|---|---|---|---|---|
-| BHP | 932 9.4% (11.2%) B444/R488 | 164 1.6% (1.5%) | 1814 18.2% (26.9%) | 319 (4.4%/bar) | 35 | 43 | **1/43** |
-| CBA | 1023 11.4% (13.0%) B522/R501 | 99 1.1% (1.1%) | 1783 19.8% (25.6%) | 518 (7.5%/bar) | 32 | 69 | **2/69** |
-| WBC | 930 9.3% (11.1%) B470/R460 | 165 1.7% (2.1%) | 1866 18.7% (27.3%) | 485 (6.6%/bar) | 42 | 46 | **1/46** |
-| NST | 925 15.9% (15.1%) B390/R535 | 276 4.7% (4.9%) | 917 15.7% (17.2%) | 305 (5.5%/bar) | 23 | 27 | 0/27 |
-| CSL | 1022 12.3% (11.9%) B482/R540 | 155 1.9% (1.3%) | 1801 21.7% (26.3%) | 536 (7.6%/bar) | 53 | 58 | **1/58** |
-| JBH | 745 12.7% (11.9%) B384/R361 | 179 3.1% (1.9%) | 1500 25.6% (26.7%) | 511 (8.6%/bar) | 32 | 41 | **2/41** |
-| CHC | 788 14.5% (14.0%) B405/R383 | 467 8.6% (8.2%) | 1185 21.8% (22.3%) | 422 (7.8%/bar) | 19 | 38 | **2/38** |
-| ^AXJO | 1829 21.2% (27.2%) B1046/R783 | 10 0.1% (0.1%) | 1540 17.9% (22.8%) | 977 (15.1%/bar) | 16 | 17 | 0/17 |
-
-Hygiene payoff measured: **1-2 dark-cloud "reversals" per ticker (2-5% of all dark-cloud
-signals) actually sit inside an ex-div step window** — the dividend ledger is what keeps
-them from being read as reversals (EX_DIVIDEND happens-before GAP_DOWN).
-REJECTION is the dominant organ on stocks (16-27% of bars); the index is the outlier
-(27% DECISION bars, 15% of bars produce engulfing).
-
-## 2. Calendar clocks (blind discovery)
-
-Signature = close-to-close drop ≥ 1.5%, gap-down ≥ 0.5%, gap-dominated (|gap| ≥ 35% of the
-move), and no reclaim of the prior close for 3 sessions. No calendar, no ledger months fed
-in; the clock (dominant months + median interval) is fitted on the detected events alone;
-the ledger is consulted afterwards only for attribution and specials.
-
-| ticker | detected clock | period | M13 survival (detected events) | ledger coverage | residual rhythm |
+| | ex-div in range | step seen | "erased" | median step | deepest step |
 |---|---|---|---|---|---|
-| BHP.AX | Mar+Sep | ~6.1 mo | 0.62 | 0.44 | none |
-| CBA.AX | **Feb+Aug** | **~6.0 mo** | **0.91** (42/46; regular ✓) | 0.87 | none |
-| WBC.AX | **May+Nov** | **~6.1 mo** | **0.89** (39/44) | 0.60 | none |
-| NST.AX | Mar+Sep (n=12, small divs) | ~6.4 mo | 1.00 (tiny n) | 0.83 | **none (504 events)** |
-| CSL.AX | Mar+Sep weak (only every 2nd div detected) | ~11.9 mo | 0.88 | 0.82 | **none (252 events)** |
-| JBH.AX | Feb+Aug | ~6.0 mo | 0.96 (25/26) | 0.85 | none |
-| CHC.AX | **Jun+Dec** | half-yearly | **1.00** | **1.00** | none |
+| CBA | 39 | 37 (95%) | 2 | **−2.49%** | −5.17% |
+| WBC | 39 | 38 (97%) | 1 | **−3.29%** | −4.79% |
 
-Off-clock detected events are all **named specials** (e.g. CBA 2000-09 $0.72 special,
-BHP Oct specials 1988/1992/1997, WBC June era-exits 2001-2004) — not clock noise.
+Recent CBA steps: 2023-02-21 −2.78%, 2023-08-16 −3.37%, 2024-02-20 −2.26%, 2025-02-18 −2.37%, 2025-08-20 −1.19%, 2026-08-19 −1.62% — at the ledger Feb/Aug ex-div dates, stable cadence. WBC likewise at May/Nov (2024-05-09 −4.05%, 2026-05-08 −3.66%, 2026-11-04 −1.92%).
+Raw-price sanity: CBA $49.64 (2007-03-13) → $172.74 (2026-12-09); WBC $25.77 → $36.97 — both real traded levels, no back-smoothing.
 
-### The CBA/WBC offset verdict: **SEPARATED** (zero month overlap)
+**Verdict: RAW UNADJUSTED — the dividend steps are intact, the calendar test stands.**
+Honesty note: the briefed "~5–15%" overnight-drop band overstated it; the measured dividend steps run −1% to −5%, median −2.5% (CBA) / −3.3% (WBC) — they match the actual dividend yield on the raw price.
 
-- CBA clock = **Feb+Aug**, era-stable (ledger Feb×31 + Aug×30 = 87% of all 70 divs; both
-  halves of history agree). Detected-event M13 survival 0.91 and the only regular clock in
-  the big names.
-- WBC clock = **May+Nov** (2005+ era; ledger May×19 + Nov×22). WBC actually shifted its
-  calendar — pre-2005 the ledger is Jun×17 + Dec×9 + Nov×5 — **but it stayed offset from
-  CBA in every era** (Jun/Dec → May/Nov, never touching Feb/Aug).
-- The blind price-side detector reproduced both clocks and the separation with NO calendar
-  input. This is the calendar-clock test's cleanest pass: two same-sector banks, two
-  different clocks, separated by three months.
+## 2. CALENDAR-CLOCK DISCOVERY
 
-### The CSL null baseline: **CLEAN** (weak dividend clock, no market clock)
+### 2a. BLIND (threshold = 2nd-pct gap → exactly 100 events per ticker; no ledger consulted)
 
-CSL pays semi-annually but its dividend steps are small (median raw step 1.6%, ~0.4% of
-price in the modern era), so only every second one is detectable at the 1.5% gate — the
-detected "clock" is Mar+Sep with an 11.9-month median interval (i.e. NOT a reliable
-half-year rhythm in price anatomy). Its 252 market-driven residual drops carry **no month
-rhythm** (no month holds ≥20% of events). Non-cyclical name = no strong clock, as predicted.
+Per-event **day-lattice clocks FAIL at the declared tail**: fitted N ≈ 60–64d everywhere, survival 0.56–0.61 vs random chance 0.45–0.48 — barely above noise. 2nd-percentile tails are dominated by market weather, not calendars.
 
-### NST vs BHP (the confound pair)
+But the **calendar-month clock is visible blind** (events inside the top-2 months vs 0.17 chance):
 
-NST's ledger clock (Mar+Sep, n=12 detected) is nominal — its dividends are ~1.3-1.5% of
-price, mostly sub-threshold. Its 504 market-driven step-downs have **no calendar rhythm**.
-BHP shows a semi-annual rhythm (~6.1 mo median interval) whose months have shifted eras
-(Feb+Sep → Mar+Sep; the ledger shows four payout calendars since 1988), so a single static
-month-pair clock fails strict M13 there (0.62). Gold and iron-ore do not share a clock;
-whether they share a tide is §3.
+| ticker | thr | events | blind top-2 months | hold | survival vs 0.17 |
+|---|---|---|---|---|---|
+| BHP | −3.31% | 100 | Mar/Sep | 27/100 | 0.27 |
+| **CBA** | −2.42% | 100 | **Feb/Aug** | 36/100 | 0.36 |
+| **WBC** | −2.62% | 100 | **May/Nov** | 41/100 | 0.41 |
+| NST | −5.71% | 100 | Mar/Nov | 30/100 | 0.30 |
+| CSL | −2.27% | 100 | Feb/Aug (Aug 20 alone) | 31/100 | 0.31 |
+| JBH | −2.72% | 100 | Feb/Aug (results + div) | 37/100 | 0.37 |
+| CHC | −3.33% | 100 | Mar/Jun | 28/100 | 0.28 |
 
-## 3. The tide test (do-operator confound, NST big moves ≥2.5% vs ^AXJO)
+### 2b. ATTRIBUTION (declared post-hoc: same machinery on ledger ex-div dates)
 
-NST had **2107 big moves** (it is a genuinely wild name: 36% of sessions move ≥2.5%).
+Median ex-div interval = **182–183 days (semi-annual) for every ticker**. A fixed day-lattice cannot pin a calendar-month clock (it drifts ~1d/cycle, so the fit falls onto 61d harmonics, chance 0.48) — the month-clock is the true clock:
 
-| measure | value |
-|---|---|
-| XJO same-day aligned with NST move | **35.0%** vs 25.0% chance baseline → **tide lift +10.0pp** |
-| XJO anti-aligned | 19.1% (chance 25.0%) |
-| XJO neutral (<0.5% move) | 45.9% (chance 50.0%) |
-| corr(NST, XJO), all days | **0.143** |
-| corr(NST, XJO), event days only | **0.198** |
-| corr(NST, BHP) all days | 0.152 · NST-BHP same-direction co-move 49.0% |
-| **gold-specific events** | **1369/2107 = 65%** |
+| ticker | ex-div dates | month-clock | holds | survival vs 0.17 |
+|---|---|---|---|---|
+| BHP | 40 | Mar/Sep | 33/40 | 0.82 |
+| **CBA** | 39 | **Feb/Aug** | **39/39** | **1.00** |
+| **WBC** | 39 | **May/Nov** | **39/39** | **1.00** |
+| NST | 30 | Mar/Sep | 25/30 | 0.83 |
+| CSL | 40 | Mar/Sep | 40/40 | 1.00 |
+| JBH | 40 | Feb/Aug | 39/40 | 0.97 |
+| CHC | 39 | Jun/Dec | 39/39 | 1.00 |
 
-**Confound control measured and bounded**: the market tide carries a real but small slice of
-NST's big moves (+10pp above chance; event-day correlation 0.198 vs 0.143 baseline).
-65% of NST's big moves are gold-specific — a Bedford operator must NOT read NST moves as
-the market tide, and must not read its ex-div rhythm as a market clock either.
+**CBA vs WBC OFFSET VERDICT: OFFSET — disjoint clocks.** CBA Feb/Aug vs WBC May/Nov, 0 shared months, both survival 1.00 vs chance 0.17. The two bank tapes step on opposite halves of the year, exactly as the testbed was built to ask. (BHP/CSL/NST all Mar/Sep; JBH Feb/Aug; CHC Jun/Dec.)
 
-## 4. EOFY seasonality in JBH (June-30 tax-loss selling): **REFUTED at the monthly scale**
+## 3. THE TIDE TEST (NST vs BHP; null pair NST vs CSL)
 
-23 Junes measured (2004-2026), month open → month close:
+- NST drop events: 100 (thr −5.71% — gold's tail is twice as deep as the banks').
+- BHP moved >1% same day on **63/100 (63%)** — but BHP moves >1% on **52% of ALL days** → enrichment only **1.20×**; mean |BHP move| on NST event days 2.14% vs 1.39% all days.
+- Of those 63 co-moving days, only **23 same-sign** — most co-moves are BHP up / NST down or vice versa: NST's worst drops are largely **idiosyncratic gold weather**, not the tide.
+- Raw daily-return correlation: **NST/BHP 0.166** vs **NST/CSL 0.037** — the materials proxy couples ~4.5× more than the defensive null, but |r| = 0.17 is weak.
 
-| measure | value |
-|---|---|
-| June median | **+4.09%** (typical month median: +1.62% — June is an ABOVE-median month) |
-| July median | +7.19% |
-| June-down years | 6/23 |
-| June-down → July-up | 3/6 |
-| EOFY window (last-5 June → first-5 July sessions) | last5-June median **+1.55%**, first5-July median **-0.13%**; tail-down-then-head-up only 2/23 |
+**Verdict: the tide confound is real but weak (enrichment 1.20×, r=0.166). The feared confound pair — NST correlating the defensive CSL — is absent (r=0.037 ≈ 0). NST's tape is its own weather; a calendar discovered on NST is mostly NOT a market tide misread. Reverse direction: 65% of BHP's own drop events carry NST >1% same day (shared cyclic beta on crash days — GFC/2020).**
 
-There is no tax-loss June in JBH: June rallies into June 30 (median +1.55% in the last five
-sessions) and July OPENS soft (-0.13% in the first five) — the opposite shape of the
-sell-in-June/rebound-in-July story. The only June meltdowns are identifiable macro events
-(2015 -10.2%, 2018 -6.1%, 2019 -7.7%, 2022 -16.5%), not a calendar law. The owner-predicted
-EOFY clock does not reproduce in the gym; the dividend clock (Feb/Aug, M13 0.96) is JBH's
-only real calendar.
+## 4. EOFY TEST (JBH)
 
-## 5. Honest gaps
+20 windows (last-10-June + first-10-July), 2007–2026: mean **+2.93%**, positive **65%** (13/20).
+Baseline — all 4,980 rolling 20-session windows: mean **+1.30%**, positive **57%**.
+Excess ≈ +1.6pp, z = **1.36**.
 
-1. **stooq swap**: the named source is behind a JS challenge; the gym runs on the public
-   Yahoo chart endpoint instead (raw OHLC + explicit dividend events). Adjust-status was
-   measured, and the raw-series verification is documented above.
-2. **Pre-2000 ASX rows are partly padded** (zero-volume, sometimes frozen OHLC — BHP/WBC
-   ~29% of rows). Organ percentages and step verification are reported separately for the
-   2006+ real-data era.
-3. **Ledger dates are coarse** (record-date-ish, sometimes Sundays): ex-div attribution uses
-   ±2-session windows; per-event step hit rates 55-87% are a ceiling-quality measure, not
-   an exact session match.
-4. **Strict M13 (clock reproduces 100% of detected events) passes only on CHC** (and on
-   NST's tiny n=12). The big names sit at 0.88-0.96 with every miss individually named
-   (special dividends or calendar-era shifts) — reported as measured, not rounded up.
-5. The ex-div signature is my operationalization of "gap-down with no reversal
-   continuation": drop ≥1.5%, gap ≥0.5% and ≥35% gap-dominated, 3-session no-reclaim.
-   Gates are fixed constants of the gym, not fitted per ticker.
-6. CHC.AX history starts 2005 (its REIT listing/renaming lineage), JBH 2003 — spans are
-   listing-limited, not fetch-limited.
+**Verdict: the EOFY window leans the right way (bigger mean, better hit rate) but does NOT clear significance — z=1.36 at n≈20 samples.** The tax-loss/rebound signature is folklore-grade, not tradeable, on this evidence. Extremes: 2007 +16.3%, 2017 +10.1%; worst 2010 −5.8%, 2011 −5.5%. Caveat stands: ~20 samples = weak statistics; a single GFC-year would flip the mean.
 
-## 6. What the gym is for (Bedford contract)
+## 5. BEDFORD ORGANS (per 100 bars; 4,999 bar-pairs for pattern organs)
 
-`data/seal_gym/<ticker>.csv` (Date,Open,High,Low,Close,Volume,AdjClose — RAW OHLC),
-`<ticker>_divledger.csv` (Date,Event,Amount_AUD — the EX_DIVIDEND events), and
-`seal_gym_report.json` (full machine-readable results) are the fixed corpus for the
-bar-organ/calendar-clock tests: known clocks to discover blind (CBA Feb/Aug, WBC May/Nov,
-CHC Jun/Dec), a named confound (NST vs the XJO tide), a null (CSL), and a refuted folk
-clock (JBH EOFY). A Bedford run that fails to separate CBA from WBC, or that reads NST
-as the tide, is not surviving its own gym.
+| ticker | DECISION (B/R) | INDECISION | REJECTION | ENGULF | PIERCE | DARK |
+|---|---|---|---|---|---|---|
+| BHP | 10.9 (5.3/5.6) | 1.5 | 27.2 | 4.3 | 0.6 | 0.6 |
+| CBA | 13.0 (6.6/6.3) | 0.9 | 26.2 | 7.2 | 0.5 | 1.1 |
+| WBC | 11.2 (5.6/5.6) | 2.0 | 27.2 | 6.6 | 0.6 | 0.6 |
+| **NST** | **14.6 (6.6/8.0)** | **5.0** | **18.3** | 5.8 | 0.5 | 0.5 |
+| CSL | 11.3 (5.5/5.8) | 1.2 | 26.8 | 7.6 | 0.8 | 0.9 |
+| JBH | 11.6 (6.0/5.6) | 1.7 | 26.9 | **8.5** | 0.6 | 0.7 |
+| **CHC** | 12.9 (6.5/6.4) | **7.8** | 23.4 | 8.0 | 0.4 | 0.8 |
+
+**Personality headline: REJECTION is the universal organ (18–27 per 100 bars on every tape — wicks dwarf bodies ~4:1 everywhere). The outliers are the two thin tapes: NST (gold) speaks in DECISION — the most one-way bars, red-lean (8.0R vs 6.6B) — but almost no REJECTION: when gold moves it commits, then leaves doji pockets (INDECISION 5.0, 3–5× the majors). CHC (REIT) is the indecisive tape: 7.8 INDECISION per 100, thinnest volume, bars that open and close where they started. The majors (BHP/CBA/WBC/CSL/JBH) are near-identical profiles — REJECTION ≈ 27, INDECISION ≈ 1–2 — i.e. liquid-tape organs are one personality; the illiquid tapes (gold, REIT) are two others. DARK_CLOUD is rare everywhere (0.4–1.1 per 100) — and with the dividend steps intact, an ex-div gap-down will NOT masquerade as one (the hygiene law holds).**
+
+## Bottom line for the gym
+
+1. Data is RAW — dividend steps intact; candles show true wicks; calendars are testable.
+2. Calendars exist but at calendar-MONTH resolution (semi-annual, survival 1.00 vs 0.17), NOT as per-event day-lattices at the 2nd-pct tail (survival ≈ chance). CBA and WBC clocks are offset as designed.
+3. The tide confound on NST is weak (1.20×, r=0.166) and the defensive-null confound is absent (r=0.037).
+4. EOFY on JBH: right direction, z=1.36 — not significant, report as folklore-grade.
+5. Organ profiles: liquid tapes share one personality (REJECTION-heavy), gold is decision-heavy red-lean, the REIT is indecision-heavy — the gym has three distinct organ personalities to learn against.
