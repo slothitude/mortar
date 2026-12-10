@@ -178,6 +178,44 @@ TOPICS = [
 MAX_SIGNPOSTS = 9          # per patch — the stitch reads in order
 MIN_CHARS, MAX_CHARS = 25, 150
 
+# CURATED FIGURE LISTS (owner: "switch the image mapping from page ranges to
+# curated per-patch figure lists", 12-10) — every one of the 113 extracted
+# figures was reviewed on contact sheets and assigned by hand. Page ranges
+# leaked neighbours (the snake patch showed the funnel-web from p102's
+# spider section); these lists leak nothing. Keys = (object, action).
+# File stems match awfa_extract.py's p{page:03d}-{i}.png naming.
+CURATED_FIGURES = {
+    ("drsabcd", "assess"): ["p025-0", "p027-0", "p028-0", "p029-0", "p030-0",
+                            "p030-1", "p031-0", "p032-0", "p032-1", "p032-2"],
+    ("cpr", "resuscitate"): ["p033-0", "p033-1", "p034-0", "p034-1"],
+    ("defibrillator", "use"): ["p036-0", "p038-0", "p038-1", "p039-0", "p039-1"],
+    ("choking", "clear"): ["p040-0", "p041-0", "p042-0"],
+    ("heart attack", "treat"): ["p043-0", "p043-1"],
+    ("stroke", "recognise"): ["p046-0", "p046-1"],
+    ("asthma", "treat"): ["p051-0", "p051-1", "p052-0", "p052-1",
+                          "p053-0", "p053-1", "p054-0", "p054-1"],
+    ("anaphylaxis", "treat"): ["p056-0", "p056-1", "p057-0", "p057-1", "p057-2",
+                               "p058-0", "p058-1", "p059-0", "p059-1", "p059-2",
+                               "p060-0"],
+    ("diabetes", "treat"): ["p062-0"],
+    ("drowning", "treat"): ["p064-0", "p064-1"],
+    ("sprain", "treat"): ["p071-0", "p072-0", "p073-0", "p073-1"],
+    ("fracture", "treat"): ["p074-0", "p074-1"],
+    ("spinal injury", "treat"): ["p077-0"],
+    ("burn", "treat"): ["p085-0"],
+    ("bleeding", "treat"): ["p088-0", "p089-0", "p090-0", "p091-0", "p091-1", "p091-2"],
+    ("abdominal injury", "treat"): ["p093-0", "p094-0", "p094-1"],
+    ("shock", "treat"): ["p095-0"],
+    ("snake bite", "treat"): ["p100-0", "p100-1", "p101-0"],
+    ("spider bite", "treat"): ["p102-0", "p103-0", "p103-1", "p103-2", "p103-3"],
+    ("insect sting", "treat"): ["p104-0", "p104-1", "p105-0", "p105-1", "p106-0",
+                                "p106-1", "p107-0", "p107-1", "p107-2", "p108-0",
+                                "p108-1", "p109-0"],
+    ("child cpr", "resuscitate"): ["p116-0", "p118-0", "p118-1"],
+}
+# deliberately unassigned: admin/anatomy sheets (p5-p24), sharps (p110),
+# childcare charts (p115-p127) — they belong to no treatment topic.
+
 
 def page_text(doc, pno):
     """One PDF page's text, header/footer stripped, blank lines dropped."""
@@ -260,8 +298,14 @@ def main():
         if len(sps) < 3:
             print(f"!! {t['object']}/{t['action']}: only {len(sps)} signposts "
                   f"from p{t['pages']} — check anchors", file=sys.stderr)
-        imgs = sorted({f for p in range(t["pages"][0], t["pages"][1] + 1)
-                       for f in by_page.get(p, [])})
+        stems = {e["file"][:-4] for e in inventory}
+        imgs = []
+        for stem in CURATED_FIGURES.get((t["object"], t["action"]), []):
+            if stem not in stems:
+                print(f"!! {t['object']}/{t['action']}: figure {stem} not in "
+                      f"inventory - dropped", file=sys.stderr)
+                continue
+            imgs.append(stem + ".png")
         new_patches.append({
             "object": t["object"],
             "object_keywords": t["object_keywords"],

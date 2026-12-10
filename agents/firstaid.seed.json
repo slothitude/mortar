@@ -187,8 +187,7 @@
         "p033-0.png",
         "p033-1.png",
         "p034-0.png",
-        "p034-1.png",
-        "p036-0.png"
+        "p034-1.png"
       ],
       "provenance": {
         "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
@@ -227,12 +226,13 @@
         "p025-0.png",
         "p027-0.png",
         "p028-0.png",
-        "p028-1.png",
         "p029-0.png",
         "p030-0.png",
         "p030-1.png",
-        "p030-2.png",
-        "p031-0.png"
+        "p031-0.png",
+        "p032-0.png",
+        "p032-1.png",
+        "p032-2.png"
       ],
       "provenance": {
         "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
@@ -414,10 +414,7 @@
         "delays in obtaining treatment can result in death or major long-term disabilities",
         "for further information contact National Stroke Foundation call 1800 787 653 or visit https://strokefoundation.org.au/"
       ],
-      "images": [
-        "p046-0.png",
-        "p046-1.png"
-      ],
+      "images": [],
       "provenance": {
         "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
         "confidence": "documented"
@@ -1187,8 +1184,7 @@
       "images": [
         "p100-0.png",
         "p100-1.png",
-        "p101-0.png",
-        "p102-0.png"
+        "p101-0.png"
       ],
       "provenance": {
         "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
@@ -1230,9 +1226,7 @@
         "p103-0.png",
         "p103-1.png",
         "p103-2.png",
-        "p103-3.png",
-        "p104-0.png",
-        "p104-1.png"
+        "p103-3.png"
       ],
       "provenance": {
         "source": "AWFA First Aid E-Manual Vs7.4 (owner-supplied PDF)",
@@ -1326,6 +1320,7 @@
         "emotionally: such as anger, fear, anxiety, fear of reoccurrence, fear of being left alone, loss of sense of safety, nightmares"
       ],
       "images": [
+        "p116-0.png",
         "p118-0.png",
         "p118-1.png"
       ],
