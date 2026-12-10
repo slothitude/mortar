@@ -355,8 +355,13 @@
         "stroke",
         "fast",
         "face droop",
+        "drooping",
         "arm weakness",
-        "speech difficulty"
+        "weak",
+        "speech difficulty",
+        "slurred",
+        "numb",
+        "paralysis"
       ],
       "action": "recognise",
       "action_keywords": [
@@ -504,7 +509,12 @@
         "anapen",
         "adrenaline autoinjector",
         "swelling",
-        "hives"
+        "hives",
+        "kid",
+        "child",
+        "throat",
+        "tongue",
+        "swollen"
       ],
       "action": "treat",
       "action_keywords": [
@@ -583,7 +593,11 @@
       "object_keywords": [
         "drowning",
         "near drowning",
-        "water rescue"
+        "water rescue",
+        "pool",
+        "pulled out",
+        "underwater",
+        "breathing"
       ],
       "action": "treat",
       "action_keywords": [
@@ -681,7 +695,10 @@
         "cold exposure",
         "freezing",
         "low temperature",
-        "shivering"
+        "shivering",
+        "wet",
+        "water",
+        "fell in"
       ],
       "action": "treat",
       "action_keywords": [
@@ -780,7 +797,11 @@
         "fracture",
         "broken bone",
         "dislocation",
-        "break"
+        "break",
+        "wrist",
+        "arm",
+        "leg",
+        "fall"
       ],
       "action": "treat",
       "action_keywords": [
@@ -853,7 +874,10 @@
         "concussion",
         "skull",
         "dazed",
-        "unconscious after bump"
+        "unconscious after bump",
+        "confused",
+        "fell",
+        "hit his head"
       ],
       "action": "treat",
       "action_keywords": [
@@ -915,7 +939,10 @@
         "puncture",
         "cut eye",
         "object in eye",
-        "welder's flash"
+        "welder's flash",
+        "chemical",
+        "splash",
+        "splashed"
       ],
       "action": "treat",
       "action_keywords": [
