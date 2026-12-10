@@ -1,0 +1,2610 @@
+{
+ "domain": "dreaming-a",
+ "patches": [
+  {
+   "object": "leaking tap repair",
+   "object_keywords": [
+    "leaking",
+    "repair"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Turn off the water supply to the tap, usually found under the sink or at the stopcock, before beginning any repair."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "leaking tap repair",
+   "object_keywords": [
+    "leaking",
+    "repair"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "A dripping tap is most commonly caused by a worn washer, O-ring, or cartridge that needs replacing."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "leaking tap repair",
+   "object_keywords": [
+    "leaking",
+    "repair"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Turn the tap handle off, pry off the decorative cap, unscrew the packing nut, and remove the old washer or cartridge to inspect it."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "leaking tap repair",
+   "object_keywords": [
+    "leaking",
+    "repair"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Take the old washer or cartridge to a hardware store to match the exact replacement size and type."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "leaking tap repair",
+   "object_keywords": [
+    "leaking",
+    "repair"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Reassemble the tap, restore the water supply, and test for leaks; if the leak persists, the tap valve body may be corroded and the entire tap may need replacing."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "tomato soil mix",
+   "object_keywords": [
+    "soil",
+    "tomato"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Tomatoes thrive in well-draining, loamy soil with a slightly acidic to neutral pH between 6.0 and 6.8."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "tomato soil mix",
+   "object_keywords": [
+    "soil",
+    "tomato"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "A good soil mix combines compost, peat moss or coco coir, and perlite or vermiculite in roughly equal parts to balance nutrients, moisture retention, and drainage."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "tomato soil mix",
+   "object_keywords": [
+    "soil",
+    "tomato"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Adding aged manure or worm castings provides essential nitrogen, phosphorus, and potassium for healthy tomato growth."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "tomato soil mix",
+   "object_keywords": [
+    "soil",
+    "tomato"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Container-grown tomatoes need a rich potting mix rather than garden soil, as garden soil compacts and drains poorly in pots."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "tomato soil mix",
+   "object_keywords": [
+    "soil",
+    "tomato"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Crushed eggshells or a source of calcium added to the mix helps prevent blossom-end rot, a common tomato deficiency."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "bicycle chain maintenance",
+   "object_keywords": [
+    "chain",
+    "bicycle",
+    "maintenance"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "A bicycle chain should generally be oiled every 200\u2013300 kilometers of riding or roughly every 2\u20134 weeks with regular use."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "bicycle chain maintenance",
+   "object_keywords": [
+    "chain",
+    "bicycle",
+    "maintenance"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "The chain should also be lubricated after riding in wet or muddy conditions, as water washes away existing lubricant."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "bicycle chain maintenance",
+   "object_keywords": [
+    "chain",
+    "bicycle",
+    "maintenance"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Before each new application, the chain should be cleaned with a degreaser and a stiff brush to remove old lubricant and grit."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "bicycle chain maintenance",
+   "object_keywords": [
+    "chain",
+    "bicycle",
+    "maintenance"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "A few drops of chain lube should be applied to each link while turning the pedals backward, then excess should be wiped off to prevent dirt accumulation."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "bicycle chain maintenance",
+   "object_keywords": [
+    "chain",
+    "bicycle",
+    "maintenance"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Signs that a chain needs oiling include a dry-squeaking sound, stiff links, or a visibly dull and dry appearance on the chain rollers."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "clearing shower drain",
+   "object_keywords": [
+    "drain",
+    "shower",
+    "clearing"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "A slow shower drain is usually caused by a buildup of hair, soap scum, and body oils trapped in the drain pipe or P-trap."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "clearing shower drain",
+   "object_keywords": [
+    "drain",
+    "shower",
+    "clearing"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Remove the drain cover and pull out visible hair and debris with pliers or a drain snake, or use a barbed plastic drain tool to hook out clogs."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "clearing shower drain",
+   "object_keywords": [
+    "drain",
+    "shower",
+    "clearing"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "For deeper blockages, pour a commercial enzyme-based drain cleaner or a homemade solution of baking soda and vinegar followed by hot water down the drain."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "clearing shower drain",
+   "object_keywords": [
+    "drain",
+    "shower",
+    "clearing"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "If the clog persists, place a plunger over the drain and use several vigorous pumps to dislodge the blockage with suction pressure."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "clearing shower drain",
+   "object_keywords": [
+    "drain",
+    "shower",
+    "clearing"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "A manual drain auger (closet auger or drain snake) can be fed into the drain pipe to break up or retrieve stubborn clogs further down the line."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "fridge temperature",
+   "object_keywords": [
+    "temperature",
+    "fridge"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "The ideal refrigerator temperature is between 1\u00b0C and 4\u00b0C (34\u00b0F\u201340\u00b0F) according to food safety guidelines."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "fridge temperature",
+   "object_keywords": [
+    "temperature",
+    "fridge"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "A fridge set at 4\u00b0C is at the upper end of the safe range but still within recommended limits."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "fridge temperature",
+   "object_keywords": [
+    "temperature",
+    "fridge"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Most food safety agencies recommend keeping your fridge at or below 4\u00b0C to slow bacterial growth."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "fridge temperature",
+   "object_keywords": [
+    "temperature",
+    "fridge"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Freezer temperature should be set at -18\u00b0C (0\u00b0F) or lower for proper food preservation."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "fridge temperature",
+   "object_keywords": [
+    "temperature",
+    "fridge"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Use a standalone fridge thermometer to verify the actual internal temperature, as built-in dials can be inaccurate."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "door squeak repair",
+   "object_keywords": [
+    "squeak",
+    "door",
+    "repair"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Door squeaks are typically caused by friction in the hinges, where the metal pin rubs against the hinge barrel without sufficient lubrication."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "door squeak repair",
+   "object_keywords": [
+    "squeak",
+    "door",
+    "repair"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Applying a few drops of silicone-based lubricant or machine oil directly onto the hinge pins and letting it penetrate usually eliminates the noise quickly."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "door squeak repair",
+   "object_keywords": [
+    "squeak",
+    "door",
+    "repair"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "If lubrication does not solve the problem, the screw holes in the door frame or door may be stripped, causing the hinges to wobble and rub against surrounding surfaces."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "door squeak repair",
+   "object_keywords": [
+    "squeak",
+    "door",
+    "repair"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Tightening loose hinge screws or filling stripped holes with wooden dowels and wood glue can restore a snug fit and stop the squeaking."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "door squeak repair",
+   "object_keywords": [
+    "squeak",
+    "door",
+    "repair"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Persistent squeaking after hinge maintenance may indicate that the door is warping or the frame has shifted, causing the door to rub against the stop molding or frame edge."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "lemon tree pruning",
+   "object_keywords": [
+    "lemon",
+    "tree",
+    "pruning"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Prune lemon trees in late winter or early spring (February\u2013March) before new growth begins, after the risk of frost has passed."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "lemon tree pruning",
+   "object_keywords": [
+    "lemon",
+    "tree",
+    "pruning"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Avoid heavy pruning in fall or winter, as this can stimulate tender new growth that will be damaged by cold weather."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "lemon tree pruning",
+   "object_keywords": [
+    "lemon",
+    "tree",
+    "pruning"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Remove dead, diseased, or crossing branches at any time of year to maintain tree health."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "lemon tree pruning",
+   "object_keywords": [
+    "lemon",
+    "tree",
+    "pruning"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Light pruning after harvest helps shape the tree and control its size, encouraging airflow and light penetration."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "lemon tree pruning",
+   "object_keywords": [
+    "lemon",
+    "tree",
+    "pruning"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Lemon trees fruit on new spring growth, so pruning in late winter stimulates the productive flush of shoots that will bear fruit."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "coffee machine descaling",
+   "object_keywords": [
+    "machine",
+    "descaling",
+    "coffee"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Descaling removes mineral buildup from inside a coffee machine using an acidic solution such as white vinegar, citric acid, or a commercial descaling product."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "coffee machine descaling",
+   "object_keywords": [
+    "machine",
+    "descaling",
+    "coffee"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Fill the water reservoir with a solution (typically one part vinegar to two parts water, or a dissolved descaling tablet), then run it through a full brew cycle without a filter or coffee grounds."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "coffee machine descaling",
+   "object_keywords": [
+    "machine",
+    "descaling",
+    "coffee"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Let the solution sit inside the machine for 20\u201330 minutes to break down limescale deposits, then run two or three cycles of fresh water to rinse out any remaining vinegar or descaler taste."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "coffee machine descaling",
+   "object_keywords": [
+    "machine",
+    "descaling",
+    "coffee"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Check the manufacturer's manual for the recommended descaling agent and cycle frequency; most machines need descaling every one to three months depending on water hardness and usage."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "coffee machine descaling",
+   "object_keywords": [
+    "machine",
+    "descaling",
+    "coffee"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Some machines have a dedicated descaling program or a descaling indicator light that signals when the process is needed and guides you through the steps."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "road bike tyre pressure",
+   "object_keywords": [
+    "bike",
+    "pressure",
+    "tyre",
+    "road"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Most road bike tyres should be inflated to between 80 and 110 psi (5.5 to 7.5 bar), depending on rider weight, tyre width, and road conditions."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "road bike tyre pressure",
+   "object_keywords": [
+    "bike",
+    "pressure",
+    "tyre",
+    "road"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Heavier riders need higher pressure, while lighter riders should run slightly lower pressure for comfort and grip."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "road bike tyre pressure",
+   "object_keywords": [
+    "bike",
+    "pressure",
+    "tyre",
+    "road"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Wider tyres (25mm and above) can safely run at lower pressures than narrow tyres (23mm)."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "road bike tyre pressure",
+   "object_keywords": [
+    "bike",
+    "pressure",
+    "tyre",
+    "road"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "The recommended pressure range is usually printed on the sidewall of the tyre as a guide."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "road bike tyre pressure",
+   "object_keywords": [
+    "bike",
+    "pressure",
+    "tyre",
+    "road"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Rough road surfaces or wet conditions may call for slightly reduced pressure to improve comfort and traction."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "Rusty Metal Gate Painting",
+   "object_keywords": [
+    "etal",
+    "usty",
+    "ainting"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "A rusty metal gate can be painted over, but proper surface preparation is essential for the paint to adhere and last."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "Rusty Metal Gate Painting",
+   "object_keywords": [
+    "etal",
+    "usty",
+    "ainting"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Rust must be removed by wire brushing, sanding, or using a rust converter before applying paint, as paint over loose rust will not form a durable bond."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "Rusty Metal Gate Painting",
+   "object_keywords": [
+    "etal",
+    "usty",
+    "ainting"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Applying a rust-inhibitive primer (such as a red oxide or zinc-rich primer) before the topcoat helps prevent further corrosion underneath the paint."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "Rusty Metal Gate Painting",
+   "object_keywords": [
+    "etal",
+    "usty",
+    "ainting"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Using an oil-based or enamel paint suited for metal surfaces provides better protection and finish than standard latex paint on a gate."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "Rusty Metal Gate Painting",
+   "object_keywords": [
+    "etal",
+    "usty",
+    "ainting"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Skipping the rust removal step will cause the rust to continue spreading beneath the paint, leading to peeling and flaking within months."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "goldfish tank cleaning",
+   "object_keywords": [
+    "goldfish",
+    "cleaning",
+    "tank"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "A goldfish tank should undergo a partial water change of about 25% every one to two weeks, as goldfish produce a large amount of waste."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "goldfish tank cleaning",
+   "object_keywords": [
+    "goldfish",
+    "cleaning",
+    "tank"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Gravel should be vacuumed during each water change to remove accumulated debris and uneaten food."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "goldfish tank cleaning",
+   "object_keywords": [
+    "goldfish",
+    "cleaning",
+    "tank"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Filter cartridges or media should be replaced or rinsed in tank water every two to four weeks, depending on filter type and tank size."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "goldfish tank cleaning",
+   "object_keywords": [
+    "goldfish",
+    "cleaning",
+    "tank"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "A full deep clean of the tank, including wiping down walls and decorations, is recommended every three to six months."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "goldfish tank cleaning",
+   "object_keywords": [
+    "goldfish",
+    "cleaning",
+    "tank"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Overfeeding and overcrowding increase waste buildup, making more frequent cleaning necessary to keep ammonia and nitrite levels safe."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "running toilet cistern",
+   "object_keywords": [
+    "toilet",
+    "running",
+    "cistern"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "A running toilet cistern is most commonly caused by a deteriorated or misaligned flapper valve that fails to seal properly against the flush valve seat, allowing water to continuously leak into the bowl."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "running toilet cistern",
+   "object_keywords": [
+    "toilet",
+    "running",
+    "cistern"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "The float (either a ballcock or cup-style float) may be set too high, causing water to overflow into the overflow tube and keep running; lowering the float level usually stops this."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "running toilet cistern",
+   "object_keywords": [
+    "toilet",
+    "running",
+    "cistern"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "The fill valve can become worn or clogged with mineral deposits over time, preventing it from shutting off the water supply once the cistern reaches the correct level."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "running toilet cistern",
+   "object_keywords": [
+    "toilet",
+    "running",
+    "cistern"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "To diagnose the issue, remove the cistern lid and add a few drops of food colouring to the tank water; if colour appears in the bowl without flushing, the flapper is leaking."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "running toilet cistern",
+   "object_keywords": [
+    "toilet",
+    "running",
+    "cistern"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Replacing a flapper valve or fill valve is an inexpensive and straightforward repair that typically requires only basic hand tools and takes under 30 minutes."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "pet hair removal",
+   "object_keywords": [
+    "hair",
+    "removal"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "A damp rubber glove or rubber brush is highly effective at lifting pet hair from couch fabric due to static attraction."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "pet hair removal",
+   "object_keywords": [
+    "hair",
+    "removal"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "A lint roller works well on smaller areas, but sheets run out quickly on larger surfaces."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "pet hair removal",
+   "object_keywords": [
+    "hair",
+    "removal"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "A slightly damp sponge or cloth can clump pet hair together for easy wiping away from upholstery."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "pet hair removal",
+   "object_keywords": [
+    "hair",
+    "removal"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Vacuuming with a rubber brush attachment or upholstery tool removes embedded hair that surface methods miss."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "pet hair removal",
+   "object_keywords": [
+    "hair",
+    "removal"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "A mixture of water and a small amount of fabric softener in a spray bottle reduces static cling, making hair easier to wipe or vacuum up afterward."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "knife sharpening",
+   "object_keywords": [
+    "sharpening",
+    "knife"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "A whetstone (water stone) is the traditional method: soak the stone, hold the knife at about a 15\u201320 degree angle, and draw the blade across the stone edge-first in repeated strokes on both sides."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "knife sharpening",
+   "object_keywords": [
+    "sharpening",
+    "knife"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "A pull-through or two-slot carbide/ceramic sharpener works quickly for routine touch-ups by drawing the blade through guided slots several times."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "knife sharpening",
+   "object_keywords": [
+    "sharpening",
+    "knife"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "A honing steel (sharpening rod) realigns a rolled edge between deeper sharpenings but will not fix a truly blunt blade on its own."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "knife sharpening",
+   "object_keywords": [
+    "sharpening",
+    "knife"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "After sharpening, a strop (leather or fabric strip) polishes the edge to a finer, sharper finish."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "knife sharpening",
+   "object_keywords": [
+    "sharpening",
+    "knife"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Consistent angle and even pressure on both sides of the blade are the most important factors for a sharp, durable edge."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "paver weed control",
+   "object_keywords": [
+    "control",
+    "weed",
+    "paver"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Weeds grow between pavers when polymeric sand or joint sand is missing from the gaps, allowing seeds and soil to settle and take root."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "paver weed control",
+   "object_keywords": [
+    "control",
+    "weed",
+    "paver"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Applying a pre-emergent herbicide around pavers prevents weed seeds from germinating in the joints."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "paver weed control",
+   "object_keywords": [
+    "control",
+    "weed",
+    "paver"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "A propane torch or boiling water can kill existing weeds in paver joints without harming surrounding grass or plants."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "paver weed control",
+   "object_keywords": [
+    "control",
+    "weed",
+    "paver"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Reapplying polymeric sand to paver joints after weed removal creates a barrier that blocks light, water, and seeds from reaching the base."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "paver weed control",
+   "object_keywords": [
+    "control",
+    "weed",
+    "paver"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Regularly sweeping pavers and keeping joints filled with sand reduces organic debris that weeds need to grow."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "thermometer calibration",
+   "object_keywords": [
+    "thermometer",
+    "calibration"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Check the batteries first \u2014 low or dead batteries are the most common cause of inaccurate digital thermometer readings."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "thermometer calibration",
+   "object_keywords": [
+    "thermometer",
+    "calibration"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Allow the thermometer to stabilize for at least 15\u201330 minutes away from heat sources, direct sunlight, or drafts before reading."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "thermometer calibration",
+   "object_keywords": [
+    "thermometer",
+    "calibration"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Compare the reading against a known accurate thermometer or a reliable local weather station temperature to confirm the discrepancy."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "thermometer calibration",
+   "object_keywords": [
+    "thermometer",
+    "calibration"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "For digital thermometers, perform a reset by removing batteries for 30 seconds and reinserting them, which often recalibrates the device."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "thermometer calibration",
+   "object_keywords": [
+    "thermometer",
+    "calibration"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "If the thermometer is a mercury or alcohol type, gently shake it down to the correct level and ensure it is properly mounted with adequate airflow around the sensor."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "hanging heavy mirrors",
+   "object_keywords": [
+    "mirrors",
+    "heavy",
+    "hanging"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Locate wall studs using a stud finder and anchor into at least one stud for heavy mirrors over 20 pounds."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "hanging heavy mirrors",
+   "object_keywords": [
+    "mirrors",
+    "heavy",
+    "hanging"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Use heavy-duty wall anchors rated for the mirror's weight, such as toggle bolts or strap hooks, when studs are not available."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "hanging heavy mirrors",
+   "object_keywords": [
+    "mirrors",
+    "heavy",
+    "hanging"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Distribute weight across multiple attachment points \u2014 a French cleat or two wall hooks spread the load more safely than a single hanger."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "hanging heavy mirrors",
+   "object_keywords": [
+    "mirrors",
+    "heavy",
+    "hanging"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Always verify the weight rating of your hardware exceeds the mirror's weight by at least double."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "hanging heavy mirrors",
+   "object_keywords": [
+    "mirrors",
+    "heavy",
+    "hanging"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Have a second person hold the mirror while you confirm the mounting hardware is secure before letting go."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "ant prevention pantry",
+   "object_keywords": [
+    "prevention",
+    "pantry"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Seal entry points by storing dry goods in airtight glass or hard plastic containers rather than paper bags or thin plastic, since ants can chew through soft packaging."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "ant prevention pantry",
+   "object_keywords": [
+    "prevention",
+    "pantry"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Wipe down shelves and floors with a vinegar-and-water solution to destroy the pheromone trails that guide other ants to food sources."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "ant prevention pantry",
+   "object_keywords": [
+    "prevention",
+    "pantry"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Keep the area under and behind the pantry clean of crumbs and spills, as leftover food residue is the most common attractant for pantry ants."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "ant prevention pantry",
+   "object_keywords": [
+    "prevention",
+    "pantry"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Diatomaceous earth or cinnamon along baseboards and shelf edges can act as a natural barrier, as both desiccate or repel ants on contact."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "ant prevention pantry",
+   "object_keywords": [
+    "prevention",
+    "pantry"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "If an ant colony has already nested nearby, locating and treating the entry point\u2014such as a crack in the wall or a gap where counters meet the floor\u2014is necessary to solve the problem long-term."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "smoke detector battery replacement",
+   "object_keywords": [
+    "battery",
+    "replacement",
+    "smoke",
+    "detector"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Most smoke detector batteries should be replaced once or twice a year, often recommended when clocks change to or from daylight saving time."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "smoke detector battery replacement",
+   "object_keywords": [
+    "battery",
+    "replacement",
+    "smoke",
+    "detector"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Low-battery chirping or intermittent beeping is the most common indicator that the battery needs immediate replacement."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "smoke detector battery replacement",
+   "object_keywords": [
+    "battery",
+    "replacement",
+    "smoke",
+    "detector"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Hardwired smoke detectors typically have a backup battery that should be replaced annually, even if the unit is still functioning."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "smoke detector battery replacement",
+   "object_keywords": [
+    "battery",
+    "replacement",
+    "smoke",
+    "detector"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Smoke detectors as a whole unit should be replaced every 10 years from the date of manufacture, regardless of battery status."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "smoke detector battery replacement",
+   "object_keywords": [
+    "battery",
+    "replacement",
+    "smoke",
+    "detector"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Battery type matters: most detectors use 9-volt alkaline batteries or AA batteries, and should use the type specified by the manufacturer."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "succulent watering",
+   "object_keywords": [
+    "succulent",
+    "watering"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Water succulents deeply but infrequently, allowing the soil to dry out completely between waterings to prevent root rot."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "succulent watering",
+   "object_keywords": [
+    "succulent",
+    "watering"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Use the soak-and-dry method: pour water thoroughly onto the soil until it drains from the bottom, then wait until the soil is fully dry before watering again."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "succulent watering",
+   "object_keywords": [
+    "succulent",
+    "watering"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Watering frequency depends on the season\u2014reduce watering in winter when succulents are dormant, and water more often in spring and summer during active growth."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "succulent watering",
+   "object_keywords": [
+    "succulent",
+    "watering"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Water the soil directly rather than pouring over the leaves, as standing moisture on succulent foliage can promote fungal disease and rot."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "succulent watering",
+   "object_keywords": [
+    "succulent",
+    "watering"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Use a pot with drainage holes and a well-draining cactus or succulent mix to prevent water from pooling around the roots."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "wine stain removal",
+   "object_keywords": [
+    "stain",
+    "removal",
+    "wine"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Blot the spill immediately with a clean cloth\u2014press straight down, never rub, to lift wine without spreading it deeper into the fibers."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "wine stain removal",
+   "object_keywords": [
+    "stain",
+    "removal",
+    "wine"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Apply a mixture of club soda or white vinegar to the stain; the carbonation or acidity helps break down the pigments in wine."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "wine stain removal",
+   "object_keywords": [
+    "stain",
+    "removal",
+    "wine"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "For tougher stains, sprinkle baking soda over the damp area, let it sit, then vacuum\u2014baking soda absorbs residual wine and odor."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "wine stain removal",
+   "object_keywords": [
+    "stain",
+    "removal",
+    "wine"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Test any cleaning solution on an inconspicuous spot first to check for colorfastness before treating the visible stain."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "wine stain removal",
+   "object_keywords": [
+    "stain",
+    "removal",
+    "wine"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Persistent red-wine stains may require a commercial carpet stain remover or professional cleaning if the pigment has set into the fibers."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "ceiling fan repair",
+   "object_keywords": [
+    "ceiling",
+    "repair"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "A wobbling ceiling fan is most often caused by loose mounting bracket screws, blade screws, or canopy hardware that should be tightened with a screwdriver."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "ceiling fan repair",
+   "object_keywords": [
+    "ceiling",
+    "repair"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Bent or warped blades, or blades that are not matched in weight, can cause persistent wobble even after tightening all connections."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "ceiling fan repair",
+   "object_keywords": [
+    "ceiling",
+    "repair"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Uneven blade alignment can be checked by measuring the distance from each blade tip to the ceiling; differences indicate a bent blade that needs straightening or replacing."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "ceiling fan repair",
+   "object_keywords": [
+    "ceiling",
+    "repair"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "If the fan is mounted on a sloped ceiling adapter or an unstandard junction box, the wobble may stem from an improper or unstable mounting that requires upgrading to a fan-rated electrical box."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  },
+  {
+   "object": "ceiling fan repair",
+   "object_keywords": [
+    "ceiling",
+    "repair"
+   ],
+   "action": "treat",
+   "action_keywords": [
+    "fix",
+    "how",
+    "care",
+    "clean",
+    "use"
+   ],
+   "signposts": [
+    "Balancing kits with clip-on weights are available at hardware stores and can eliminate residual wobble by counteracting uneven blade weight distribution."
+   ],
+   "images": [],
+   "provenance": {
+    "source": "qwen4 dream (arm-a, ungrounded)",
+    "confidence": "teacher"
+   }
+  }
+ ]
+}

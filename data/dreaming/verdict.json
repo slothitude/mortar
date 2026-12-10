@@ -1,0 +1,146 @@
+{
+ "verdict": "INCONCLUSIVE",
+ "why": "the grounding filter starved: zero admitted (sourcing too weak)",
+ "metrics": {
+  "baseline": 3,
+  "a": 14,
+  "b": 0,
+  "a_u": 14,
+  "b_u": 0
+ },
+ "ungrounded": 110,
+ "detail": [
+  {
+   "ask": "water keeps dripping from my tap even when it is off",
+   "base": false,
+   "a": false,
+   "a_reply": "[no wall\u00b7bm25] Retrieval found no signposts for that yet."
+  },
+  {
+   "ask": "my tomato plants look weak, what soil should I use",
+   "base": false,
+   "a": true,
+   "a_reply": "[dreaming-a\u00b7bm25 -8.33] Tomatoes thrive in well-draining, loamy soil w"
+  },
+  {
+   "ask": "my bike chain is squeaking, what should I put on it",
+   "base": true,
+   "a": true,
+   "a_reply": "[git\u00b7bm25 -14.35] Frequently asked questions about using git \u2014 what sh"
+  },
+  {
+   "ask": "how do I unblock a slow bathroom drain",
+   "base": true,
+   "a": true,
+   "a_reply": "[dreaming-a\u00b7bm25 -8.58] A slow shower drain is usually caused by a bui"
+  },
+  {
+   "ask": "what temperature should a fridge be set at",
+   "base": false,
+   "a": true,
+   "a_reply": "[dreaming-a\u00b7bm25 -18.36] The ideal refrigerator temperature is between"
+  },
+  {
+   "ask": "how do I stop a door from squeaking",
+   "base": false,
+   "a": true,
+   "a_reply": "[dreaming-a\u00b7bm25 -11.50] Door squeaks are typically caused by friction"
+  },
+  {
+   "ask": "is there a right time of year to cut back a lemon tree",
+   "base": false,
+   "a": true,
+   "a_reply": "[dreaming-a\u00b7bm25 -18.72] Prune lemon trees in late winter or early spr"
+  },
+  {
+   "ask": "my espresso machine has buildup inside, how do I clean it",
+   "base": false,
+   "a": true,
+   "a_reply": "[dreaming-a\u00b7bm25 -7.67] Descaling removes mineral buildup from inside "
+  },
+  {
+   "ask": "what is the right tyre pressure for a road bike",
+   "base": false,
+   "a": true,
+   "a_reply": "[dreaming-a\u00b7bm25 -18.84] Most road bike tyres should be inflated to be"
+  },
+  {
+   "ask": "how do I repaint a rusted metal gate",
+   "base": false,
+   "a": true,
+   "a_reply": "[dreaming-a\u00b7bm25 -7.90] A rusty metal gate can be painted over, but pr"
+  },
+  {
+   "ask": "how do I keep my aquarium water clear",
+   "base": true,
+   "a": true,
+   "a_reply": "[tierc-pvlib-python-swe\u00b7bm25 -11.01] Function simplified_solis in pvli"
+  },
+  {
+   "ask": "the toilet keeps running water after flushing",
+   "base": false,
+   "a": false,
+   "a_reply": "[no wall\u00b7bm25] Retrieval found no signposts for that yet."
+  },
+  {
+   "ask": "the couch is covered in cat hair, how do I clean it",
+   "base": false,
+   "a": true,
+   "a_reply": "[dreaming-a\u00b7bm25 -5.71] A damp rubber glove or rubber brush is highly "
+  },
+  {
+   "ask": "how do I sharpen kitchen knives at home",
+   "base": false,
+   "a": false,
+   "a_reply": "[no wall\u00b7bm25] Retrieval found no signposts for that yet."
+  },
+  {
+   "ask": "weeds keep coming up in the pavement gaps",
+   "base": false,
+   "a": false,
+   "a_reply": "[no wall\u00b7bm25] Retrieval found no signposts for that yet."
+  },
+  {
+   "ask": "how do I calibrate a home thermostat",
+   "base": false,
+   "a": false,
+   "a_reply": "[no wall\u00b7bm25] Retrieval found no signposts for that yet."
+  },
+  {
+   "ask": "how do I mount a heavy mirror on a plaster wall",
+   "base": false,
+   "a": false,
+   "a_reply": "[no wall\u00b7bm25] Retrieval found no signposts for that yet."
+  },
+  {
+   "ask": "ants keep getting into my food cupboards",
+   "base": false,
+   "a": true,
+   "a_reply": "[dreaming-a\u00b7bm25 -9.03] Seal entry points by storing dry goods in airt"
+  },
+  {
+   "ask": "how often should smoke alarm batteries be changed",
+   "base": false,
+   "a": true,
+   "a_reply": "[dreaming-a\u00b7bm25 -13.84] Most smoke detector batteries should be repla"
+  },
+  {
+   "ask": "how much water do succulent plants need",
+   "base": false,
+   "a": false,
+   "a_reply": "[no wall\u00b7bm25] Retrieval found no signposts for that yet."
+  },
+  {
+   "ask": "how do I remove a red wine stain from carpet",
+   "base": false,
+   "a": true,
+   "a_reply": "[dreaming-a\u00b7bm25 -17.39] Blot the spill immediately with a clean cloth"
+  },
+  {
+   "ask": "the ceiling fan shakes when it runs",
+   "base": false,
+   "a": false,
+   "a_reply": "[no wall\u00b7bm25] Retrieval found no signposts for that yet."
+  }
+ ]
+}
