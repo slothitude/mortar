@@ -204,6 +204,40 @@ ask ──▶ TENSE ROUTER┼── future ▶ MONTE CARLO  N counterfactual wor
 - `drives.py` — hunger + fixation: drives that prioritize, never validate (the fixation law)
 - `git_ledger.py` / `swe_harness.py` / `swe_astroid.py` / `tier_c.py` — the SWE ladder: the repo's history as a causal ledger, the A/B harness, the staged Lite sample
 - `data/tev1_*.jsonl` — the verifier's training set, shelf-stable
+- `awfa_extract.py` / `awfa_ingest.py` — the AWFA manual lane: OpenCV figure extraction + extractive distillation into the firstaid wall
+
+## The AWFA wall — a real manual, with pictures (12-10)
+
+The firstaid wall stopped being a folk seed. The owner's AWFA First Aid
+E-Manual (131 pp) is now **31 treatment patches** — DRSABCD through snake,
+spider and marine envenomation — whose signposts are **the manual's own
+sentences** (extractive: PDF wraps re-joined, acronyms preserved,
+per-patch provenance "AWFA E-Manual documented"; the curated burn/sprain
+entries it superseded were retired).
+
+`awfa_extract.py` pulls the figures — fitz locates each placement rect,
+**OpenCV** crops to the true non-white bbox, drops icons/rules/banners,
+dedupes by hash: 171 embedded → **113 clean PNGs**. `awfa_ingest.py`
+distills the topics and assigns figures from **CURATED_FIGURES** — every
+figure hand-reviewed on contact sheets, because page ranges leak
+neighbours (the snake patch used to show the funnel-web from p102's
+spider section). Stems validate against the inventory at ingest; bad
+lists can't ship silently.
+
+The image lane itself: the wall build carries a `patch_images` table,
+`MortarAgent.wall_images()` reads it (degraded read — walls built before
+12-10 honestly have no figures), `ask_bm25(images_out=)` hands the
+winner's figures out-of-band so the reply string keeps its wire shape,
+and `/ask` responses carry domain-prefixed `images[]` — absent when the
+patch has none. Never invented.
+
+Also 12-10: **short asks always consult the verifier.** "hello" scored
+coverage 1.00 — one term present is trivially "decisive" — and admitted
+the gitignore doc; "are you there" came through the rank floor onto a
+pydicom test page. Both served doc fragments as verified wall answers
+with tev1 never asked (consult on those exact candidates: REJECTED /
+UNKNOWN). The fix: ≤2-content-word asks pay the ~1.4 s consult; real
+lookups (3+ content words) keep the fast path.
 
 ## Roadmap
 
