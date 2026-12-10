@@ -1,0 +1,705 @@
+{
+ "domain": "unix6",
+ "patches": [
+  {
+   "object": "fork",
+   "object_keywords": [
+    "fork",
+    "newproc"
+   ],
+   "action": "explain",
+   "action_keywords": [
+    "explain",
+    "how does",
+    "what is",
+    "work",
+    "meaning",
+    "source"
+   ],
+   "signposts": [
+    "chapters 6, 7, 8, 14] contains the major procedures required for process management including \"newproc\", \"sched\", \"sleep\" and \"swtch\". prf.c [Sheets 23, 24",
+    "chapters 12, 13] contains various routines associated with system calls, including \"exec\" \"exit\" \"wait\" and \"fork\". sys4.c [Sheets 34..36",
+    "52 12:8: fork: (3322) > 3.4 bameldiad $244 53 12.9 sbreak (3354)",
+    "1627: \"newproc\" (1826) will be discussed in detail in the next chapter",
+    "also from line 1918 we can see that the value returned by \"newproc\" will be zero, so that the statements on lines 1628 to 1635 will not be executed",
+    "7.13 newproc (1826) It is now time to take a good look at the procedure which creates new processes as (almost exact) replicas of their creators",
+    "obviously \"newproc\" on its own is not sufficient to produce an interesting and varied set of processes",
+    "any process may \"fork\" a new copy of itself at any time, essentially without delay, and hence create the equivalent of a new job"
+   ],
+   "images": [],
+   "provenance": {
+    "source": "Lions Commentary on the Sixth Edition UNIX Operating System (archive.org, owner-supplied link)",
+    "confidence": "documented"
+   }
+  },
+  {
+   "object": "exec",
+   "object_keywords": [
+    "exec",
+    "execl"
+   ],
+   "action": "explain",
+   "action_keywords": [
+    "explain",
+    "how does",
+    "what is",
+    "work",
+    "meaning",
+    "source"
+   ],
+   "signposts": [
+    "main ( ) { execl (init, init, 0)",
+    "chapters 12, 13] contains various routines associated with system calls, including \"exec\" \"exit\" \"wait\" and \"fork\". sys4.c [Sheets 34..36",
+    "52 12.7 exec (3020) ...........-",
+    "main ( ) { execl (init, init, 0)",
+    "(c) Process #1 is about to execute a \"trap\" instruction as part of the system call on \"exec\"",
+    "the first procedure in this file, and also the first system call we have encountered, is \"exec\"",
+    "12.7 exec (3020) This system call, #11, changes a process executing one program into a process executing a different program",
+    "see Section \"EXEC(II)\" of the UPM"
+   ],
+   "images": [],
+   "provenance": {
+    "source": "Lions Commentary on the Sixth Edition UNIX Operating System (archive.org, owner-supplied link)",
+    "confidence": "documented"
+   }
+  },
+  {
+   "object": "process table",
+   "object_keywords": [
+    "proc array",
+    "proc structure",
+    "proc[",
+    "process table"
+   ],
+   "action": "explain",
+   "action_keywords": [
+    "explain",
+    "how does",
+    "what is",
+    "work",
+    "meaning",
+    "source"
+   ],
+   "signposts": [
+    "O99 p\" is a register variable of type pointer to a structure of type \"proc\". p = &proc[0]",
+    "29 6.4 Processes ...........2000.4 30 6.5 Initialisation of proc[0]",
+    "33 7.2 The proc Structure (0358)",
+    "actually the original code had for (p=&proc[0]",
+    "6.5 Initialisation of proc[0| The explicit initialisation of the structure \"proc[0]\" is performed starting at line 1589",
+    "on line 1593, the address of \"proc[0]\" is stored in \"u.u_procp\", i.e. the \"proc\" structure and the 665499 u\" structure are mutually linked",
+    "in brief this initialises a second \"proc\" structure viz. \"proc[1]\", and allocates a second \"per process data area\" in core",
+    "this is a copy of the \"per process data area\" for process #40, exact in all but one respect: the value of \"u.u_procp\" in the second area is \"&proc[1]\""
+   ],
+   "images": [],
+   "provenance": {
+    "source": "Lions Commentary on the Sixth Edition UNIX Operating System (archive.org, owner-supplied link)",
+    "confidence": "documented"
+   }
+  },
+  {
+   "object": "scheduler",
+   "object_keywords": [
+    "reschedules",
+    "sched",
+    "scheduling"
+   ],
+   "action": "explain",
+   "action_keywords": [
+    "explain",
+    "how does",
+    "what is",
+    "work",
+    "meaning",
+    "source"
+   ],
+   "signposts": [
+    "26.3 Section Three 3.1 Rewrite the procedure \"sched\" to avoid the use of \"goto\" statements",
+    "chapters 6, 7, 8, 14] contains the major procedures required for process management including \"newproc\", \"sched\", \"sleep\" and \"swtch\". prf.c [Sheets 23, 24",
+    "14 Program Swapping 14.1 Text Segments 14.2 sched (1940). ..........0.0",
+    "it will be seen later that \"main\" calls \"sched\" which never terminates",
+    "1637: A call is made to \"sched\" (1940) which, it may be observed, contains an infinite loop, so that it never returns!",
+    "6.7 sched (1940) At this stage we are only interested in what happens when \"sched\" is entered for the first time",
+    "since the procedure \"sched\" never terminates, kernel process #0 never completes its task, and so the question of a user process #0 does not arise",
+    "hence job scheduling, job classes, etc. are non-events here"
+   ],
+   "images": [],
+   "provenance": {
+    "source": "Lions Commentary on the Sixth Edition UNIX Operating System (archive.org, owner-supplied link)",
+    "confidence": "documented"
+   }
+  },
+  {
+   "object": "sleep",
+   "object_keywords": [
+    "event waiting",
+    "sleep",
+    "wait channel",
+    "wakeup"
+   ],
+   "action": "explain",
+   "action_keywords": [
+    "explain",
+    "how does",
+    "what is",
+    "work",
+    "meaning",
+    "source"
+   ],
+   "signposts": [
+    "8260: Wakeup any process waiting to extract a character from the \"raw\" input queue",
+    "3.6 Example 5 2113 wakeup (chan) { register struct proc *p",
+    "chapters 6, 7, 8, 14] contains the major procedures required for process management including \"newproc\", \"sched\", \"sleep\" and \"swtch\". prf.c [Sheets 23, 24",
+    "CONTENTS 8.10 setpri (2156) 8.11 sleep (2066)",
+    "40 8.12 wakeup (2113) 8.13 setrun (2134) 8.14 expand (2268)",
+    "1968: \"sleep\" is called (to wait for such an event) with a priority \"PSWP\" (== -100) for when it wakes up, which is in the category of \"very urgent\"",
+    "6.8 sleep (2066) 2070: \"PS\" is the address of the processor status word",
+    "the reason for \"going to sleep\" and the \"awakening priority\" are noted"
+   ],
+   "images": [],
+   "provenance": {
+    "source": "Lions Commentary on the Sixth Edition UNIX Operating System (archive.org, owner-supplied link)",
+    "confidence": "documented"
+   }
+  },
+  {
+   "object": "buffer",
+   "object_keywords": [
+    "bread",
+    "brelse",
+    "buf structure",
+    "buffer",
+    "buffer pool",
+    "bwrite"
+   ],
+   "action": "explain",
+   "action_keywords": [
+    "explain",
+    "how does",
+    "what is",
+    "work",
+    "meaning",
+    "source"
+   ],
+   "signposts": [
+    "section Five deals with \"character special files\", which is the UNIX term for slow speed peripheral devices which operate out of a common, character oriented, buffer pool",
+    "receiver Status Register (klrcsr) bit 7 Receiver Done. (A character has been transferred into the Receiver Data Buffer Register.)",
+    "receiver Data Buffer Register (klrbuf) bit 15 Error indication, when set. bits 7-0 Received character, Read only",
+    "this is cleared when data is loaded into the Transmitter Data Buffer, and is set when the latter is ready to receive another chatacter",
+    "8083: Read the input character from the Receiver Data Buffer register",
+    "if perchance, \"putc\" fails for lack of buffer space, don't worry about inserting any subsequent delay, or updating the system's idea of the current printing column",
+    "for a DECwriter it is zero because the terminal incorporates buffer storage and has a double speed \"catch up\" print mode",
+    "these characters may accumulate for a long time and clog up the character buffer storage"
+   ],
+   "images": [],
+   "provenance": {
+    "source": "Lions Commentary on the Sixth Edition UNIX Operating System (archive.org, owner-supplied link)",
+    "confidence": "documented"
+   }
+  },
+  {
+   "object": "inode",
+   "object_keywords": [
+    "i-list",
+    "iget",
+    "inode",
+    "iput"
+   ],
+   "action": "explain",
+   "action_keywords": [
+    "explain",
+    "how does",
+    "what is",
+    "work",
+    "meaning",
+    "source"
+   ],
+   "signposts": [
+    "default: n[0] =+ fp->f_inode->i sizeO & 0377",
+    "note also that in the expression fp->f_inode->i_sizeO there are two levels of indirection",
+    "} 16 UNIX 6th Edition Commentary iput (rip)",
+    "since this file is not \"included\" in any other, it really exists for information only. inode.h [Sheet 56",
+    "chapter 18] defines the \"inode\" structure and array. \"inodes\" are of fundamental importance in managing the accesses of processes to files. sys2.c [Sheets 57..59",
+    "chapter 20] contains procedures which manage the allocation of entries in the \"inode\" array and of blocks of disk storage. iget.c [Sheets 72..74",
+    "82 20:6Notesr aA Koo a A i es 82 20.7 iget (7276). ..........00-",
+    "85 20.15iput (7344) ..........0020"
+   ],
+   "images": [],
+   "provenance": {
+    "source": "Lions Commentary on the Sixth Edition UNIX Operating System (archive.org, owner-supplied link)",
+    "confidence": "documented"
+   }
+  },
+  {
+   "object": "pipe",
+   "object_keywords": [
+    "pipe"
+   ],
+   "action": "explain",
+   "action_keywords": [
+    "explain",
+    "how does",
+    "what is",
+    "work",
+    "meaning",
+    "source"
+   ],
+   "signposts": [
+    "it also includes the code for an exotic breed of file called a \"pipe\". file.h [Sheet 55",
+    "chapter 19] contains the procedure \"namei\" which searches the file directories. pipe.c [Sheets 77, 78",
+    "85  CONTENTS 21 Pipes 87 21-1 pipe (0723)?",
+    "it also includes the code for an exotic breed of file called a \"pipe\"",
+    "finally, \"pipe.c\" is the \"device driver\" for pipes",
+    "entries in the FSV \"inode\" tables are made by '\"Jalloc\", which is called by \"maknode\" and \"pipe\"",
+    "21 Pipes A \"pipe\" is a FIFO character list, which is managed by UNIX as yet another variety of file",
+    "one group of processes may \"write\" into a \"pipe\" and another group may \"read\" from the same \"pipe\""
+   ],
+   "images": [],
+   "provenance": {
+    "source": "Lions Commentary on the Sixth Edition UNIX Operating System (archive.org, owner-supplied link)",
+    "confidence": "documented"
+   }
+  },
+  {
+   "object": "trap",
+   "object_keywords": [
+    " trap",
+    "trap"
+   ],
+   "action": "explain",
+   "action_keywords": [
+    "explain",
+    "how does",
+    "what is",
+    "work",
+    "meaning",
+    "source"
+   ],
+   "signposts": [
+    "26.2 Section Two 2.1 Explain in detail how the system reacts to a floating point trap which occurs when the processor is in kernel mode",
+    "rtt Return from interrupt or trap",
+    "4 AN OVERVIEW low.s [Sheet 05, Chapter 9] contains information, including the trap vector, for initialising the low address part of main memory",
+    "chapter 12] contains the \"C\" procedure \"trap\" which recognises and handles traps of various kinds. sysent.c [Sheet 29",
+    "43 O07 > STPapS: le ke ot OME a ae, 43 9.8 Assembly Language 'trap'",
+    "44 019° \"Retin. hc. soe Bok ke ew ww 44 10 The Assembler \"Trap\" Routine 45 10.1 Sources of Traps and Interrupts",
+    "49 12 Traps and System Calls 50 12.1 trap (2693)",
+    "8.9 swtch (2178) \"swtch\" is called by \"trap\" (0770, 0791), \"sleep\" (2084, 2093), \"expand\" (2287), \"exit\" (3256), \"stop\" (4027) and \"xalloc\" (4480)"
+   ],
+   "images": [],
+   "provenance": {
+    "source": "Lions Commentary on the Sixth Edition UNIX Operating System (archive.org, owner-supplied link)",
+    "confidence": "documented"
+   }
+  },
+  {
+   "object": "system call",
+   "object_keywords": [
+    "indirect call",
+    "sysent",
+    "system call"
+   ],
+   "action": "explain",
+   "action_keywords": [
+    "explain",
+    "how does",
+    "what is",
+    "work",
+    "meaning",
+    "source"
+   ],
+   "signposts": [
+    "the items in Group B of Table 24.1 may be changed by a \"stty\" system call",
+    "the current values may be interrogated by a \"gtty\" system call",
+    "24.4 stty (8183) This procedure implements the \"stty\" system call",
+    "chapter 12] contains the \"C\" procedure \"trap\" which recognises and handles traps of various kinds. sysent.c [Sheet 29",
+    "(c) Process #1 is about to execute a \"trap\" instruction as part of the system call on \"exec\"",
+    "parameters which are part of a system call may be passed from the user program in different ways: (a) via the special register r0",
+    "the result is used to select an entry from the array of structures, \"sysent\"",
+    "the first procedure in this file, and also the first system call we have encountered, is \"exec\""
+   ],
+   "images": [],
+   "provenance": {
+    "source": "Lions Commentary on the Sixth Edition UNIX Operating System (archive.org, owner-supplied link)",
+    "confidence": "documented"
+   }
+  },
+  {
+   "object": "clock",
+   "object_keywords": [
+    "clock",
+    "time-out",
+    "timeout"
+   ],
+   "action": "explain",
+   "action_keywords": [
+    "explain",
+    "how does",
+    "what is",
+    "work",
+    "meaning",
+    "source"
+   ],
+   "signposts": [
+    "call \"timeout\" (3845) to make an entry in the \"callout\" list",
+    "the result of this will be to initiate an execution of \"ttrstrt\" (8486) after \"c & 0177\" clock ticks",
+    "the value chosen is at least a tenth of a second (six clock ticks) and may be as much as ((132/16) + 3)/60 = 0.19 seconds",
+    "0177 or 127 clock ticks, ie. just over two seconds",
+    "8469: For the first class, allow a delay of five clock ticks",
+    "8472: For the second class, allow a delay of ten clock ticks",
+    "chapters 12, 13, 19] contains routines for \"unlink\", \"kill\" and various other minor system calls. clock.c [Sheets 37, 38",
+    "chapter 11] contains \"clock\" which is the handler for clock interrupts, and which does much of the incidental housekeeping and basic accounting. sig.c [Sheets 39..42"
+   ],
+   "images": [],
+   "provenance": {
+    "source": "Lions Commentary on the Sixth Edition UNIX Operating System (archive.org, owner-supplied link)",
+    "confidence": "documented"
+   }
+  },
+  {
+   "object": "signal",
+   "object_keywords": [
+    "signal"
+   ],
+   "action": "explain",
+   "action_keywords": [
+    "explain",
+    "how does",
+    "what is",
+    "work",
+    "meaning",
+    "source"
+   ],
+   "signposts": [
+    "8524: Otherwise (\"c\" > 0177) the character was inserted in the output queue to signal a delay",
+    "4 AN OVERVIEW The software interrupt (or \"signal\" is a mechanism for communication between processes, particularly when there is \"bad news\". reg.h [Sheet 26",
+    "2... ee 55 13.12signal (3949) ..........0",
+    "if this priority is negative the process cannot be aroused from its sleep by the arrival of a \"signal\". \"signals\" are discussed in Chapter Thirteen",
+    "the software interrupt (or \"signal\" ) is a mechanism for communication between processes, particularly when there is \"bad news\"",
+    "at this stage, the principal requirement is to \"signal\" that the trap has occurred",
+    "2821: \"issig\" checks if a \"signal\" has been sent to the user program, either just now or at some earlier time and has not yet been attended to",
+    "in this discussion the term \"software interrupt\" has been deliberately used in place of the term \"signal\""
+   ],
+   "images": [],
+   "provenance": {
+    "source": "Lions Commentary on the Sixth Edition UNIX Operating System (archive.org, owner-supplied link)",
+    "confidence": "documented"
+   }
+  },
+  {
+   "object": "malloc",
+   "object_keywords": [
+    "core map",
+    "free list of core",
+    "malloc"
+   ],
+   "action": "explain",
+   "action_keywords": [
+    "explain",
+    "how does",
+    "what is",
+    "work",
+    "meaning",
+    "source"
+   ],
+   "signposts": [
+    "26.1 Section One 1.1 Devise changes to \"malloc\" (2528) to implement the Best Fit algorithm",
+    "1.4 Prove that \"malloc\" and \"mfree\" jointly solve the memory aliocation problem correctly",
+    "21 Two Files 22 5.1 The File 'malloc.c",
+    "chapter 5] contains \"malloc\" and \"mfree\" which are used to manage memory resources",
+    "the method adopted in \"malloc\" is one known as \"First Fit\" for reasons which should become obvious",
+    "note also that the correct functioning of \"malloc\" and \"mfree\" depends on correct initialisation of \"coremap\" and \"swapmap\"",
+    "5.12 Included Files It will be noted that whereas the file \"malloc.c\" contains no request to include other files, requests",
+    "1982 if ((a=malloc(coremap, a)) != NULL) 1983 goto found2"
+   ],
+   "images": [],
+   "provenance": {
+    "source": "Lions Commentary on the Sixth Edition UNIX Operating System (archive.org, owner-supplied link)",
+    "confidence": "documented"
+   }
+  },
+  {
+   "object": "stack",
+   "object_keywords": [
+    "kernel stack",
+    "r6",
+    "r7 ps",
+    "stack pointer",
+    "user stack"
+   ],
+   "action": "explain",
+   "action_keywords": [
+    "explain",
+    "how does",
+    "what is",
+    "work",
+    "meaning",
+    "source"
+   ],
+   "signposts": [
+    "e The actual register used as r6, the \"stack pointer\"",
+    "these are known as 10, rl, r2, r3, r4, r5, r6 and r7",
+    "the last two of the \"general registers\" do have a special significance and are to all intents, \"special purpose\": r6 (also known as \"sp\") is used as the stack pointer",
+    "0646: The stack pointer is set to point to the highest word of the per process data area",
+    "(d) the stack pointer (SP or r6) points to a word which contains a return address in \"start\"",
+    "2189: \"savu\" is called to save the stack pointer and the environment pointer for the current process in \"u.u_rsav\"",
+    "the \"return\" follows values set by the stack pointer and the environment pointer",
+    "for the moment you should notice: (a) \"ursav\", \"u_qsav\" , \"u_ssav\" which are two word arrays used to store values for r5, r6"
+   ],
+   "images": [],
+   "provenance": {
+    "source": "Lions Commentary on the Sixth Edition UNIX Operating System (archive.org, owner-supplied link)",
+    "confidence": "documented"
+   }
+  },
+  {
+   "object": "character handling",
+   "object_keywords": [
+    "cblock",
+    "character list",
+    "console",
+    "tty"
+   ],
+   "action": "explain",
+   "action_keywords": [
+    "explain",
+    "how does",
+    "what is",
+    "work",
+    "meaning",
+    "source"
+   ],
+   "signposts": [
+    "linked into the list of \"cblock\"s",
+    "8240: Round \"ccp\" up to the next highest multiple of eight, and mark out \"cblock\" sized pieces, taking care not to exceed the boundary of \"cfree\"",
+    "8241: Set the first word of the \"cblock\" to point to the current head of the free list",
+    "0949: At this point, r2 is pointing at the next character position beyond the \"cblock\"",
+    "0952: At this point, a \"cblock\" determined by r2 is to be returned to \"cfreelist\"",
+    "either r2 points into the \"cblock\" or just beyond it",
+    "decrement r2 so that r2 will point into the \"cblock\"",
+    "0953: Reset the three least significant bits of r2, leaving a pointer to the \"cblock\""
+   ],
+   "images": [],
+   "provenance": {
+    "source": "Lions Commentary on the Sixth Edition UNIX Operating System (archive.org, owner-supplied link)",
+    "confidence": "documented"
+   }
+  },
+  {
+   "object": "mount",
+   "object_keywords": [
+    "mount"
+   ],
+   "action": "explain",
+   "action_keywords": [
+    "explain",
+    "how does",
+    "what is",
+    "work",
+    "meaning",
+    "source"
+   ],
+   "signposts": [
+    "chapter 19] consists entirely of declarations (with definitions of the structures \"callout\" and \"mount\" as side-effects)",
+    "81 20.2 The 'mount' table (0272)",
+    "the 'mount' table (0272) The \"mount\" table contained an entry for each mounted file system volume",
+    "iget (7276) searches the \"mount\" table if it encounters an \"inode\" with the 'IMOUNT? flag set",
+    "getfs (7167) searches the \"mount\" table to find and return a pointer to the \"super block\" for a particular device",
+    "20.3 iinit (6922) This routine is called by \"main\" (1615) to initialise the \"mount\" table entry for the root device",
+    "6933: The zeroeth entry in the \"mount\" table is assigned to the root device",
+    "6111: \"smp\" should point to a suitable entry in the \"mount\" table"
+   ],
+   "images": [],
+   "provenance": {
+    "source": "Lions Commentary on the Sixth Edition UNIX Operating System (archive.org, owner-supplied link)",
+    "confidence": "documented"
+   }
+  },
+  {
+   "object": "super block",
+   "object_keywords": [
+    "super block",
+    "superblock"
+   ],
+   "action": "explain",
+   "action_keywords": [
+    "explain",
+    "how does",
+    "what is",
+    "work",
+    "meaning",
+    "source"
+   ],
+   "signposts": [
+    "80 20 File Systems 81 20.1 The 'Super Block' (5561)",
+    "\"filsvs.h\" describes the structure of the \"super block\" for \"mounted\" file systems",
+    "(b) the information recorded on the device satisfies certain consistency criteria: block #1 is formatted as a \"super block\" (see below)",
+    "while the file system volume is mounted a copy of the \"super block\" is maintained in core and updated there",
+    "each entry defines the device on which the file system volume is mounted, a pointer to the buffer which stores the \"super block\" for the device, and an \"inode\" pointer",
+    "getfs (7167) searches the \"mount\" table to find and return a pointer to the \"super block\" for a particular device",
+    "6931: Copy the contents of the root device \"super block\" into a buffer area not associated with any particular device",
+    "this block is the \"super block\""
+   ],
+   "images": [],
+   "provenance": {
+    "source": "Lions Commentary on the Sixth Edition UNIX Operating System (archive.org, owner-supplied link)",
+    "confidence": "documented"
+   }
+  },
+  {
+   "object": "directory",
+   "object_keywords": [
+    "dir entry",
+    "directory"
+   ],
+   "action": "explain",
+   "action_keywords": [
+    "explain",
+    "how does",
+    "what is",
+    "work",
+    "meaning",
+    "source"
+   ],
+   "signposts": [
+    "in particular, we can assume there is a file in the root directory called \"/unix\", which is the object code for the operating system",
+    "these were compiled and linked together in the normal way to form a single object program file, and stored in the root directory",
+    "76 19 File Directories and Directory Files 77 19.1 The Directory Data Structure",
+    "77 19.2 Directory Files ............, 77 19.3 namei (7518)",
+    "1883: Increment the reference count for the parent's current directory",
+    "13.16 core (4094) This procedure copies the swappable program image into a file called \"core\" in the user's current directory",
+    "3232: Reduce the reference count for the current directory",
+    "when a file exists, but is not being referenced in any way, it requires: (a) a directory entry (16 characters in a directory file)"
+   ],
+   "images": [],
+   "provenance": {
+    "source": "Lions Commentary on the Sixth Edition UNIX Operating System (archive.org, owner-supplied link)",
+    "confidence": "documented"
+   }
+  },
+  {
+   "object": "file",
+   "object_keywords": [
+    "file table",
+    "ftruncate",
+    "open file"
+   ],
+   "action": "explain",
+   "action_keywords": [
+    "explain",
+    "how does",
+    "what is",
+    "work",
+    "meaning",
+    "source"
+   ],
+   "signposts": [
+    "it will be noted that the there is no attempt to stop two unrelated processes having the terminal as an open file simultaneously",
+    "the two system calls, \"read\" (5711) and \"write\" (5720), call \"rdwr\" immediately to: 5736: Convert the user program file identification to a pointer in the file table",
+    "7787: \"i-count\" is the number of file table entries pointing at the \"inode\"",
+    "5801 * Check permissions, allocate an open file structure, 5802 * and call the device open routine if any"
+   ],
+   "images": [],
+   "provenance": {
+    "source": "Lions Commentary on the Sixth Edition UNIX Operating System (archive.org, owner-supplied link)",
+    "confidence": "documented"
+   }
+  },
+  {
+   "object": "access",
+   "object_keywords": [
+    "access permissions",
+    "mode bits",
+    "permissions",
+    "setuid"
+   ],
+   "action": "explain",
+   "action_keywords": [
+    "explain",
+    "how does",
+    "what is",
+    "work",
+    "meaning",
+    "source"
+   ],
+   "signposts": [
+    "(c) access mode bits defining \"no access\" or \"read only access\" or \"read/write access\"",
+    "80 UNIX 6th Edition Commentary 6769: If the user is not the owner of the file, shift \"m\" three places to the right so that group permissions will be operative",
+    "6774: Compare \"m\" and the access permissions",
+    "[*® wn - eee nn nnn nee eee */ setuid () { register uid",
+    "5801 * Check permissions, allocate an open file structure, 5802 * and call the device open routine if any",
+    "the super user is granted all permissions except for EXEC where at least one of the EXEC bits must be on. +e ee FF HF HF HH OF * nfs access(aip, mode) int *aip"
+   ],
+   "images": [],
+   "provenance": {
+    "source": "Lions Commentary on the Sixth Edition UNIX Operating System (archive.org, owner-supplied link)",
+    "confidence": "documented"
+   }
+  },
+  {
+   "object": "special file",
+   "object_keywords": [
+    "block device",
+    "character device",
+    "device switch",
+    "special file"
+   ],
+   "action": "explain",
+   "action_keywords": [
+    "explain",
+    "how does",
+    "what is",
+    "work",
+    "meaning",
+    "source"
+   ],
+   "signposts": [
+    "8244: Count the number of character device types",
+    "0934: Set the processor priority to five (higher than the interrupt priority of a character device)",
+    "since the \"stty\" and \"gtty\" system calls require a file descriptor as a parameter, they can only be applied to an \"open\" character special file",
+    "24.14 klopen (8023) This procedure is called to \"open\" a terminal as a character special file",
+    "inactive Terminals When the last special file for a terminal is closed, \"klclose\" (8055) is called and resets (8059) the \"ISOPEN\" and \"CARR_ON\" flags",
+    "for our model system the only block device is the RKO5 disk, and \"rktab\" is declared as a \"devtab\" structure at line 5386",
+    "6233: If the file is a character special file, call the appropriate device \"read\" procedure, passing the device identification as parameter",
+    "7421: If the file is a character or block special file then there is nothing to do"
+   ],
+   "images": [],
+   "provenance": {
+    "source": "Lions Commentary on the Sixth Edition UNIX Operating System (archive.org, owner-supplied link)",
+    "confidence": "documented"
+   }
+  },
+  {
+   "object": "boot",
+   "object_keywords": [
+    "bootstrap",
+    "initialises the system",
+    "startup"
+   ],
+   "action": "explain",
+   "action_keywords": [
+    "explain",
+    "how does",
+    "what is",
+    "work",
+    "meaning",
+    "source"
+   ],
+   "signposts": [
+    "e set the switch register with the address of the hardware bootstrap loader program",
+    "this activates the bootstrap program which is permanently recorded in a ROM in the processor",
+    "the bootstrap loader program loads a larger loader program (from block #0 of the system disk), which looks for and loads a file called \"/unix\" into the low part of memory",
+    "1512 * Icode is the octal bootstrap 1562 for(",
+    "1543 * - process 1 execute bootstrap 1593 u.u_procp = &proc[0]",
+    "} [*® ---- een nnn ne eee /* startup routine for RH controllers. */ #define RHWCOM 060 #define RHRCOM 070 rhstart(bp, devloc, devblk, abae) struct buf *bp"
+   ],
+   "images": [],
+   "provenance": {
+    "source": "Lions Commentary on the Sixth Edition UNIX Operating System (archive.org, owner-supplied link)",
+    "confidence": "documented"
+   }
+  }
+ ],
+ "provenance": {
+  "source": "Lions Commentary + 6th Ed UNIX source (archive.org)",
+  "confidence": "documented"
+ }
+}
