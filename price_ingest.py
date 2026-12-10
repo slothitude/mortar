@@ -13,7 +13,7 @@ computed from the csv rows alone — no fills, no forward-looking smoothing, no
 assumed calendar. The jsonl is REWRITTEN atomically on each ingest: the ledger
 is a deterministic function of the csvs, so re-running never duplicates lines.
 
-Series (the two inputs that exist today):
+Series (the three inputs that exist today):
   kingcoin  data/house_bank/hb_nav.csv   nav_aud  ISO dates. The VAS:PMGOLD
             50/50 daily-rebalanced pool NAV (house_bank.py's founding
             backtest), 2011-01-05 -> today.
@@ -21,6 +21,10 @@ Series (the two inputs that exist today):
             C:/Users/aaron/omni/.selftest/PMGOLD.csv (md5 377d8cbf...); the
             local copy wins, the omni copy is the READ-ONLY fallback if the
             local one ever moves. Provenance names whichever file was read.
+  vas       data/seal_gym/VAS.csv        Close    YYYYMMDD. The index leg of
+            the house pair — the same raw closes house_bank.py reads,
+            2009-05-08 -> today. RAW closes, no distributions, so its events
+            are price events, not total-return events.
 
 Event vocabulary (value means something different per type):
   big_move       |return| >= BIG_MOVE_SIGMA * sigma(returns); value = level
@@ -37,7 +41,13 @@ Event vocabulary (value means something different per type):
 asks whether simple recurring patterns exist — P(next-day up | big-down) vs
 the base rate, and friends — printed as a counted table. n and rate only;
 anything under MIN_SAMPLES samples is flagged "insufficient evidence" and
-deltas are reported but never called an edge. mortar is imported for its
+deltas are reported but never called an edge. The scan ends with a PAIR
+section (owner law: every strategy is judged as PMGOLD vs VAS): vas's own
+big-down/big-up rows in the same counted shape, then the one cross-series
+row that matters — P(vas up 5d | pmgold big-down) against vas's own base
+rate, i.e. does gold dipping tell you anything about the index. A pmgold
+gate day vas itself did not trade is dropped, and the pairing gate line
+prints how many gate days survived. mortar is imported for its
 provenance schema (normalize_provenance) so the ledger's {"source",
 "confidence"} shape stays identical to the walls'.
 
@@ -83,6 +93,14 @@ SERIES = [
         date_col="Date", date_format="%Y%m%d", value_col="Close",
         regime_flips=False,
         note="PMGOLD daily close (gold leg of the pair)",
+    ),
+    dict(
+        name="vas",
+        csv=os.path.join(HERE, "data", "seal_gym", "VAS.csv"),
+        fallback=None,
+        date_col="Date", date_format="%Y%m%d", value_col="Close",
+        regime_flips=False,
+        note="VAS daily close (index leg of the pair)",
     ),
 ]
 
@@ -235,6 +253,7 @@ def base_rate(rec, horizon):
 
 
 def scan(records):
+    by_name = {r["spec"]["name"]: r for r in records}
     for rec in records:
         spec, name = rec["spec"], rec["spec"]["name"]
         levels = rec["levels"]
@@ -272,6 +291,39 @@ def scan(records):
                 rate_s = f"{rate:.3f}" if rate is not None else "  -  "
                 print(f"  {label:<22}{f'P(up {h}d)':<16}{n:>6}{rate_s:>9}"
                       f"{base:>9.3f}{delta:>+9.3f}  {verdict}")
+
+    # PAIR — owner law: every strategy is judged as PMGOLD vs VAS. The vas
+    # rows repeat the pmgold section's shape (its own big-down/big-up gates);
+    # the pairing row is the only cross-series one: does a pmgold big-down
+    # day tell you anything about vas? The gate fires on pmgold's own dates
+    # and is reindexed onto vas's — gate days vas did not trade drop out, and
+    # the gate line prints how many survived.
+    pm, vas = by_name["pmgold"], by_name["vas"]
+    print(f"\n=== PAIR — PMGOLD vs VAS (owner law: judged as the pair) ===")
+    rows = []
+    for label, cond in (("vas big-down", vas["big_dn"]),
+                        ("vas big-up", vas["big_up"])):
+        for h in (1, 5):
+            n, rate = up_after(vas, cond, h)
+            bn, base = base_rate(vas, h)
+            rows.append((label, f"P(up {h}d)", n, rate, base))
+    gated = int(pm["big_dn"].sum())
+    pn, prate = up_after(
+        vas, pm["big_dn"].reindex(vas["levels"].index, fill_value=False), 5)
+    bn, base = base_rate(vas, 5)
+    rows.append(("pmgold big-down", "P(vas up 5d)", pn, prate, base))
+
+    print(f"  {'pattern':<22}{'outcome':<16}{'n':>6}{'rate':>9}{'base':>9}"
+          f"{'delta':>9}  verdict")
+    for label, outcome, n, rate, base in rows:
+        verdict = ("insufficient evidence" if n < MIN_SAMPLES else "measured")
+        delta = (rate - base) if rate is not None else float("nan")
+        rate_s = f"{rate:.3f}" if rate is not None else "  -  "
+        print(f"  {label:<22}{outcome:<16}{n:>6}{rate_s:>9}"
+              f"{base:>9.3f}{delta:>+9.3f}  {verdict}")
+    print(f"  pairing gate: {gated} pmgold big-down days; {pn} of them carry a "
+          f"vas level that day and 5 vas trading days ahead")
+
     print(f"\n[scan] MIN_SAMPLES={MIN_SAMPLES}: rows under it are counts only, "
           "not patterns. Deltas are observations, not edges.")
 
