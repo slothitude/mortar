@@ -1,0 +1,929 @@
+{
+ "domain": "monkey_island",
+ "world": {
+  "start": "dock",
+  "locations": {
+   "dock": {
+    "exits": [
+     "village",
+     "deck"
+    ]
+   },
+   "village": {
+    "exits": [
+     "dock",
+     "scumm bar",
+     "store",
+     "hill",
+     "jungle",
+     "mansion"
+    ]
+   },
+   "scumm bar": {
+    "exits": [
+     "village"
+    ]
+   },
+   "store": {
+    "exits": [
+     "village"
+    ]
+   },
+   "hill": {
+    "exits": [
+     "village",
+     "mansion"
+    ]
+   },
+   "mansion": {
+    "exits": [
+     "hill",
+     "jungle"
+    ]
+   },
+   "jungle": {
+    "exits": [
+     "village",
+     "mansion"
+    ]
+   },
+   "deck": {
+    "exits": [
+     "dock"
+    ]
+   },
+   "sea": {
+    "exits": []
+   }
+  },
+  "horizon": {
+   "dock": [
+    "sea",
+    "village",
+    "deck"
+   ],
+   "village": [
+    "dock",
+    "hill",
+    "mansion"
+   ],
+   "scumm bar": [
+    "village"
+   ],
+   "store": [
+    "village"
+   ],
+   "hill": [
+    "village",
+    "mansion",
+    "island"
+   ],
+   "mansion": [
+    "hill",
+    "jungle",
+    "island"
+   ],
+   "jungle": [
+    "village",
+    "island",
+    "skull rock"
+   ],
+   "deck": [
+    "dock",
+    "sea",
+    "island"
+   ],
+   "sea": [
+    "island",
+    "dock"
+   ]
+  },
+  "item_at": {
+   "poster": "scumm bar",
+   "grog": "scumm bar",
+   "pirate": "scumm bar",
+   "sword": "store",
+   "root beer": "store",
+   "voodoo lady": "village",
+   "sword master": "hill",
+   "banana": "jungle",
+   "monkey": "jungle",
+   "map": "jungle",
+   "treasure": "jungle",
+   "skull rock": "jungle",
+   "governor": "mansion",
+   "mansion door": "mansion",
+   "ghost pirate": "dock",
+   "ship": "deck",
+   "sign": "dock",
+   "gangplank": "dock",
+   "dinghy": "dock"
+  },
+  "takeable": [
+   "banana",
+   "grog",
+   "sword",
+   "root beer",
+   "map"
+  ],
+  "take_gates": {
+   "map": {
+    "held_by": "monkey",
+    "binding": [
+     "banana",
+     "monkey"
+    ]
+   }
+  },
+  "move_gates": {
+   "deck": {
+    "needs": "the ghost pirate appeased",
+    "binding": [
+     "root beer",
+     "ghost pirate"
+    ]
+   },
+   "mansion": {
+    "needs": "the mansion door is open",
+    "journal": {
+     "act": "open",
+     "obj": "mansion door"
+    }
+   }
+  },
+  "bindings": [
+   {
+    "instrument": "banana",
+    "target": "monkey",
+    "act": "want",
+    "support": "the monkey's want is exactly one banana - the audit never lies"
+   },
+   {
+    "instrument": "root beer",
+    "target": "ghost pirate",
+    "act": "thirst",
+    "support": "the ghost's thirst outlasted the grave and wants root beer, not grog"
+   },
+   {
+    "instrument": "sword",
+    "target": "pirate",
+    "act": "fight",
+    "support": "insult swordfighting: the blade only parries what the comebacks answer"
+   }
+  ],
+  "hint_acts": [
+   "thirst",
+   "want",
+   "fight",
+   "open"
+  ],
+  "aliases": {
+   "ship": "deck",
+   "lechuck": "ghost pirate",
+   "ghost": "ghost pirate",
+   "elaine": "governor",
+   "melee island": "dock",
+   "town": "village",
+   "sensei": "sword master",
+   "shop": "store",
+   "tavern": "scumm bar",
+   "bar": "scumm bar",
+   "witch": "voodoo lady"
+  },
+  "escape": {
+   "proposal": "proposal[escape]",
+   "members": [
+    [
+     "ship",
+     "board"
+    ],
+    [
+     "sea",
+     "sail"
+    ]
+   ],
+   "with_bindings": true
+  }
+ },
+ "provenance": {
+  "source": "monkey_island.seed",
+  "confidence": "curated"
+ },
+ "patches": [
+  {
+   "object": "dock",
+   "object_keywords": [
+    "dock",
+    "pier",
+    "wharf",
+    "melee island"
+   ],
+   "action": "look",
+   "action_keywords": [
+    "look",
+    "look at",
+    "examine",
+    "inspect",
+    "describe"
+   ],
+   "signposts": [
+    "you stand on the dock of Melee Island, having sailed here on a rubber dinghy",
+    "a sign says WELCOME TO MELEE ISLAND, another says NOWHERE ELSE TO GO",
+    "a path leads up to the village, a grog-stained doorway says SCUMM BAR, and a hill path climbs to a scary-looking house"
+   ]
+  },
+  {
+   "object": "dock",
+   "object_keywords": [
+    "dock",
+    "pier",
+    "wharf"
+   ],
+   "action": "go",
+   "action_keywords": [
+    "go",
+    "walk",
+    "enter",
+    "head",
+    "travel"
+   ],
+   "signposts": [
+    "you walk up the dock plank, which complains about your weight",
+    "the village opens ahead: the Scumm Bar to one side, the store with the big sign, the hill path beyond"
+   ]
+  },
+  {
+   "object": "poster",
+   "object_keywords": [
+    "poster",
+    "three trials",
+    "notice",
+    "pinboard"
+   ],
+   "action": "look",
+   "action_keywords": [
+    "look",
+    "look at",
+    "examine",
+    "read"
+   ],
+   "signposts": [
+    "the poster nails the three trials to the wall in serious pirate lettering",
+    "trial one: master the fine art of insult swordfighting",
+    "trial two: find the treasure of Melee Island",
+    "trial three: steal the idol from the governor's mansion, which nobody has ever done without being arrested"
+   ]
+  },
+  {
+   "object": "scumm bar",
+   "object_keywords": [
+    "scumm bar",
+    "bar",
+    "tavern"
+   ],
+   "action": "look",
+   "action_keywords": [
+    "look",
+    "look at",
+    "examine"
+   ],
+   "signposts": [
+    "the Scumm Bar is dark, low-ceilinged, and full of pirates chewing",
+    "a mug of grog sits on a barrel, glowing faintly, which grog should never do",
+    "a poster by the door lists the three trials of Melee Island"
+   ]
+  },
+  {
+   "object": "scumm bar",
+   "object_keywords": [
+    "scumm bar",
+    "bar"
+   ],
+   "action": "go",
+   "action_keywords": [
+    "go",
+    "walk",
+    "enter",
+    "head"
+   ],
+   "signposts": [
+    "you push into the Scumm Bar and the pirates stop chewing to judge your outfit",
+    "the smell is grog, stew, and the sea's revenge"
+   ]
+  },
+  {
+   "object": "grog",
+   "object_keywords": [
+    "grog",
+    "mug",
+    "drink"
+   ],
+   "action": "look",
+   "action_keywords": [
+    "look",
+    "look at",
+    "examine"
+   ],
+   "signposts": [
+    "grog: a drink so fierce it dissolves the mug it comes in",
+    "the label lists kerosene, propylene glycol, artificial sweeteners, sulfuric acid, rum, acetone, red dye number two, more rum, caffeine, and aspirin",
+    "it hums quietly, like it is thinking"
+   ]
+  },
+  {
+   "object": "grog",
+   "object_keywords": [
+    "grog",
+    "mug"
+   ],
+   "action": "take",
+   "action_keywords": [
+    "take",
+    "get",
+    "grab",
+    "pick"
+   ],
+   "signposts": [
+    "you take the grog and your hand reports a mild burning sensation, which pirates call flavor"
+   ]
+  },
+  {
+   "object": "pirate",
+   "object_keywords": [
+    "pirate",
+    "pirates",
+    "sailor"
+   ],
+   "action": "talk",
+   "action_keywords": [
+    "talk",
+    "speak",
+    "ask"
+   ],
+   "signposts": [
+    "the pirate looks up from his grog: the only way to be a pirate on this island is the three trials, and everybody fails the first one",
+    "trial one is insult swordfighting, he says, and the secret is comebacks - every insult has exactly one comeback, and the sword master knows them all",
+    "he wishes you luck with the sincerity of a man talking to his own tombstone"
+   ]
+  },
+  {
+   "object": "pirate",
+   "object_keywords": [
+    "pirate",
+    "swordsman"
+   ],
+   "action": "insult",
+   "action_keywords": [
+    "insult",
+    "fight",
+    "attack"
+   ],
+   "signposts": [
+    "you swing, the pirate parries and sneers: you fight like a dairy farmer",
+    "the comeback arrives on its own: how appropriate - you fight like a cow",
+    "the pirate's blade drops an inch. the wall of comebacks holds. insult swordfighting is exactly this: insults, and the one comeback that beats each one"
+   ]
+  },
+  {
+   "object": "sword",
+   "object_keywords": [
+    "sword",
+    "blade"
+   ],
+   "action": "take",
+   "action_keywords": [
+    "take",
+    "get",
+    "grab",
+    "buy"
+   ],
+   "signposts": [
+    "the store sells one second-hand sword for thirty pieces of eight, previously owned by a much tougher pirate",
+    "you buy it. the shopkeeper waves and shouts all sales final at your back"
+   ]
+  },
+  {
+   "object": "sword master",
+   "object_keywords": [
+    "sword master",
+    "swordmaster",
+    "teacher",
+    "master"
+   ],
+   "action": "go",
+   "action_keywords": [
+    "go",
+    "walk",
+    "visit",
+    "enter"
+   ],
+   "signposts": [
+    "the house on the hill belongs to the sword master, who trains pirates in the ancient art of insulting people with a blade"
+   ]
+  },
+  {
+   "object": "sword master",
+   "object_keywords": [
+    "sword master",
+    "master"
+   ],
+   "action": "talk",
+   "action_keywords": [
+    "talk",
+    "speak",
+    "ask",
+    "learn"
+   ],
+   "signposts": [
+    "the sword master agrees to teach you for eighty pieces of eight, then remembers she trains only worthy students and offers one free lesson",
+    "the lesson: you will lose the first insult swordfights, and that is how the comebacks are learned - every insult you eat becomes a comeback you own",
+    "she arms you with the first pair: when a pirate says you fight like a dairy farmer, answer how appropriate, you fight like a cow"
+   ]
+  },
+  {
+   "object": "governor",
+   "object_keywords": [
+    "governor",
+    "mansion",
+    "elaine"
+   ],
+   "action": "look",
+   "action_keywords": [
+    "look",
+    "look at",
+    "examine"
+   ],
+   "signposts": [
+    "the governor's mansion sits above the island with a view and a fence with opinions",
+    "a notice says the governor is away - taken by the ghost pirate LeChuck, who sails a burning ship and proposes marriage at volume"
+   ]
+  },
+  {
+   "object": "voodoo lady",
+   "object_keywords": [
+    "voodoo",
+    "lady",
+    "swamp"
+   ],
+   "action": "talk",
+   "action_keywords": [
+    "talk",
+    "speak",
+    "ask"
+   ],
+   "signposts": [
+    "the voodoo lady already knows your name, your trials, and your approximate future",
+    "her advice on the ghost pirate: he cannot be hurt by steel - but he fears root beer more than words",
+    "she offers a banana to the monkey. she does not explain why. voodoo rarely explains"
+   ]
+  },
+  {
+   "object": "banana",
+   "object_keywords": [
+    "banana",
+    "fruit"
+   ],
+   "action": "take",
+   "action_keywords": [
+    "take",
+    "get",
+    "grab",
+    "pick"
+   ],
+   "signposts": [
+    "you take the low banana from the tree. somewhere above, the monkey stops chewing to watch you, which in monkey means an audit has begun"
+   ]
+  },
+  {
+   "object": "monkey",
+   "object_keywords": [
+    "monkey"
+   ],
+   "action": "look",
+   "action_keywords": [
+    "look",
+    "look at",
+    "examine"
+   ],
+   "signposts": [
+    "the monkey holds a folded treasure map under one foot and chews with the patience of a creditor",
+    "the monkey wants the banana. the monkey always wants the banana"
+   ]
+  },
+  {
+   "object": "monkey",
+   "object_keywords": [
+    "monkey"
+   ],
+   "action": "give",
+   "action_keywords": [
+    "give",
+    "hand",
+    "offer",
+    "feed"
+   ],
+   "signposts": [
+    "you give the banana to the monkey. the monkey gives you the folded map: the treasure of Melee Island, drawn badly, buried near the fort",
+    "the monkey resumes chewing, satisfied. somewhere your audit closes"
+   ]
+  },
+  {
+   "object": "root beer",
+   "object_keywords": [
+    "root beer",
+    "bottle"
+   ],
+   "action": "take",
+   "action_keywords": [
+    "take",
+    "get",
+    "grab"
+   ],
+   "signposts": [
+    "you take the bottle of root beer. it does not hum, fizz threats, or judge you - which makes it the most trustworthy thing on this island"
+   ]
+  },
+  {
+   "object": "ghost pirate",
+   "object_keywords": [
+    "ghost pirate",
+    "lechuck",
+    "ghost"
+   ],
+   "action": "look",
+   "action_keywords": [
+    "look",
+    "look at",
+    "examine"
+   ],
+   "signposts": [
+    "the ghost pirate LeChuck stands before the burning ship, enormous, glowing, and madly in love",
+    "he announces that he will marry the governor, whether she agrees or is currently kidnapped"
+   ]
+  },
+  {
+   "object": "ghost pirate",
+   "object_keywords": [
+    "ghost pirate",
+    "lechuck",
+    "ghost"
+   ],
+   "action": "give",
+   "action_keywords": [
+    "give",
+    "hand",
+    "offer",
+    "throw",
+    "use"
+   ],
+   "signposts": [
+    "you throw the root beer. LeChuck catches it out of ancient habit, drinks, and discovers that eternity has a flavor he cannot tolerate",
+    "the ghost pirate melts into screaming mist. the burning ship stops burning. Melee Island exhales",
+    "the three trials are done: insulted, dug, stolen - all without a single pool-level CGT event"
+   ]
+  },
+  {
+   "object": "ship",
+   "object_keywords": [
+    "ship",
+    "vessel",
+    "gangplank"
+   ],
+   "action": "board",
+   "action_keywords": [
+    "board",
+    "enter",
+    "climb"
+   ],
+   "signposts": [
+    "the gangplank is guarded by the ghost pirate. boarding requires his absence, and his absence requires root beer"
+   ]
+  },
+  {
+   "object": "treasure",
+   "object_keywords": [
+    "treasure",
+    "map",
+    "dig"
+   ],
+   "action": "look",
+   "action_keywords": [
+    "look",
+    "look at",
+    "examine",
+    "read"
+   ],
+   "signposts": [
+    "the folded map says the treasure of Melee Island lies near the fort, under the stone with the carving",
+    "the map is drawn badly enough that the treasure feels legally ambiguous"
+   ]
+  },
+  {
+   "object": "village",
+   "object_keywords": [
+    "village",
+    "town",
+    "square"
+   ],
+   "action": "look",
+   "action_keywords": [
+    "look",
+    "look at",
+    "examine",
+    "inspect",
+    "describe"
+   ],
+   "signposts": [
+    "the village square smells of tar, bread, and pirate ambition",
+    "doorways fan out: the Scumm Bar, the store, the hill path, the jungle trail",
+    "a voodoo stall sits quietly at the edge, watching everyone back"
+   ]
+  },
+  {
+   "object": "village",
+   "object_keywords": [
+    "village",
+    "town"
+   ],
+   "action": "go",
+   "action_keywords": [
+    "go",
+    "walk",
+    "enter",
+    "head",
+    "travel"
+   ],
+   "signposts": [
+    "you step into the village square and two pirates nod at you, which is two more than yesterday"
+   ]
+  },
+  {
+   "object": "store",
+   "object_keywords": [
+    "store",
+    "shop"
+   ],
+   "action": "look",
+   "action_keywords": [
+    "look",
+    "look at",
+    "examine",
+    "inspect",
+    "describe"
+   ],
+   "signposts": [
+    "the store is shelves, rope, one sword, one bottle of root beer, and Stan's grin",
+    "a banner reads STAN OF PREVIOUSLY-OWNED SHIPS - ALL SALES FINAL"
+   ]
+  },
+  {
+   "object": "store",
+   "object_keywords": [
+    "store",
+    "shop"
+   ],
+   "action": "go",
+   "action_keywords": [
+    "go",
+    "walk",
+    "enter",
+    "head",
+    "travel"
+   ],
+   "signposts": [
+    "you walk into the store. somewhere behind the shelves, a voice is already selling"
+   ]
+  },
+  {
+   "object": "hill",
+   "object_keywords": [
+    "hill",
+    "sword master house",
+    "path up"
+   ],
+   "action": "look",
+   "action_keywords": [
+    "look",
+    "look at",
+    "examine",
+    "inspect",
+    "describe"
+   ],
+   "signposts": [
+    "the hill path climbs to the sword master's house, which has trained every pirate who survived training"
+   ]
+  },
+  {
+   "object": "hill",
+   "object_keywords": [
+    "hill"
+   ],
+   "action": "go",
+   "action_keywords": [
+    "go",
+    "walk",
+    "enter",
+    "head",
+    "travel"
+   ],
+   "signposts": [
+    "you climb the hill path. the village shrinks to a rumor below"
+   ]
+  },
+  {
+   "object": "mansion",
+   "object_keywords": [
+    "mansion"
+   ],
+   "action": "look",
+   "action_keywords": [
+    "look",
+    "look at",
+    "examine",
+    "inspect",
+    "describe"
+   ],
+   "signposts": [
+    "the mansion door is shut. beyond it the governor would be holding court, if she were here",
+    "a note nails the door: GONE - TAKEN BY THE GHOST PIRATE, WHO INSISTS ON MARRIAGE"
+   ]
+  },
+  {
+   "object": "mansion",
+   "object_keywords": [
+    "mansion"
+   ],
+   "action": "go",
+   "action_keywords": [
+    "go",
+    "walk",
+    "enter",
+    "head",
+    "travel"
+   ],
+   "signposts": [
+    "you walk the jungle spur to the mansion. the door stands shut, patient as a lock"
+   ]
+  },
+  {
+   "object": "deck",
+   "object_keywords": [
+    "deck"
+   ],
+   "action": "look",
+   "action_keywords": [
+    "look",
+    "look at",
+    "examine",
+    "inspect",
+    "describe"
+   ],
+   "signposts": [
+    "the ghost ship's deck is scorched planks and groaning rope, the ghost pirate at the rail",
+    "from here the sea looks colder than usual"
+   ]
+  },
+  {
+   "object": "deck",
+   "object_keywords": [
+    "deck"
+   ],
+   "action": "go",
+   "action_keywords": [
+    "go",
+    "walk",
+    "enter",
+    "head",
+    "travel"
+   ],
+   "signposts": [
+    "you step onto the deck. the boards remember a fire and your feet remember doubt"
+   ]
+  },
+  {
+   "object": "root beer",
+   "object_keywords": [
+    "root beer",
+    "bottle"
+   ],
+   "action": "look",
+   "action_keywords": [
+    "look",
+    "look at",
+    "examine",
+    "inspect",
+    "describe"
+   ],
+   "signposts": [
+    "a bottle of root beer, unopened, unhaunted, unimpressive to everyone but a ghost"
+   ]
+  },
+  {
+   "object": "jungle",
+   "object_keywords": [
+    "jungle",
+    "trail",
+    "fort"
+   ],
+   "action": "look",
+   "action_keywords": [
+    "look",
+    "look at",
+    "examine",
+    "inspect",
+    "describe"
+   ],
+   "signposts": [
+    "the jungle trail is green shade and standing water, loud with unseen audiences",
+    "a banana tree leans over the trail, a monkey audits from a branch, and beyond them the old fort slumps against the sea",
+    "the treasure is buried near the fort, under the stone with the carving, if the badly drawn map is to be believed"
+   ]
+  },
+  {
+   "object": "jungle",
+   "object_keywords": [
+    "jungle",
+    "trail"
+   ],
+   "action": "go",
+   "action_keywords": [
+    "go",
+    "walk",
+    "enter",
+    "head",
+    "travel"
+   ],
+   "signposts": [
+    "you take the jungle trail and the village sounds surrender to cicadas",
+    "the monkey is already watching you arrive, banana policy prepared"
+   ]
+  },
+  {
+   "object": "monkey",
+   "object_keywords": [
+    "monkey"
+   ],
+   "action": "want",
+   "action_keywords": [
+    "want",
+    "wish",
+    "desire"
+   ],
+   "signposts": [
+    "the monkey wants exactly one banana, held under one foot, audited hourly",
+    "give the monkey a banana and the map changes hands - monkey economics are simple and final"
+   ]
+  },
+  {
+   "object": "ghost pirate",
+   "object_keywords": [
+    "ghost pirate",
+    "lechuck"
+   ],
+   "action": "thirst",
+   "action_keywords": [
+    "thirst",
+    "thirsty",
+    "drink"
+   ],
+   "signposts": [
+    "the ghost pirate thirsts - not for grog, not for the sea, for root beer",
+    "steel passes through him; root beer is the one thing eternity cannot digest"
+   ]
+  },
+  {
+   "object": "pirate",
+   "object_keywords": [
+    "pirate",
+    "swordsman"
+   ],
+   "action": "fight",
+   "action_keywords": [
+    "fight",
+    "duel",
+    "attack"
+   ],
+   "signposts": [
+    "insult swordfighting: the insult is the attack, the comeback is the parry",
+    "you fight like a dairy farmer - and the only answer is how appropriate, you fight like a cow",
+    "lose the first fights on purpose: every insult you eat becomes a comeback you own"
+   ]
+  },
+  {
+   "object": "map",
+   "object_keywords": [
+    "map"
+   ],
+   "action": "take",
+   "action_keywords": [
+    "take",
+    "get",
+    "grab"
+   ],
+   "signposts": [
+    "the map is yours: the treasure of Melee Island, near the fort, under the stone with the carving",
+    "it is folded badly, drawn worse, and entirely your problem now"
+   ]
+  }
+ ]
+}

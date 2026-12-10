@@ -67,6 +67,7 @@ VERB_WORDS = {
     "look": "look", "examine": "look", "inspect": "look", "read": "look",
     "give": "give", "hand": "give", "offer": "give", "feed": "give",
     "talk": "talk", "speak": "talk", "ask": "ask", "sail": "sail",
+    "insult": "talk", "fight": "use", "drink": "use",
     "inventory": "inventory", "inv": "inventory",
     "journal": "journal", "log": "journal",
     "bodies": "bodies", "help": "help", "quit": "quit", "exit": "quit",
@@ -527,12 +528,17 @@ WORLDS = {}  # name -> one persistent world per name (the serve lane reuses it)
 
 
 def world(name="pirate"):
-    """THE WORLD SELECTOR: pirate (this file's island) | cultivation
-    (cultivation.py's xianxia layer — same bones, storms instead of tides)."""
+    """THE WORLD SELECTOR: pirate (this file's island) | monkey_island
+    (Melee Island — the owner's homage) | cultivation (cultivation.py's
+    xianxia layer — same bones, storms instead of tides)."""
     if name not in WORLDS:
         if name == "cultivation":
             import cultivation
             WORLDS[name] = cultivation.CultivationWorld()
+        elif name == "monkey_island":
+            WORLDS[name] = Game(os.path.join(
+                os.path.dirname(os.path.abspath(__file__)),
+                "data", "monkey_island.seed.json"))
         else:
             WORLDS[name] = Game()
     return WORLDS[name]
